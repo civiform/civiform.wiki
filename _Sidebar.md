@@ -30,4 +30,3 @@
   - [[Prerequisites and Developer Setup|Deploy-System-Prerequisites-and-Developer-Setup]]
   - [[Technical Overview|Deploy-System-Technical-Overview]]
   - [[Troubleshooting|Deploy-System-Troubleshooting]]
-  - [[Deploying with Dev Azure|Deploying-with-Dev-Azure]]

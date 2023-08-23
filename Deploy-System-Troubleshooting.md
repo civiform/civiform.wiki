@@ -1,6 +1,3 @@
-
-For Azure specific steps, also see [Dev Azure](Deploying-with-Dev-Azure) page.
-
 ## I can't see my changes in the deployment
 
 Possible reasons when you are running the setup script from the `civiform-deploy` repository and your changes are in the `cloud-deploy-infra` repository:

@@ -1,3 +1,4 @@
+Note: We do not currently support deploying with Azure. This page has been removed from the docs index page, but is kept around for the day when we want to support deployments on Azure again.
 
 ## Configuring Github Actions
 

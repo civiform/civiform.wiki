@@ -366,7 +366,6 @@ TODO([#4324](https://github.com/civiform/civiform/issues/4324)) Remove the docum
 1. Required to be installed: bash, python, cloud provider CLIs.
 2. User needs to be authenticated with cloud provider.
    - AWS: run `aws configure` or export `AWS_ACCESS_KEY_ID` and `AWS_SECRET_ACCESS_KEY`
-   - Azure: run `az login`
 
 ## Development setup for development across git branches
 
@@ -409,9 +408,3 @@ For AWS:
 
 - AWS account
 - (optional) Auth0 Civiform-Staging
-
-For Azure:
-
-- Azure (must be added as a contributor AND owner)
-- AWS account (yes, we use it in Azure deploy)
-- (optional) Login Radius Civiform-Staging
