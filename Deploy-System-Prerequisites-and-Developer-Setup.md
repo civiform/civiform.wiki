@@ -292,9 +292,6 @@ AWS Nuke is a package that makes it easy to remove all resources from an AWS acc
 2. `cd` into the repo and run `cp civiform_config.example.sh civiform_config.sh` in your terminal to copy the example config file into the config file you will be editing.
 3. Set the following values in the newly created `civiform_config.sh` file:
    - `CIVIFORM_APPLICANT_AUTH_PROTOCOL="oidc"`
-   - `CIVIC_ENTITY_SHORT_NAME="<your_name>"`
-   - `CIVIC_ENTITY_FULL_NAME="City of <your_name>"`
-   - `CIVIC_ENTITY_SUPPORT_EMAIL_ADDRESS="<your_email_address>"` (Note: Email only matters if you are testing email functionality. If you put your real email address, you will receive an Email Address Verfication Request form AWS when you run the setup script.)
    - `SENDER_EMAIL_ADDRESS="<your_email_address>"`
    - `STAGING_PROGRAM_ADMIN_NOTIFICATION_MAILING_LIST="<your_email_address>"`
    - `STAGING_TI_NOTIFICATION_MAILING_LIST="<your_email_address>"`
@@ -321,7 +318,7 @@ AWS Nuke is a package that makes it easy to remove all resources from an AWS acc
 
 Note: You will need to run this script as the first step for any working session to create and launch your deployment instance.
 
-1. From within your local fork of `civiform-deploy`, run `bin/setup` to kick off the setup script. At a very high level this script does the following things:
+1. From within your local fork of `civiform-deploy`, run `bin/setup` to kick off the setup script (or `bin/setup --config=<config file>` if you want to specify a different config file. At a very high level this script does the following things:
    - Creates a `checkout` folder in your local copy of `civiform-deploy` and pulls in the code from `cloud-deploy-infra` that contains all of the actual implementation for deployment.
    - Runs the scripts pulled in from `cloud-deploy-infra` to deploy the instance.
    - Creates an S3 bucket in Amazon in which to store resources.
