@@ -7,7 +7,7 @@
   - [[Testing|Testing]]
   - [[Development Testing|Development-Testing]]
   - [[Frontend Development|Frontend-Development]]
-  - [Design Contribution and Support|Design-Contribution-and-Support]]
+  - [[Design Contribution and Support|Design-Contribution-and-Support]]
 - Special topics
   - [[Database|Database]]
   - [[Adding a new question type|Adding-a-new-question-type]]
