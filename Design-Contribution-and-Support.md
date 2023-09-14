@@ -1,4 +1,3 @@
-# Design Contribution and Support
 ## How it works
 1. Current design work and backlog can be viewed on the [Design Work view](https://github.com/orgs/civiform/projects/1/views/64)
 2. Issues tagged with: `UX` `UI/visual` `UXR` show up on the board
