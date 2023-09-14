@@ -13,6 +13,6 @@
 ## How to pick a design issue (for design contributors)
 1. View the `Needs Design`  status in the Design 
 2. Issues that are not assigned to a designer are up for grabs
-3. Pick an issue starting from highest prioirty (P0 --> P4)
+3. Pick an issue starting from highest priority (`P0` --> `P4`)
 4. Self assign an issue OR discuss at Design/Product sync which issue you are taking
 5. When you are done with mocks, update the issue with mocks and update the status to `Ready for Development`
