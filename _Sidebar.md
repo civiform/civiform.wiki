@@ -3,6 +3,7 @@
   - [[New Full Time SWE Onboarding Material|New-Full-Time-SWE-Onboarding-Material]]
   - [[Development Standards|Development-standards]]
   - [[Technical Contribution Guide|Technical-contribution-guide]]
+  - [[Technical Design Document Guidance|Technical-design-doc-guidance]]
   - [[Technology Overview|Technology-overview]]
   - [[Testing|Testing]]
   - [[Development Testing|Development-Testing]]
