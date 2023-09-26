@@ -6,11 +6,14 @@ Configuration and deployment of our staging instance is managed by the [`civifor
 
 Staging is re-deployed with the latest code on the main branch of the [`civiform` repository](https://github.com/civiform/civiform) daily at 6pm PDT (1am UTC). Deploys are managed by [this github workflow](https://github.com/civiform/civiform-staging-deploy/blob/main/.github/workflows/aws_deploy.yaml). You can see details of previous deploy runs, including deploy logs, by clicking into a specific deploy in Github Actions [here](https://github.com/civiform/civiform-staging-deploy/actions/workflows/aws_deploy.yaml). Results of deploys and links to specific runs are also posted in the #ci channel in Slack.
 
+## Other staging instances
+We have two additional staging/test instances whose database don't get wiped out every night by our prober tests. `civiform-demo.civiform.dev` is primarily used as a test bed by the Product team and `civiform-eng.civiform.dev` is used by the engineering team to test various things.
+
 ## How to trigger a staging deploy
 
 It's possible to trigger a manual run from the main branch or another working branch in `civiform-staging-deploy`. This is extremely helpful when debugging failed staging deploys, or when testing out changes to the `civiform-staging-deploy` repository.
 
-### To trigger a manual deploy from the main branch:
+### To trigger a manual staging deploy from the main branch:
 
 1. Go to [`AWS Staging Deploy`](https://github.com/civiform/civiform-staging-deploy/actions/workflows/aws_deploy.yaml) under "Actions" and click the "Run workflow" dropdown.
 2. Select or unselect the "Runs probers when checked" box depending on if you would like prober tests to run (we recommend unselecting this box when debugging deploys to save time).
@@ -42,6 +45,10 @@ It's possible to trigger a manual run from the main branch or another working br
   ![Select deploy branch](https://github.com/civiform/civiform/assets/195162/7c742254-67b3-4d91-9e55-a67b897f08ab)
 
 </details>
+
+## How to deploy from your local host
+
+Clone the `civiform-staging-deploy` repo and run `bin/deploy-instance`.  This will provide you with an interactive chooser to determine which instance you'd like to deploy.  There is a similar script called `bin/setup-instance` if you need to set it up from scratch.  You'll be able to deploy any of the instances that have a config file in the repo.  You will need to set up your `~/.aws/credentials` file to point to the right account for the instance you are trying to deploy to. Contact an Exygy engineer if this is something you need to do, as you will need some secrets in this file.
 
 ## How to check AWS logs (staging)
 
