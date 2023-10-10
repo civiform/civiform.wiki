@@ -33,3 +33,4 @@
   - [[Technical Overview|Deploy-System-Technical-Overview]]
   - [[Troubleshooting|Deploy-System-Troubleshooting]]
   - [[Deploying with Dev Azure|Deploying-with-Dev-Azure]]
+  - [[Adding new deployment-specific variables|https://github.com/civiform/civiform/wiki/Adding-new-deployment%E2%80%90specific-variables]]
