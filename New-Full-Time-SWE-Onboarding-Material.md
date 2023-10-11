@@ -33,16 +33,20 @@
 
 Ensure your team lead grants you access to the following resources.
 
-* Slack
-* Added to the technical google group
+* Slack (https://civiform.slack.com)
 * DockerHub (if at Google, need to pay for the professional one)
+  * You probably won't need access to the Civiform org account, but you'll need an account to be able to pull images.
 * Github Access
   * [Civiform Org](https://github.com/civiform)
-  * civiform/civiform
-  * civiform/docs
+  * Ask an Exygy engineer to add you to [the "developers" group](https://github.com/orgs/civiform/teams/developers)
 * Deployment (optional)
-  * AWS
-  * Azure (currently paused)
+  * AWS - Ask an Exygy engineer to give you [access to staging logs](https://github.com/civiform/civiform/wiki/Staging#how-to-check-aws-logs-staging)
 * Authentication (optional)
-  * Auth0
-  * LoginRadius
+  * Auth0 - Used for logging in as an applicant with a civiform account on staging. You can ignore this until you have a need to do it on staging if you like, and then create an account in Auth0 at that time.
+* Contact an Exygy engineer or send a message to @engineers in the #engineering Slack channel for the following
+  * Get added to the @engineers Slack group
+  * Google groups
+    * civiform-engineers: This will give you access to the CiviForm shared calendar, which contains items such as on-call rotations and holidays for the different engineering teams.
+    * civiform-announce
+    * civiform-technical
+    * civiform-governance (optional, but you'll want it if you're working with a civic entity)
