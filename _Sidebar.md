@@ -18,6 +18,7 @@
   - [[Form Submission with Play|Form-Submission-with-Play]]
   - [[Internationalization (i18n)|Internationalization-(i18n)]]
   - [[Java Debugging|Java-Debugging]]
+  - [[Android Debugging|Android-Debugging]]
   - [[Dependencies|Dependencies]]
   - [[Releasing|Releasing]]
   - [[Server Configuration Variables|Server-configuration-variables]]
