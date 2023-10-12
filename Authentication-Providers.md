@@ -295,6 +295,8 @@ config.setPrivateKeyPassword(configuration.getString("login_radius.private_key_p
 
 CiviForm by default supports central logout, meaning that when applicant logs out from CiviForm, they will be redirected to the auth provider logout page so that they can be logged out from the auth provider as well. This feature is especially important on shared computers. Logout integrations turned out to be somewhat complicated and each auth provider required special treatment. It's possible that new auth providers will need additional debugging/adjusting as well. If central logout is not working and blocking other work, it can be disabled by setting `APPLICANT_OIDC_PROVIDER_LOGOUT=false`.
 
+There was an [investigation](https://github.com/civiform/civiform/pull/4352), never completed, into the feasibility of removing `APPLICANT_OIDC_POST_LOGOUT_REDIRECT_PARAM`.
+
 
 Spec: [OpenID Connect RP-Initiated Logout](https://openid.net/specs/openid-connect-rpinitiated-1_0.html).
 
