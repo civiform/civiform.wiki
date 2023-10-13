@@ -17,4 +17,4 @@ Some custom search engines that might be useful are below:
 |CiviForm Github      |cf      |https://github.com/search?q=repo%3Aciviform%2Fciviform%20%s&type=code|                                              |
 |CiviForm Wiki        |cfw     |https://github.com/search?q=repo%3Aciviform%2Fciviform+%s&type=wikis |                                              |
 |CiviForm Github Issue|gh      |https://github.com/civiform/civiform/issues/%s                       |Use like `gh` + \<tab\> + issue number + \<enter\>|
-|Civiform SourceGraph |sg      |https://sourcegraph.com/search?q=context:%40avaleske/civiform+%s     |Update with your own SourceGraph context      |
+|Civiform SourceGraph |sg      |https://sourcegraph.com/search?q=context:global+repo:%5Egithub%5C.com/civiform/.*+%s&patternType=standard&sm=0&groupBy=repo     |Update with your own SourceGraph context or default repos      |
