@@ -5,7 +5,7 @@
 * [Sourcegraph.com](Sourcegraph.com) is a different UI for searching code on GitHub that some prefer to GitHub's search.
 
 ## Custom Search Engines
-In Chrome, you can create custom search engines to simplify searching github, the docs, the wiki, etc.
+In Chrome, you can create [custom search engines](https://support.google.com/chrome/answer/95426?hl=en&co=GENIE.Platform%3DDesktop) to simplify searching GitHub, the docs, the wiki, etc.
 
 To use them type the shortcut, hit \<tab\> and type your search query.
 
