@@ -1,0 +1,20 @@
+# Tips and Shortcuts
+
+## Useful Tools
+* [Graphite.dev](Graphite.dev) is a layer on top of git that lets you stack PRs
+* [Sourcegraph.com](Sourcegraph.com) is a different UI for searching code on GitHub that some prefer to GitHub's search.
+
+## Custom Search Engines
+In Chrome, you can create custom search engines to simplify searching github, the docs, the wiki, etc.
+
+To use them type the shortcut, hit \<tab\> and type your search query.
+
+Some custom search engines that might be useful are below:
+
+|Search Engine        |Shortcut|Url with %s in place of query                                        |Notes                                         |
+|---------------------|--------|---------------------------------------------------------------------|----------------------------------------------|
+|CiviForm Docs        |cfd     |https://docs.civiform.us/?q=%s                                       |                                              |
+|CiviForm Github      |cf      |https://github.com/search?q=repo%3Aciviform%2Fciviform%20%s&type=code|                                              |
+|CiviForm Wiki        |cfw     |https://github.com/search?q=repo%3Aciviform%2Fciviform+%s&type=wikis |                                              |
+|CiviForm Github Issue|gh      |https://github.com/civiform/civiform/issues/%s                       |Use like `gh` + \<tab\> + issue number + \<enter\>|
+|Civiform SourceGraph |sg      |https://sourcegraph.com/search?q=context:%40avaleske/civiform+%s     |Update with your own SourceGraph context      |
