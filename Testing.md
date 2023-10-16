@@ -316,7 +316,7 @@ You will need to start the browser test environment by running:
 ```
 bin/run-browser-test-env --local
 ```
-Because this exposes port 3390 for the oidc-provider container, this can not be run concurrently with `bin/run-dev`.
+Because this exposes port 3390 for the oidc-provider container, this can not be run concurrently with `bin/run-dev`. (Note: You will also need to manually kill the `civiform` container in Docker.)
 
 To run them in debug mode with the open browser add the `PWDEBUG` environment
 variable:
