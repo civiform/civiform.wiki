@@ -48,6 +48,7 @@ The following process should be used to implement a feature flag, release it in 
 * https://github.com/civiform/[cloud-deploy-infra](https://github.com/civiform/cloud-deploy-infra) - files cloud/aws/templates/aws_oidc/app.tf ,  cloud/aws/templates/aws_oidc/variables.tf and cloud/shared/variable_definitions.json
 * https://github.com/civiform/civiform-staging-deploy - files aws_staging_civiform_config.sh and azure_staging_civiform_config.sh
 * https://github.com/seattle-civiform/civiform-deploy - file infra/containers.yaml
+
 When cleaning up a feature flag, please ensure to remove all references in the above-mentioned files.  
 
 
