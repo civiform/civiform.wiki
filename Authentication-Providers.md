@@ -305,6 +305,23 @@ Spec: [OpenID Connect RP-Initiated Logout](https://openid.net/specs/openid-conne
 
 ## Authentication code structure
 
+### OIDC profile creators
+
+![Screenshot 2023-10-25 at 1 44 13 PM](https://github.com/civiform/civiform/assets/473671/95798f6b-759a-4b49-93b8-3595b790f4c2)
+
+<!---
+This diagram created with nomnoml.com, paste in and edit:
+
+[OidcProfileCreator | Provided by pac4j library] -> [CiviformOidcProfileCreator]
+
+[CiviformOidcProfileCreator | Abstract class that defines logic for creating CiviFormProfiles] -> [ApplicantProfileCreator | Generic logic for creating CiviFormProfiles for applicants and TIs]
+[CiviformOidcProfileCreator] -> [AdfsProfileCreator | ADFS-specific logic for creating CiviFormProfiles for admins]
+[CiviformOidcProfileCreator] -> [admin.oidc.applicant.GenericOidcProfileCreator | Generic logic for creating CiviFormProfiles for admins]
+
+[ApplicantProfileCreator] -> [IdcsApplicantProfileCreator | IDCS-specific logic for creating CiviFormProfiles for applicants and TIs]
+[ApplicantProfileCreator] -> [auth.oidc.applicant.GenericOidcProfileCreator | Generic logic for creating CiviFormProfiles for applicants]
+--->
+
 ### AdminAuthClient and ApplicantAuthClient
 
 [AdminAuthClient](https://github.com/civiform/civiform/blob/main/server/app/auth/AdminAuthClient.java) and [ApplicantAuthClient](https://github.com/civiform/civiform/blob/main/server/app/auth/ApplicantAuthClient.java) are the two annotation interfaces, the former for admin auth and the latter for applicant. They both implement the [IndirectClient interface](http://www.pac4j.org/apidocs/pac4j/3.1.0/org/pac4j/core/client/IndirectClient.html). This is a Pac4j abstract class. [Saml2Client](https://www.pac4j.org/apidocs/pac4j/3.0.1/org/pac4j/saml/client/SAML2Client.html) and [OidcClient](https://www.pac4j.org/apidocs/pac4j/3.7.0/org/pac4j/oidc/client/OidcClient.html) extend this parent class, so the ApplicantAuthClient and AdminAuthClient can be either, based on the environment variables `CIVIFORM_APPLICANT_IDP` and `CIVIFORM_ADMIN_IDP`. The AdminAuthClient and ApplicantAuthClient are bound in [SecurityModule](https://github.com/civiform/civiform/blob/main/server/app/modules/SecurityModule.java) to Provider classes. Currently, we are only checking the environment variables for binding admin authentication, because ADFS/AD (similar Azure auth providers) are the only supported admin IdPs. To add more admin IdPs, future devs can follow the example of the `bindApplicantIdpProvider` method. That binds to either the `LoginRadiusSamlProvider` class or the `IdcsOidcProvider` class based on the `CIVIFORM_APPLICANT_IDP` environment variable.
