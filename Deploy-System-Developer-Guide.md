@@ -83,14 +83,93 @@ cloud/shared/bin/run.py --command=destroy
 
 ### Viewing local server changes in your deployment
 
-Please note that at the time of writing, this was only supported for Linux machines.
+In some cases you will want to see changes you made to your local server in your local deployment, such as testing that a configuration value that is supposed to change the UI is effective. The deployment scripts download the `civiform` image from DockerHub. Because the image will be run on AWS, it needs to be publically pullable and you can not use your local version directly. Instead, you have to build an image locally, publish it on DockerHub, then tell the deployment to use that image.
 
-In some cases you will want to see changes you made to your local server in your local deployment, such as testing that a configuration value that is supposed to change the UI is effective. The deployment scripts download the `civiform` image from DockerHub. Because the image will be run on AWS, it needs to be publically pullable
-and you can not use your local version directly.
+Please note that at the time of writing, this was only supported for Linux machines. If you're on a Mac, follow the instructions in the drop down below to set up an Ubuntu VM on AWS that will allow you to build a prod image.
+
+___
+
+<details>
+<summary>Setting up an Ubuntu VM using AWS</summary>
+
+1. Sign in to AWS and switch to your dev account (this will make it easier to tear down using [AWS Nuke](https://github.com/civiform/civiform/wiki/Deploy-System-Prerequisites-and-Developer-Setup#setup-aws-nuke)). If you don't already have a dev account, follow the instructions [here](https://github.com/civiform/civiform/wiki/Deploy-System-Prerequisites-and-Developer-Setup#create-aws-account) to create a dev account and log in to it.
+
+2. Under "Services" click "EC2"
+<details>
+<summary>Screenshots</summary>
+<img width="900" alt="image" src="https://github.com/civiform/civiform/assets/24319951/1d5fd841-6450-4a7a-a18b-13cabef05d1b">
+</details>
+
+3. Click "Launch Instance"
+<details>
+<summary>Screenshots</summary>
+<img width="594" alt="image" src="https://github.com/civiform/civiform/assets/24319951/342119ce-540d-404b-a8b1-9d223581f613">
+</details>
+
+4. Fill out the details for your VM instance:
+- Name - Can be anything
+- Application and OS Images (Amazon Machine Image) - Select "Ubuntu"
+- Instance Type - Set to "t2.medium".
+- Key pair - Click "Create new key pair" and name it whatever you want. Leave the default options selected (RSA and .pem) and click "Create key pair". This will automatically download it to your local machine.
+<details>
+<summary>Screenshots</summary>
+<img width="619" alt="image" src="https://github.com/civiform/civiform/assets/24319951/c80f1c8b-c87d-42cc-b55b-7659d2bb3a1f">
+</details>
+
+5. Click "Launch instance". This will result in an error that prompts you to create a VPC and a subnet which is easier to do from here.
+<details>
+<summary>Screenshots</summary>
+<img width="492" alt="image" src="https://github.com/civiform/civiform/assets/24319951/06bea421-9ad4-4173-876c-4553928ed025">
+
+<img width="789" alt="image" src="https://github.com/civiform/civiform/assets/24319951/ab388d71-03a9-4a00-a43d-4d3a558c50b0">
+</details>
+
+6. In the error message, click the link to "create a new default VPC". This will open up a new tab where you will click "Create default VPC".
+<details>
+<summary>Screenshots</summary>
+<img width="871" alt="image" src="https://github.com/civiform/civiform/assets/24319951/7cb7d208-d312-4ae5-8b61-b273a1fa9bb0">
+</details>
+
+7. After the VPC is created, return to your original tab and click the refresh arrow to the right of the VPC dropdown. That will automatically select the VPC you just created.
+
+<details>
+<summary>Screenshots</summary>
+<img width="789" alt="image" src="https://github.com/civiform/civiform/assets/24319951/ab388d71-03a9-4a00-a43d-4d3a558c50b0">
+</details>
+
+8. Click the refresh arrow next to Subnet which will automatically set it to "No preference".
+
+9. Under "Source type", you can set it to only accept traffic from your IP address. Leave the other selections as they are.
+<details>
+<summary>Screenshots</summary>
+<img width="791" alt="image" src="https://github.com/civiform/civiform/assets/24319951/161405e4-9273-4b8f-b510-bae24abae007">
+</details>
+
+10. Click "Launch instance" again. This will create your EC2 instance.
+<details>
+<summary>Screenshots</summary>
+<img width="492" alt="image" src="https://github.com/civiform/civiform/assets/24319951/06bea421-9ad4-4173-876c-4553928ed025">
+</details>
+
+11. On the "success" page, click "Connect to instance". Follow the instructions on the resulting page to connect to your instance. Running the "Example" command should work!
+<details>
+<summary>Screenshots</summary>
+<img width="1334" alt="image" src="https://github.com/civiform/civiform/assets/24319951/c924db45-96f4-4078-9a9b-648f3e3b2e62">
+<img width="833" alt="image" src="https://github.com/civiform/civiform/assets/24319951/af7ff494-e8d7-4652-83af-90235d89d0cb">
+</details>
+
+12. Once you've got your vm running in your terminal, follow [these instructions](https://docs.docker.com/engine/install/ubuntu/) to install Docker. Run all commands from your vm.
+
+13. Clone the CiviForm repo onto your vm (`git clone https://github.com/civiform/civiform.git`) and checkout the branch your changes are on.
+
+14. Follow the remaining instructions below for creating a DockerHub account, building the prod image (on your VM), and pushing it to your DockerHub account. Prepend all commands with `sudo` when running them on your vm (eg. `sudo docker login`, `sudo bin/build-prod`). Once the prod image is pushed to DockerHub, you can tear down your VM with aws-nuke and do the remaining steps locally (pointing your deployment at your Docker image and deploying).
+
+</details>
+
+___
 
 #### Creating a DockerHub account
 
-Instead, you have to build an image locally, publish it on DockerHub, then tell the deployment to use that image.
 If you don't have a DockerHub acount yet, you can register [here](https://hub.docker.com/).
 
 - Navigate to your DockerHub account at `https://hub.docker.com/u/<your_dockerhub_name>`,
@@ -103,7 +182,7 @@ If you don't have a DockerHub acount yet, you can register [here](https://hub.do
 In your `civiform` repository,
 
 - Edit `bin/build-prod`.
-- Change `civiform/` to `<your_dockerhub_name>` wherever you find it.
+- Change `civiform/` to `<your_dockerhub_name>/` wherever you find it.
 - Run `bin/build-prod`.
 
 Push the image to your repository
@@ -116,6 +195,8 @@ Push the image to your repository
 
 - Open [app.tf](https://github.com/civiform/cloud-deploy-infra/blob/66cc7db5d166b4069bc63dd1dea7cfa23ffce2a7/cloud/aws/templates/aws_oidc/app.tf#L37)
 - Change the container image to `container_image              = “<your_dockerhub_username>/civiform:latest” `
+
+Note: If you are testing changes to `env-var-docs.json`, you will need to hardcode the commit sha with the changes [here](https://github.com/civiform/cloud-deploy-infra/blob/22f6ba121f19ba8b8a1db1200f9b7530d52f8cc5/cloud/shared/bin/lib/config_loader.py#L148). If you are testing changes to the `env-var-docs/parser-package` you will need to hardcode the commit sha with the changes [here](https://github.com/civiform/cloud-deploy-infra/blob/22f6ba121f19ba8b8a1db1200f9b7530d52f8cc5/cloud/shared/bin/run#L113).
 
 ### A typical full development cycle across 3 branches
 
