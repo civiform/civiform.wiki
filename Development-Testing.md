@@ -25,3 +25,15 @@ To view the output nicer you can use the [JSON Formatter](https://chrome.google.
 ## File Upload
 
 Make sure to add `localstack` and `azurite` to `/etc/hosts` prior to trying file upload within the dev stack. See [these docs](Getting-started#setting-up-routing-for-local-testing) for details.
+
+## Deploy a branch to staging
+
+Some changes are difficult to test confidently in dev or hermetic testing environments. Usually these changes involve integrations with 3rd party services such as identity providers, ArcGIS servers, etc (note that cloud provider integrations can and should be tested locally using emulators). In cases where a developer is making such changes, they should build a prod image based on the branch they're working from and deploy it to a staging environment where they can exercise the integration with the relevant external service.
+
+To build a prod image from your development branch:
+
+1. Push your changes to a branch on github
+1. Run [this workflow](https://github.com/civiform/civiform/actions/workflows/build-push-image-from-branch.yml) using your branch name for "The name of the branch to build from" (use the default `main` branch for "Use workflow from").
+1. When the workflow succeeds, there will be an image on [Docker hub](https://hub.docker.com/repository/docker/civiform/civiform/tags?page=1&ordering=last_updated) tagged with `:DEV-[your branch name]`.
+1. Push a branch to https://github.com/civiform/civiform-staging-deploy that updates the [`CIVIFORM_VERSION`](https://github.com/civiform/civiform-staging-deploy/blob/main/aws_staging_civiform_config.sh#L37) variable to the tag name (not including the `:` prefix).
+1. Run the [staging deploy workflow](https://github.com/civiform/civiform-staging-deploy/actions/workflows/aws_deploy.yaml) specifying the name of your branch with the updated `CIVIFORM_VERSION` value
