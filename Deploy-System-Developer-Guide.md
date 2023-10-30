@@ -179,17 +179,37 @@ If you don't have a DockerHub acount yet, you can register [here](https://hub.do
 
 #### Building your docker image locally
 
-In your `civiform` repository,
+In your `civiform` repository you can override the docker tag namespace and build the prod image like this:
 
-- Edit `bin/build-prod`.
-- Change `civiform/` to `<your_dockerhub_name>/` wherever you find it.
-- Run `bin/build-prod`.
+``` bash
+NAMESPACE=<your_dockerhub_name> bin/build-prod
+```
 
-Push the image to your repository
+#### Pushing images to dockerhub
 
-- Check the image is present with `docker images`.
-- Push it to DockerHub with `docker push <your_dockerhub_name>/civiform:latest`. If you get an access denied error, you may need to log into your docker account with `docker login`.
-- Go to your DockerHub account at `https://hub.docker.com/u/<your_dockerhub_name>` to check that the image has been updated.
+##### Create an access token
+
+- Log into hub.docker.com
+- Click on your name in the upper right-hand corner, then Account Settings
+- Click on the security tab
+- Click New Access Token, the value from this is the token you will use to push images
+
+##### Build and push the image
+
+Set these environment variables `DOCKER_HUB_USERNAME` and `DOCKER_HUB_ACCESS_TOKEN`
+
+- `DOCKER_HUB_USERNAME` is your account username and may be different from your NAMESPACE
+- `DOCKER_HUB_ACCESS_TOKEN` is an access token for your account
+
+Either set them permanently in your shell or pass them in before calling the script like this:
+
+``` bash
+DOCKER_HUB_USERNAME=<your_dockerhub_username> \
+DOCKER_HUB_ACCESS_TOKEN=<your_dockerhub_access_token> \
+NAMESPACE=<your_dockerhub_name> \
+PUSH_IMAGE=true \
+bin/build-prod`
+```
 
 #### Pointing your deployment at your docker image
 
