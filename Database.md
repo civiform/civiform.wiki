@@ -130,19 +130,20 @@ For more information view the [backend data model page](../system-design/backend
 
 ## public.programs
 
-| Column                         | Type              | Nullable | Description                                                                                                |
-| ------------------------------ | ----------------- | -------- | ---------------------------------------------------------------------------------------------------------- |
-| id                             | bigint            | not null | Primary key                                                                                                |
-| name                           | character varying |          | Name of the program                                                                                        |
-| description                    | character varying |          | Description of the program                                                                                 |
-| block\_definitions             | jsonb             | not null | Screens are defined here along with linking questions to screens                                           |
-| legacy\_localized\_name        | jsonb             |          | ???                                                                                                        |
-| legacy\_localized\_description | jsonb             |          | ???                                                                                                        |
-| slug                           | character varying |          | Used when creating a permalink to the new application of a program                                         |
-| localized\_name                | jsonb             |          | Translated versions of the program name                                                                    |
-| localized\_description         | jsonb             |          | Translated versions of the program description                                                             |
-| external\_link                 | character varying |          | URL to a resource outside of the application                                                               |
-| display\_mode                  | character varying | not null | Determines whether the program is visible to the public or not (options are: HIDDEN\_IN\_INDEX and PUBLIC) |
+| Column                           | Type              | Nullable | Description                                                                                                |
+| -------------------------------- | ----------------- | -------- | ---------------------------------------------------------------------------------------------------------- |
+| id                               | bigint            | not null | Primary key                                                                                                |
+| name                             | character varying |          | Name of the program                                                                                        |
+| description                      | character varying |          | Description of the program                                                                                 |
+| block\_definitions               | jsonb             | not null | Screens are defined here along with linking questions to screens                                           |
+| legacy\_localized\_name          | jsonb             |          | ???                                                                                                        |
+| legacy\_localized\_description.  | jsonb             |          | ???                                                                                                        |
+| slug                             | character varying |          | Used when creating a permalink to the new application of a program                                         |
+| localized\_name                  | jsonb             |          | Translated versions of the program name                                                                    |
+| localized\_description           | jsonb             |          | Translated versions of the program description                                                             |
+| external\_link                   | character varying |          | URL to a resource outside of the application                                                               |
+| display\_mode                    | character varying | not null | Determines whether the program is visible to the public or not (options are: HIDDEN\_IN\_INDEX and PUBLIC) |
+| localized\_confirmation\_message | jsonb             |.         | Used to display a custom message on the application confirmation screen after an applicant submits an application |
 
 <details>
 
