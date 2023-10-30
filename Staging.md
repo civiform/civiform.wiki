@@ -28,12 +28,13 @@ It's possible to trigger a manual run from the main branch or another working br
 
 ### To trigger a manual deploy from a branch other than main:
 
+1. Log in to AWS. (If you are a Google employee, log in [here](https://civiform-staging.signin.aws.amazon.com/console). If you don't have a login, ask an Exygy employee to create one for you and add you to the `staging-admins` user group.)
 1. Update the ["Trust Policy"](https://us-east-1.console.aws.amazon.com/iamv2/home?region=us-east-1#/roles/details/civiform-staging-deploy-action?section=trust_relationships) in the `civiform-staging` AWS account to point to your branch.
-2. Go to [`AWS Staging Deploy`](https://github.com/civiform/civiform-staging-deploy/actions/workflows/aws_deploy.yaml) under "Actions" and click the "Run workflow" dropdown.
-3. Select your branch from the dropdown.
-4. Select or unselect the "Runs probers when checked" box depending on if you would like prober tests to run (we recommend unselecting this box when debugging deploys to save time).
-5. Click the green "Run workflow" button.
-6. Once you are done testing deployments from your branch, reset the Trust Policy in AWS back to "main".
+1. Go to [`AWS Staging Deploy`](https://github.com/civiform/civiform-staging-deploy/actions/workflows/aws_deploy.yaml) under "Actions" and click the "Run workflow" dropdown.
+1. Select your branch from the dropdown.
+1. Select or unselect the "Runs probers when checked" box depending on if you would like prober tests to run (we recommend unselecting this box when debugging deploys to save time).
+1. Click the green "Run workflow" button.
+1. Once you are done testing deployments from your branch, reset the Trust Policy in AWS back to "main".
 
 <details>
   <summary>Screenshots</summary>
@@ -65,7 +66,7 @@ For all others, ask an Exygy employee to [create a user](https://us-east-1.conso
 
 </details>
 
-After securing a user account, follow this [link](https://us-east-1.console.aws.amazon.com/ecs/v2/clusters/exygy-civiform/services/exygy-civiform-service/logs?region=us-east-1) or manually navigate with the steps below.
+After securing a user account and logging in, follow this [link](https://us-east-1.console.aws.amazon.com/ecs/v2/clusters/exygy-civiform/services/exygy-civiform-service/logs?region=us-east-1) or manually navigate with the steps below.
 
 1. From the AWS Organizations Dashboard, enter ECS into the Search bar at the top of the page.
 2. Click on “Elastic Container Service” from the list of results.
