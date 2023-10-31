@@ -122,15 +122,16 @@ For more information view the [backend data model page](../system-design/backend
 
 ## public.files
 
-       Column       |          Type          | Collation | Nullable |              Default
---------------------+------------------------+-----------+----------+-----------------------------------
- id                 | bigint                 |           | not null | nextval('files_id_seq'::regclass)
- name               | character varying(255) |           |          |
- original_file_name | character varying      |           |          |
- acls               | jsonb                  |           |          | '{}'::jsonb
+|       Column        |          Type          | Collation | Nullable |              Default               |
+| ------------------- | ---------------------- | --------- | -------- | ---------------------------------- |
+| id                  | bigint                 |           | not null | nextval('files_id_seq'::regclass)  |
+| name                | character varying(255) |           |          |                                    |
+| original_file_name  | character varying      |           |          |                                    |
+| acls                | jsonb                  |           |          | '{}'::jsonb                        |
+
 Indexes:
-    "files_pkey" PRIMARY KEY, btree (id)
-    "index_file_names" UNIQUE, btree (name)
+   - "files_pkey" PRIMARY KEY, btree (id)
+   - "index_file_names" UNIQUE, btree (name)
 
 ## public.programs
 
