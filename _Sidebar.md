@@ -36,4 +36,4 @@
   - [[Troubleshooting|Deploy-System-Troubleshooting]]
   - [[Deploying with Dev Azure|Deploying-with-Dev-Azure]]
   - [[Adding new deployment-specific variables|https://github.com/civiform/civiform/wiki/Adding-new-deployment%E2%80%90specific-variables]]
-  - [Seeding and exporting data from the database|Seeding-and-exporting-database-data]]
+  - [[Seeding and exporting data from the database|Seeding-and-exporting-database-data]]
