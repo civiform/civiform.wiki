@@ -29,6 +29,9 @@ If you do need to wait for Transifex to merge translations, you have two options
 
 **NOTE: The apostrophe (') is used as an escape character in messages files.** If you want to have an apostrophe in a message, you need to escape it with another apostrophe. Example: to produce `can't`, write `can''t` in the messages files. More information on apostrophes can be found in [Play's i18n documentation](https://www.playframework.com/documentation/2.8.x/JavaI18N#Notes-on-apostrophes)
 
+### Notifications of New Strings
+If you'd like to get notified when there are new untranslated strings, [watch the project in Transifex](https://help.transifex.com/en/articles/6304539-notifications#h_eace884dbe).
+
 ## Internationalization for Programs & Questions (admin-configured)
 
 This refers to the CiviForm Admin using the admin UI to localize strings they have provided, such as question text or program information. These strings are not known at compile time, but are instead added through the UI and stored in the CiviForm database.
