@@ -33,10 +33,10 @@ consider adding it as a separate file.
 
 ### Bundling
 
-Client-side code is bundled into a few bundle JS files. Only one bundle should
-be loaded on any given CiviForm page. Each bundle is built from a file ending
+Client-side code is bundled into a few bundle JS files and a CSS file. Our custom TypeScript files are bundled into `admin.bundle.js` and `applicant.bundle.js` (see below).  Only one of those two bundles should
+be loaded on any given CiviForm page. Each of those two bundles is built from a file ending
 with `_entry_point.ts`. Entry point file imports a subset of TS files and calls
-corresponding `init()` functions. At the moment we have the following bundles:
+corresponding `init()` functions. We also bundle USWDS JS and CSS, mostly directly from the `@uswds` node module but with some customization within the CiviForm project.  At the moment we have the following bundles:
 
 * admin.bundle.js - loaded on admin pages (CiviForm admin, Program admin). Entry
   point: [admin_entry_point.ts](https://github.com/civiform/civiform/blob/main/server/app/assets/javascripts/admin_entry_point.ts)
@@ -44,8 +44,14 @@ corresponding `init()` functions. At the moment we have the following bundles:
 * applicant.bundle.js - loaded on applicant pages. Should be kept small. Entry
   point: [applicant_entry_point.ts](https://github.com/civiform/civiform/blob/main/server/app/assets/javascripts/applicant_entry_point.ts)
   .
+* uswds.bundle.js - loaded on all pages. Directly copied from `node_modules`. Entry
+  point: `./node_modules/@uswds/uswds/dist/js/uswds.min.js`
+  .
+* uswds.min.css - loaded on all pages. Consists of compiled CSS which Webpack builds from Sass. Entry
+  point: [styles.scss](https://github.com/civiform/civiform/blob/main/server/app/assets/stylesheets/uswds/styles.scss)
+  .
 
-Bundling is done using [webpack](https://webpack.js.org/). Webpack config is [webpack.config.js](https://github.com/civiform/civiform/blob/main/server/webpack.config.js).
+Bundling is done using [webpack](https://webpack.js.org/). Webpack config is [webpack.config.js](https://github.com/civiform/civiform/blob/main/server/webpack.config.js).  Webpack bundling is part of the `bundleWebAssets` SBT task which is defined here:  [WebAssetsBundler.scala](https://github.com/civiform/civiform/blob/main/server/project/WebAssetsBundler.scala).
 
 ### Prototypes (HTML and Tailwind CSS)
 
@@ -121,3 +127,27 @@ Once we've got Tailwind prototypes in place, it all comes down to the implementa
             Styles.HIDDEN);
   }
 ```
+## 3rd-Party Component Libraries
+
+### U.S. Web Design System (USWDS)
+
+#### What It Is
+USWDS is a web design system and component library that is maintained by the U.S. General Services Administration.  It aims to provide familiar design across government sites through a common design language.  Many government sites already make use of USWDS.  The USWDS component library is a package with styles, scripts, fonts and images that any project can import with a package manager such as [npm](https://www.npmjs.com/package/uswds).  Our Renovate tool will alert us when there is an update to the USWDS package and we can update it like we do other dependencies.
+
+#### Why We Include It
+USWDS follows UX best practices.  It is based on human-centered design.  Every component is 508-compliant (follows WCAG accessibility standards).  It also closely follows the 21st Century IDEA law and the associated memo, which are guidance for how government websites should provide a better user experience [21st Century IDEA](https://digital.gov/resources/delivering-digital-first-public-experience/).  By integrating USWDS components into CiviForm, we are delegating UI work to specialists in accessibility and UX best practices.  We are also partnering with an organization that is doing the same thing we are, rather than working in isolation.
+
+#### Where We Use It
+Here are the components which are currently available in the [USWDS library](https://designsystem.digital.gov/components/overview/).  We can also choose to adopt some of their general styles or design tokens.  USWDS is meant to be adopted [incrementally and flexibly](https://designsystem.digital.gov/how-to-use-uswds/#adopt-uswds-incrementally-2).  In CiviForm, we are using the [banner component](https://designsystem.digital.gov/components/banner/) and focus styles.  We will likely be adding more, but haven't decided to replace existing components with USWDS.  Right now, it is a tool in our toolbox.  Our Tailwind CSS styles still take precedence, so we can easily customize the USWDS styles.
+
+#### How to Bring In a USWDS Component
+1. Find the component on the [USWDS component list](https://designsystem.digital.gov/components/overview/) and click into it.
+2. Open the “Component code” section.
+3. Translate the HTML into j2html and include it in our code.
+4. Customize either by adding our base styles or Tailwind styles OR
+ by going to [USWDS settings](https://designsystem.digital.gov/documentation/settings), finding the setting you need to change and adding the setting and its new value to [_uswds-theme.scss](https://github.com/civiform/civiform/blob/main/server/app/assets/stylesheets/uswds/_uswds-theme.scss).  
+
+If the USWDS component differs from what you see on the USWDS website, it is because one of our project styles or scripts is overriding it.  For example, a button will have a blue background and other differing styles because of our [base stylesheet](https://github.com/civiform/civiform/blob/88e5b9c94c80f825a2272d9000a8540811e199a5/server/app/assets/stylesheets/styles.css#L27).  To overcome this, you may want to apply specific Tailwind styles at the component level.
+
+#### More details
+For more details and background, refer to this [TDD](https://docs.google.com/document/d/1EzBlasVoe9C3D0_AquYOsGy5FYubIHCpPeZFSm5ZGYk) and [PR](https://github.com/civiform/civiform/pull/5870).
