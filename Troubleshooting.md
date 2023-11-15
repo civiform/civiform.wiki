@@ -182,8 +182,8 @@ Try these steps to clear caches, docker, etc. - hopefully one will get you into 
 ### If all else really fails
 If after trying everything, you are entering an infinite compile loop... try deleting your Civiform repo and re-cloning. This is a very last resort if the above steps (clearing cache, bin/sbt-clean, everything else) don't help you escape the infinite SBT loop!  
 
-## Running browser tests locally
 
+## Running browser tests locally
 ### "No space left on device" error
 
 When running browser tests locally, every image layer is stored forever, which means they add up and eventually result in a "No space left on device" error shown in the terminal window running the browser test environment:
