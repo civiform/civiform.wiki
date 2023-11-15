@@ -325,7 +325,9 @@ variable:
 PWDEBUG=1 bin/run-browser-tests-local
 ```
 
-You can find more documentation on debugging Playwright in this [BrowserStack guide](https://www.browserstack.com/guide/playwright-debugging).
+You can find more documentation on debugging Playwright in this [BrowserStack guide](https://www.browserstack.com/guide/playwright-debugging). A few tips:
+- During debugging, a separate window will open which allows you to play and pause the browser test.
+- `await page.pause()` is particularly useful. If you add it to the test you're debugging, then it acts as a breakpoint and always pauses the test at that line. You can then step over each call to manually move the browser test through the test. At any pause point, you can also manually inspect the DOM. 
 
 #### Debugging failed GitHub actions
 
