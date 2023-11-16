@@ -183,6 +183,11 @@ Try these steps to clear caches, docker, etc. - hopefully one will get you into 
 If after trying everything, you are entering an infinite compile loop... try deleting your Civiform repo and re-cloning. This is a very last resort if the above steps (clearing cache, bin/sbt-clean, everything else) don't help you escape the infinite SBT loop!  
 
 
+## Running browser tests
+
+Sometimes, the browser test environment script will fail with compiler errors like "cannot find symbol" for many, many classes. This failure can happen even when other things (like sbt tests or your local server) are working correctly. Try running `docker system prune` to fix this issue.
+ 
+
 ## Running browser tests locally
 ### "No space left on device" error
 
