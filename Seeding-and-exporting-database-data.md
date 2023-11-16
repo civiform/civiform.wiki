@@ -45,7 +45,7 @@ These are the steps to seed data into a clean CiviForm instance. These steps ass
     ![restore_info](https://github.com/civiform/civiform/assets/86739416/3759e358-e110-485d-927b-9b1a5491f840)
 5. In the query tool of pgadmin, paste the following and execute it (NOTE: this should only be done if you are okay with wiping the database):
     ```
-   # NOTE: this clears the full database, so don't do this if you want to retain any data
+   -- NOTE: this clears the full database, so don't do this if you want to retain any data
    TRUNCATE TABLE files CASCADE;
    TRUNCATE TABLE applications CASCADE;
    TRUNCATE TABLE applicants CASCADE;
