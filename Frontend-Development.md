@@ -145,7 +145,7 @@ Here are the components which are currently available in the [USWDS library](htt
 2. Open the “Component code” section.
 3. Translate the HTML into j2html and include it in our code.
 4. Customize either by adding our base styles or Tailwind styles OR
- by going to [USWDS settings](https://designsystem.digital.gov/documentation/settings), finding the setting you need to change and adding the setting and its new value to [_uswds-theme.scss](https://github.com/civiform/civiform/blob/main/server/app/assets/stylesheets/uswds/_uswds-theme.scss).  
+ by going to [USWDS settings](https://designsystem.digital.gov/documentation/settings), finding the setting you need to change and adding the setting and its new value to [_uswds-theme.scss](https://github.com/civiform/civiform/blob/main/server/app/assets/stylesheets/uswds/_uswds-theme.scss).  If you modify the `_uswds-theme.scss` file, you'll need to erase the `civiform-1` container locally and run `bin/build-dev` to pick up the changes.  
 
 If the USWDS component differs from what you see on the USWDS website, it is because one of our project styles or scripts is overriding it.  For example, a button will have a blue background and other differing styles because of our [base stylesheet](https://github.com/civiform/civiform/blob/88e5b9c94c80f825a2272d9000a8540811e199a5/server/app/assets/stylesheets/styles.css#L27).  To overcome this, you may want to apply specific Tailwind styles at the component level.
 
