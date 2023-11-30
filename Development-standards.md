@@ -157,7 +157,23 @@ export function init() {
 
 ## Bash scripts
 
+### Style Guide
+
 Bash scripts should conform to the [Google Bash style guide](https://google.github.io/styleguide/shellguide.html). The guide references a nice utility to help find issues and fix them at [https://www.shellcheck.net/](https://www.shellcheck.net/).
+
+### Calling programs with flags
+
+When calling another program within a script default to using the more verbose flag name if multiple are provided. It will make it easier to understand at a glance.
+
+**Example 1**
+:no_good: Don't `docker build -q`
+:ok_woman: Do `docker build --quiet`
+
+**Example 2**
+:no_good: Don't `git status -s`
+:ok_woman: Do `git status --short`
+
+One caveat is that sometimes the same program will have different flag names between Mac OS and Linux. If there is a common short flag, but different verbose names use the common value instead.
 
 ## Routing and controller methods
 
