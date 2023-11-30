@@ -28,6 +28,7 @@ These are the steps to export data out of an existing CiviForm instance. The "du
    `/usr/local/pgsql-12/pg_dump --host "{HOST_PREFIX}.rds.amazonaws.com" --port "5432" --username "{DBADMIN_USERNAME}" --dbname "postgres" --no-privileges --no-owner -Fc -d postgres  -t programs -t questions -t versions -t versions_programs -t versions_questions > program_data_backup.dump`
 7. Then, you can use this command to copy the data to your computer (with the correct cluster, task and container):
    `aws ecs execute-command --cluster {APP_NAME_PREFIX}-civiform --task {TASK_ID} --container {APP_NAME_PREFIX}-civiform-pgadmin --region {REGION} --interactive --command "cp /program_data_backup.dump {FILE_LOCATION_FOR_SAVING}/program_data_backup.dump"`
+Note: for this step, you may need to [install the Session Manager plugin](https://docs.aws.amazon.com/systems-manager/latest/userguide/session-manager-working-with-install-plugin.html) if you don't yet have it.
 
 ## Steps to seed data
 
