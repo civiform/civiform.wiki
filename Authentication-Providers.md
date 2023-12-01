@@ -306,7 +306,7 @@ Spec: [OpenID Connect RP-Initiated Logout](https://openid.net/specs/openid-conne
 
 ### Enhanced OIDC logout
 
-The OIDC specification [recommends](https://openid.net/specs/openid-connect-rpinitiated-1_0.html#rfc.section.2) setting the `id_token_hint` parameter in logout requests. This prevents potential attackers from logging users out of their accounts. However, identity providers have varying levels of support for this parameter, so this behavior is controlled by environment variables and server settings:
+The OIDC specification [recommends](https://openid.net/specs/openid-connect-rpinitiated-1_0.html#rfc.section.2) setting the `id_token_hint` parameter in logout requests. This prevents potential attackers from logging users out of their accounts, as well as providing targeted logout for users logged in from more than one browser. However, identity providers have varying levels of support for this parameter, so this behavior is controlled by environment variables and server settings:
 
 * `ADMIN_ENHANCED_OIDC_LOGOUT_ENABLED` - set to `true` to enable this behavior for the admin identity provider
 * `APPLICANT_ENHANCED_OIDC_LOGOUT_ENABLED` - set to `true` to enable this behavior for the applicant identity provider
