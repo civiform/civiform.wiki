@@ -38,7 +38,7 @@ Specify which authentication mechanism is supported by the Identity Provider for
 
 Azure Active Directory (Azure AD) is an identity provider designed by Microsoft. Active Directory Federation Services (ADFS) is a companion tool for single sign on.
 
-Below, you'll find instructions on how to use Azure AD to authenticate applicants and Program Admins in CiviForm. High-level steps are to create an app in Azure AD, create a group that contains CiviForm admins, and finally update the CiviForm server config to use the app and the group we created. These instructions are one example of how to get basic authentication working. Administrators are encouraged to adapt Azure AD to fit their needs. 
+Below, you'll find instructions on how to use Azure AD to authenticate applicants and Program Admins in CiviForm. High-level steps are to create an app in Azure AD, create a group that contains CiviForm admins, and finally update the CiviForm server config to use the app and the group we created. These instructions are one example of how to get basic authentication working. Administrators are encouraged to adapt Azure AD to fit their needs.
 
 #### Configure Azure AD
 
@@ -295,13 +295,30 @@ config.setPrivateKeyPassword(configuration.getString("login_radius.private_key_p
 
 ## Logout
 
+### Central logout
+
 CiviForm by default supports central logout, meaning that when applicant logs out from CiviForm, they will be redirected to the auth provider logout page so that they can be logged out from the auth provider as well. This feature is especially important on shared computers. Logout integrations turned out to be somewhat complicated and each auth provider required special treatment. It's possible that new auth providers will need additional debugging/adjusting as well. If central logout is not working and blocking other work, it can be disabled by setting `APPLICANT_OIDC_PROVIDER_LOGOUT=false`.
 
 There was an [investigation](https://github.com/civiform/civiform/pull/4352), never completed, into the feasibility of removing `APPLICANT_OIDC_POST_LOGOUT_REDIRECT_PARAM`.
 
-
 Spec: [OpenID Connect RP-Initiated Logout](https://openid.net/specs/openid-connect-rpinitiated-1_0.html).
 
+### Enhanced OIDC logout
+
+The OIDC specification [recommends](https://openid.net/specs/openid-connect-rpinitiated-1_0.html#rfc.section.2) setting the `id_token_hint` parameter in logout requests. However, identity providers have varying levels of support for this parameter, so this behavior is controlled by server settings:
+
+* `ADMIN_ENHANCED_OIDC_LOGOUT_ENABLED` - set to `true` to enable this behavior for the admin identity provider
+* `APPLICANT_ENHANCED_OIDC_LOGOUT_ENABLED` - set to `true` to enable this behavior for the applicant identity provider
+
+The default value for these settings is `false`.
+
+| Identity Provider | Support for enhanced logout |
+| --- | --- |
+| ADFS | recommended |
+| Auth0 | recommended |
+| IDCS | recommended |
+| Login.gov | not supported |
+| Okta | required |
 
 ## Authentication code structure
 
