@@ -231,6 +231,7 @@ Here, you'll find instructions for how to setup login.gov authentication. It ass
 7. Update `civiform_config.sh`: 
   * Set `CIVIFORM_APPLICANT_IDP` to `"login-gov"`.
   * Set `APPLICANT_OIDC_DISCOVERY_URI` to `"https://idp.int.identitysandbox.gov/.well-known/openid-configuration"`. Mentioned [here](https://developers.login.gov/oidc/#auto-discovery). For production deployment that value will needs to be updated to `"https://secure.login.gov/.well-known/openid-configuration"`.
+  * Ensure that the appropriate [enhanced logout setting](https://github.com/civiform/civiform/wiki/Authentication-Providers#enhanced-oidc-logout) is set to `false` (or unset to use the default values).
 
 8. Redeploy CiviForm to pickup the updated value. Ensure that it starts healthy.
 
@@ -238,8 +239,8 @@ Here, you'll find instructions for how to setup login.gov authentication. It ass
 
 #### Logout
 
-Login.gov requires setting the `state` param in the logout request, even though in the docs it specified as optional.
-
+* Login.gov requires setting the `state` parameter in the logout request, even though in the docs it specified as optional.
+* Login.gov does not support the `id_token_hint` parameter in the logout request. See [enhanced logout](https://github.com/civiform/civiform/wiki/Authentication-Providers#enhanced-oidc-logout) for more information.
 
 ### LoginRadius (SAML)
 
