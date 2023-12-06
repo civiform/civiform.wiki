@@ -345,6 +345,6 @@ To do this, clone the [civiform-staging-deploy](https://github.com/civiform/civi
   - `TEST_USER_LOGIN` - Your Auth0 username
   - `TEST_USER_PASSWORD` - Your Auth0 password
 - To run only a specific test, in addition to the staging URL argument, add another argument with the test name. 
-  - For example, `TEST_USER_LOGIN=me@google.com TEST_USER_PASSWORD=<password> bin/run-prober "https://staging-aws.civiform/dev" admin_settings.test.ts`
+  - For example, `TEST_USER_LOGIN=me@google.com TEST_USER_PASSWORD=<password> bin/run-prober "https://staging-aws.civiform.dev" admin_settings.test.ts`
 - Note that videos of the test runs are saved to the `tmp` directory inside of `civiform-staging-deploy`.
 - Ensure you are not attempting to do this at the same time as someone else, as tests will surely collide and cause problems. Put a message in the `#engineering` channel noting when you are starting and finishing running manual probers against staging.
