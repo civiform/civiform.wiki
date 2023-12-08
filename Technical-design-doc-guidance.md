@@ -28,7 +28,9 @@ Approval criteria:
 - You understand the motivation (the **why**, not just the how) behind the decisions in the doc and see the motivations explicitly discussed
 - You are confident in the outcome
 
-**Do not approve docs that need significant changes. If you are not understanding something, the doc needs changes so that the next reader will also understand it.**
+**Do not approve docs that need significant changes:**
+- If you are not understanding something, the doc needs changes so that the next reader will also understand it
+- If part of the design is unclear, it may be because the author doesn't fully understand it either. Push on these areas until the design is complete
 
 ## Guidance for reviewers
 
