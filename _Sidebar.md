@@ -15,6 +15,7 @@
   - [[Adding a new question type|Adding-a-new-question-type]]
   - [[Authentication Providers|Authentication-Providers]]
   - [[Feature Flags|Feature-Flags]]
+  - [[API Design Principles and Best Practices|API-Design-Principles-and-Best-Practices]]
   - [[File Storage Backend|File-Storage-Backend]]
   - [[Form Submission with Play|Form-Submission-with-Play]]
   - [[Internationalization (i18n)|Internationalization-(i18n)]]
