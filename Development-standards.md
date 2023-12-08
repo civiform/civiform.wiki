@@ -197,6 +197,9 @@ For a resource called "programs" that implements the standard actions via HTML r
 | POST      | /programs/:id        | ProgramsController#update  | Update an existing program                                                                                                                                |
 | POST      | /programs/:id/delete | ProgramsController#destroy | Delete an existing program, probably redirect to the #index method                                                                                        |
 
+### API design
+See [[API Design Principles and Best Practices|API-Design-Principles-and-Best-Practices]] for more.
+
 ### API routing convention
 
 For the same resource accessed via JSON API the routes should be under the "/api" namespace and naturally do not require form-serving endpoints:
