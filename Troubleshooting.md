@@ -164,6 +164,18 @@ Sometimes you have partial db information.  A fix is to fully clear the db with 
 ### S3 bucket does not exist error
 If you see an error when running `bin/run-dev` such as `[Guice/ErrorInjectingConstructor]: RuntimeException: S3 exception: The specified bucket does not exist (Service: S3, Status Code: 404)`, this is due to the localstack S3 bucket is not created successfully. If you have [AWS CLI](https://aws.amazon.com/cli/) installed, please make sure it is configured. You can verify or reconfigure by running `aws configure`. Enter `test` to any questions that have none as default.
 
+### `SQLTransientConnectionException` request timed out
+If you have errors in your logs that look like
+```
+[Guice/ErrorInjectingConstructor]: PersistenceException: SQLTransientConnectionException: HikariPool-1 - Connection is not available, request timed out
+```
+there's a good chance docker is out of space. You can confirm this if you see this in the logs for the database container:
+```
+FATAL:  could not write lock file "postmaster.pid": No space left on device
+```
+
+The solution is to clear unused docker images, and/or give docker a higher disk limit.
+
 ### Database isn't working as intended
 
 Try dropping it completely with `docker rm postgres`, and then it'll be recreated automatically when you run `bin/run-dev`
