@@ -55,7 +55,7 @@ The following process should be used to implement a feature flag, release it in 
 * https://github.com/seattle-civiform/civiform-deploy - file 
   * infra/containers.yaml
 
-If the feature flag guards/will guard functionality that is not ready for public use, prefix the description with `(NOT FOR PRODUCTION USE)` or similar. See #6087 for more discussion.
+If the feature flag guards/will guard functionality that is not ready for public use, prefix the description with `(NOT FOR PRODUCTION USE)` or similar. See [GH issue #6087](https://github.com/civiform/civiform/issues/6087) for more discussion.
 
 When cleaning up a feature flag, please ensure to remove all references in the above-mentioned files.  
 
