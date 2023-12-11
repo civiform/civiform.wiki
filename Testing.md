@@ -338,14 +338,11 @@ section of the Summary tab on the GitHub action run.
 
 Sometimes, we'll find a test that passes when run locally via `bin/run-browser-tests`, but fails when run via probers on [staging deploy](https://github.com/civiform/civiform-staging-deploy/actions/workflows/aws_deploy.yaml). These can be tricky to debug. You may want to modify some tests in your local Civiform repo clone and try them against staging.
 
-To do this, clone the [civiform-staging-deploy](https://github.com/civiform/civiform-staging-deploy) repo. The `bin/run-prober` command is what is used to run probers against staging. To run this, do the following:
+You can run a locally-modified browser test against AWS staging via:
 
-- If you haven't already, create an account on [Auth0](https://auth0.com/). You'll want to create an actual account, rather than use your Google account to log in.
-- Set the following environment variables. You can do this inline with the command, or set them in your shell before running `bin/prober`
-  - `TEST_USER_LOGIN` - Your Auth0 username
-  - `TEST_USER_PASSWORD` - Your Auth0 password
-- To run only a specific test, in addition to the staging URL argument, add another argument with the test name. 
-  - For example, `TEST_USER_LOGIN=me@google.com TEST_USER_PASSWORD=<password> bin/run-prober "https://staging-aws.civiform.dev" admin_settings.test.ts`
-- Note that videos of the test runs are saved to the `tmp` directory inside of `civiform-staging-deploy`.
-- Ensure you are not attempting to do this at the same time as someone else, as tests will surely collide and cause problems. Put a message in the `#engineering` channel noting when you are starting and finishing running manual probers against staging.
-- If you would like to try local test changes against staging, set the `CIVIFORM_REPO_PATH` environment variable to the path where your clone of the civiform repo lives.
+```
+$ BASE_URL=https://staging-aws.civiform.dev bin/run-browser-tests-local <test-file-name>
+```
+
+> [!WARNING]
+> If you want to run a test against *Seattle* staging, coordinate with the Seattle dev team. The browser tests clear programs and questions and could interfere with their testing.
