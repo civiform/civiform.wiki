@@ -135,7 +135,7 @@ If authentication is not working - take a look at [Debugging tips](#debugging) b
 ### Generic OIDC
 
 You can use the generic OIDC implementation with any OIDC-based Authentication provider. 
-See the full config [in code](https://github.com/civiform/civiform-deploy/blob/33fdb3971c7a3e245ddb169b979b495b12a144cc/civiform_config.example.sh#L340-382).
+See the full config [in code](https://github.com/civiform/civiform-deploy/blob/80bf307ba4b42640009f87a41ad10aaaf7a10d12/civiform_config.example.sh#L356-L410).
 
 Important values in your civiform_config.sh:
 ```sh
