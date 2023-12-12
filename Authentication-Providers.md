@@ -137,7 +137,7 @@ If authentication is not working - take a look at [Debugging tips](#debugging) b
 You can use the generic OIDC implementation with any OIDC-based Authentication provider. 
 See the full config [in code](https://github.com/civiform/civiform-deploy/blob/80bf307ba4b42640009f87a41ad10aaaf7a10d12/civiform_config.example.sh#L356-L410).
 
-Important values in your civiform_config.sh:
+Important values in your `civiform_config.sh`:
 ```sh
   export CIVIFORM_ADMIN_IDP='generic-oidc-admin' # tell civiform to use the generic OIDC adaptor, enabling the `ADMIN_OIDC_` config values
   export ADMIN_OIDC_PROVIDER_NAME='provider_name' # this value will be appended to callback URLs
@@ -145,8 +145,39 @@ Important values in your civiform_config.sh:
  
   # Different modes (defaults shown):
   export ADMIN_OIDC_RESPONSE_MODE='form_post'
-  export ADMIN_OIDC_RESPONSE_TYPE='id_token token'
+  export ADMIN_OIDC_RESPONSE_TYPE='id_token'
   export ADMIN_OIDC_ADDITIONAL_SCOPES=''
+```
+
+### Generic OIDC example: Okta
+
+Here is an example of configuring the Generic OIDC mechanism for a specific provider: Okta. This example is for authenticating admins, but the same concepts hold for authenticating applicants.
+
+Okta setup:
+
+* Create a new Okta application, of application type `Web`.
+* In the `General` tab, choose `Client secret` for the client authentication mechanism.
+* Do not check `Require PKCE ...`
+* Under `Grant type / Client acting on behalf of a user`, choose `Implicit (hybrid)` and the two checkboxes below relating to implict grants.
+* Under `Login / Sign-in redirect URIs`, add the URL(s) of your CiviForm server(s), with a path of `/callback/Okta`.
+* Under `Login / Sign-out redirect URIs`, add the URL(s) of the home of your CiviForm server(s).
+* Under `Directory` in the sidebar, configure a new group, if required, to represent the set of users authorized to administer CiviForm. (Note: [CiviForm admins](https://docs.civiform.us/user-manual/civiform-admin-guide) can create, publish, and maintain forms for programs.) Take note of the group name, as it will need to be configured within CiviForm.
+* Assign the application created in the first step to this new group ([reference](https://help.okta.com/en-us/content/topics/users-groups-profiles/usgp-assign-app-group.htm)). 
+
+CiviForm Config:
+
+```sh
+export CIVIFORM_ADMIN_IDP='generic-oidc-admin'
+
+export ADMIN_OIDC_PROVIDER_NAME='Okta'
+export ADMIN_OIDC_DISCOVERY_URI='https://{auth_provider_hostname}/.well-known/openid-configuration'  # provided by Okta
+ 
+export ADMIN_OIDC_RESPONSE_MODE='form_post'
+export ADMIN_OIDC_RESPONSE_TYPE='id_token'
+export ADMIN_OIDC_USE_CSRF='true'
+export ADMIN_OIDC_ADDITIONAL_SCOPES=''
+export ADMIN_OIDC_ADMIN_GROUP_NAME=<name of CiviForm admin group created in Okta config>
+export ADMIN_OIDC_ENHANCED_LOGOUT_ENABLED='true'
 ```
 
 ## Applicant Authentication
