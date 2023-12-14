@@ -44,16 +44,6 @@ The following process should be used to implement a feature flag, release it in 
 1.  Inject `SettingsManifest` where you want to consume the flag
 1.  Call the generated method on `SettingsManifest` that matches the name of your flag. For example, a flag named `MAGIC_SHOE_ENABLED` will have generated getter methods named `getMagicShoeEnabled`. Unless infeasible, use the version of the method that takes a `play.mvc.Http.Request` argument so that the flag can be overridden in non-prod environments.
 1.  If you add browser tests that rely on your feature being enabled, add the feature flag to our [AWS Staging config](https://github.com/civiform/civiform-staging-deploy/blob/150009d20aad95d607db67413a9589d42d7f8dfc/aws_staging_civiform_config.sh#L215) to prevent tests from failing when the staging prober tests run.
-1. Just a reminder, the feature flag needs to be added in the following places to make sure they are visibile in PROD and Staging - 
-* https://github.com/civiform/[cloud-deploy-infra](https://github.com/civiform/cloud-deploy-infra) - 
-  * cloud/aws/templates/aws_oidc/app.tf 
-  * cloud/aws/templates/aws_oidc/variables.tf
-  * cloud/shared/variable_definitions.json
-* https://github.com/civiform/civiform-staging-deploy - files 
-  * aws_staging_civiform_config.sh 
-  * azure_staging_civiform_config.sh
-* https://github.com/seattle-civiform/civiform-deploy - file 
-  * infra/containers.yaml
 
 If the feature flag guards/will guard functionality that is not ready for public use, prefix the description with `(NOT FOR PRODUCTION USE)` or similar. See [GH issue #6087](https://github.com/civiform/civiform/issues/6087) for more discussion.
 
