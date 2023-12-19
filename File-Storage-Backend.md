@@ -3,14 +3,7 @@ CiviForm currently supports file uploads using AWS S3. This document will provid
 
 ### Testing the Storage Backend
 
-File upload functionality uses the Azurite / Localstack emulators. For Azure-based file uploads to work in your browser, you will need to add the following line to your local `/etc/hosts` file:
-
-```
-127.0.0.1 azurite
-127.0.0.1 localhost.localstack.cloud
-# Required for test AWS S3 bucket
-127.0.0.1 civiform-local-s3.s3.localhost.localstack.cloud
-```
+File upload functionality on your local server uses the Azurite and Localstack emulators (Azurite for Azure, Localstack for AWS). See directions in the [Routing section](https://github.com/civiform/civiform/wiki/Getting-started#setting-up-routing-for-local-testing) of the Getting started page to update your `/etc/hosts` file to make sure file upload works locally.
 
 This is because the application makes requests to Azurite using its container name, which can only be resolved when the request is made from within the Docker network. These container names to be mapped to the loopback IP address in order for the browser to resolve requests to `azurite` to upload and get uploaded images.
 
