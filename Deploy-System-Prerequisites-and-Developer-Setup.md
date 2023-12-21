@@ -340,6 +340,14 @@ Note: You will need to run this script as the first step for any working session
 
 Troubleshooting:
 
+- If you get a certificate error like:
+
+   ```
+    Could not download https://raw.githubusercontent.com/civiform/civiform/1ce77bcb78a3161a9788004b4db255ca23eb07cb/server/conf/env-var-docs.json: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1000)>
+    ```
+
+    Then it's likely that Python has not been fully set up on your machine. Try running `which python` (or `which python3`) to see if Python is installed. If it is installed, also try navigating to `/Applications/Python 3.x` and double-clicking on the `Install Certificates.command` file to run it (see [this SO post](https://stackoverflow.com/questions/68275857/urllib-error-urlerror-urlopen-error-ssl-certificate-verify-failed-certifica)).
+
 - If you get an error message about "Amazon 3 already exists", this is likely because you have run the script before (possibly unsuccessfully) and some resources were created. Run `aws-nuke --config nuke.yaml --no-dry-run` to clear out all resources and try again.
 - Sometimes the service health check will fail even though the service started up correctly. The service health check repeats every 30 seconds up to 20 times. This number is arbitrary and sometimes the script will not receive the response it's expecting in the alloted time, even though the service has started up correctly. You can follow along with the service events by going to the Service URL that is output by the script directly before it starts checking for Service Health. If you see `Cluster not found.` errors, make sure you are logged into your newly created dev account in AWS and not the root account. Scroll down to events and, if you see an event like "service `<your_dev_service>` has reached a steady state", that means the deployment was successful. If the service health check times out, the script won't output the url you need to add to the domain registrar. You can find this url in AWS by navigating to `EC2 > Load balancers > <your_dev_lb>` and copying the DNS name under "Details" on that screen.
 <details>
