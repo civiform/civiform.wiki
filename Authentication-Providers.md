@@ -228,6 +228,9 @@ CIVIFORM_ADMIN_IDP=generic-oidc-admin
 ADMIN_OIDC_PROVIDER_NAME=Okta
 ADMIN_OIDC_DISCOVERY_URI=https://{auth_provider_hostname}/.well-known/openid-configuration  # provided by Okta
  
+ADMIN_OIDC_CLIENT_ID={client id from Okta config}
+ADMIN_OIDC_CLIENT_SECRET={client secret from Okta config}
+
 ADMIN_OIDC_RESPONSE_MODE=form_post
 ADMIN_OIDC_RESPONSE_TYPE=id_token
 ADMIN_OIDC_USE_CSRF=true
@@ -247,6 +250,7 @@ export CIVIFORM_ADMIN_IDP='generic-oidc-admin'
 
 export ADMIN_OIDC_PROVIDER_NAME='Okta'
 export ADMIN_OIDC_DISCOVERY_URI='https://{auth_provider_hostname}/.well-known/openid-configuration'  # provided by Okta
+export ADMIN_OIDC_CLIENT_ID='...' # from Okta app integration config
  
 export ADMIN_OIDC_RESPONSE_MODE='form_post'
 export ADMIN_OIDC_RESPONSE_TYPE='id_token'
@@ -255,7 +259,9 @@ export ADMIN_OIDC_ADDITIONAL_SCOPES='groups'
 export ADMIN_OIDC_ADMIN_GROUP_NAME='{name of CiviForm admin group created in Okta config}'
 export ADMIN_OIDC_ENHANCED_LOGOUT_ENABLED='true'
 ```
-<details>
+
+When you run the `bin/deploy` script, you will be prompted for the admin client secret. Enter the value from the Okta app integration config page at that time.
+</details>
 
 ## Applicant Authentication
 
