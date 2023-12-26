@@ -1,5 +1,7 @@
 This page shows server logs for sample login and logout flows and explains each step. The examples use Auth0 for applicant authentication.
 
+The initial flow for a guest user is the same as the steps in the Logout flow, starting at line 2.
+
 ## Login flow
 
 The user is on the home page (`/programs`) and clicks the "Log in" button. Here are resulting server logs:
