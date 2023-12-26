@@ -25,7 +25,7 @@ Line 4: The Auth0 flow posts the user credentials back to the URL on our server 
 
 Line 5: The homepage redirect hits the `/` [route](https://github.com/civiform/civiform/blob/e9f8449aaa13f6402ad41fb3acc14a8b33ad8eff/server/conf/routes#L13), invoking `HomeController.index()`. The [redirect target](https://github.com/civiform/civiform/blob/e9f8449aaa13f6402ad41fb3acc14a8b33ad8eff/server/app/controllers/HomeController.java#L86) is computed by [`ApplicantRoutes.index()`](https://github.com/civiform/civiform/blob/e9f8449aaa13f6402ad41fb3acc14a8b33ad8eff/server/app/controllers/applicant/ApplicantRoutes.java#L58-L65). Since the applicant ID is present in the profile, it [returns](https://github.com/civiform/civiform/blob/e9f8449aaa13f6402ad41fb3acc14a8b33ad8eff/server/app/controllers/applicant/ApplicantRoutes.java#L63C43-L63C76) the [route](https://github.com/civiform/civiform/blob/e9f8449aaa13f6402ad41fb3acc14a8b33ad8eff/server/conf/routes#L151) for `ApplicantProgramsController.index()`, which is `/programs`.
 
-Line 6. The `/programs` route is rendered per normal Play behavior.
+Line 6: The `/programs` route is rendered per normal Play behavior.
 
 ## Logout flow
 
@@ -56,4 +56,4 @@ Line 6: The homepage redirect hits the `/` [route](https://github.com/civiform/c
 
 Line 7: This route looks like the legacy applicant URL schema, starting with `/applicants/:id`, but that's okay, because the controller always [redirects](https://github.com/civiform/civiform/blob/e9f8449aaa13f6402ad41fb3acc14a8b33ad8eff/server/app/controllers/applicant/ApplicantInformationController.java#L102), so this is a transient URL. In this example, the [redirect target](https://github.com/civiform/civiform/blob/e9f8449aaa13f6402ad41fb3acc14a8b33ad8eff/server/app/controllers/HomeController.java#L86) is computed by [`ApplicantRoutes.index()`](https://github.com/civiform/civiform/blob/e9f8449aaa13f6402ad41fb3acc14a8b33ad8eff/server/app/controllers/applicant/ApplicantRoutes.java#L58-L65). Since the applicant ID is present in the profile, it [returns](https://github.com/civiform/civiform/blob/e9f8449aaa13f6402ad41fb3acc14a8b33ad8eff/server/app/controllers/applicant/ApplicantRoutes.java#L63C43-L63C76) the [route](https://github.com/civiform/civiform/blob/e9f8449aaa13f6402ad41fb3acc14a8b33ad8eff/server/conf/routes#L151) for `ApplicantProgramsController.index()`, which is `/programs`.
 
-Line 8. The `/programs` route is rendered per normal Play behavior.
+Line 8: The `/programs` route is rendered per normal Play behavior.
