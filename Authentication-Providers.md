@@ -153,9 +153,24 @@ Important values in your `civiform_config.sh`:
 
 Here is an example of configuring the Generic OIDC mechanism for a specific provider: Okta. This example is for authenticating admins, but the same concepts hold for authenticating applicants.
 
-Okta setup:
+Configure Okta:
 
-* Create a new Okta application, of application type `Web`.
+1. Log into Okta as an (Okta) admin.
+
+2. Under "Applications / Applications", choose "Create App Integration".
+<details>
+  <summary>Screenshots</summary>     
+
+  ![screenshot](https://screenshot.googleplex.com/SCCQkGfzTZ9fnK3.png)
+</details>
+
+3. Specify the Sign-in method as OIDC, with Application Type of Web Application.
+<details>
+  <summary>Screenshots</summary>     
+
+ ![screenshot](https://screenshot.googleplex.com/3H2E4L4iyTPp9u5.png)  
+</details>
+
 * In the `General` tab, choose `Client secret` for the client authentication mechanism.
 * Do not check `Require PKCE ...`
 * Under `Grant type / Client acting on behalf of a user`, choose `Implicit (hybrid)` and the two checkboxes below relating to implict grants.
