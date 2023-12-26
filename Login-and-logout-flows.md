@@ -2,6 +2,8 @@ This page shows server logs for sample login and logout flows and explains each 
 
 The initial flow for a guest user is the same as the steps in the [Logout flow](#logout-flow), starting at line 2.
 
+A tech talk giving an overview of authentication in CiviForm is available [here](https://drive.google.com/file/d/1F0MNMmf_L50VMPH0CRktqE7qzAUcQE9s/view?usp=drive_link).
+
 ## Login flow
 
 The user is on the home page (`/programs`) and clicks the "Log in" button. Here are resulting server logs:
