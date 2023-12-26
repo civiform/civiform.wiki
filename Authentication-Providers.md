@@ -247,8 +247,8 @@ ADMIN_OIDC_ADMIN_GROUP_NAME={name of CiviForm admin group created in Okta config
 ADMIN_OIDC_ENHANCED_LOGOUT_ENABLED=true
 ```
 
-[!WARNING]  
-Do not push these changes to GitHub, as they contain secret information.
+> [!WARNING]  
+> Do not push these changes to GitHub, as they contain secret information.
 
 </details>
 
@@ -277,6 +277,8 @@ export ADMIN_OIDC_ENHANCED_LOGOUT_ENABLED='true'
 When you run the `bin/deploy` script, you will be prompted for the admin client secret. Enter the value from the Okta app integration config page at that time.
 
 </details>
+
+***
 
 ## Applicant Authentication
 
