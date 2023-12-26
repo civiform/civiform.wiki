@@ -159,7 +159,7 @@ Here is an example of configuring the Generic OIDC mechanism for a specific prov
 
 2. Under "Applications / Applications", choose "Create App Integration".
 <details>
-  <summary>Screenshots</summary>     
+  <summary>Screenshots</summary>
 
   ![image](https://github.com/civiform/civiform/assets/1391583/ede876d4-9f0a-4a7f-b38e-f1730b35c626)
 </details>
@@ -213,6 +213,7 @@ This will display an overview of the created app integration. Do not check "Requ
   <summary>Screenshots</summary>     
 
   ![image](https://github.com/civiform/civiform/assets/1391583/3435654b-bf38-4ecb-badb-dc201784dd93)
+
 </details>
 
 **Configure CiviForm:**
@@ -220,6 +221,7 @@ This will display an overview of the created app integration. Do not check "Requ
 If you are a CiviForm developer and want to configure your local dev instance to use Okta for admin authentication, follow these instructions:
 
 <details>
+  <summary>Configuration</summary>
 
 Set these variables in [`docker-compose.yml`](https://github.com/civiform/civiform/blob/main/docker-compose.yml), under `civiform / environment`:
 
@@ -240,7 +242,7 @@ ADMIN_OIDC_ADMIN_GROUP_NAME={name of CiviForm admin group created in Okta config
 ADMIN_OIDC_ENHANCED_LOGOUT_ENABLED=true
 ```
 
-> [!WARNING]
+> [!WARNING]  
 > Do not push these changes to GitHub, as they contain secret information.
 
 </details>
@@ -248,6 +250,8 @@ ADMIN_OIDC_ENHANCED_LOGOUT_ENABLED=true
 If you are deploying a CiviForm instance, follow these instructions:
 
 <details>
+  <summary>Configuration</summary>
+
 Modify `civiform_config.sh` to hold these values:
 
 ```sh
@@ -266,6 +270,7 @@ export ADMIN_OIDC_ENHANCED_LOGOUT_ENABLED='true'
 ```
 
 When you run the `bin/deploy` script, you will be prompted for the admin client secret. Enter the value from the Okta app integration config page at that time.
+
 </details>
 
 ## Applicant Authentication
