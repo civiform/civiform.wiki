@@ -247,8 +247,8 @@ ADMIN_OIDC_ADMIN_GROUP_NAME={name of CiviForm admin group created in Okta config
 ADMIN_OIDC_ENHANCED_LOGOUT_ENABLED=true
 ```
 
-> [!WARNING]  
-> Do not push these changes to GitHub, as they contain secret information.
+[!WARNING]  
+Do not push these changes to GitHub, as they contain secret information.
 
 </details>
 
