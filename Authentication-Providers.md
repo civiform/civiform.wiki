@@ -153,7 +153,7 @@ Important values in your `civiform_config.sh`:
 
 Here is an example of configuring the Generic OIDC mechanism for a specific provider: Okta. This example is for authenticating admins, but the same concepts hold for authenticating applicants.
 
-Configure Okta:
+**Configure Okta:**
 
 1. Log into Okta as an (Okta) admin.
 
@@ -215,7 +215,32 @@ This will display an overview of the created app integration. Do not check "Requ
   ![image](https://github.com/civiform/civiform/assets/1391583/3435654b-bf38-4ecb-badb-dc201784dd93)
 </details>
 
-CiviForm Config:
+**Configure CiviForm:**
+
+If you are a CiviForm developer and want to configure your local dev instance to use Okta for admin authentication, follow these instructions:
+
+<details>
+Set these variables in [`docker-compose.yml`](https://github.com/civiform/civiform/blob/main/docker-compose.yml), under `civiform / environment`:
+
+```
+CIVIFORM_ADMIN_IDP=generic-oidc-admin
+
+ADMIN_OIDC_PROVIDER_NAME=Okta
+ADMIN_OIDC_DISCOVERY_URI=https://{auth_provider_hostname}/.well-known/openid-configuration  # provided by Okta
+ 
+ADMIN_OIDC_RESPONSE_MODE=form_post
+ADMIN_OIDC_RESPONSE_TYPE=id_token
+ADMIN_OIDC_USE_CSRF=true
+ADMIN_OIDC_ADDITIONAL_SCOPES=groups
+ADMIN_OIDC_ADMIN_GROUP_NAME={name of CiviForm admin group created in Okta config}
+ADMIN_OIDC_ENHANCED_LOGOUT_ENABLED=true
+```
+</details>
+
+If you are deploying a CiviForm instance, follow these instructions:
+
+<details>
+Modify `civiform_config.sh` to hold these values:
 
 ```sh
 export CIVIFORM_ADMIN_IDP='generic-oidc-admin'
@@ -226,10 +251,11 @@ export ADMIN_OIDC_DISCOVERY_URI='https://{auth_provider_hostname}/.well-known/op
 export ADMIN_OIDC_RESPONSE_MODE='form_post'
 export ADMIN_OIDC_RESPONSE_TYPE='id_token'
 export ADMIN_OIDC_USE_CSRF='true'
-export ADMIN_OIDC_ADDITIONAL_SCOPES=''
-export ADMIN_OIDC_ADMIN_GROUP_NAME=<name of CiviForm admin group created in Okta config>
+export ADMIN_OIDC_ADDITIONAL_SCOPES='groups'
+export ADMIN_OIDC_ADMIN_GROUP_NAME='{name of CiviForm admin group created in Okta config}'
 export ADMIN_OIDC_ENHANCED_LOGOUT_ENABLED='true'
 ```
+<details>
 
 ## Applicant Authentication
 
