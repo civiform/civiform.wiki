@@ -177,12 +177,16 @@ Configure Okta:
 
 4C. Under `Login / Sign-out redirect URIs`, add the URL(s) of the home of your CiviForm server(s).
 
-4D. Click "Save".
+4D. Under Assignments, choose "Skip group assignment for now".
+
+4E. Click "Save".
 
 <details>
   <summary>Screenshots</summary>     
  
   ![image](https://github.com/civiform/civiform/assets/1391583/76e7f9e2-47de-4c3c-a4dc-318eeea8acba)
+
+  ![image](https://github.com/civiform/civiform/assets/1391583/4562cba7-80dc-4768-952e-eb2e18a982d1)
 </details>
 
 * Under `Directory` in the sidebar, configure a new group, if required, to represent the set of users authorized to administer CiviForm. (Note: [CiviForm admins](https://docs.civiform.us/user-manual/civiform-admin-guide) can create, publish, and maintain forms for programs.) Take note of the group name, as it will need to be configured within CiviForm.
