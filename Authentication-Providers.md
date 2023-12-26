@@ -221,7 +221,7 @@ This will display an overview of the created app integration. Do not check "Requ
 Two special settings are required for Okta:
 
 1. We must explicitly request the `groups` scope in order to get a "Fat token" containing the groups claim ([reference](https://support.okta.com/help/s/article/Okta-Groups-or-Attribute-Missing-from-Id-Token?language=en_US)).
-2. We must use enhanced OIDC logout because Okta [requires](https://developer.okta.com/docs/reference/api/oidc/#request-parameters-8) the `id_token_hint` parameter in logout requests.
+2. We must use [enhanced OIDC logout](#enhanced-oidc-logout) because Okta [requires](https://developer.okta.com/docs/reference/api/oidc/#request-parameters-8) the `id_token_hint` parameter in logout requests.
 
 If you are a CiviForm developer and want to configure your local dev instance to use Okta for admin authentication, follow these instructions:
 
