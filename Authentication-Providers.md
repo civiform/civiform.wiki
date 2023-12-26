@@ -197,8 +197,23 @@ This will display an overview of the created app integration. Do not check "Requ
   ![image](https://github.com/civiform/civiform/assets/1391583/4383021a-490a-412e-853c-2db924dc627b)
 </details>
 
-* Under `Directory` in the sidebar, configure a new group, if required, to represent the set of users authorized to administer CiviForm. (Note: [CiviForm admins](https://docs.civiform.us/user-manual/civiform-admin-guide) can create, publish, and maintain forms for programs.) Take note of the group name, as it will need to be configured within CiviForm.
+5. Under "Directory / Groups" in the sidebar, add a new group, if required, to represent the set of users authorized to administer CiviForm. (Note: [CiviForm admins](https://docs.civiform.us/user-manual/civiform-admin-guide) can create, publish, and maintain forms for programs.) Take note of the group name, as it will need to be configured within CiviForm. Add the appropriate users to this new group.
+
+6. From the "Directory / Groups" page, click on the admin group. Click the Applications tab on this page. Click "Assign applications".
+
+<details>
+  <summary>Screenshots</summary>     
+
+  ![image](https://github.com/civiform/civiform/assets/1391583/01f5ebd3-3db5-4a54-9193-b2aa32bfaef0)
+</details>
+
 * Assign the application created in the first step to this new group ([reference](https://help.okta.com/en-us/content/topics/users-groups-profiles/usgp-assign-app-group.htm)). 
+
+<details>
+  <summary>Screenshots</summary>     
+
+  ![image](https://github.com/civiform/civiform/assets/1391583/3435654b-bf38-4ecb-badb-dc201784dd93)
+</details>
 
 CiviForm Config:
 
