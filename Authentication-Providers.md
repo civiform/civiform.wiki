@@ -189,6 +189,14 @@ Configure Okta:
   ![image](https://github.com/civiform/civiform/assets/1391583/4562cba7-80dc-4768-952e-eb2e18a982d1)
 </details>
 
+This will display an overview of the created app integration. Do not check "Require PKCE as additional verification". The client ID and client secret will be required in subsequent steps.
+
+<details>
+  <summary>Screenshots</summary>     
+
+  ![image](https://github.com/civiform/civiform/assets/1391583/4383021a-490a-412e-853c-2db924dc627b)
+</details>
+
 * Under `Directory` in the sidebar, configure a new group, if required, to represent the set of users authorized to administer CiviForm. (Note: [CiviForm admins](https://docs.civiform.us/user-manual/civiform-admin-guide) can create, publish, and maintain forms for programs.) Take note of the group name, as it will need to be configured within CiviForm.
 * Assign the application created in the first step to this new group ([reference](https://help.okta.com/en-us/content/topics/users-groups-profiles/usgp-assign-app-group.htm)). 
 
