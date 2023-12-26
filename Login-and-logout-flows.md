@@ -1,6 +1,6 @@
 This page shows server logs for sample login and logout flows and explains each step. The examples use Auth0 for applicant authentication.
 
-The initial flow for a guest user is the same as the steps in the Logout flow, starting at line 2.
+The initial flow for a guest user is the same as the steps in the [Logout flow](#logout-flow), starting at line 2.
 
 ## Login flow
 
