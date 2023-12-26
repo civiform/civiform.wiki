@@ -1,5 +1,3 @@
-__TOC__
-
 CiviForm supports applicant and admin authentication via OpenID Connect (OIDC). We use [pac4j](https://www.pac4j.org/) for auth which hides most of the gritty details. But many auth providers deviate from the [OpenID specifications](https://openid.net/connect/). In those cases, we need to dig into the spec to debug and fix issues. You can find debugging tips at the end of this page.
 
 Below, we'll go over the implementation and configuration steps for currently supported authentication providers. A CiviForm deployment should have exactly one admin authentication provider and one applicant authentication provider configured.
