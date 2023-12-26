@@ -220,6 +220,7 @@ This will display an overview of the created app integration. Do not check "Requ
 If you are a CiviForm developer and want to configure your local dev instance to use Okta for admin authentication, follow these instructions:
 
 <details>
+
 Set these variables in [`docker-compose.yml`](https://github.com/civiform/civiform/blob/main/docker-compose.yml), under `civiform / environment`:
 
 ```
@@ -241,6 +242,7 @@ ADMIN_OIDC_ENHANCED_LOGOUT_ENABLED=true
 
 > [!WARNING]
 > Do not push these changes to GitHub, as they contain secret information.
+
 </details>
 
 If you are deploying a CiviForm instance, follow these instructions:
