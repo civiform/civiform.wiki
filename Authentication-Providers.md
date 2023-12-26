@@ -161,21 +161,30 @@ Configure Okta:
 <details>
   <summary>Screenshots</summary>     
 
-  ![screenshot](https://screenshot.googleplex.com/SCCQkGfzTZ9fnK3.png)
+  ![image](https://github.com/civiform/civiform/assets/1391583/ede876d4-9f0a-4a7f-b38e-f1730b35c626)
 </details>
 
 3. Specify the Sign-in method as OIDC, with Application Type of Web Application.
 <details>
   <summary>Screenshots</summary>     
-
- ![screenshot](https://screenshot.googleplex.com/3H2E4L4iyTPp9u5.png)  
+ 
+ ![image](https://github.com/civiform/civiform/assets/1391583/5baba755-2916-4e98-809d-adc662319897)
 </details>
 
-* In the `General` tab, choose `Client secret` for the client authentication mechanism.
-* Do not check `Require PKCE ...`
-* Under `Grant type / Client acting on behalf of a user`, choose `Implicit (hybrid)` and the two checkboxes below relating to implict grants.
-* Under `Login / Sign-in redirect URIs`, add the URL(s) of your CiviForm server(s), with a path of `/callback/Okta`.
-* Under `Login / Sign-out redirect URIs`, add the URL(s) of the home of your CiviForm server(s).
+4A. Under "General Settings", choose a descriptive name. For Grant type, "Authorization Code" is always on. Also choose "Implicit (hybrid)".
+
+4B. Under `Login / Sign-in redirect URIs`, add the URL(s) of your CiviForm server(s), with a path of `/callback/Okta`.
+
+4C. Under `Login / Sign-out redirect URIs`, add the URL(s) of the home of your CiviForm server(s).
+
+4D. Click "Save".
+
+<details>
+  <summary>Screenshots</summary>     
+ 
+  ![image](https://github.com/civiform/civiform/assets/1391583/76e7f9e2-47de-4c3c-a4dc-318eeea8acba)
+</details>
+
 * Under `Directory` in the sidebar, configure a new group, if required, to represent the set of users authorized to administer CiviForm. (Note: [CiviForm admins](https://docs.civiform.us/user-manual/civiform-admin-guide) can create, publish, and maintain forms for programs.) Take note of the group name, as it will need to be configured within CiviForm.
 * Assign the application created in the first step to this new group ([reference](https://help.okta.com/en-us/content/topics/users-groups-profiles/usgp-assign-app-group.htm)). 
 
