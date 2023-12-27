@@ -214,3 +214,7 @@ To fix this, you need to prune all unused Docker resources by doing the followin
  1. `bin/remove-dev`
  1. `docker system prune`
  1. `docker volume prune`
+
+### BugPattern: NullArgumentForNonNullParameter
+
+If you get an exception while running browser tests locally that mentions ErrorProne and `BugPattern: NullArgumentForNonNullParameter`, then it's likely something in the SBT setup got incorrectly mangled. Try checking out `main` and re-running `bin/run-browser-test-env` to see if that fixes it. See https://github.com/google/error-prone/issues/4225 for more details.
