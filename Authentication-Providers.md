@@ -5,7 +5,7 @@
     + [Configure CiviForm](#configure-civiform)
     + [Test admin authentication](#test-admin-authentication)
   * [Generic OIDC](#generic-oidc)
-  * [Generic OIDC example: Okta](#generic-oidc-example--okta)
+  * [Generic OIDC example: Okta](#generic-oidc-example-okta)
 - [Applicant Authentication](#applicant-authentication)
   * [Oracle IDCS](#oracle-idcs)
     + [Logout](#logout)
