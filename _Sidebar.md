@@ -30,6 +30,7 @@
 - System Design
   - [[Backend Data Model|System-Design-Backend-Data-Model]]
   - [[Data Versioning Model|Data-Versioning-Model]]
+  - [[Actions supported by core entities|Actions-supported-by-core-entities]]
 - Deploy System
   - [[Developer Guide|Deploy-System-Developer-Guide]]
   - [[Prerequisites and Developer Setup|Deploy-System-Prerequisites-and-Developer-Setup]]
