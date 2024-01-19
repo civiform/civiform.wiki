@@ -2,6 +2,16 @@
 
 All existing durable jobs can be found in [`durablejobs/jobs`](https://github.com/civiform/civiform/tree/main/server/app/durablejobs/jobs)
 
+## Adding a new Durable Job
+
+See https://github.com/civiform/civiform/pull/5956 as an example for how to create a new Durable Job. This PR shows all the different files that need to be modified/added for the job to work correctly.
+
+### Job scheduling
+
+We recommend scheduling jobs so that they won't run at the same time as other Durable Jobs. To do this, add a new `static final class` to [`RecurringJobExecutionTimeResolvers`](https://github.com/civiform/civiform/blob/256e6eccdd41ee48c2c4b5703a90d6753ac746f4/server/app/durablejobs/RecurringJobExecutionTimeResolvers.java#L4) that's different from other classes there. You can use those existing classes as examples for how to create a schedule that works for your job.
+
+When creating your new Durable Job and adding it to `DurableJobModule`, use the new class you've defined in `RecurringJobExecutionTimeResolvers` for the time resolver.
+
 ## Testing a Durable Job during development
 
 Durable jobs are scheduled when the server starts. To test a durable job in the course of development, use the following steps to schedule it to run immediately on server start:
