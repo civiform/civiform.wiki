@@ -21,6 +21,7 @@
   - [[Internationalization (i18n)|Internationalization-(i18n)]]
   - [[Java Debugging|Java-Debugging]]
   - [[Android Debugging|Android-Debugging]]
+  - [[Durable Jobs|Durable-Jobs]]
   - [[Dependencies|Dependencies]]
   - [[Releasing|Releasing]]
   - [[Server Configuration Variables|Server-configuration-variables]]
