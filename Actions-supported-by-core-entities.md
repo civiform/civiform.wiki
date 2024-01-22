@@ -32,7 +32,8 @@ A high-level view of actions that each entity type must support, for use when pl
 - They can be created by a TI
 
 # Things that can happen to a TI
-- They can be added to a TI Organization
+- They can be created (and added to an org as they're created)
+- They can be deleted
 
 # Things that can happen to an application
 - It can be started by an applicant or TI
