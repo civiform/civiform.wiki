@@ -1,3 +1,13 @@
+# Table of Contents
+[Technical Overview](#technical-overview)  
+[Prerequisites and developer setup](#prerequisites-and-developer-setup)  
+[Ongoing Development](#ongoing-development)  
+[Troubleshooting](#troubleshooting)  
+[Docker Deploys (On pause)](#docker-deploys)  
+
+
+<a name="technical-overview"/>
+
 # Technical Overview
 
 ## Main technologies
@@ -22,6 +32,8 @@ We recommend having a solid understanding of the desired deployment experience f
 The `bin/setup` script extracts the provided configuration, declares the required infrastructure using Terraform, and brings up the infrastructure and server on the cloud provider.
 
 We recommend also having a look at the [initial deployment instructions](https://docs.civiform.us/it-manual/sre-playbook/initial-deployment) in the it-manual which contains instructions for the operations teams who are in charge of deploying a system for a civic entity. 
+
+<a name="prerequisites-and-developer-setup" />
 
 # Prerequisites and developer setup
 
@@ -374,6 +386,8 @@ Note: You will need to run this script as the first step for any working session
 
 Note: The admin interface will **only** work when using the `<your-dev-account-name>.civiform.dev` URL and will **not** work when using the `<your-dev-account-name>-civiform-lb-<some_numbers>.us-east-1.elb.amazonaws.com` URL. This is because the `FakeAdminClient` that we create for dev sites [only allows certain hosts](https://github.com/civiform/civiform/blob/46ab582a4c84b4ed43f53cb4636bd45f05cd3606/server/app/auth/FakeAdminClient.java#L52-L55) to have fake admins. The [allowed hosts include the official staging hostname](https://github.com/civiform/civiform/blob/46ab582a4c84b4ed43f53cb4636bd45f05cd3606/server/app/auth/FakeAdminClient.java#L34) but not the auto-generated URL from AWS. Be sure to update the domain registrar each time you deploy with the new `amazonaws.com` URL.
 
+<a name="ongoing-development"/>
+
 # Ongoing Development
 
 This section contains information for deploy system developers, which goes beyond the initial one-off setup. You should have worked through the [Prerequisites & dev setup](#prerequisites-and-developer-setup) already and know the difference between the repositories (`civiform-deploy`, `cloud-deploy-infra` and `civiform`) from the overview section.
@@ -593,6 +607,8 @@ terraform -chdir=cloud/aws/templates/aws_oidc plan
 ```
 
 
+<a name="troubleshooting"/>
+
 # Troubleshooting
 
 ## Initial deployment with `bin/setup`
@@ -655,6 +671,8 @@ To unlock, run:
  terraform -chdir=cloud/aws/templates/aws_oidc force-unlock LOCK_ID
 
 ```
+
+<a name="docker-deploys"/>
 
 # Docker Deploys (On pause)
 
