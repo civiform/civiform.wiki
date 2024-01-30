@@ -311,25 +311,25 @@ AWS Nuke is a package that makes it easy to remove all resources from an AWS acc
 4. In the root directory of your local `civiform-deploy` repo, create a `nuke.yaml` file. Make sure to name the file `nuke.yaml` so it is ignored by `.gitignore`.
 5. Add regions, account-blocklist, and accounts to the file. See the [nuke.yaml docs](https://github.com/rebuy-de/aws-nuke#usage) for an example config setup. Be sure to include the AWS root account number in the account-blocklist, along with any other subaccounts you want to protect (eg. the CiviForm Staging account if you are working out of Exygy's AWS account). If in doubt, ask a coworker for their `nuke.yaml` setup. Take care to update the ACMCertificate value to the correct domain for your cert or the script will delete it every time (not the end of the world, but definitely annoying). The config file will look different depending on the AWS root account you are using, but should end up looking something like:
 
-   ```
+   ```yaml
    regions:
-   	- us-east-1
-   	- global
+     - us-east-1
+     - global
 
    account-blocklist:
-   	- "<account_number_1_to_blocklist>" # Description of account number 1
-   	- ... additional accounts to blocklist if have them ...
+     - "<account_number_1_to_blocklist>" # Description of account number 1
+     - ... additional accounts to blocklist if have them ...
 
    accounts:
-   	"<your_new_account_number>":
-       	filters:
-           	ACMCertificate:
-               	- property: "DomainName"
-               	value: "<your_user_name>.civiform.dev"
-           	IAMRole:
-               	- "OrganizationAccountAccessRole"
-           	IAMRolePolicyAttachment:
-               	- "OrganizationAccountAccessRole -> AdministratorAccess"
+     "<your_new_account_number>":
+       filters:
+         ACMCertificate:
+           - property: "DomainName"
+             value: "<your_user_name>.civiform.dev"
+         IAMRole:
+           - "OrganizationAccountAccessRole"
+         IAMRolePolicyAttachment:
+           - "OrganizationAccountAccessRole -> AdministratorAccess"
    ```
 
 6. To test your configuration setup, you can run `aws-nuke --config nuke.yaml` to list all nukeable resources. You need to add the flag `--no-dry-run` to actually delete resources.
@@ -669,7 +669,7 @@ This could happen if you cancel a deployment manually either on local or in the 
 
 To unlock, run:
 
-```
+```shell
  terraform -chdir=cloud/aws/templates/aws_oidc init
  terraform -chdir=cloud/aws/templates/aws_oidc force-unlock LOCK_ID
 
