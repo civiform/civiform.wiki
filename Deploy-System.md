@@ -243,15 +243,15 @@ list and click "Create new record" (note: the UI is a little buggy you might hav
 	- Run `mkdir -p ~/.aws; touch ~/.aws/credentials` in your terminal to create a config file for `aws-cli`.
 	- Open the newly created credentials file and paste in the following template:
 
-  	```
-  	[default]
-  	role_arn =
-  	source_profile = <name-of-parent-account>
+  	    ```ini
+  	    [default]
+  	    role_arn =
+  	    source_profile = <name-of-parent-account>
 
-  	[<name-of-parent-account>]
-  	aws_access_key_id =
-  	aws_secret_access_key =
-  	```
+  	    [<name-of-parent-account>]
+  	    aws_access_key_id =
+  	    aws_secret_access_key =
+  	    ```
 
 	- `<name-of-parent-account>` can be whatever you want to call it. We recommend naming it after your dev account's parent account eg. `civiform-dev` or `exygy-root`.
 
@@ -279,24 +279,24 @@ list and click "Create new record" (note: the UI is a little buggy you might hav
 
    - Run `aws sts get-caller-identity --profile <name-of-parent-account>` in your terminal. Where `<name-of-parent-account>` is the name you specified in your `aws-cli` config file.
    - The output should look something like:
- 	```
- 	{
-     	"UserId": "...",
-     	"Account": "<root-account-number>",
-     	"Arn": "arn:aws:iam::<root-account-number>:user/<your-user-name>"
- 	}
- 	```
+        ```json
+        {
+            "UserId": "...",
+            "Account": "<root-account-number>",
+            "Arn": "arn:aws:iam::<root-account-number>:user/<your-user-name>"
+        }
+        ```
 
 2. Test that your dev account can authenticate with root user credentials on your local machine
    - Run `aws sts get-caller-identity` without passing in the `--profile` flag. This will use the `default` profile set in your `aws-cli` config file which, if set correctly, should use the access credentials from the root account but with your dev user role.
    - The output should look something like:
- 	```
- 	{
-     	"UserId": "...:botocore-session-...",
-     	"Account": "<your-new-dev-account-number>",
-     	"Arn": "arn:aws:sts::<your-new-dev-account-number>:assumed-role/OrganizationAccountAccessRole/botocore-session-..."
- 	}
- 	```
+        ```json
+        {
+            "UserId": "...:botocore-session-...",
+            "Account": "<your-new-dev-account-number>",
+            "Arn": "arn:aws:sts::<your-new-dev-account-number>:assumed-role/OrganizationAccountAccessRole/botocore-session-..."
+        }
+        ```
 
 ## Setup AWS Nuke
 
