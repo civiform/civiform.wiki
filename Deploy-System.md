@@ -24,7 +24,7 @@ It’s important to note that changes in one repository are not automatically vi
 ## Civic Entity Experience
 
 We recommend having a solid understanding of the desired deployment experience for civic entities when working on the deployment system. As mentioned above, civic entities should only ever need the [civiform-deploy](https://github.com/civiform/civiform-deploy) repository. In order to trigger an initial deployment, civic entities will need to:
-1. Provide various configuration values in the `civiform_config.sh` file ((see an example config for aws staging [here](https://github.com/civiform/civiform-staging-deploy/blob/main/aws_staging_civiform_config.sh))
+1. Provide various configuration values in the `civiform_config.sh` file (see an example config for aws staging [here](https://github.com/civiform/civiform-staging-deploy/blob/main/aws_staging_civiform_config.sh))
 2. Run [`bin/setup`](https://github.com/civiform/civiform-deploy/blob/main/bin/setup) to start the deployment. (Subsequent deployments are triggered by running [`bin/deploy`](https://github.com/civiform/civiform-deploy/blob/main/bin/deploy).)
 
 The `bin/setup` script extracts the provided configuration, declares the required infrastructure using Terraform, and brings up the infrastructure and server on the cloud provider.
