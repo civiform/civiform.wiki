@@ -60,7 +60,7 @@ Note: These steps are AWS specific as there are not any current production deplo
 ## Get AWS Account Access
 
 - Ask your employer to create an AWS root account for you.
-- In #deployment-eng, ask to be added to the list of Users for civiform.dev in [Google Domains](https://domains.google.com)
+- In the [#eng-deployment channel](https://civiform.slack.com/archives/C04QU24UJSF) on Slack, ask to be added to the list of Users for civiform.dev in [Google Domains](https://domains.google.com)
 
 ## Setup AWS Account
 
