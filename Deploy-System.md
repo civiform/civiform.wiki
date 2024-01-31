@@ -22,6 +22,9 @@ There are three repositories that you will need to be familiar with to work in o
 
 It’s important to note that changes in one repository are not automatically visible in the others. More detailed instructions for how to work across these three repositories are contained in this guide.
 
+> [!NOTE]
+> Definitions for deployment variables are described in `variables.tf` files in `cloud-deploy-infra`. For example, deployment vars for AWS deploys are defined in [aws/templates/aws_oidc/variables.tf](https://github.com/civiform/cloud-deploy-infra/blob/main/cloud/aws/templates/aws_oidc/variables.tf). See [Adding new deployment-specific variables](#adding-new-deployment-specific-variables) for instructions on how to add deployment vars.
+
 ## Civic Entity Experience
 
 We recommend having a solid understanding of the desired deployment experience for civic entities when working on the deployment system. As mentioned above, civic entities should only ever need the [civiform-deploy](https://github.com/civiform/civiform-deploy) repository. In order to trigger an initial deployment, civic entities will need to:
