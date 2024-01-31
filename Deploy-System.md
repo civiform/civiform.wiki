@@ -17,17 +17,17 @@ Our deployment code is written using a combination of python and bash scripts. W
 
 There are three repositories that you will need to be familiar with to work in our deployment system:
 1. [cloud-deploy-infra](https://github.com/civiform/cloud-deploy-infra) - Contains the majority of our deployment logic including Terraform configuration and python scripts.
-2. [civiform-deploy](https://github.com/civiform/civiform-deploy) - Contains the config files and bash scripts that civic entities use to configure and deploy an instance. This is the only repository that a civic entity should be working with.
+2. [civiform-deploy](https://github.com/civiform/civiform-deploy) - Contains the config files and bash scripts that civic entities use to configure and deploy an instance. This repository is forked by the civic entity and is the only repository that a civic entity should be working with.
 3. [civiform](https://github.com/civiform/civiform) - Contains the server code.
 
-It’s important to note that changes in one repository are not automatically visible in the others. More detailed instructions for how to work across these three repositories are contained in this guide.
+It’s important to note that changes in one repository are not automatically visible in the others. More detailed instructions for how to work across these three repositories are contained in [Setup Repositories](#setup-repositories).
 
 > [!NOTE]
 > Definitions for deployment variables are described in `variables.tf` files in `cloud-deploy-infra`. For example, deployment vars for AWS deploys are defined in [aws/templates/aws_oidc/variables.tf](https://github.com/civiform/cloud-deploy-infra/blob/main/cloud/aws/templates/aws_oidc/variables.tf). See [Adding new deployment-specific variables](#adding-new-deployment-specific-variables) for instructions on how to add deployment vars.
 
 ## Civic Entity Experience
 
-We recommend having a solid understanding of the desired deployment experience for civic entities when working on the deployment system. As mentioned above, civic entities should only ever need the [civiform-deploy](https://github.com/civiform/civiform-deploy) repository. In order to trigger an initial deployment, civic entities will need to:
+We recommend having a solid understanding of the desired deployment experience for civic entities when working on the deployment system. As mentioned above, civic entities should only ever need the [civiform-deploy](https://github.com/civiform/civiform-deploy) repository. In order to trigger an initial deployment after forking the repository,, civic entities will need to:
 1. Provide various configuration values in the `civiform_config.sh` file (see an example config for aws staging [here](https://github.com/civiform/civiform-staging-deploy/blob/main/aws_staging_civiform_config.sh))
 2. Run [`bin/setup`](https://github.com/civiform/civiform-deploy/blob/main/bin/setup) to start the deployment. (Subsequent deployments are triggered by running [`bin/deploy`](https://github.com/civiform/civiform-deploy/blob/main/bin/deploy).)
 
@@ -47,7 +47,7 @@ Note: These steps are AWS specific as there are not any current production deplo
 1. Ensure you have all [required tooling](#install-required-tooling) installed.
 2. [Create](#create-aws-account) and [configure](#configure-new-aws-account) an AWS account for your deployment.
 3. Ensure you can connect to your AWS account via the [command line](#setup-aws-cli).
-4. Fork [civiform-deploy](https://github.com/civiform/civiform-deploy) and add [required values](#civiform-deploy) to `civiform_config.sh`.
+4. Fork [civiform-deploy](https://github.com/civiform/civiform-deploy), copy the `civiform_config.example.sh` file and rename it `civiform_config.sh`, and add [required values](#civiform-deploy) to `civiform_config.sh`.
 5. Clone [cloud-deploy-infra](https://github.com/civiform/cloud-deploy-infra) and setup your local forked copy of `civiform-deploy` to [track your changes](#cloud-deploy-infra) to `cloud-deploy-infra`.
 6. Run `bin/setup` from the root of `civiform-deploy`.
 7. To teardown/cleanup your instance, setup and run [AWS Nuke](#setup-aws-nuke).
@@ -329,7 +329,7 @@ list and click "Create new record" (note: the UI is a little buggy you might hav
 > [!CAUTION]
 > AWS Nuke is a destructive command. Improper use may cause data loss.
 
-AWS Nuke is a package that makes it easy to remove all resources from an AWS account. You will want to run this at the end of each working session (at least at the end of each day so we don't leave resources running overnight) and anytime you need to cleanup your AWS account to test new changes. It is destructive, so it's very important to set up your config file correctly to only clear out resources from your dev account. Check out the [README for the `aws-nuke` repository](https://github.com/rebuy-de/aws-nuke) for more information about the inner workings of `aws-nuke`.
+[AWS Nuke](https://github.com/rebuy-de/aws-nuke) is a package that makes it easy to remove all resources from an AWS account. You will want to run this at the end of each working session (at least at the end of each day so we don't leave resources running overnight) and anytime you need to cleanup your AWS account to test new changes. It is destructive, so it's very important to set up your config file correctly to only clear out resources from your dev account. Check out the [README for the `aws-nuke` repository](https://github.com/rebuy-de/aws-nuke) for more information about the inner workings of `aws-nuke`.
 
 1. Download the correct binary for your machine's architecture/OS from the [aws-nuke repo](https://github.com/rebuy-de/aws-nuke/releases). Or on mac run `brew install aws-nuke` (go [here](https://brew.sh/) to install Homebrew if you don't already have it).
 2. If you downloaded the binary, unpack the tarball, rename the binary to `aws-nuke` and put it somewhere in your shell's path.
@@ -361,6 +361,8 @@ AWS Nuke is a package that makes it easy to remove all resources from an AWS acc
 6. To test your configuration setup, you can run `aws-nuke --config nuke.yaml` to list all nukeable resources. You need to add the flag `--no-dry-run` to actually delete resources.
 7. When you want to clean your account, run `aws-nuke --config nuke.yaml --no-dry-run`. You will be asked for confirmation twice and need to enter the account alias you chose when you created the account (eg. `jdoe-dev`). You may see error messages and `failed` messages as the script runs. These are generally safe to ignore as the error messages are related to `aws-nuke` attempting to delete resources for services we don't have setup. `failed` messages mean the script was unable to delete the resource, but it automatically retries until all specified resources are successfully deleted.
 
+Note: most civic entities don't use aws-nuke, so if there is part of the deployment workflow that fails and is only fixable by running aws-nuke, that part of the workflow should be updated
+
 ## Setup Repositories
 
 ### [civiform-deploy](https://github.com/civiform/civiform-deploy)
@@ -373,7 +375,7 @@ AWS Nuke is a package that makes it easy to remove all resources from an AWS acc
    - `STAGING_PROGRAM_ADMIN_NOTIFICATION_MAILING_LIST="<your_email_address>"`
    - `STAGING_TI_NOTIFICATION_MAILING_LIST="<your_email_address>"`
    - `STAGING_APPLICANT_NOTIFICATION_MAILING_LIST="<your_email_address>"`
-   - `BASE_URL="https://<your_dev_account_name>.civiform.dev"` (Note: This can be anything you want it to be, but should be similar to something a civic entity might use so it can pass some validation checks in the CiviForm app. Using your dev account name works.)
+   - `BASE_URL="https://<your_dev_account_name>.civiform.dev"` (Note: This should be the same as the domain you set up when you [configured](https://github.com/civiform/civiform/wiki/Deploy-System#configure-new-aws-account) the AWS account.)
    - `STAGING_HOSTNAME="<your_dev_account_name>.civiform.dev"`
    - `APP_PREFIX="<your_dev_account_name>"` (Note: App prefix allows you to have more than one deployment in the same account. It can be set to whatever you want.)
    - `SSL_CERTIFICATE_ARN="<arn_of_the_SSL_cert>"` (Find the ARN by clicking into the Certificate ID on the [Certificates page](https://us-east-1.console.aws.amazon.com/acm/home?region=us-east-1#/certificates/list) in AWS.)
@@ -491,21 +493,11 @@ Sometimes, we'll need to add new variables for use in the deployment system.  So
 2. Add the variable to [variables.tf](https://github.com/civiform/cloud-deploy-infra/blob/main/cloud/aws/templates/aws_oidc/variables.tf), with a description. Add a default if it isn't a required variable.
 3. Use the variable where appropriate in terraform manifests.
 
-
-## Running the Python formatter
-
-Before you push your change to git and ask for a review, format the code with the following command:
-
-```
-yapf --verbose --style='{based_on_style: google, SPLIT_BEFORE_FIRST_ARGUMENT:true}' -ir .
-```
-
-This formats all python files under the current directory and requires the installation of `yapf` as described
-in the prerequisites section.
+Note: there are ways of adding validation for variable values. See [here](https://github.com/civiform/cloud-deploy-infra/pull/277) for an example.
 
 ## Spinning up a VM to test deployments
 
-You might need to spin up a VM to test deployments in a specific environment when debugging deployment issues. Follow the instructions below for spinning up a VM in AWS.
+You might need to spin up a VM to test deployments in a specific environment when debugging deployment issues, for example to mimic the environment of a Civic Entity that is running into issues with the deployment system. Follow the instructions below for spinning up a VM in AWS.
 
 1. Sign in to AWS and switch to your dev account (this will make it easier to tear down using [AWS Nuke](https://github.com/civiform/civiform/wiki/Deploy-System-Prerequisites-and-Developer-Setup#setup-aws-nuke)). If you don't already have a dev account, follow the instructions [here](https://github.com/civiform/civiform/wiki/Deploy-System-Prerequisites-and-Developer-Setup#create-aws-account) to create a dev account and log in to it.
 
