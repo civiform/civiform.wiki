@@ -393,6 +393,8 @@ Note: most civic entities don't use aws-nuke, so if there is part of the deploym
 
 ## Try running `bin/setup`
 
+Before you run bin/setup, you can ensure that all the [correct dependencies](#install-required-tooling) are installed by running bin/doctor.
+
 Note: You will need to run this script as the first step for any working session to create and launch your deployment instance.
 
 1. From within your local fork of `civiform-deploy`, run `bin/setup` to kick off the setup script (or `bin/setup --config=<config file>` if you want to specify a different config file. At a very high level this script does the following things:
