@@ -94,7 +94,11 @@ Note: These steps are AWS specific as there are not any current production deplo
 
 </details>
 
-6. (For Exygy employees only) Move the newly created dev account so that it is nested inside the `civiform-dev` folder via the following steps: - Select the checkbox for the new account. - Click the "Actions" dropdown. - Select "Move" under the "AWS account" section in the dropdown. - On the following screen, select the `civiform-dev` folder and then click the "Move AWS account" button.
+6. (For Exygy employees only) Move the newly created dev account so that it is nested inside the `civiform-dev` folder via the following steps:  
+    * Select the checkbox for the new account. 
+    * Click the "Actions" dropdown. 
+    * Select "Move" under the "AWS account" section in the dropdown. 
+    * On the following screen, select the `civiform-dev` folder and then click the "Move AWS account" button.
 <details>
   <summary>Screenshots</summary>
 
@@ -121,7 +125,10 @@ Note: These steps are AWS specific as there are not any current production deplo
 
 </details>
 
-3. Input the following details and click "Switch Role": - Account: Input the account number for your new dev account (copied in step 5 above). - Role: Input "OrganizationAccountAccessRole" - Display Name: Input the dev account name you created when making the account (e.g `jdoe-dev`)
+3. Input the following details and click "Switch Role":  
+    * Account: Input the account number for your new dev account (copied in step 5 above).
+    * Role: Input "OrganizationAccountAccessRole"
+    * Display Name: Input the dev account name you created when making the account (e.g `jdoe-dev`)
 <details>
   <summary>Screenshots</summary>
 
@@ -216,7 +223,11 @@ list and click "Create new record" (note: the UI is a little buggy you might hav
 
 </details>
 
-10. Input the following details into the new row and click "Save": - Host name: Input the value of the "CNAME name" column you copied in step 7 above. Remove the `civiform.dev` part at the end of the string. Google Domains automatically appends this to whatever you enter. If you do not remove it, you will add a CNAME record for `<random_id>.<dev-account>.civiform.dev.civiform.dev` which is incorrect. - Type: Select "CNAME" - TTL: Leave the default value "3600" - Data: Input the value of the "CNAME value" column you copied in step 7 above.
+10. Input the following details into the new row and click "Save":
+    * Host name: Input the value of the "CNAME name" column you copied in step 7 above. Remove the `civiform.dev` part at the end of the string. Google Domains automatically appends this to whatever you enter. If you do not remove it, you will add a CNAME record for `<random_id>.<dev-account>.civiform.dev.civiform.dev` which is incorrect.
+    * Type: Select "CNAME"
+    * TTL: Leave the default value "3600"
+    * Data: Input the value of the "CNAME value" column you copied in step 7 above.
 <details>
   <summary>Screenshots</summary>
 
