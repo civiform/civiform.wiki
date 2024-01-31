@@ -4,6 +4,7 @@
 [Ongoing Development](#ongoing-development)  
 [Troubleshooting](#troubleshooting)  
 [Docker Deploys (On pause)](#docker-deploys-on-pause)  
+[Azure Deploys (On pause)](#azure-deploys-on-pause)
 
 
 # Technical Overview
@@ -76,7 +77,10 @@ Note: These steps are AWS specific as there are not any current production deplo
 
 </details>
 
-3. Input the new account details and click "Create AWS account" - AWS account name: input your dev account name (for example `jdoe-dev`) - Email address of the account's owner: input your email address - IAM role name: leave the default of 'OrganizationAccountAccessRole'.
+3. Input the new account details and click "Create AWS account" 
+    - AWS account name: input your dev account name (for example `jdoe-dev`) 
+    - Email address of the account's owner: input your email address 
+    - IAM role name: leave the default of 'OrganizationAccountAccessRole'.
 <details>
   <summary>Screenshots</summary>
 
@@ -170,11 +174,13 @@ Note: You only have to log in to your dev account one time. After that, it will 
 
 <details>
   <summary>Screenshots</summary>
-</details
+
 ![Create Alias screen](https://github.com/civiform/civiform/assets/195162/6f4b37f7-5a47-4195-a64c-38798b45873c)
 
+</details>
 
 4. Navigate to the [Request certificate page](https://us-east-1.console.aws.amazon.com/acm/home?region=us-east-1#/certificates/request). Keep the default "Request a public certificate" option selected and click the "Next" button.
+
 <details>
   <summary>Screenshots</summary>
 
@@ -262,7 +268,9 @@ list and click "Create new record" (note: the UI is a little buggy you might hav
 
 	- `<name-of-parent-account>` can be whatever you want to call it. We recommend naming it after your dev account's parent account eg. `civiform-dev` or `exygy-root`.
 
-2.  Get the value for `role_arn` - In your newly created dev account, go to [IAM->Roles->OrganizationAccountAccessRole](https://us-east-1.console.aws.amazon.com/iamv2/home?region=us-east-1#/roles/details/OrganizationAccountAccessRole?section=permissions). - Copy the ARN in the "Summary" section and paste this into the `aws-cli` config file you just created as the value for `role_arn`.
+2.  Get the value for `role_arn` 
+    - In your newly created dev account, go to [IAM->Roles->OrganizationAccountAccessRole](https://us-east-1.console.aws.amazon.com/iamv2/home?region=us-east-1#/roles/details/OrganizationAccountAccessRole?section=permissions). 
+    - Copy the ARN in the "Summary" section and paste this into the `aws-cli` config file you just created as the value for `role_arn`.
 <details>
   <summary>Screenshots</summary>
 
@@ -270,14 +278,22 @@ list and click "Create new record" (note: the UI is a little buggy you might hav
 
 </details>
 
-3. Get the value for `aws_access_key_id` and `aws_secret_access_key` - Switch back to the AWS root account by clicking "Switch Back" from the dropdown menu in the upper right hand corner. - Click on your user in the [Users page](https://us-east-1.console.aws.amazon.com/iamv2/home?region=us-east-1#/users). - Go to the "Security credentials" tab on your user details page. - Scroll down to the "Access keys" section and click "Create access key" - Select "Command Line Interface (CLI)" from the options of "Access key best practices & alternatives", check the "I understand..." checkbox and click "Next" - Add a description tag if you want to (not required) and click "Create access key" - Copy the "Access key" and the "Secret access key" into your `aws-cli` config file as the values for `aws_access_key_id` and `aws_secret_access_key` respectively.
+3. Get the value for `aws_access_key_id` and `aws_secret_access_key` 
+    - Switch back to the AWS root account by clicking "Switch Back" from the dropdown menu in the upper right hand corner. 
+    - Click on your user in the [Users page](https://us-east-1.console.aws.amazon.com/iamv2/home?region=us-east-1#/users). 
+    - Go to the "Security credentials" tab on your user details page. 
+    - Scroll down to the "Access keys" section and click "Create access key" - Select "Command Line Interface (CLI)" from the options of "Access key best practices & alternatives", check the "I understand..." checkbox and click "Next" 
+    - Add a description tag if you want to (not required) and click "Create access key" 
+    - Copy the "Access key" and the "Secret access key" into your `aws-cli` config file as the values for `aws_access_key_id` and `aws_secret_access_key` respectively.
 <details>
   <summary>Screenshots</summary>
+
 ![Security credentials screen](https://github.com/civiform/civiform/assets/195162/2d72b704-b4f7-42b3-9000-e9de36ef83c7)
 ![Create access key button](https://github.com/civiform/civiform/assets/195162/90f699d4-06db-4797-b12b-d6566013b70e)
 ![Select CLI from Access key best practices & alternatives](https://github.com/civiform/civiform/assets/195162/e12838ee-2033-4c0d-90dd-b7afca002eda)
 ![Set optional description tag](https://github.com/civiform/civiform/assets/195162/10d2ec9c-d955-402b-bfbf-0b548715c419)
 ![Copy access keys](https://github.com/civiform/civiform/assets/195162/3723f432-65df-43d0-ae9b-730eaac1c02b)
+
 </details>
 
 ## Test AWS Authentication From Your Local Machine
@@ -462,13 +478,14 @@ Note: If you are testing changes to `env-var-docs.json`, you will need to hardco
 ## Adding new deployment-specific variables
 
 Sometimes, we'll need to add new variables for use in the deployment system.  Some examples of this are https://github.com/civiform/cloud-deploy-infra/pull/259/files and https://github.com/civiform/cloud-deploy-infra/pull/206/files.  These variables are not passed through to the CiviForm server, but are used for managing cloud resources via Terraform.  To add one:
-1. Add the variable to variable_definitions.json in cloud/aws/templates/aws_oidc.  Set at least these fields:
-  - required - Denotes if a value must be defined
-  - secret - Set it to false. I think this was perhaps intended to denote if a value was a secret to be stored in the secrets manager, but we aren't using it that way right now.  See https://github.com/civiform/cloud-deploy-infra/pull/242/files for adding a secret.
-  - tfvar - Set to true if it's a variable to be set in variables.tf used for the deployment system
-  - type - The type of variable (e.g. string, bool, enum, integer etc.)
-  You may also provide a regex to validate the value against.
-2. Add the variable to variables.tf, with a description. Add a default if it isn't a required variable.
+
+1. Add the variable to [variable_definitions.json](https://github.com/civiform/cloud-deploy-infra/blob/main/cloud/aws/templates/aws_oidc/variable_definitions.json) in cloud/aws/templates/aws_oidc.  Set at least these fields:
+    - required - Denotes if a value must be defined
+    - secret - Set it to false. I think this was perhaps intended to denote if a value was a secret to be stored in the secrets manager, but we aren't using it that way right now.  See https://github.com/civiform/cloud-deploy-infra/pull/242/files for adding a secret.
+    - tfvar - Set to true if it's a variable to be set in variables.tf used for the deployment system
+    - type - The type of variable (e.g. string, bool, enum, integer etc.)
+    - You may also provide a regex to validate the value against.
+2. Add the variable to [variables.tf](https://github.com/civiform/cloud-deploy-infra/blob/main/cloud/aws/templates/aws_oidc/variables.tf), with a description. Add a default if it isn't a required variable.
 3. Use the variable where appropriate in terraform manifests.
 
 
@@ -696,3 +713,112 @@ In civiform-deploy:
 2. We're passing env variables used to Authentication with cloud provider to the image.
 3. `CIVIFORM_CLOUD_DEPLOYMENT_VERSION` is used as a tag to get image from Dockerhub.
 4. Inside the image call [run.py](https://github.com/civiform/cloud-deploy-infra/blob/main/cloud/shared/bin/run.py).
+
+# Azure Deploys (On pause)
+
+Note: Azure deployments are currently paused and the information contained here may be out of date.
+
+## Configuring Github Actions
+
+Current actions need the following secrets:
+ * ARM_SUBSCRIPTION_ID: ${{ secrets.AZURE_SUBSCRIPTION_ID }} Can be found in https://portal.azure.com/ under Subscriptions.
+ * ARM_TENANT_ID: ${{ secrets.AZURE_SERVICE_PRINCIPAL_TENANT }} Can be found in https://portal.azure.com/ -> App registrations -> civiform-staging-deploy. Field: _Directory (tenant) ID_
+ * ARM_CLIENT_ID: ${{ secrets.AZURE_SERVICE_PRINCIPAL_ID }} Can be found in https://portal.azure.com/ -> App registrations -> civiform-staging-deploy. Field: _Application (client) ID_
+ * ARM_CLIENT_SECRET: ${{ secrets.AZURE_SERVICE_PRINCIPAL_PASSWORD }} Can be found in https://portal.azure.com/ -> App registrations -> civiform-staging-deploy -> Certificates and secrets -> New client secret.  
+
+## Setup Login Radius For Local Development
+
+Go to [Login Radius Dashboard](https://dashboard.loginradius.com/) and click the
+existing civiform-staging app. Click into the Integration tab, and add a new
+CiviForm integration. Choose the outbound SSO Saml.
+
+From there add an app with "Sp initiated login" and pick a name (this gets put
+into the config as `LOGIN_RADIUS_SAML_APP_NAME`).
+
+To generate the private key for the form, run the following commands. Paste the
+entire output into the dashboard under "Id Provider Certificate Key". This
+creates a file in your current directory with your own private key, so make sure
+you are not accidentally adding and pushing this to the GitHub repo.
+
+```
+openssl genrsa -out private.key 2048
+cat private.key
+```
+
+For generating the cert, run the following commands. Paste the output into the
+dashboard "Id Provider Certificate".
+
+```
+openssl req -new -x509 -key private.key -out certificate.cert -days 365 -subj /CN=civiform-staging.hub.loginradius.com
+cat certificate.cert
+```
+
+"Service Provider Certificate" will be generated later while running setup.
+Since this is a required field, you can use the following placeholder for now,
+and update it later with the string generated during setup:
+
+```
+-----BEGIN CERTIFICATE-----
+-----END CERTIFICATE-----
+```
+
+For the rest of the fields, you need to copy the details from a previous working
+setup in login radius, so look back at the staging one to fill yours out.
+
+## Troubleshooting
+
+### Azure "SkuNotAvailable" Error
+
+#### Error
+
+`The requested size for resource is currently not available in location 'eastus'`
+
+#### Resolution
+
+Make sure you've upgraded Azure to a paid subscription. If you cannot create any
+VMs (including in the Azure portal - no sizes are avalible, with error
+NotAvailableForSubscription), you'll need to file a support request. Follow
+[this help article](https://docs.microsoft.com/en-us/troubleshoot/azure/general/region-access-request-process)
+to request access.
+
+### Terraform already exists Error
+
+#### Error
+
+`A resource with the ID "/subscriptions/....." already exists`
+
+#### Resolution
+
+You may have already deployed to this project. Delete the resources in the azure
+portal and try again.
+
+### AWS CreateAccessKey limit
+
+#### Error
+
+`An error occurred (LimitExceeded) when calling the CreateAccessKey operation: Cannot exceed quota for AccessKeysPerUser: 2`
+
+#### Resolution
+
+Each AWS user can only generate 2 access keys (including the one used for the
+CLI). Either delete an unused one, or create an additional user in the
+[AWS IAM Console](https://console.aws.amazon.com).
+
+### Azure access errors
+
+#### Error
+
+Various Azure permission errors.
+
+#### Resolution
+
+You must be added as both a contributor and owner in Azure. After a teammate
+adds you, you must re-login since this doesn't refresh automatically.
+Run `az logout` and `az login` to refresh your credentials.
+
+## Tearing down
+
+Use `terraform -chdir=cloud/azure/templates/azure_saml_ses destroy` to turn off
+any cloud resources created and managed by terraform. The keystore and saml
+storage buckets will need to be manually deleted in Azure.
+
