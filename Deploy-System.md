@@ -428,6 +428,15 @@ This section contains information for deploy system developers, which goes beyon
 
 In some cases you will want to see changes you made to your local server in your local deployment, such as testing that a configuration value that is supposed to change the UI is effective. The deployment scripts download the `civiform` image from DockerHub. Because the image will be run on AWS, it needs to be publically pullable and you can not use your local version directly. Instead, you have to build an image locally, publish it on DockerHub, then tell the deployment to use that image.
 
+### Build and push your image to DockerHub
+
+There are two options for building and pushing your image to DockerHub:
+1. Push a branch with your changes up to GitHub, then run [this GitHub Action](https://github.com/civiform/civiform/actions/workflows/build_push_ci.yaml) on your branch to build the Docker image and push it to the shared `civiform` DockerHub account.
+2. Build the Docker image locally using a build script and push it to your personal DockerHub account. Expand the section below for instructions on how to do that.
+
+<details>
+  <summary>Using your personal DockerHub account</summary>
+
 #### Creating a DockerHub account
 
 If you don't have a DockerHub acount yet, you can register [here](https://hub.docker.com/).
@@ -470,8 +479,9 @@ NAMESPACE=<your_dockerhub_name> \
 PUSH_IMAGE=true \
 bin/build-prod`
 ```
+</details>
 
-#### Pointing your deployment at your docker image
+### Point your deployment at your docker image
 
 - Open [app.tf](https://github.com/civiform/cloud-deploy-infra/blob/66cc7db5d166b4069bc63dd1dea7cfa23ffce2a7/cloud/aws/templates/aws_oidc/app.tf#L37)
 - Change the container image to `container_image          	= “<your_dockerhub_username>/civiform:latest” ` or `"${var.civiform_image_repo}:<my-image-tag>"` if the image is on the shared civiform DockerHub account.
