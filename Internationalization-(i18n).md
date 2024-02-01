@@ -24,7 +24,7 @@ For applicant facing code, one must wait for the translation to be ready before 
 
 1.  Leave your PR outstanding until they are available. Merge your changes to `messages` in a new PR and wait for Transifex to merge translations. You'll eventually have to get your code synced to main, potentially with merge conflicts, before you can merge.
 2.  Add a [FeatureFlag](Feature-Flags) around the code that adds your new text, and have it disabled until the translations are available. In this way your future code changes are conditioned on the feature flag. You can then choose to enable it in `application.dev-browser-tests.conf`, and check in any image diffs.
-3. Update the messages file and merge. But do not use the text till translations are available. In the example PR, the developer has added the string to be translated but will not be using the code till translations are ready. [PR](https://github.com/civiform/civiform/pull/6431)
+3. Update the messages file and merge. But do not use the text till translations are available. In the example [PR](https://github.com/civiform/civiform/pull/6431), the developer has added the string to be translated but will not be using the code till translations are ready. 
 
 **NOTE: The apostrophe (') is used as an escape character in messages files.** If you want to have an apostrophe in a message, you need to escape it with another apostrophe. Example: to produce `can't`, write `can''t` in the messages files. More information on apostrophes can be found in [Play's i18n documentation](https://www.playframework.com/documentation/2.8.x/JavaI18N#Notes-on-apostrophes)
 
