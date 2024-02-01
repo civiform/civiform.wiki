@@ -34,10 +34,5 @@
   - [[Data Versioning Model|Data-Versioning-Model]]
   - [[Actions supported by core entities|Actions-supported-by-core-entities]]
 - Deploy System
-  - [[Developer Guide|Deploy-System-Developer-Guide]]
-  - [[Prerequisites and Developer Setup|Deploy-System-Prerequisites-and-Developer-Setup]]
-  - [[Technical Overview|Deploy-System-Technical-Overview]]
-  - [[Troubleshooting|Deploy-System-Troubleshooting]]
-  - [[Deploying with Dev Azure|Deploying-with-Dev-Azure]]
-  - [[Adding new deployment-specific variables|https://github.com/civiform/civiform/wiki/Adding-new-deployment%E2%80%90specific-variables]]
+  - [[Developer Guide|Deploy-System]]
   - [[Seeding and exporting data from the database|Seeding-and-exporting-database-data]]
