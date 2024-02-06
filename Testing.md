@@ -341,7 +341,7 @@ Sometimes, we'll find a test that passes when run locally via `bin/run-browser-t
 You can run a locally-modified browser test against AWS staging via:
 
 ```
-$ BASE_URL=https://staging-aws.civiform.dev bin/run-browser-tests-local <test-file-name>
+$ BASE_URL=https://staging-aws.civiform.dev TEST_USER_LOGIN=<your auth0 user> TEST_USER_PASSWORD=<your auth0 password> bin/run-browser-tests-local <test-file-name>
 ```
 
 > [!WARNING]
