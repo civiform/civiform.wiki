@@ -389,6 +389,14 @@ For information on versioning `questions` and `programs` see the [data versionin
 | questions\_id | bigint | not null | !!! No actual foreign key reference in db. Foreign key to `questions` table |
 | versions\_id  | bigint | not null | !!! No actual foreign key reference in db. Foreign key to `versions` table  |
 
+# Writing database evolutions
+
+Be very careful when writing a new database evolution! Once it goes out in a release, if it needs fixes, it's pretty hard to untangle.
+
+Ensure creation/removal of resources is guarded by `IF NOT EXISTS` and `IF EXISTS`. This allows manual fixes to happen without preventing the evolution from being applied.
+
+When possible, do not go back and change a previously released evolution. Try to create a new evolution that fixes the problem. If this is not possible, an existing evolution can be changed, but be aware that the `Downs` section will be run before the new version of the evolution `Ups` is applied. If this involves destructively removing data, make sure this isn't going to remove critical user data. Also, most production environments will not allow destructive downs by default, and will require turning on the `DATABASE_APPLY_DESTRUCTIVE_CHANGES` flag temporarily in order to apply the new revision of the evolution.
+
 # SQL Cookbook
 
 These can be executed locally through `bin/dev-psql`
