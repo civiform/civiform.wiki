@@ -391,7 +391,7 @@ For information on versioning `questions` and `programs` see the [data versionin
 
 # Writing database evolutions
 
-Be very careful when writing a new database evolution! Once it goes out in a release, if it needs fixes, it's pretty hard to untangle.
+Be very careful when writing a new database evolution! Once it goes out in a release, if it needs fixes, it's pretty hard to untangle. Evolutions should generally be considered immutable, and should only be changed in the most dire of circumstances, or if it's likely to break new deployments in the future.
 
 Ensure creation/removal of resources is guarded by `IF NOT EXISTS` and `IF EXISTS`. This allows manual fixes to happen without preventing the evolution from being applied.
 
