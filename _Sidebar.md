@@ -24,6 +24,7 @@
   - [[Durable Jobs|Durable-Jobs]]
   - [[Dependencies|Dependencies]]
   - [[Releasing|Releasing]]
+  - [[Existing Instances|Existing-instances]]
   - [[Server Configuration Variables|Server-configuration-variables]]
   - [[Staging|Staging]]
   - [[Updating Can I Use Lite|Updating-Can-I-Use-Lite]]
