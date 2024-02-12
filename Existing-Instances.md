@@ -1,0 +1,1 @@
+To see a list of existing CiviForm instances and contact information for them, please see the [CiviForm Instances](https://docs.google.com/document/d/10jys0SM0hfDvmvqpbgL-Qlmp-RSSHTa0Pukyq60Dygs/edit) document. Document access is restricted to just current CiviForm maintainers because it includes personal information for some of our civic entity partners.
