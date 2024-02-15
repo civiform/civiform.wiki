@@ -27,10 +27,10 @@ The following process should be used to implement a feature flag, release it in 
 2. Create the feature flag in code (see "Adding a new flag" below) and update the issue to mention that the feature flag now exists. Enable the feature flag in [dev](https://github.com/civiform/civiform/blob/main/server/conf/application.dev.conf). Disable the flag for [browser tests](https://github.com/civiform/civiform/blob/main/server/conf/application.dev-browser-tests.conf), since the browser tests will turn the flag on and off inside the tests themselves.  For the PR that adds the flag, ensure the release notes section describes what this flag is for.
 3. Write your feature and guard it with the flag.
 4. When the next release is created, ensure information about the release flag is in the email sent for the release.
-5. Enable the flag in AWS staging and ask Seattle engineers to enable the flag in their staging environment.
-6. Optional (depending on the complexity of your feature): Organize a bug bash where team members try to break your feature
-7. Send a message to Matthew Sprenke in the #release-discussion channel on CiviForm Slack to check if Seattle wants to do some manual QA.
-8. Set the default value of the flag to `true` to make it default enabled (e.g. [changing this to true](https://sourcegraph.com/github.com/civiform/civiform/-/blob/server/conf/helper/feature-flags.conf?L27)). In the PR, include release notes, which mention that the specific feature flag's default value was changed and what feature it enables. Update the feature flag Github issue to note when the default was changed. Assign the issue to yourself or someone who will be around in the future.
+5. Once the feature is fully implemented, enable the flag in AWS staging, then send a message to Shreya Chatterjee to coordinate communication of the new feature and flag to ask CEs to enable it in their staging.
+6. Optional (depending on the complexity of your feature): Organize a bug bash (coordinate with Shreya Chatterjee) where team members try to break your feature.
+7. After a couple weeks, coordinate with Shreya Chatterjee to communicate with CEs that we are going to turn the flag on by default for production instances.  Ensure CEs have all had a chance to test out this feature and provide feedback.
+8. Change the setting type of the feature flag to ADMIN_READABLE and set the default value of the flag to `true` to make it default enabled in production (e.g. [changing this to true](https://sourcegraph.com/github.com/civiform/civiform/-/blob/server/conf/helper/feature-flags.conf?L27)). It must be changed to ADMIN_READABLE because ADMIN_WRITEABLE values are not read from the configuration file after they are first created.  In the PR, include release notes, which mention that the specific feature flag's default value was changed and what feature it enables. Update the feature flag Github issue to note when the default was changed. Assign the issue to yourself or someone who will be around in the future.
 9. Ensure that the feature is enabled in an actual production build, because each deployment can choose to enable or disable the flags of their choosing (often the easiest deployment to use will be in Seattle) and note the date when it was enabled in the Github issue.
 10. Leave the flag in the codebase for at least another month after it went live in production (e.g. Seattle).
 11. Remove the flag, remove the guards in the code looking for the flag, note in the PR release notes that the flag is being removed, then close the Github issue. Ensure the email sent for the next release includes a note about the removal of the feature flag.
@@ -38,7 +38,7 @@ The following process should be used to implement a feature flag, release it in 
 
 ### Adding a new flag
 
-1.  Add the flag to the `"Feature Flags"` section of [server/conf/env-var-docs.json](https://sourcegraph.com/github.com/civiform/civiform/-/blob/server/conf/env-var-docs.json). 
+1.  Add the flag to the `"Feature Flags"` section of [server/conf/env-var-docs.json](https://sourcegraph.com/github.com/civiform/civiform/-/blob/server/conf/env-var-docs.json). Ensure it is ADMIN_WRITEABLE.
 1.  Run `bin/fmt` to regenerated `SettingsManifest.java`
 1.  Add new FeatureFlag env vars to [server/conf/helper/feature-flags.conf](https://github.com/civiform/civiform/blob/main/server/conf/helper/feature-flags.conf).
 1.  Inject `SettingsManifest` where you want to consume the flag
