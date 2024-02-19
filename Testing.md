@@ -215,7 +215,9 @@ should:
 -  as much as is practical navigate using the UI and not by directly referencing
    URL paths
 -  use IDs and classes to select elements, rather than selecting based on text
-   inside the element, so the test does not need to change when copy changes
+   inside the element, so the test does not need to change when copy changes.
+   If you only need the ID for testing purposes, consider setting `data-test-id`
+   (using `.attr("test-id", "value")` and then Playwright's [page.getByTestId()](https://playwright.dev/docs/locators#locate-by-test-id).
 
 Screenshot diff tests should cover every question type, and should cover every
 page of the admin and applicant flow. See the
