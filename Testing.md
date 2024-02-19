@@ -214,6 +214,8 @@ should:
    [page object classes](https://playwright.dev/docs/pom/)
 -  as much as is practical navigate using the UI and not by directly referencing
    URL paths
+-  use IDs and classes to select elements, rather than selecting based on text
+   inside the element, so the test does not need to change when copy changes
 
 Screenshot diff tests should cover every question type, and should cover every
 page of the admin and applicant flow. See the
