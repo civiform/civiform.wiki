@@ -44,7 +44,7 @@ Note that the server reads the values from `application.conf`, while the `Settin
 
 The related Markdown documentation is updated through the GitHub action [Env Variable Docs - Generate](https://github.com/civiform/civiform/actions/workflows/generate_env_var_docs_markdown_for_release.yaml), which is invoked by the [Create Release Workflow](https://github.com/civiform/civiform/actions/workflows/release.yaml).
 
-**Note 2:** If a config variable is added to `env-var-docs.json` with `"required": true`, then all existing deployment configs must be updated to include the new variable in order for the server to start. Consider not requiring the new config variable by providing a reasonable default value in `application.conf`.
+**Note 2:** If a config variable with a mode other than `ADMIN_WRITEABLE` is added to `env-var-docs.json` with `"required": true`, then all existing deployment configs must be updated to include the new variable in order for the server to start. Consider not requiring the new config variable by providing a reasonable default value in `application.conf`. If an `ADMIN_WRITEABLE` variable is marked with `"required": true`, it is required to have a value in the admin settings panel and attempting to save a blank value will result in an error.
 
 ## Setting values for deployments
 
