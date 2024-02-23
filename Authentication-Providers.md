@@ -350,6 +350,50 @@ Most Identity providers will need these URLs:
 * Callback: https://{your_civiform_url}/**callback**/**${APPLICANT_OIDC_PROVIDER_NAME}**. # substitute provider name from your config.
 * Logout: https://{your_civiform_url}/**logout**
 
+#### Generic OIDC example: Auth0
+
+Here, you'll find instructions for how to setup Auth0 authentication. It assumes that you already have an Auth0 account. General Auth0 information can be found [here](https://auth0.com/docs/)
+
+1. In the applications tab, create an application, with the type as "Regular Web Applications"
+2. In the settings section, you'll be able to find the Client ID and Client Secret, which you'll later input into AWS Secrets Manager
+3. In the application URIs section, you'll add the following values (with {your_civiform_url} swapped for your site link, i.e. https://staging-aws.civiform.dev)
+   * Application login URI: {your_civiform_url}/loginForm
+   * Allowed callback URLs: {your_civiform_url}/callback/OidcClient
+   * Allowed logout URLs: {your_civiform_url}/logout
+   * Allowed web origins: {your_civiform_url}
+4. In the Authentication > Social Connections section, you can optionally add social connections and enable them for your application. This will add the option to sign in with other providers (see example here)
+5. Copy the values from step 2 and navigate to AWS secrets manager to replace the following values by clicking on the secret, clicking retrieve secret value and selecting edit:
+   * {your_civiform_instance_name}_admin_oidc_client_id 
+   * {your_civiform_instance_name}_admin_oidc_client_secret
+6. In your config.sh file, set the following values, with the Auth0 tenant name set to the name of your tenant:
+```
+export CIVIFORM_APPLICANT_IDP="generic-oidc"
+export APPLICANT_OIDC_PROVIDER_NAME="OidcClient"
+export APPLICANT_OIDC_DISCOVERY_URI="https://[AUTH0_TENANT_NAME].us.auth0.com/.well-known/openid-configuration"
+export APPLICANT_OIDC_RESPONSE_MODE="form_post"
+export APPLICANT_OIDC_RESPONSE_TYPE="id_token token"
+```
+7. Run the deploy script and clicking login should redirect to the Auth0 login page
+
+#### Generic OIDC example: Google Identity
+
+Here, you'll find instructions for how to set up authentication with Google Identity. 
+
+1. Follow instructions [here](https://developers.google.com/identity/openid-connect/openid-connect#getcredentials) to get the client ID and secret value
+2. When setting credentials, add the following redirect URI: `{your_civiform_url}/callback/OidcClient`
+3. Copy the values from step 1 and navigate to AWS secrets manager to replace the following values by clicking on the secret, clicking retrieve secret value and selecting edit:
+   * {your_civiform_instance_name}_admin_oidc_client_id 
+   * {your_civiform_instance_name}_admin_oidc_client_secret
+4. In your config.sh file, set the following values:
+```
+export CIVIFORM_APPLICANT_IDP="generic-oidc"
+export APPLICANT_OIDC_PROVIDER_NAME="OidcClient"
+export APPLICANT_OIDC_DISCOVERY_URI="https://accounts.google.com/.well-known/openid-configuration"
+export APPLICANT_OIDC_RESPONSE_MODE="form_post"
+export APPLICANT_OIDC_RESPONSE_TYPE="code token id_token"
+```
+5. Run the deploy script and clicking login should redirect to the sign in with google page
+
 
 ### Login.gov (OIDC)
 
