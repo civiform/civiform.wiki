@@ -1,8 +1,7 @@
-
 This guide offers best practices for writing unit and browser tests for
 CiviForm, as well as debugging tips and practices.
 
-## What to test
+# What to test
 
 In general, all execution paths in the system should be covered by
 [java unit tests](#java-unit-tests)
@@ -15,7 +14,7 @@ In contrast, [browser tests](#functional-browser-tests) should cover all major
 user-facing features to make sure the system generally works from a user's point
 of view, rather than exhaustively test all execution paths.
 
-## Java unit tests
+# Java unit tests
 
 For Java, classes generally have their own unit tests. The unit test file should
 mirror the implementation file. For example, `/app/package/path/MyClass.java`
@@ -48,7 +47,7 @@ time each time you run the test(s), use these steps:
     testOnly services.question.QuestionDefinitionTest
     ```
 
-### Attaching a debugger to unit tests
+## Attaching a debugger to unit tests
 
 When running an individual unit test via `bin/sbt-test`, a debugger can be
 attached. In order to support this, JVM forking must be disabled since the
@@ -68,11 +67,11 @@ When attaching, a deadlock can occur if trying to attach too early. Consider
 waiting until the log line indicating connection to the database succeeded
 before attaching a debugger.
 
-### Using the `@VisibleForTesting` annotation
+## Using the `@VisibleForTesting` annotation
 
 The [`@VisibleForTesting`](https://guava.dev/releases/19.0/api/docs/com/google/common/annotations/VisibleForTesting.html) annotation puts a restriction on the method you are annotating so that it can only be called from code contained in tests. It does not change the access level of the method, so you will still need to make the method accessible to your test (eg. `public` if it's not contained in the same package as your test).
 
-### Controller tests
+## Controller tests
 
 Controller tests should test the integration of business logic behind each HTTP
 endpoint. Most controller tests should likely extend `WithPostgresContainer`
@@ -91,7 +90,7 @@ for a good example of a controller test. See the
 [Play documentation](https://www.playframework.com/documentation/2.8.x/JavaTest#Unit-testing-controllers)
 for information on framework-provided testing tools.
 
-### View tests
+## View tests
 
 [`BaseHtmlView`](https://github.com/civiform/civiform/blob/main/server/app/views/BaseHtmlView.java)
 provides a number of HTML tag-producing methods, for example
@@ -108,7 +107,7 @@ Question type rendering and client-side logic deserves a special mention since
 they can have complex interaction logic. These should be unit tested in
 isolation, in browser test(s).
 
-## TypeScript unit tests
+# TypeScript unit tests
 
 For TypeScript code in `server` directory each file should generally have
 corresponding unit test file. The unit test file should be placed in the same
@@ -137,7 +136,7 @@ If you'd like to run a specific test or set of tests, run the following:
 bin/run-ts-tests file1.test.ts file2.test.ts
 ```
 
-## Functional browser tests
+# Functional browser tests
 
 Functional browser tests use the [Playwright](https://playwright.dev) browser automation TypeScript library.
 
@@ -198,7 +197,7 @@ it("", async => {})   replace with    fit("", async => {})
 ```
 
 
-### Guidelines for functional browser tests
+## Guidelines for functional browser tests
 
 In contrast to unit tests, browser tests should not attempt to exhaustively test
 all code paths and states possible for the system under test. Browser tests
@@ -227,7 +226,7 @@ facing features should be covered by an a11y test check. See the
 [accessibility test section](#axe-accessibility-tests) for more details.
 
 
-#### Browser test reliability
+### Browser test reliability
 
 Browser tests can be flaky if they trigger actions on the page and don't wait
 for CiviForm javascript event handlers to complete before triggering subsequent
@@ -254,7 +253,7 @@ actions or validating page contents. Some examples of where this can happen:
    input validation to complete (e.g., specifying an *enabled* button to click
    instead of just specifying the button).
 
-#### Screenshot diffing
+### Screenshot diffing
 
 Screenshot tests are implemented with
 [playwright](https://playwright.dev/docs/screenshots).
@@ -275,7 +274,7 @@ When run as a GitHub action, screenshot diff images will be uploaded on test
 failure. These are available in the Artifacts section of the Summary tab on the
 GitHub action run.
 
-#### De-randomizing
+### De-randomizing
 
 Timestamp/Dates and applicant IDs will change each time a test is run, to
 automatically normalize these, UI elements that contain them need to have the
@@ -284,7 +283,7 @@ automatically normalize these, UI elements that contain them need to have the
 Check the [normalizeElements](https://sourcegraph.com/search?q=context:global+repo:%5Egithub%5C.com/civiform/civiform%24+normalizeElements&patternType=standard&sm=1)
 function for an up-to-date list of elements and update if necessary.
 
-#### Axe accessibility tests
+### Axe accessibility tests
 
 Accessibility tests are run at the browser test level on the final generated
 HTML page, using [axe](https://github.com/dequelabs/axe-core). You can run an
@@ -299,7 +298,7 @@ to fix the accessibility problem, and will include a snippet of the problematic
 `html`. Running the tests locally with [debug mode](#debug-mode) is particularly
 helpful here since you can manually inspect the html.
 
-#### Debugging browser tests
+### Debugging browser tests
 
 Please see the [Playwright debug docs](https://playwright.dev/docs/debug) for a
 lot more info on this topic.
@@ -307,7 +306,7 @@ lot more info on this topic.
 Set the env var `RECORD_VIDEO=1` to tell playwright to record a video of the test run. 
 Videos are available in `browser-tests/tmp/videos` after the test run completes.
 
-#### Local debug mode
+### Local debug mode
 
 You can step through a test run line-by-line with a visible browser window by
 running the tests locally (i.e. not in Docker) with debug mode turned on.
@@ -331,12 +330,12 @@ You can find more documentation on debugging Playwright in this [BrowserStack gu
 - During debugging, a separate window will open which allows you to play and pause the browser test.
 - `await page.pause()` is particularly useful. If you add it to the test you're debugging, then it acts as a breakpoint and always pauses the test at that line. You can then step over each call to manually move the browser test through the test. At any pause point, you can also manually inspect the DOM. 
 
-#### Debugging failed GitHub actions
+### Debugging failed GitHub actions
 
 On failure, a test video of the browser test will be uploaded to the Artifacts
 section of the Summary tab on the GitHub action run.
 
-#### Running probers locally against staging
+### Running probers locally against staging
 
 Sometimes, we'll find a test that passes when run locally via `bin/run-browser-tests`, but fails when run via probers on [staging deploy](https://github.com/civiform/civiform-staging-deploy/actions/workflows/aws_deploy.yaml). These can be tricky to debug. You may want to modify some tests in your local Civiform repo clone and try them against staging.
 
@@ -394,13 +393,13 @@ At this point you can run Playwright tests.
 
 Video and Trace artifacts can be downloaded from a failed GitHub action run. They are both found in `test video (aws) - batch-#-run-#` artifacts.
 
-## Viewing Traces
+### Viewing Traces
 
-### View trace files on Playwright's Trace Website
+#### View trace files on Playwright's Trace Website
 
 Drag and drop any `trace.zip` file into https://trace.playwright.dev
 
-### View traces on local playwright server
+#### View traces on local playwright server
 
 For traces run in CI, Download and unzip the artifact, then run:
 
