@@ -139,11 +139,9 @@ bin/run-ts-tests file1.test.ts file2.test.ts
 
 ## Functional browser tests
 
-Functional browser tests use the [Playwright](https://playwright.dev) browser
-automation TypeScript library with the [Jest](https://jestjs.io/) test runner.
-The code for those tests lives in the
-[browser-test/](https://github.com/civiform/civiform/tree/main/browser-test)
-subdirectory.
+Functional browser tests use the [Playwright](https://playwright.dev) browser automation TypeScript library.
+
+The code for those tests lives in the [browser-test/](https://github.com/civiform/civiform/tree/main/browser-test) subdirectory.
 
 Browser tests run against an application stack that is very similar to the local
 development stack. The test stack has its own application server, postgres
@@ -259,14 +257,14 @@ actions or validating page contents. Some examples of where this can happen:
 #### Screenshot diffing
 
 Screenshot tests are implemented with
-[jest-image-snapshot](https://github.com/americanexpress/jest-image-snapshot).
+[playwright](https://playwright.dev/docs/screenshots).
 To add a screenshot test, simply
 call: `await validateScreenshot(page, 'name-of-image')`
 
 New screenshots are saved automatically to a subdirectory in
 .../image_snapshots/ with the test file name. If a screenshot diff is found, an
 image showing the diff will be saved to .../diff_output/. To accept the diff as
-expected and update the screenshot, re-run the test with the `-u` flag (e.g.
+expected and update the screenshot, re-run the test with the `-u` or `--update-snapshots` flag (e.g.
 `bin/run-browser-tests -u some_file.test.ts`).
 
 Note that we've disabled screenshot tests when run locally (e.g. with
@@ -360,11 +358,13 @@ $ BASE_URL=https://staging-aws.civiform.dev TEST_USER_LOGIN=<your auth0 user> TE
 - Install the [Playwright Test for VSCode](https://marketplace.visualstudio.com/items?itemName=ms-playwright.playwright) extension.
 - Click the manage (gear icon) button for the extension > extension settings.
 - Click `Edit in settings.json`.
-- Add `"BASE_URL":"http://civiform:9999"` to the `playwright.env` key.
+- Set the `playwright.env` key to the following settings:
 
 ```json
 "playwright.env": {
-    "BASE_URL":"http://civiform:9999"
+    "BASE_URL":"http://civiform:9999",
+    "LOCALSTACK_URL": "http://localhost.localstack.cloud:6645",
+    "DISABLE_SCREENSHOTS": true
 }
 ```
 
@@ -382,10 +382,13 @@ At this point you can run and debug Playwright tests. Tests that validate screen
 - Install the Playwright Test for VSCode extension. This is installed inside the container.
 - Open the tests at the path `/usr/src/civiform-browser-tests`.
     
-At this point you can run Playwright tests. Because this is run within the container you can't debug them
+At this point you can run Playwright tests. 
+
+> [!WARNING]
+> Because this is run within the container you can't debug them.
 
 > [!NOTE]
-> If you override the BASE_URL above you need to remove the override
+> If you override the VSCode Playwright settings for Debugging you'll need to remove them.
 
 ## Artifacts
 
