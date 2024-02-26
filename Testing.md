@@ -1,8 +1,12 @@
 # Table of Contents
-[What to test](#what-to-test)  
-[Java unit tests](#java-unit-tests)  
-[TypeScript unit tests](#typescript-unit-tests)  
-[Functional browser tests](#functional-browser-tests)  
+- [What to test](#what-to-test)  
+- [Java unit tests](#java-unit-tests)  
+  - [Attaching a debugger to unit tests](#attaching-a-debugger-to-unit-tests)  
+  - [Using the `@VisibleForTesting` annotation](#using-the-visiblefortesting-annotation)  
+  - [Controller tests](#controller-tests)  
+  - [View tests](#view-tests)  
+- [TypeScript unit tests](#typescript-unit-tests)  
+- [Functional browser tests](#functional-browser-tests)  
 
 
 This guide offers best practices for writing unit and browser tests for
