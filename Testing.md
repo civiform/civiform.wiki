@@ -1,3 +1,10 @@
+# Table of Contents
+[What to test](#what-to-test)  
+[Java unit tests](#java-unit-tests)  
+[TypeScript unit tests](#typescript-unit-tests)  
+[Functional browser tests](#functional-browser-tests)  
+
+
 This guide offers best practices for writing unit and browser tests for
 CiviForm, as well as debugging tips and practices.
 
