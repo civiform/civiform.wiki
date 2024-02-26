@@ -350,3 +350,59 @@ $ BASE_URL=https://staging-aws.civiform.dev TEST_USER_LOGIN=<your auth0 user> TE
 
 > [!WARNING]
 > If you want to run a test against *Seattle* staging, coordinate with the Seattle dev team. The browser tests clear programs and questions and could interfere with their testing.
+
+
+
+## VS Code
+
+### Run and debug outside of Docker
+
+- Install the [Playwright Test for VSCode](https://marketplace.visualstudio.com/items?itemName=ms-playwright.playwright) extension.
+- Click the manage (gear icon) button for the extension > extension settings.
+- Click `Edit in settings.json`.
+- Add `"BASE_URL":"http://civiform:9999"` to the `playwright.env` key.
+
+```json
+"playwright.env": {
+    "BASE_URL":"http://civiform:9999"
+}
+```
+
+Start `bin/run-browser-test-env --local`
+
+At this point you can run and debug Playwright tests. Tests that validate screenshots are likely to fail due to rendering differences to the docker container.
+
+### Run inside of Docker
+
+- Install the [Dev Containers](https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.remote-containers) extension.
+- Start `bin/run-browser-test-env`.
+- Run `bin/run-browser-tests` once to get the container running.
+- In VSCode click on the Remote Explorer to go to the `Dev Containers`.
+- Click `civiform-browser-test-runner` to attach to the container, accept prompts to install components.
+- Install the Playwright Test for VSCode extension. This is installed inside the container.
+- Open the tests at the path `/usr/src/civiform-browser-tests`.
+    
+At this point you can run Playwright tests. Because this is run within the container you can't debug them
+
+> [!NOTE]
+> If you override the BASE_URL above you need to remove the override
+
+## Artifacts
+
+Video and Trace artifacts can be downloaded from a failed GitHub action run. They are both found in `test video (aws) - batch-#-run-#` artifacts.
+
+## Viewing Traces
+
+### View trace files on Playwright's Trace Website
+
+Drag and drop any `trace.zip` file into https://trace.playwright.dev
+
+### View traces on local playwright server
+
+For traces run in CI, Download and unzip the artifact, then run:
+
+`npx playwright show-report "path/to/html-output"`
+
+For traces generated on your local computer run:
+
+`npx playwright show-report "browser-test/tmp/html-output"`
