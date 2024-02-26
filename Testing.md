@@ -12,11 +12,11 @@
     - [Screenshot diffing](#screenshot-diffing)
     - [De-randomizing](#de-randomizing)
     - [Axe accessibility tests](#axe-accessibility-tests)
-    - [Debugging browser tests](#debugging-browser-tests)
+  - [Debugging browser tests](#debugging-browser-tests)
     - [Local debug mode](#local-debug-mode)
     - [Debugging failed GitHub actions](#debugging-failed-github-actions)
     - [Running probers locally against staging](#running-probers-locally-against-staging)
-  - [VS Code](#vs-code)
+  - [Running and Debugging in VS Code](#running-and-debugging-in-vs-code)
     - [Run and debug outside of Docker](#run-and-debug-outside-of-docker)
     - [Run inside of Docker](#run-inside-of-docker)
   - [Artifacts](#artifacts)
@@ -326,7 +326,7 @@ to fix the accessibility problem, and will include a snippet of the problematic
 `html`. Running the tests locally with [debug mode](#debug-mode) is particularly
 helpful here since you can manually inspect the html.
 
-### Debugging browser tests
+## Debugging browser tests
 
 Please see the [Playwright debug docs](https://playwright.dev/docs/debug) for a
 lot more info on this topic.
@@ -378,7 +378,7 @@ $ BASE_URL=https://staging-aws.civiform.dev TEST_USER_LOGIN=<your auth0 user> TE
 
 
 
-## VS Code
+## Running and Debugging in VS Code
 
 ### Run and debug outside of Docker
 
