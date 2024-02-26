@@ -387,7 +387,7 @@ At this point you can run Playwright tests.
 > [!WARNING]
 > Because this is run within the container you can't debug them.
 
-> [!NOTE]
+> [!CAUTION]
 > If you override the VSCode Playwright settings for Debugging you'll need to remove them.
 
 ## Artifacts
