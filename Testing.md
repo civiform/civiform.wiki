@@ -214,14 +214,17 @@ To run the tests:
     ```
     Use the `--debug` flag to print debug logs as the test runs.
     
-    
-<b>TIP:</b> To speed up the running of tests beyond selecting a specific test file,
-you can focus the run to only execute a single it test or describe suite per file 
-by prefixing it with f (fit and fdescribe). 
-For example, open the test file and find the line that begins with "it". 
-```
-it("", async => {})   replace with    fit("", async => {})
-```
+> [!TIP]
+> To speed up the running of tests beyond selecting a specific test file,
+> you can focus the run to only execute a single it test by using the `only` annotation. 
+> For example, open the test file and find the line that begins with "test". 
+> ```typescript
+> test("", async => {})
+> ```
+> replace with
+> ```typescript
+> test.only("", async => {})
+> ```
 
 
 ## Guidelines for functional browser tests
