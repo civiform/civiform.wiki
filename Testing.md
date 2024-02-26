@@ -19,12 +19,11 @@
   - [Running and Debugging in VS Code](#running-and-debugging-in-vs-code)
     - [Run and debug outside of Docker](#run-and-debug-outside-of-docker)
     - [Run inside of Docker](#run-inside-of-docker)
-  - [Artifacts](#artifacts)
+  - [Using Playwright Trace Files](#using-playwright-trace-files)
+    - [Downloading Trace Files](#downloading-trace-files)
     - [Viewing Traces](#viewing-traces)
       - [View trace files on Playwright's Trace Website](#view-trace-files-on-playwrights-trace-website)
       - [View traces on local playwright server](#view-traces-on-local-playwright-server)
-
-
 
 This guide offers best practices for writing unit and browser tests for
 CiviForm, as well as debugging tips and practices.
@@ -417,7 +416,9 @@ At this point you can run Playwright tests.
 > [!CAUTION]
 > If you overrode the VSCode Playwright settings for Debugging you'll need to remove them.
 
-## Artifacts
+## Using Playwright Trace Files
+
+### Downloading Trace Files
 
 Video and Trace artifacts can be downloaded from a failed GitHub action run. They are both found in `test video (aws) - batch-#-run-#` artifacts.
 
