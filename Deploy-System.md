@@ -431,15 +431,20 @@ In some cases you will want to see changes you made to your local server in your
 ### Build and push your image to DockerHub
 
 There are two options for building and pushing your image to DockerHub:
-1. Push a branch with your changes up to GitHub, then run [this GitHub Action](https://github.com/civiform/civiform/actions/workflows/build_push_ci.yaml) on your branch to build the Docker image and push it to the shared `civiform` DockerHub account.
-2. Build the Docker image locally using a build script and push it to your personal DockerHub account. Expand the section below for instructions on how to do that.
+1. **Build the image on GitHub**.
+   1. Push a branch with your changes up to GitHub.
+   1. Run [the `build-push-image-from-branch` GitHub Action](https://github.com/civiform/civiform/actions/workflows/build-push-image-from-branch.yml), specifying your branch in the "The name of the branch to build from" field.
+   1. This action will push the new image to [the shared `civiform` DockerHub account](https://hub.docker.com/r/civiform/civiform/tags). The image name should be in the form `"DEV-${SHORT_SHA}-${DEV_BRANCH_NAME/\//-}"`, e.g. `"DEV-3e3716f-fix-bug-123"`. Find the image name and copy it for the next step.
+2. **Build the image locally**.
+   1. Build the Docker image locally using a build script.
+   2. Push it to your personal DockerHub account. Expand the section below for instructions on how to do that.
 
 <details>
   <summary>Using your personal DockerHub account</summary>
 
 #### Creating a DockerHub account
 
-If you don't have a DockerHub acount yet, you can register [here](https://hub.docker.com/).
+If you don't have a DockerHub account yet, you can register [here](https://hub.docker.com/).
 
 - Navigate to your DockerHub account at `https://hub.docker.com/u/<your_dockerhub_name>`,
 - Click on "Repositories" at the top
@@ -484,7 +489,9 @@ bin/build-prod`
 ### Point your deployment at your docker image
 
 - Open [app.tf](https://github.com/civiform/cloud-deploy-infra/blob/66cc7db5d166b4069bc63dd1dea7cfa23ffce2a7/cloud/aws/templates/aws_oidc/app.tf#L37)
-- Change the container image to `container_image          	= “<your_dockerhub_username>/civiform:latest” ` or `"${var.civiform_image_repo}:<my-image-tag>"` if the image is on the shared civiform DockerHub account.
+- Change the container image to:
+     - `container_image          	= "${var.civiform_image_repo}:<my-image-tag>"` if you used option 1 ("Build the image on GitHub").
+     - `container_image          	= “<your_dockerhub_username>/civiform:latest”` if you used option 2 ("Build the image locally").
 - Commit the change to `app.tf` to the `main` branch locally.
 
 Note: If you're using an image tag rather than "latest", don't believe the terminal logs when they tell you they're deploying the latest snapshot.  For example, you may see:  `The provided tag "SNAPSHOT-71b8879-1698708014" does not reference a release tag and may not
