@@ -423,7 +423,7 @@ At this point you can run Playwright tests.
 
 ### Automatically View Trace From GitHub Actions
 
-Use the `bin/dev-show-trace-file` script to easily view a trace file. With this will let you select which run and which artifact to load into the the Playwright Trace Viewer.
+Use the `bin/dev-show-trace-file` script to easily view a trace file. This script will let you select which run and which artifact to load into the the Playwright Trace Viewer.
 
 ### Downloading Trace Files
 
