@@ -421,6 +421,10 @@ At this point you can run Playwright tests.
 
 ## Using Playwright Trace Files
 
+### Automatically View Trace From GitHub Actions
+
+Use the `bin/dev-show-trace-file` script to easily view a trace file. With this will let you select which run and which artifact to load into the the Playwright Trace Viewer.
+
 ### Downloading Trace Files
 
 Video and Trace artifacts can be downloaded from a failed GitHub action run. They are both found in `test video (aws) - batch-#-run-#` artifacts.
