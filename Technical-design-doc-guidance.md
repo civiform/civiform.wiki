@@ -17,7 +17,7 @@ Goal: write every doc with the intention that you could hand it to someone else 
 - Writing a TDD should feel like doing about 30%, maybe even 60% of the work
 - Once the TDD is approved, it should be "paint by numbers" for code changes
 - It's often helpful to [spike](https://en.wikipedia.org/wiki/Spike_(software_development)) on the work you're planning while writing the doc, just be willing to throw the code away
-  - Turning off [`-werror`](https://github.com/civiform/civiform/blob/main/server/build.sbt#L129) and [`ErrorProne`](https://github.com/civiform/civiform/blob/main/server/build.sbt#L127) makes this faster/easier
+  - Turning off `-werror` and `ErrorProne` in the [build.sbt](https://github.com/civiform/civiform/blob/main/server/build.sbt) file makes this faster/easier. This can be done by setting the `DISABLE_ERRORPRONE` environment variable when starting the development server `DISABLE_ERRORPRONE=true bin/run-dev`
 - Push for formal approval from all approvers
 - Do not modify the doc after it's been approved without also notifying approvers
 
