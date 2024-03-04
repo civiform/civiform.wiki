@@ -94,9 +94,14 @@ Every pull request that is relevant to the release should have a `Release notes`
 
 Additionally, add a sentence or two to the top of the release notes summarizing what is in the release. It should be friendly to non-technical readers (think CiviForm and Program Admins). Feel free to use phrases like "small usability improvements" rather than listing each improvement.
 
+> **_NOTE:_**
+> When drafting the summary blurb, you can run [`bin/summarize-release-messages`](https://github.com/civiform/civiform/blob/main/bin/summarize-release-messages) locally to output PR titles, authors, and descriptions for all changes that have gone in since the latest release. This saves you the time and effort of clicking through each PR in the release to read their summaries. This script accepts an optional release version tag if you want a summary of commits since an older release.
+
 ### 4. Notify QA of the new release candidate
 
 Message Matthew Sprenke (City of Seattle) in the `#release-discussion` channel on Slack, notifying QA that a new release candidate is ready for review. Make sure to do this AFTER Seattle has deployed the release candidate to staging if it is not the most recent snapshot.
+
+Also tag any engineers who made changes that are going out in the release so they can review the summary you wrote at the top of the release notes.
 
 ```
 A new draft release vX.X.X is ready for testing. Release notes can be found here: [INSERT LINK TO GITHUB DRAFT RELEASE HERE].
