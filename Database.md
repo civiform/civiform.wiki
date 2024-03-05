@@ -80,7 +80,7 @@ For more information view the [backend data model page](../system-design/backend
 | object            | jsonb                       | not null | ???                                                             |
 | lifecycle\_stage  | character varying           |          | Status of the application (draft or active)                     |
 | submit\_time      | timestamp without time zone |          | Date application record was submitted                           |
-| submitter\_email  | character varying(255)      |          | ??? is this assumed to be null if done by applicant?            |
+| submitter\_email  | character varying(255)      |          | TI email ??? is this assumed to be null if done by applicant    |
 | create\_time      | timestamp without time zone |          | Date application record was created                             |
 | preferred\_locale | character varying           |          | ??? Applicant selected default locale. Why here and applicants? |
 
