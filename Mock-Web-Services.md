@@ -1,5 +1,3 @@
-# Mock Web Services
-
 The Mock Web Services is a lightweight Python Flask app that is used to create
 mock REST endpoints to mimic external vendor APIs. This allows for full testing,
 including the network, of integrations to these APIs without being bound to the
