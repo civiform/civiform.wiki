@@ -1,10 +1,10 @@
 # Table of Contents
 - [Summary](#summary)  
-- [Java unit tests](#java-unit-tests)  
-  - [Attaching a debugger to unit tests](#attaching-a-debugger-to-unit-tests)  
-  - [Using the `@VisibleForTesting` annotation](#using-the-visiblefortesting-annotation)  
-  - [Controller tests](#controller-tests)  
-  - [View tests](#view-tests)  
+- [Running the Server](#running-the-server)  
+  - [Testing Changes Locally](#testing-changes-locally)  
+- [Esri Endpoints](#esri-endpoints)  
+  - [Find Address Candidates](#find-address-candidates)  
+  - [Service Area Features with Map Service/Layer](#service-area-features-with-map-servicelayer)  
 
 # Summary
 
@@ -59,8 +59,6 @@ features.
 
 These endpoints return JSON from files shared with the FakeEsriClient.java and
 unit tests.
-
-## Determining the internal EsriClient implementation to use.
 
 The EsriModule is used to determine if we load the RealEsriClient or the FakeEsriClient.
 When using the mock service we want to use the RealEsriClient. This is what is
