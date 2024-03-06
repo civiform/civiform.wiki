@@ -3,8 +3,8 @@
 - [Running the Server](#running-the-server)  
   - [Testing Changes Locally](#testing-changes-locally)  
 - [Esri Endpoints](#esri-endpoints)  
-  - [Find Address Candidates](#find-address-candidates)  
-  - [Service Area Features with Map Service/Layer](#service-area-features-with-map-servicelayer)  
+  - [Address Correction](#address-correction)  
+  - [Service Area Validation](#service-area-validation)  
 
 # Summary
 
@@ -65,7 +65,7 @@ When using the mock service we want to use the RealEsriClient. This is what is
 used when a value is provided for "esri_find_address_candidates_url". If no
 value is configured we fall back to the FakeEsriClient.
 
-## Find Address Candidates
+## Address Correction
 
 Endpoint to mock Esri [findAddressCandidates](https://developers.arcgis.com/rest/geocode/api-reference/geocoding-find-address-candidates.htm). We use the address as a key in determining which type of response this will return.
 
@@ -83,7 +83,7 @@ See [find_address_candidates](https://github.com/civiform/civiform/blob/ad287486
 - `curl http://localhost:8000/esri/findAddressCandidates?address=Legit%20Address`
 - `curl http://localhost:8000/esri/findAddressCandidates?address=Bogus%20Address`
 
-## Service Area Features with Map Service/Layer
+## Service Area Validation
 
 Endpoint to mock Esri [Map Service/Layer](https://developers.arcgis.com/rest/services-reference/enterprise/query-feature-service-layer-.htm) and used for service area validations. We use the _y_ value in the geometry json parameter as a key in determining which type of response this will return.
 
