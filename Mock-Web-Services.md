@@ -1,19 +1,31 @@
+# Table of Contents
+- [Summary](#summary)  
+- [Java unit tests](#java-unit-tests)  
+  - [Attaching a debugger to unit tests](#attaching-a-debugger-to-unit-tests)  
+  - [Using the `@VisibleForTesting` annotation](#using-the-visiblefortesting-annotation)  
+  - [Controller tests](#controller-tests)  
+  - [View tests](#view-tests)  
+
+# Summary
+
 The Mock Web Services is a lightweight Python Flask app that is used to create
 mock REST endpoints to mimic external vendor APIs. This allows for full testing,
 including the network, of integrations to these APIs without being bound to the
 real implementations.
 
-## Running
+# Running the Server
 
-To start this server run `python app.py` from this directory or start the docker
+In normal operation this container will automatically be started when `bin/run-dev` or `bin/run-browser-test-env` are run.
+
+To start this server manually, run `python app.py` from this directory or start the docker
 container `docker run --name mockweb -p 8000:8000 civiform/mock-web-services:latest`
 
-### Testing changes locally
+## Testing changes locally
 
 If you want to modify Mock Web Services and verify your changes locally, there
 are two options.
 
-#### Option 1: Python
+### Option 1: Python
 
 You can use the `app.py` script to run the app locally:
 
@@ -26,7 +38,7 @@ python app.py
 Then, you can check the responses on http://localhost:8000 (see sample URLs
 below). This is the fastest way to iterate.
 
-#### Option 2: Local Server
+### Option 2: Local Server
 
 You can also re-build the Mock Web Services then re-run your local server to see
 the changes in the context of the CiviForm app:
@@ -39,7 +51,7 @@ bin/run-dev
 If it doesn't seem to update, try deleting the `mock-web-services` container
 under `civiform` and try again.
 
-## Esri Endpoints
+# Esri Endpoints
 
 There are currently two endpoints to handle Esri ArcGIS endpoints we leverage.
 One for finding address candidates and one for determining service area
@@ -48,14 +60,14 @@ features.
 These endpoints return JSON from files shared with the FakeEsriClient.java and
 unit tests.
 
-## Determining
+## Determining the internal EsriClient implementation to use.
 
 The EsriModule is used to determine if we load the RealEsriClient or the FakeEsriClient.
 When using the mock service we want to use the RealEsriClient. This is what is
 used when a value is provided for "esri_find_address_candidates_url". If no
 value is configured we fall back to the FakeEsriClient.
 
-### Find Address Candidates
+## Find Address Candidates
 
 Endpoint to mock Esri [findAddressCandidates](https://developers.arcgis.com/rest/geocode/api-reference/geocoding-find-address-candidates.htm). We use the address as a key in determining which type of response this will return.
 
@@ -67,13 +79,13 @@ Valid options are:
 
 See [find_address_candidates](https://github.com/civiform/civiform/blob/ad287486d941812ecbcd6d51926b35f14b1c531c/mock-web-services/esri/__init__.py#L18) in `esri/__init__.py`.
 
-#### Examples in curl
+### Examples in curl
 
 - `curl http://localhost:8000/esri/findAddressCandidates?address=Address%20In%20Area`
 - `curl http://localhost:8000/esri/findAddressCandidates?address=Legit%20Address`
 - `curl http://localhost:8000/esri/findAddressCandidates?address=Bogus%20Address`
 
-### Service Area Features with Map Service/Layer
+## Service Area Features with Map Service/Layer
 
 Endpoint to mock Esri [Map Service/Layer](https://developers.arcgis.com/rest/services-reference/enterprise/query-feature-service-layer-.htm) and used for service area validations. We use the _y_ value in the geometry json parameter as a key in determining which type of response this will return.
 
