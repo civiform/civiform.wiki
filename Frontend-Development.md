@@ -11,7 +11,7 @@ _Just... it's really weird._
 
 If you already know Java, you're probably going to be pretty comfortable. If you don't there are still plenty of places where you can help.
 
-## Client-side code (TypeScript)
+### Client-side code (TypeScript)
 
 CiviForm has some amount of client-side code used for adding dynamic behavior to
 the app. At the moment no XHR/AJAX is done through client-side code, all network
@@ -23,6 +23,20 @@ See [TypeScript best practices](development-standards.md#typescript-code).
 
 For testing see [TypeScript unit testing](testing.md#typescript-unit-tests).
 
+### HTMX
+
+[HTMX](https://htmx.org) is a Javascript library that we use to create dynamic components without needing client side scripting. At a high level, it allows HTTP requests to be sent in response to various events (page load, click, etc) and replace the contents of an element with the response of that HTTP request. To use HTMX, we need to import it in the appropriate bundle (via the appropriate entry point).
+
+A typical usage of HTMX would consist of something like:
+1. An element with HTMX attributes on it in the DOM: ```<button hx-get="some/route" hx-trigger="click">I have not been clicked</button>```
+1. A route matching the value of the hx-get attribute (or different AJAX request).
+1. Methods in the controller and view to render a new piece of DOM to put in place
+
+The most commonly used htmx attributes are:
+* AJAX requests (`hx-get`, `hx-post`, `hx-put`, `px-patch`, or `hx-delete`). `hx-get` and `hx-post` are by far the most common values
+* A trigger condition [`hx-trigger`](https://htmx.org/attributes/hx-trigger/).
+* A target `hx-target`. You can specify a CSS selector for this attribute to have the HTTP response update the content of a different element than the one that triggered the request. For instance, imagine clicking a tab header, which would render the tab content in a different container.
+* Swapping `hx-swap`. By default, the response will become the innerHTML of the target element, but that can be altered.
 
 ### Code organization
 
