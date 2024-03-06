@@ -51,6 +51,14 @@ Prefer immutable collection types provided by [Guava](https://github.com/google/
 
 If a 3rd party library returns nulls they likely should be quickly wrapped using `Optional.ofNullable()`
 
+#### Naming of Optional variables and functions that return Optional
+
+Historically, we've sometimes used the prefix `maybe` for optional values (e.g. `maybeFirstName`) to make it clear the variable may or may not hold the actual value. As of 2/26/24, we've decided to move to using the `optional` prefix instead (e.g. `optionalFirstName`).
+
+Use of this prefix is up to your discretion. It may be useful if you have a version of the data that is not optional (e.g. `String firstName = optionalFirstName.get()`) to differentiate the two.
+
+For function names, prefix with `optionally` (e.g. `optionallyUpdateDatabase`), but before you do, evaluate if it makes sense to check the optional before calling the function (i.e. only call `updateDatabase` if the optional is present).
+
 ### Async request handling
 
 **Summary: Controllers handling requests from applicants or trusted intermediaries should be implemented asynchronously. All other controllers should be implemented synchronously.**
