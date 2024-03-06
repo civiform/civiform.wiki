@@ -149,6 +149,7 @@ When you're ready to have your code reviewed, open a pull request. After pushing
 - Remove checkboxes from the PR template that don't apply. Ensure all checkboxes are checked before a PR is merged.
 - If a PR is inconsequential for deployments, like changes to github templates or actions, code changes without user-visible effects, etc., add the `ignore-for-release` label, so it is not included in the release notes. If they are deployment tool-specific or infrastructure-specific (read: dev tooling) changes, add `deploy` or `infrastructure` labels, as these will also get removed from the release notes.
 - If your PR includes a database evolution, include the `database` label.
+- If your PR is a change that is hidden behind a feature flag and not yet ready for testing in staging or production, include the `under-development` label.
 - A PR should be opened as Draft until it is ready for review.
 - A PR is ready for review when it is code complete, unit and browser tests are created (where appropriate), `bin/fmt` has been run, all checkboxes listed in the PR template that are relevant are checked and completed, all PR checks are passing, and manual testing has been performed.
 - Manual testing should ideally be performed with both Chrome and Firefox if your PR includes a front-end change. Note that some accessibility functionality, such as tabbing through buttons, may not work on Firefox.
