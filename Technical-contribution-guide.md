@@ -145,6 +145,8 @@ If you're editing files that others have merged changes to you may need to resol
 When you're ready to have your code reviewed, open a pull request. After pushing a new branch there should be a "Compare & pull request" button on the github repository. Alternatively, go to the [new pull request](https://github.com/civiform/civiform/compare) page in github.
 
 #### Guidelines for pull requests
+- We want to generally follow the best practices in [these code author recommendation pages](https://google.github.io/eng-practices/review/developer/). We don't require strict adherence to them, but use these practices as inspiration when writing PRs.
+- When possible, create [small PRs](https://google.github.io/eng-practices/review/developer/small-cls.html) that are focused on one self-contained change. This speeds up the review process and submission process.
 - Ensure the PR references the relevant issue it relates to in the PR comment. At the bottom of the PR template is a place to add "Fixes #X" which will link your PR to the issue and close it once the PR is merged.
 - Remove checkboxes from the PR template that don't apply. Ensure all checkboxes are checked before a PR is merged.
 - If a PR is inconsequential for deployments, like changes to github templates or actions, code changes without user-visible effects, etc., add the `ignore-for-release` label, so it is not included in the release notes. If they are deployment tool-specific or infrastructure-specific (read: dev tooling) changes, add `deploy` or `infrastructure` labels, as these will also get removed from the release notes.
@@ -159,7 +161,8 @@ When you're ready to have your code reviewed, open a pull request. After pushing
 - Resolve any minor, non-blocking comments. Blocking comments should only be resolved by the reviewer.
 
 #### Review guidelines
-- If you are tagged as a reviewer, aim to have a turnaround time of no more than 24 hours. Responding to any subsequent changes to your comments should be a priority and addressed ASAP.
+- We want to generally follow the best practices in [these code reviewer recommendation pages](https://google.github.io/eng-practices/review/reviewer/). We don't require strict adherence to them, but use these practices as inspiration when reviewing PRs.
+- If you are tagged as a reviewer, aim to turnaround the PR [as soon as you've reached a natural stopping point](https://google.github.io/eng-practices/review/reviewer/speed.html#fast). If that's not possible, aim for a turnaround time of at most 24 hours. for Responding to any subsequent changes to your comments should be a priority and addressed ASAP.
 - Use [conventional comments](https://conventionalcomments.org) and note `(blocking)` vs. `(non-blocking)` comments. There are browser extensions to make using conventional comments easier.
 - Resolve blocking comments after re-reviewing. Minor, non-blocking comments should be resolved by the implementer.
 
