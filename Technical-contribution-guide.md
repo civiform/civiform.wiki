@@ -162,7 +162,7 @@ When you're ready to have your code reviewed, open a pull request. After pushing
 
 #### Review guidelines
 - We want to generally follow the best practices in [these code reviewer recommendation pages](https://google.github.io/eng-practices/review/reviewer/). We don't require strict adherence to them, but use these practices as inspiration when reviewing PRs.
-- If you are tagged as a reviewer, aim to turnaround the PR [as soon as you've reached a natural stopping point](https://google.github.io/eng-practices/review/reviewer/speed.html#fast). If that's not possible, aim for a turnaround time of at most 24 hours. for Responding to any subsequent changes to your comments should be a priority and addressed ASAP.
+- If you are tagged as a reviewer, aim to turnaround the PR [as soon as you've reached a natural stopping point](https://google.github.io/eng-practices/review/reviewer/speed.html#fast). If that's not possible, aim for a turnaround time of at most 24 hours. Responding to any subsequent changes to your comments should be a priority and addressed ASAP.
 - Use [conventional comments](https://conventionalcomments.org) and note `(blocking)` vs. `(non-blocking)` comments. There are browser extensions to make using conventional comments easier.
 - Resolve blocking comments after re-reviewing. Minor, non-blocking comments should be resolved by the implementer.
 
