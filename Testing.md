@@ -288,7 +288,10 @@ actions or validating page contents. Some examples of where this can happen:
 Screenshot tests are implemented with
 [playwright](https://playwright.dev/docs/screenshots).
 To add a screenshot test, simply
-call: `await validateScreenshot(page, 'name-of-image')`
+call: `await validateScreenshot(page, 'name-of-image')`.  When testing a particular component or section of the page, prefer capturing a smaller screenshot by passing a selector rather than the whole page, like this: `await validateScreenshot(
+        page.locator('.some-class'),
+        'name-of-image',
+      )`
 
 New screenshots are saved automatically to a subdirectory in
 .../image_snapshots/ with the test file name. If a screenshot diff is found, an
