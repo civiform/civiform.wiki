@@ -22,6 +22,8 @@ Sent emails can be viewed at: http://localhost:4566/_aws/ses
 
 To view the output nicer you can use the [JSON Formatter](https://chrome.google.com/webstore/detail/json-formatter/bcjindcccaagfpapjjmafapmmgkkhgoa?hl=en) extension
 
+You can also get the emails from `bin/localstack/get-emails`, and clear them with `bin/localstack/delete-emails`
+
 ## File Upload
 
 Make sure to add `localstack` and `azurite` to `/etc/hosts` prior to trying file upload within the dev stack. See [these docs](Getting-started#setting-up-routing-for-local-testing) for details.
