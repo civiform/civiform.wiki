@@ -1,7 +1,7 @@
-# Read these before your first pull request
-- [[Getting Started|Getting-started]]
-- [[New Full Time SWE Onboarding Material|New-Full-Time-SWE-Onboarding-Material]]
-- [[Development Standards|Development-standards]]
+- Read these before your first pull request
+  - [[Getting Started|Getting-started]]
+  - [[New Full Time SWE Onboarding Material|New-Full-Time-SWE-Onboarding-Material]]
+  - [[Development Standards|Development-standards]]
   - [[Technical Contribution Guide|Technical-contribution-guide]]
   - [[Technical Design Document Guidance|Technical-design-doc-guidance]]
   - [[Technology Overview|Technology-overview]]
