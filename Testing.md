@@ -62,25 +62,32 @@ following:
 bin/run-test
 ```
 
+## Running Tests
+
 If you'd like to run a specific test or set of tests, and/or save sbt startup
 time each time you run the test(s), use these steps:
 
-1.  Bring up an sbt shell inside the Docker container by running:
-    ```
-    bin/sbt-test
-    ```
-1.  Run subset of all test suites
-    ```
-    testOnly services.export.*
-    ```
-1.  Run specific test suite
-    ```
-    testOnly services.export.JsonPrettifierTest
-    ```
-1.  Run specific test
-    ```
-    testOnly services.export.JsonPrettifierTest -- -z *asPrettyJsonString_prettyPrintsJsonString
-    ```
+### Start sbt test environment
+```
+bin/sbt-test
+```
+
+### Running Tests
+
+- Run a subset of all test suites
+```
+testOnly services.export.*
+```
+
+- Run specific test suite
+```
+testOnly services.export.JsonPrettifierTest
+```
+
+- Run specific test
+```
+testOnly services.export.JsonPrettifierTest -- -z *asPrettyJsonString_prettyPrintsJsonString
+```
 
 ## Attaching a debugger to unit tests
 
