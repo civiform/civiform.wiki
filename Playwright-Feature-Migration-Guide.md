@@ -1,6 +1,4 @@
-# Playwright Feature Migration Guide
-
-## Migrating a file to use fixtures
+# Migrating a file to use fixtures
 
 Using fixtures allows us to let Playwright manage the browser context and page creation automatically and should be the preferred usage going forward.
 
@@ -8,7 +6,7 @@ Using fixtures allows us to let Playwright manage the browser context and page c
 > A file should be migrated all at once. Do __not__ mix using `createTestContext` and Playwright 
 > fixtures. Doing so will have things running in different page contexts and will be confusing at best
 
-### Replace Playwright import
+## Replace Playwright import
 
 Swap to using the custom civiform fixtures
 
@@ -17,7 +15,7 @@ Swap to using the custom civiform fixtures
 +import {test, expect} from './support/civiform_fixtures'
 ```
 
-### Remove `createTestContext` import
+## Remove `createTestContext` import
 
 ```diff
 import {
@@ -27,7 +25,7 @@ import {
 } from './support'
 ```
 
-### Remove `ctx` declaration
+## Remove `ctx` declaration
 
 ```diff
 test.describe('normal question lifecycle', () => {
@@ -36,7 +34,7 @@ test.describe('normal question lifecycle', () => {
 }
 ```
 
-### Get fixtures from test callback
+## Get fixtures from test callback
 
 You can use any [built-in fixtures](https://playwright.dev/docs/test-fixtures#built-in-fixtures) along with the custom ones defined on the [CiviformFixtures](https://github.com/civiform/civiform/blob/aab2e2fde3575e11fe930dd4726fcabe398b5532/browser-test/src/support/civiform_fixtures.ts#L17) type
 
