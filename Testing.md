@@ -69,9 +69,17 @@ time each time you run the test(s), use these steps:
     ```
     bin/sbt-test
     ```
-1.  Run any sbt commands! For example:
+1.  Run subset of all test suites
     ```
-    testOnly services.question.QuestionDefinitionTest
+    testOnly services.export.*
+    ```
+1.  Run specific test suite
+    ```
+    testOnly services.export.JsonPrettifierTest
+    ```
+1.  Run specific test
+    ```
+    testOnly services.export.JsonPrettifierTest -- -z *asPrettyJsonString_prettyPrintsJsonString
     ```
 
 ## Attaching a debugger to unit tests
