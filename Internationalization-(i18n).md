@@ -1,3 +1,9 @@
+## Table of Contents
+- [Types of i18n in CiviForm](#types-of-i18n-in-civiform)  
+- [Internationalization for Application Strings](#internationalization-for-application-strings)  
+- [Internationalization for Programs & Questions (admin-configured)](#internationalization-for-programs--questions-admin-configured)  
+- [Adding a new supported language](#adding-a-new-supported-language)  
+- [Getting new translations](#getting-new-translations)  
 
 ## Types of i18n in CiviForm
 
