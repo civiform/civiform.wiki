@@ -271,6 +271,14 @@ facing features should be covered by an a11y test check. See the
 [accessibility test section](#axe-accessibility-tests) for more details.
 
 
+### Migrating tests to use Playwright fixtures
+
+Older tests manually managed page and browser context lifecycle. Playwright supports a Dependency Injection like feature called [fixtures](https://playwright.dev/docs/test-fixtures). We are in the process of migrating all tests over to using the built-in fixture support. Additionally we are working toward up passing [ESLint Playwright rules](https://github.com/playwright-community/eslint-plugin-playwright).
+
+The process of migrating a file to using fixtures is documented [here](https://github.com/civiform/civiform/wiki/Playwright-Feature-Migration-Guide).
+
+Files that have been migrated contain a Playwright tag named `@uses-fixtures` to make it easier to find completed files.
+
 ### Browser test reliability
 
 Browser tests can be flaky if they trigger actions on the page and don't wait
