@@ -8,6 +8,7 @@
 - [TypeScript unit tests](#typescript-unit-tests)  
 - [Functional browser tests](#functional-browser-tests)  
   - [Guidelines for functional browser tests](#guidelines-for-functional-browser-tests)
+    - [Migrating tests to use Playwright fixtures](#migrating-tests-to-use-playwright-fixtures)
     - [Browser test reliability](#browser-test-reliability)
     - [Screenshot diffing](#screenshot-diffing)
     - [De-randomizing](#de-randomizing)
