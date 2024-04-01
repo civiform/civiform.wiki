@@ -35,6 +35,7 @@ Ensure your team lead grants you access to the following resources.
 
 * Slack (https://civiform.slack.com)
 * DockerHub (if at Google, need to pay for the professional one)
+  * If you're running the code through [GitHub codespaces](https://github.com/civiform/civiform/wiki/Getting-started#using-github-codespaces), you may not need docker access.
   * You probably won't need access to the Civiform org account, but you'll need an account to be able to pull images.
 * Github Access
   * [Civiform Org](https://github.com/civiform)
