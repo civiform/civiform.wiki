@@ -10,6 +10,7 @@
 - [[Frontend Development|Frontend-Development]]
 - [[Design Contribution and Support|Design-Contribution-and-Support]]
 - [[Tips and Shortcuts|Tips-and-Shortcuts]]
+- [[Common CLI Commands|Common-CLI-Commands]]
 #### Special topics
 - [[Database|Database]]
 - [[Adding a new question type|Adding-a-new-question-type]]
