@@ -28,7 +28,7 @@ Note that stopping a container is different from deleting a container. If you wa
 
 To manually stop a codespace, you can: 
 
-1. From within the codespace, click on the codespace name at the bottom left and select the option "Stop current codespace" from the menu options. <details> <summary>Screenshot</summary>
+1. From within the codespace, click on the codespace name (bottom left) and select "Stop current codespace" from the menu options. <details> <summary>Screenshot</summary>
 
 ![Stopping codespace from codespace menu](https://github.com/civiform/civiform/assets/86739416/2caefef1-90a6-4d6e-9c8e-506e7672a5b9)
 
