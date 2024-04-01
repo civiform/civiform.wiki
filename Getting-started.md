@@ -30,7 +30,7 @@ The following steps indicate how to run CiviForm locally on your computer (which
 
 # Setting up your environment locally
 
-Note: these steps won't be needed if you're using GitHub codespaces
+Note: these steps won't be needed if you're using [GitHub codespaces](https://github.com/civiform/civiform/wiki/Getting-started#using-github-codespaces)
 
 Note: these instructions assume a unix environment, scroll down for Windows.
 
