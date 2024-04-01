@@ -9,7 +9,7 @@ In order to start working on CiviForm, simply go to the GitHub repository, click
 
 <details>
   <summary>Screenshot</summary>
-![Create a codespace]https://github.com/civiform/civiform/assets/86739416/8bf0d7a5-7d16-424e-b798-78f2baa001ef
+![Create a codespace](https://github.com/civiform/civiform/assets/86739416/8bf0d7a5-7d16-424e-b798-78f2baa001ef)
 </details>
 
 Codespaces are currently supported in the browser or in vscode, so feel free to choose whichever development environment you prefer. (IntelliJ is potentially coming soon, but it is still in beta). Note that routes aren’t currently resolving, which is a known [issue](https://github.com/civiform/civiform/issues/7098) that can be ignored for now (or feel free to try fixing it :)).
