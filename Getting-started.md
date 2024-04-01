@@ -28,22 +28,8 @@ Note that stopping a container is different from deleting a container. If you wa
 
 To manually stop a codespace, you can: 
 1. From within the codespace, click on the codespace name (bottom left) and select "Stop current codespace" from the menu options. <details><summary>Screenshot</summary>![Stopping codespace from codespace menu](https://github.com/civiform/civiform/assets/86739416/2caefef1-90a6-4d6e-9c8e-506e7672a5b9)</details>
-
-2. From within the codespace, type command shift P and search "Stop codespace" to find the same option.
-
-<details> <summary>Screenshot</summary>
-
-![Stopping codespace after command shift P](https://github.com/civiform/civiform/assets/86739416/205778b0-5ba9-41ca-9898-f0419d0a8495)
-
-</details>
-
-3. From the github repository page, click the code dropdown and select stop codespace in the menu there.
-
-<details> <summary>Screenshot</summary>
-
-![Stopping codespace from repository menu](https://github.com/civiform/civiform/assets/86739416/fb14afc9-34a3-4e12-b127-31b8ca974cc2)
-
-</details>
+2. From within the codespace, type command shift P and search "Stop codespace" to find the same option. <details><summary>Screenshot</summary>![Stopping codespace after command shift P](https://github.com/civiform/civiform/assets/86739416/205778b0-5ba9-41ca-9898-f0419d0a8495)</details>
+3. From the github repository page, click the code dropdown and select stop codespace in the menu there. <details><summary>Screenshot</summary>![Stopping codespace from repository menu](https://github.com/civiform/civiform/assets/86739416/fb14afc9-34a3-4e12-b127-31b8ca974cc2)</details>
 
 The following steps indicate how to run CiviForm locally on your computer (which shouldn’t be needed for most developers). Note that to run CiviForm, you will need to install docker on your computer.
 
