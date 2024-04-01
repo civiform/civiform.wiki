@@ -27,7 +27,6 @@ If you use multiple containers at one time, we will hit the codespace limit fast
 Note that stopping a container is different from deleting a container. If you want to keep the data you’ve added to your local civiform instance, you should keep using the same container and switch branches within the container. Deleting a container will have the same effect as starting from scratch with the docker resources.
 
 To manually stop a codespace, you can: 
-
 1. From within the codespace, click on the codespace name (bottom left) and select "Stop current codespace" from the menu options.
 <details> <summary>Screenshot</summary>
 
