@@ -1,7 +1,34 @@
 
 This guide helps you get started running and interacting with a local development server and tests. If you are a Full Time SWE onboarding, first check out the links/tutorials/account-settup detailed in [New Full Time SWE Onboarding Material](https://github.com/civiform/civiform/wiki/New-Full-Time-SWE-Onboarding-Material).
 
-# Setting up your environment
+# Using GitHub Codespaces
+
+We set up GitHub Codespaces with a built in configuration to allow developers to get started working on CiviForm without downloading any code or software.
+
+In order to start working on CiviForm, simply go to the GitHub repository, click “Code” and create a codespace.
+
+<details>
+  <summary>Screenshot</summary>
+![Create a codespace]https://github.com/civiform/civiform/assets/86739416/8bf0d7a5-7d16-424e-b798-78f2baa001ef
+</details>
+
+Codespaces are currently supported in the browser or in vscode, so feel free to choose whichever development environment you prefer. (IntelliJ is potentially coming soon, but it is still in beta). Note that routes aren’t currently resolving, which is a known [issue](https://github.com/civiform/civiform/issues/7098) that can be ignored for now (or feel free to try fixing it :)).
+
+Once in a codespace, you can navigate to the terminal and run any of the [common commands](https://github.com/civiform/civiform/wiki/Common-CLI-Commands) to allow you to test and run CiviForm code changes.
+
+Additionally, the codespace will automatically install extensions, such as docker and java tools. If you find there are other extensions that would be beneficial, please add them to the [devcontainer.json file](https://github.com/civiform/civiform/blob/main/.devcontainer/devcontainer.json), so all contributors can benefit from them.
+
+When using codespaces, it is recommended to only create one at a time and stop your containers whenever you aren’t using them to not use extra compute resources.
+
+If you use multiple containers at one time, wewo;; hit the codespace limit faster.
+
+Note that stopping a container is different from deleting a container. If you want to keep the data you’ve added to your local civiform instance, you should keep using the same container and switch branches within the container. Deleting a container will have the same effect as starting from scratch with the docker resources.
+
+The following steps indicate how to run CiviForm locally on your computer (which shouldn’t be needed for most developers). Note that to run CiviForm, you will need to install docker on your computer.
+
+# Setting up your environment locally
+
+Note: these steps won't be needed if you're using GitHub codespaces
 
 Note: these instructions assume a unix environment, scroll down for Windows.
 
