@@ -1,3 +1,26 @@
+# Table of Contents
+
+- [Using GitHub Codespaces](#using-github-codespaces)
+- [Setting up your environment locally](#setting-up-your-environment)
+  - [A note on IDEs](#a-note-on-ides)
+    - [Running SBT](#running-sbt)
+    - [Configuring IntelliJ](#configuring-intellij)
+    - [Configuring VSCode](#configuring-vscode)
+- [Running a local server](#running-a-local-server)
+  - [Setting up routing for local testing](#setting-up-routing-for-local-testing)
+  - [Seeding the development database](#seeding-the-development-database)
+  - [Help! It's not working!](#help-its-not-working)
+- [Running tests](#running-tests)
+  - [Running java unit tests](#running-java-unit-tests)
+  - [Running typescript unit tests](#running-typescript-unit-tests)
+  - [Running browser tests](#running-browser-tests)
+- [Tips](#tips)
+- [Creating fake data](#creating-fake-data)
+- [Debug logging](#debug-logging)
+- [Running Coverage](#running-coverage)
+- [Running the formatter](#running-the-formatter)
+- [What's next?](#)
+
 
 This guide helps you get started running and interacting with a local development server and tests. If you are a Full Time SWE onboarding, first check out the links/tutorials/account-settup detailed in [New Full Time SWE Onboarding Material](https://github.com/civiform/civiform/wiki/New-Full-Time-SWE-Onboarding-Material).
 
