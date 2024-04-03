@@ -1,4 +1,4 @@
-  ### Accounts
+## Accounts
 
 Ask for access to the following resources:
 
@@ -19,12 +19,12 @@ Ask for access to the following resources:
 * Authentication (optional)
   * Auth0 - Used for logging in as an applicant with a civiform account on staging. You can ignore this until you have a need to do it on staging if you like, and then create an account in Auth0 at that time.
 
-### Recommended Starting Points
+## Recommended Starting Points
 
 * [Getting Started Guide](https://github.com/civiform/civiform/wiki/Getting-started)
 * [Good First Issues](https://github.com/civiform/civiform/issues?q=is%3Aopen+is%3Aissue+label%3A%22good+first+issue%22)
 
-### Recommended Tutorials
+## Recommended Tutorials
 
 * General
   * [git](https://docs.github.com/en/get-started/using-git/about-git)
@@ -41,7 +41,7 @@ Ask for access to the following resources:
 * Deployment infra
   * [terraform framework tutorial](https://learn.hashicorp.com/tutorials/terraform/infrastructure-as-code)
 
-### Links
+## Links
 
 * Seattle Staging: [https://civiformstage.seattle.gov](https://civiformstage.seattle.gov)
 * AWS Staging: [https://staging-aws.civiform.dev](https://staging-aws.civiform.dev)
