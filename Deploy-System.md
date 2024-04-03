@@ -357,6 +357,7 @@ list and click "Create new record" (note: the UI is a little buggy you might hav
          IAMRolePolicyAttachment:
            - "OrganizationAccountAccessRole -> AdministratorAccess"
    ```
+Additionally, take a look at https://github.com/civiform/cloud-deploy-infra/blob/main/e2e-test/nuke.yaml for the latest set of filters you should be using for your own config file. These may change over time with different aws-nuke versions. If one of the filters contains an ID, ensure you replace it with the ID for your account.
 
 6. To test your configuration setup, you can run `aws-nuke --config nuke.yaml` to list all nukeable resources. You need to add the flag `--no-dry-run` to actually delete resources.
 7. When you want to clean your account, run `aws-nuke --config nuke.yaml --no-dry-run`. You will be asked for confirmation twice and need to enter the account alias you chose when you created the account (eg. `jdoe-dev`). You may see error messages and `failed` messages as the script runs. These are generally safe to ignore as the error messages are related to `aws-nuke` attempting to delete resources for services we don't have setup. `failed` messages mean the script was unable to delete the resource, but it automatically retries until all specified resources are successfully deleted.
