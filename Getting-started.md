@@ -26,9 +26,9 @@ This guide helps you get started running and interacting with a local developmen
 
 # Using GitHub Codespaces
 
-We set up GitHub Codespaces with a built in configuration to allow developers to get started working on CiviForm without downloading any code or software.
+We set up GitHub Codespaces with a built-in configuration to allow developers to get started working on CiviForm without downloading any code or software.
 
-In order to start working on CiviForm, simply go to the GitHub repository, click “Code” and create a codespace.
+In order to start working on CiviForm, simply go to the GitHub repository, make sure you're logged into your GitHub account, click “Code” and create a codespace.
 
 <details>
   <summary>Screenshot</summary>
