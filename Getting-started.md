@@ -22,7 +22,7 @@
 - [What's next?](#)
 
 
-This guide helps you get started running and interacting with a local development server and tests. If you are a Full Time SWE onboarding, first check out the links/tutorials/account-settup detailed in [New Full Time SWE Onboarding Material](https://github.com/civiform/civiform/wiki/New-Full-Time-SWE-Onboarding-Material).
+This guide helps you get started running and interacting with a local development server and tests. If you are a Full Time SWE onboarding, first check out the links/tutorials/account-setup detailed in [New Full Time SWE Onboarding Material](https://github.com/civiform/civiform/wiki/New-Full-Time-SWE-Onboarding-Material).
 
 # Using GitHub Codespaces
 
