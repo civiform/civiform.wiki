@@ -1,9 +1,28 @@
+  ### Accounts
 
-### Links
+Ask for access to the following resources:
 
-* Seattle Staging: [https://civiformstage.seattle.gov](https://civiformstage.seattle.gov)
-* AWS Staging: [https://staging-aws.civiform.dev](https://staging-aws.civiform.dev)
-* [Project Tracker and Product Roadmap](https://github.com/orgs/civiform/projects/1)
+* Slack (https://civiform.slack.com)
+    * Ask your team lead to add you to relevant channels and the @engineers group.
+* Google Groups - ask an Exygy engineer or send a message to @engineers in the #eng-general Slack channel for the following memberships:
+  * civiform-engineers: This will give you access to the CiviForm shared calendar, which contains items such as on-call rotations and holidays for the different engineering teams.
+  * civiform-announce
+  * civiform-technical
+  * civiform-governance (optional, but you'll want it if you're working with a civic entity)
+* Github (https://github.com/civiform)
+  * Ask an Exygy engineer to add you to [the "developers" team](https://github.com/orgs/civiform/teams/developers) (this link will 404 until you've been added).
+* DockerHub (optional; if at Google, need to pay for the professional one)
+  * If you're running the code through [GitHub codespaces](https://github.com/civiform/civiform/wiki/Getting-started#using-github-codespaces), you shouldn't need docker access.
+  * You probably won't need access to the Civiform org account, but you'll need an account to be able to pull images.
+* Deployment (optional)
+  * AWS - Ask an Exygy engineer to give you [access to staging logs](https://github.com/civiform/civiform/wiki/Staging#how-to-check-aws-logs-staging).
+* Authentication (optional)
+  * Auth0 - Used for logging in as an applicant with a civiform account on staging. You can ignore this until you have a need to do it on staging if you like, and then create an account in Auth0 at that time.
+
+### Recommended Starting Points
+
+* [Getting Started Guide](https://github.com/civiform/civiform/wiki/Getting-started)
+* [Good First Issues](https://github.com/civiform/civiform/issues?q=is%3Aopen+is%3Aissue+label%3A%22good+first+issue%22)
 
 ### Recommended Tutorials
 
@@ -22,32 +41,8 @@
 * Deployment infra
   * [terraform framework tutorial](https://learn.hashicorp.com/tutorials/terraform/infrastructure-as-code)
 
+### Links
 
-
-### Recommended Starting Points
-
-* [Getting Started Guide](https://github.com/civiform/civiform/wiki/Getting-started)
-* [Good First Issues](https://github.com/civiform/civiform/issues?q=is%3Aopen+is%3Aissue+label%3A%22good+first+issue%22)
-
-### Accounts
-
-Ensure your team lead grants you access to the following resources.
-
-* Slack (https://civiform.slack.com)
-* DockerHub (if at Google, need to pay for the professional one)
-  * If you're running the code through [GitHub codespaces](https://github.com/civiform/civiform/wiki/Getting-started#using-github-codespaces), you shouldn't need docker access.
-  * You probably won't need access to the Civiform org account, but you'll need an account to be able to pull images.
-* Github Access
-  * [Civiform Org](https://github.com/civiform)
-  * Ask an Exygy engineer to add you to [the "developers" group](https://github.com/orgs/civiform/teams/developers)
-* Deployment (optional)
-  * AWS - Ask an Exygy engineer to give you [access to staging logs](https://github.com/civiform/civiform/wiki/Staging#how-to-check-aws-logs-staging)
-* Authentication (optional)
-  * Auth0 - Used for logging in as an applicant with a civiform account on staging. You can ignore this until you have a need to do it on staging if you like, and then create an account in Auth0 at that time.
-* Contact an Exygy engineer or send a message to @engineers in the #engineering Slack channel for the following
-  * Get added to the @engineers Slack group
-  * Google groups
-    * civiform-engineers: This will give you access to the CiviForm shared calendar, which contains items such as on-call rotations and holidays for the different engineering teams.
-    * civiform-announce
-    * civiform-technical
-    * civiform-governance (optional, but you'll want it if you're working with a civic entity)
+* Seattle Staging: [https://civiformstage.seattle.gov](https://civiformstage.seattle.gov)
+* AWS Staging: [https://staging-aws.civiform.dev](https://staging-aws.civiform.dev)
+* [Project Tracker and Product Roadmap](https://github.com/orgs/civiform/projects/1)
