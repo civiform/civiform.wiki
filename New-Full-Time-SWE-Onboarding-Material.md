@@ -10,7 +10,7 @@ Ask for access to the following resources:
   * civiform-technical
   * civiform-governance (optional, but you'll want it if you're working with a civic entity)
 * Github (https://github.com/civiform)
-  * Ask an Exygy engineer to add you to [the "developers" team](https://github.com/orgs/civiform/teams/developers) (this link will 404 until you've been added).
+  * Ask an Exygy engineer to add you to [the "developers" team](https://github.com/orgs/civiform/teams/developers) (this link will 404 until you've been added). You will start receiving [round-robin pull request reviews](https://github.com/civiform/civiform/wiki/Technical-contribution-guide#adding-reviewers).
 * DockerHub (optional; if at Google, you need to pay for the professional one)
   * If you're running the code through [GitHub codespaces](https://github.com/civiform/civiform/wiki/Getting-started#using-github-codespaces), you shouldn't need docker access.
   * You probably won't need access to the Civiform org account, but you'll need an account to be able to pull images.
