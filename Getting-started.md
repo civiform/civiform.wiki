@@ -14,7 +14,6 @@
   - [Running java unit tests](#running-java-unit-tests)
   - [Running typescript unit tests](#running-typescript-unit-tests)
   - [Running browser tests](#running-browser-tests)
-- [Tips](#tips)
 - [Creating fake data](#creating-fake-data)
 - [Debug logging](#debug-logging)
 - [Running Coverage](#running-coverage)
