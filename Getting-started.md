@@ -56,7 +56,7 @@ To manually stop a codespace, you can:
 
 The following steps indicate how to run CiviForm locally on your computer (which shouldn’t be needed for most developers). Note that to run CiviForm, you will need to install docker on your computer.
 
-# Sett up your development environment
+# Setting up your environment
 
 Note: these steps won't be needed if you're using [GitHub codespaces](https://github.com/civiform/civiform/wiki/Getting-started#using-github-codespaces)
 
