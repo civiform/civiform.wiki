@@ -56,7 +56,7 @@ To manually stop a codespace, you can:
 
 The following steps indicate how to run CiviForm locally on your computer (which shouldn’t be needed for most developers). Note that to run CiviForm, you will need to install docker on your computer.
 
-# Setting up your environment locally
+# Sett up your development environment
 
 Note: these steps won't be needed if you're using [GitHub codespaces](https://github.com/civiform/civiform/wiki/Getting-started#using-github-codespaces)
 
@@ -252,9 +252,7 @@ To run the browser tests (includes all the [Playwright](https://playwright.dev) 
     bin/run-browser-tests landing_page.test.ts
     ```
 
-# Tips
-
-Browser tests are heavy handed and can take a while to run.  You can focus the run to only execute a single `it` test or `describe` suite per file by prefixing it with `f`.  EG: `fit` and `fdescribe`.
+Tip: browser tests are heavy handed and can take a while to run.  You can focus the run to only execute a single `it` test or `describe` suite per file by prefixing it with `f`.  EG: `fit` and `fdescribe`.
 
 # Creating fake data
 
