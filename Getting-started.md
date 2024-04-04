@@ -1,7 +1,7 @@
 # Table of Contents
 
 - [Using GitHub Codespaces](#using-github-codespaces)
-- [Setting up your environment locally](#setting-up-your-environment)
+- [Setting up your environment](#setting-up-your-environment)
   - [A note on IDEs](#a-note-on-ides)
     - [Running SBT](#running-sbt)
     - [Configuring IntelliJ](#configuring-intellij)
