@@ -44,7 +44,7 @@ Once in a codespace, you can navigate to the terminal and run any of the [common
 
 Additionally, the codespace will automatically install extensions, such as docker and java tools. If you find there are other extensions that would be beneficial, please add them to the [devcontainer.json file](https://github.com/civiform/civiform/blob/main/.devcontainer/devcontainer.json), so all contributors can benefit from them.
 
-When using codespaces, it is recommended to only create one at a time and stop your containers whenever you aren’t using them to not use extra compute resources.
+When using codespaces, it is recommended to only create one at a time and stop your containers whenever you aren’t using them to not use extra compute resources. Codespaces time out after 30 minutes of inactivity by default; you can [configure this limit](https://docs.github.com/en/codespaces/setting-your-user-preferences/setting-your-timeout-period-for-github-codespaces) if you'd like.
 
 If you use multiple containers at one time, we will hit the codespace limit faster.
 
