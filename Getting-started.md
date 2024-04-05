@@ -154,17 +154,17 @@ VSCode uses the following files
     bin/run-dev –-azure
     ```
 
-This will start up a dev instance of the application that uses Azurite, the Azure emulator, instead of local stack, the AWS emulator. This script sets an environment variable, `STORAGE_SERVICE_NAME` telling the application to run using the Azure emulator instead of AWS.
+    This will start up a dev instance of the application that uses Azurite, the Azure emulator, instead of local stack, the AWS emulator. This script sets an environment variable, `STORAGE_SERVICE_NAME` telling the application to run using the Azure emulator instead of AWS.
 
-**Tip**: Once you have the local server working, you may want to set `USE_LOCAL_CIVIFORM=1` by default in your environment.  This will speed up reruns by not always redownloading the latest docker images (1-2GB each) which is not usually necessary.
+    **Tip**: Once you have the local server working, you may want to set `USE_LOCAL_CIVIFORM=1` by default in your environment.  This will speed up reruns by not always redownloading the latest docker images (1-2GB each) which is not usually necessary.
 
-**Warning**: There's a [known issue](https://github.com/civiform/civiform/issues/2230) where you may encounter a compile loop, the most reliable way to address that is to do `bin/sbt clean` before the above.
+    **Warning**: There's a [known issue](https://github.com/civiform/civiform/issues/2230) where you may encounter a compile loop, the most reliable way to address that is to do `bin/sbt clean` before the above.
 
-2. Once you see "Server started" in your terminal (it will take some time for the server to start up), you can access the app in a browser at http://localhost:9000. Be patient on the initial page load since it will take some time for all the sources to compile.
+2. Once you see "Server started" in your terminal (it will take some time for the server to start up), you can access the app in a browser at http://localhost:9000. If you're using VSCode in your browser, localhost:9000 won't work; instead find the Ports panel, right click on the Forwarded Address next to port 9000, and click "Open in Browser". Be patient on the initial page load since it will take some time for all the sources to compile.
 
-If you want to use the Log In flow see [those instructions](https://github.com/civiform/civiform/wiki/Authentication-Providers#testing) which include a one-time setup too.
+    If you want to use the Log In flow see [those instructions](https://github.com/civiform/civiform/wiki/Authentication-Providers#testing) which include a one-time setup too.
 
-The `bin/run-dev` script uses `docker-compose` (see [`docker-compose.yaml`](https://github.com/civiform/civiform/blob/main/docker-compose.yml)). It enables Java and Javascript hot-reloading: when you modify most files, the server will recompile and restart. This is pretty time-consuming on first page load, but after that, it's not so bad.
+    The `bin/run-dev` script uses `docker-compose` (see [`docker-compose.yaml`](https://github.com/civiform/civiform/blob/main/docker-compose.yml)). It enables Java and Javascript hot-reloading: when you modify most files, the server will recompile and restart. This is pretty time-consuming on first page load, but after that, it's not so bad.
 
 ### Setting up routing for local testing
 
