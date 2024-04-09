@@ -306,6 +306,6 @@ bin/fmt -d HEAD^
 
 # What's next?
 
-To learn more about how to make code contributions, head to [Technical contribution guide.](technical-contribution-guide.md)
+To learn more about how to make code contributions, head to [Technical contribution guide](https://github.com/civiform/civiform/wiki/Technical-contribution-guide).
 
-To learn about the CiviForm tech stack and standards, head to [Technology overview ](https://github.com/civiform/civiform/wiki/Technology-overview)and [Development standards.](https://github.com/civiform/civiform/wiki/Development-standards)
+To learn about the CiviForm tech stack and standards, head to [Technology overview](https://github.com/civiform/civiform/wiki/Technology-overview) and [Development standards](https://github.com/civiform/civiform/wiki/Development-standards).
