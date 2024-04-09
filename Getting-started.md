@@ -61,9 +61,9 @@ The following steps indicate how to run CiviForm locally on your computer (which
 
 Note: these steps won't be needed if you're using [GitHub codespaces](https://github.com/civiform/civiform/wiki/Getting-started#using-github-codespaces)
 
-Note: these instructions assume a unix environment, scroll down for Windows.
+Note: these instructions assume a unix environment.
 
-Start here! This step is a prerequisite for everything that follows, even if you only want to interact with a local server without pushing changes. If you're working in Windows, check out [Getting started with Windows](getting-started-with-windows.md).
+Start here! This step is a prerequisite for everything that follows, even if you only want to interact with a local server without pushing changes.
 
 1. [Join GitHub](https://github.com/join).
 2. [Install git](https://github.com/git-guides/install-git) on your machine.
