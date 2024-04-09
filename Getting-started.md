@@ -190,7 +190,7 @@ We know setting up a development environment can have some snags in the road. If
 
 # Running tests
 
-This section will help you run CiviForm unit and browser tests in a basic way. For more information on _writing_ and _debugging_ these tests, check out the [Testing ](https://github.com/civiform/civiform/wiki/Testing)guide.
+This section will help you run CiviForm unit and browser tests in a basic way. For more information on _writing_ and _debugging_ these tests, check out the [Testing](https://github.com/civiform/civiform/wiki/Testing) guide.
 
 ## Running java unit tests
 
