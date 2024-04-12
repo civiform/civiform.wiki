@@ -1,8 +1,8 @@
 # Tips and Shortcuts
 
 ## Useful Tools
-* [Graphite.dev](Graphite.dev) is a layer on top of git that lets you stack PRs
-* [Sourcegraph.com](Sourcegraph.com) is a different UI for searching code on GitHub that some prefer to GitHub's search.
+* [Graphite.dev](http://graphite.dev) is a layer on top of git that lets you stack PRs
+* [Sourcegraph.com](http://sourcegraph.com) is a different UI for searching code on GitHub that some prefer to GitHub's search.
 
 ## Custom Search Engines
 In Chrome, you can create [custom search engines](https://support.google.com/chrome/answer/95426?hl=en&co=GENIE.Platform%3DDesktop) to simplify searching GitHub, the docs, the wiki, etc.
