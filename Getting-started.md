@@ -1,5 +1,6 @@
 # Table of Contents
 
+- [Commonly Used CLI Commands](#commonly-used-cli-commands)
 - [Using GitHub Codespaces](#using-github-codespaces)
 - [Setting up your environment locally](#setting-up-your-environment-locally)
   - [A note on IDEs](#a-note-on-ides)
@@ -24,6 +25,11 @@
 This guide helps you get started running and interacting with a local development server and tests.
 
 If you are a full-time SWE, first visit [New Full Time SWE Onboarding Material](https://github.com/civiform/civiform/wiki/New-Full-Time-SWE-Onboarding-Material).
+
+# Commonly Used CLI Commands
+
+> [!TIP]
+> CiviForm developers were surveyed for the most commonly used CLI Commands for this project. Find the cheat sheet [here](https://github.com/civiform/civiform/wiki/Common-CLI-Commands).
 
 # Using GitHub Codespaces
 
