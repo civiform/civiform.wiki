@@ -193,8 +193,7 @@ iteration time for running the tests while developing.
 
 To run the tests:
 
-1.  Build the Docker image for running the playwright tests. This only needs to
-    be done once:
+1.  (Optional) If you have made any changes to the browser test container, rebuild the Docker image:
     ```
     bin/build-browser-tests
     ```
