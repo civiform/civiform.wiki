@@ -217,20 +217,10 @@ Want to get up to speed on this project? Awesome! Please see the following:
 * Read the [code of conduct](https://github.com/civiform/civiform/blob/main/code\_of\_conduct.md).
 * Join our [Slack workgroup](https://join.slack.com/t/civiform/shared\_invite/zt-niap7ys1-RAICICUpDJfjpizjyjBr7Q).
 * Check out the [Google Drive](https://drive.google.com/drive/folders/1\_uVkq1uOD14p19DvQzbXs2s0XhSOQjgF?usp=sharing) containing our design docs.
-* Read through our Developer guide docs in the right nav. Here are some good docs to get you started:
-
-{% content-ref url="getting-started.md" %}
-[getting-started.md](https://github.com/civiform/civiform/wiki/Getting-started)
-{% endcontent-ref %}
-
-{% content-ref url="technology-overview.md" %}
-[technology-overview.md](https://github.com/civiform/civiform/wiki/Technology-overview)
-{% endcontent-ref %}
-
-{% content-ref url="development-standards.md" %}
-[development-standards.md](https://github.com/civiform/civiform/wiki/Development-standards)
-{% endcontent-ref %}
-
+* Read through the developer guide docs in the right nav. Here are some good docs to get you started:
+  * [Getting started](https://github.com/civiform/civiform/wiki/Getting-started)
+  * [Technology overview](https://github.com/civiform/civiform/wiki/Technology-overview)
+  * [Development standards](https://github.com/civiform/civiform/wiki/Development-standards)
 * Work on at least one issue tagged with [`good first issue`](https://github.com/civiform/civiform/issues?q=is%3Aopen+is%3Aissue+label%3A%22good+first+issue%22) before moving to others. Feel free to ask for task recommendations in Slack.
 * Pair program with one of the project's main engineers. Reach out on Slack - we're happy to help!
 
