@@ -28,7 +28,12 @@ If the problem persists even after trying the tips above, you can try increasing
 
 ### sbt-test reports compile errors that are not in sync with filesystem
 
-Remove docker volumes and containers. One way to do this is from the Docker application; there are almost certainly `docker` CLI commands that will do the same thing.
+Remove Docker volumes and containers from the Docker application or with these commands:
+
+```
+docker system prune
+docker volume prune
+```
 
 ### "module not found" when running tests
 
