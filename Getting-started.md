@@ -50,9 +50,10 @@ Once in a codespace, you can navigate to the terminal and run any of the [common
 
 Additionally, the codespace will automatically install extensions, such as docker and java tools. If you find there are other extensions that would be beneficial, please add them to the [devcontainer.json file](https://github.com/civiform/civiform/blob/main/.devcontainer/devcontainer.json), so all contributors can benefit from them.
 
-When using codespaces, it is recommended to only create one at a time and stop your containers whenever you aren’t using them to not use extra compute resources. Codespaces time out after 30 minutes of inactivity by default; you can [configure this limit](https://docs.github.com/en/codespaces/setting-your-user-preferences/setting-your-timeout-period-for-github-codespaces) if you'd like.
-
-If you use multiple containers at one time, we will hit the codespace limit faster.
+> [!NOTE]
+> When using codespaces, it is recommended to only create one at a time and stop your containers whenever you aren’t using them to not use extra compute resources. Codespaces time out after 30 minutes of inactivity by default; you can [configure this limit](https://docs.github.com/en/codespaces/setting-your-user-preferences/setting-your-timeout-period-for-github-codespaces) if you'd like.
+>
+> If you use multiple containers at one time, we will hit the codespace limit faster.
 
 Note that stopping a container is different from deleting a container. If you want to keep the data you’ve added to your local civiform instance, you should keep using the same container and switch branches within the container. Deleting a container will have the same effect as starting from scratch with the docker resources.
 
@@ -60,6 +61,13 @@ To manually stop a codespace, you can:
 1. From within the codespace, click on the codespace name (bottom left) and select "Stop current codespace" from the menu options. <details><summary>Screenshot</summary>![Stopping codespace from codespace menu](https://github.com/civiform/civiform/assets/86739416/2caefef1-90a6-4d6e-9c8e-506e7672a5b9)</details>
 2. From within the codespace, type command shift P and search "Stop codespace" to find the same option. <details><summary>Screenshot</summary>![Stopping codespace after command shift P](https://github.com/civiform/civiform/assets/86739416/205778b0-5ba9-41ca-9898-f0419d0a8495)</details>
 3. From the github repository page, click the code dropdown and select stop codespace in the menu there. <details><summary>Screenshot</summary>![Stopping codespace from repository menu](https://github.com/civiform/civiform/assets/86739416/fb14afc9-34a3-4e12-b127-31b8ca974cc2)</details>
+
+> [!TIP]
+> The [Github CLI](https://cli.github.com/) makes it easy to start, stop, launch, and ssh into codespaces, with commands like `gh codespace ssh`.
+
+> [!TIP]
+> You can bring your VS Code settings and dotfiles into your codespace with Settings Sync or setting up a dotfiles repo. More at [Personalizing GitHub Codespaces for your account](https://docs.github.com/en/codespaces/setting-your-user-preferences/personalizing-github-codespaces-for-your-account)
+
 
 The following steps indicate how to run CiviForm locally on your computer (which shouldn’t be needed for most developers). Note that to run CiviForm, you will need to install docker on your computer.
 
