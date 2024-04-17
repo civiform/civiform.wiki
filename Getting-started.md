@@ -29,7 +29,9 @@ If you are a full-time SWE, first visit [New Full Time SWE Onboarding Material](
 # Commonly Used CLI Commands
 
 > [!TIP]
-> CiviForm developers were surveyed for the most commonly used CLI Commands for this project. Find the cheat sheet [here](https://github.com/civiform/civiform/wiki/Common-CLI-Commands).
+> CiviForm developers were surveyed for the most commonly used CLI Commands for this project.
+>
+> Find the cheat sheet [here](https://github.com/civiform/civiform/wiki/Common-CLI-Commands).
 
 # Using GitHub Codespaces
 
