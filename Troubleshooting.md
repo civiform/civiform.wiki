@@ -78,9 +78,11 @@ The bind mount in docker just doesn't copy subdirectories of `target/streams/`. 
 `bin/run-dev` pulls the latest dev image from the public registry. If for any reason, you cannot download the image, you can build it yourself locally. To build the container that runs the app, type `docker build -t civiform .` Running this takes ~5 minutes, but it bakes in most of the dependencies you will need to download, so if you make a significant change to the dependencies you may want to re-build. Once the image is built, set environment variable `USE_LOCAL_CIVIFORM=1` so that `bin/run-dev` will use the image you just built.
 
 ### The docker container is not picking up my changes
+
 The docker container no longer requires the volume mount, so it could be that you ran the container without the volume mapping.  Try adding `-v $PWD/server:/usr/src/server`.  If you're running with `docker-compose` or `bin/run-dev`, check that you're running the command from the correct directory (the root of the git repo, one directory above the `build.sbt` file).
 
 ### The tests are failing since Docker is not available inside the container
+
 The tests run a postgres docker container for full integration testing.  We used to use an in memory database (which play supports quite well), but we stopped doing that because the in-memory database doesn't support the json types we are using as the core of our application, and we would have had to mock out the majority of our database interactions even in the integration tests.  However, this means that the tests (which run inside a docker container) need to be able to start another docker container.  This situation is called "docker in docker", and [everyone recommends against doing it](https://jpetazzo.github.io/2015/09/03/do-not-use-docker-in-docker-for-ci/) (the author of that article is the one who invented the tools to make it possible).
 
 Instead, we cheat a little.  The docker client communicates with the docker daemon using a unix socket located at `/var/run/docker.sock`.  So, we just mount the host machine's `/var/run/docker.sock` inside the container's `/var/run`, the container's docker client communicates with the host system's docker daemon, and everything works fine.  Add the magic string `-v /var/run/docker.sock:/var/run/docker.sock` to the `docker run` invocation.
@@ -90,11 +92,13 @@ If you find yourself needing to do this during a `docker build` command - for in
 ## auth
 
 ### Test `app.SecurityBrowserTest.basicOidcLogin` or Test `app.SecurityBrowserTest.mergeLogins` failed
+
 The error message says expecting `"username@example.com"` to be contained in the html content. This is likely you have a stale `oidc-provider` docker image. Simply run `docker pull public.ecr.aws/t1q6b4h2/oidc-provider:latest` to get the latest image and try again.
 
 ## Database
 
-### ""PSQLException: FATAL: sorry, too many clients already""" (unit tests)
+### "PSQLException: FATAL: sorry, too many clients already" (unit tests)
+
 Unit tests run against a single Postgres instance. The maximum number of
 concurrent Postgres connections is configured via the `fixedConnectionPool`
 Play configuration variable. If a unit test makes use of
@@ -104,15 +108,20 @@ If no call is made to `play.test.Helpers.stop` after the test completes, the
 Postgres connection will be leaked and potentially cause unrelated tests to fail
 with the above error.
 
-
 ## Running locally
-### type UntrailingController is not a member of package controllers
-If you see this error and a bunch error like the below, running bin/sbt clean seem to have it fixed for many.
-[error] GET     /support/unconfirmedIdcsEmail  controllers.SupportController.handleUnconfirmedIdcsEmail(request: Request)
 
+### type UntrailingController is not a member of package controllers
+
+If you see this error and a bunch like the error below, running `bin/sbt clean` may help.
+
+```
+[error] GET     /support/unconfirmedIdcsEmail  controllers.SupportController.handleUnconfirmedIdcsEmail(request: Request)
+```
 
 ### OpenJDK acting weird on M1 Mac
+
 If you're running Docker on an M1 Mac and getting a weird error like this:
+
 ```
 civiform  | # A fatal error has been detected by the Java Runtime Environment:
 civiform  | #
@@ -158,18 +167,23 @@ civiform  | #
 civiform  | qemu: uncaught target signal 6 (Aborted) - core dumped
 civiform  | /entrypoint.sh: line 4:    22 Aborted                 sbt "$@"
 ```
+
 It's because the AdoptOpenJDK image is incompatible with ARM architecture. M1 Mac users will need to use the `USE_LOCAL_CIVIFORM=1` environment variable, and build the local docker image using `docker build --build-arg PLATFORM=arm64 -t civiform-dev .`
 
 ### Bean not found error
+
 If you see an error when running `bin/run-dev` like `[CompletionException: javax.persistence.EntityNotFoundException: Bean not found during lazy load or refresh. id[1] type[class models.Account]]`, you probably have a cookie set in the browser from the last time you loaded the site, but the associated account doesn't exist in the fresh local database. To fix, simply clear your browser cookie(s) for localhost (in Chrome, this can be accomplished by clicking the info/lock icon next to the URL, then selecting "cookies" - click "Remove" to remove all associated cookies for localhost).
 
 ### Null pointer exceptions
+
 Sometimes you have partial db information.  A fix is to fully clear the db with `docker-compose down --remove-orphans`
 
 ### S3 bucket does not exist error
+
 If you see an error when running `bin/run-dev` such as `[Guice/ErrorInjectingConstructor]: RuntimeException: S3 exception: The specified bucket does not exist (Service: S3, Status Code: 404)`, this is due to the localstack S3 bucket is not created successfully. If you have [AWS CLI](https://aws.amazon.com/cli/) installed, please make sure it is configured. You can verify or reconfigure by running `aws configure`. Enter `test` to any questions that have none as default.
 
 ### `SQLTransientConnectionException` request timed out
+
 If you have errors in your logs that look like
 ```
 [Guice/ErrorInjectingConstructor]: PersistenceException: SQLTransientConnectionException: HikariPool-1 - Connection is not available, request timed out
@@ -186,6 +200,7 @@ The solution is to clear unused docker images, and/or give docker a higher disk 
 Try dropping it completely with `docker rm postgres`, and then it'll be recreated automatically when you run `bin/run-dev`
 
 ### If nothing else works...
+
 Try these steps to clear caches, docker, etc. - hopefully one will get you into a better state. They are roughly ordered by which have been most helpful in fixing past issues.
 
 1. Clean up docker containers: `docker-compose down --remove-orphans`
@@ -195,17 +210,16 @@ Try these steps to clear caches, docker, etc. - hopefully one will get you into 
 1. Remove all docker volumes - run `docker volume ls` to see a list, and then `docker volume rm ${volume_name}` to remove them
 1. Remove home directory cache folders: `rm -rf ~/.ivy ~/.ivy2 ~/.sbt ~/.coursier`
 
-
 ### If all else really fails
-If after trying everything, you are entering an infinite compile loop... try deleting your Civiform repo and re-cloning. This is a very last resort if the above steps (clearing cache, bin/sbt-clean, everything else) don't help you escape the infinite SBT loop!  
 
+If after trying everything, you are entering an infinite compile loop... try deleting your Civiform repo and re-cloning. This is a very last resort if the above steps (clearing cache, bin/sbt-clean, everything else) don't help you escape the infinite SBT loop!  
 
 ## Running browser tests
 
 Sometimes, the browser test environment script will fail with compiler errors like "cannot find symbol" for many, many classes. This failure can happen even when other things (like sbt tests or your local server) are working correctly. Try running `docker system prune` to fix this issue.
  
-
 ## Running browser tests locally
+
 ### "No space left on device" error
 
 When running browser tests locally, every image layer is stored forever, which means they add up and eventually result in a "No space left on device" error shown in the terminal window running the browser test environment:
