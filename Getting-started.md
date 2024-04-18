@@ -162,6 +162,29 @@ VSCode uses the following files
 
 **Note:** the project makes heavy use of shell scripts for development tasks. Run `bin/help` to see a list of them.
 
+## Pull Docker images (one-time)
+
+By default, many shell scripts start by calling bin/pull-image to download the latest versions of Docker images needed for development. This adds runtime to every execution, and will fill up your disk pretty quickly (each image is 1-2GB and they are updated regularly).
+
+To save this time and disk space, first run bin/pull-image yourself:
+
+```
+bin/pull-image
+```
+
+Then, set `USE_LOCAL_CIVIFORM=1` in your environment to turn this step off, e.g.:
+
+```
+echo "export USE_LOCAL_CIVIFORM=1" >> ~/.bashrc
+```
+
+If you need to force a refresh of the docker images in the future, run:
+```
+USE_LOCAL_CIVIFORM=0 bin/pull-image
+```
+
+## Run the server
+
 1.  To run the application, navigate to the `civiform` directory you created when you cloned the repo and run the following:
 
     ```
@@ -175,8 +198,6 @@ VSCode uses the following files
     ```
 
     This will start up a dev instance of the application that uses Azurite, the Azure emulator, instead of local stack, the AWS emulator. This script sets an environment variable, `STORAGE_SERVICE_NAME` telling the application to run using the Azure emulator instead of AWS.
-
-    **Tip**: Once you have the local server working, you may want to set `USE_LOCAL_CIVIFORM=1` by default in your environment.  This will speed up reruns by not always redownloading the latest docker images (1-2GB each) which is not usually necessary.
 
     **Warning**: There's a [known issue](https://github.com/civiform/civiform/issues/2230) where you may encounter a compile loop, the most reliable way to address that is to do `bin/sbt clean` before the above.
 
