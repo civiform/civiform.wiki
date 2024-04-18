@@ -129,6 +129,8 @@ If you still have trouble getting some symbols to show (such as `routes` package
 
 ### Configuring VSCode
 
+Note: this section only applies to VSCode outside of Codespaces.
+
 **Setup**
 
 1. Install the following extensions:
