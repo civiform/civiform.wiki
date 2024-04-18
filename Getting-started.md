@@ -8,6 +8,7 @@
     - [Configuring IntelliJ](#configuring-intellij)
     - [Configuring VSCode](#configuring-vscode)
 - [Running a local server](#running-a-local-server)
+  - [Pull Docker images (one-time)](#pull-docker-images-one-time)
   - [Setting up routing for local testing](#setting-up-routing-for-local-testing)
   - [Seeding the development database](#seeding-the-development-database)
   - [Help! It's not working!](#help-its-not-working)
