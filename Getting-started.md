@@ -46,7 +46,11 @@ In order to start working on CiviForm, simply go to the GitHub repository, make 
 
 </details>
 
-Codespaces are currently supported in the browser or in vscode, so feel free to choose whichever development environment you prefer. (IntelliJ is potentially coming soon, but it is still in beta). Note that routes aren’t currently resolving, which is a known [issue](https://github.com/civiform/civiform/issues/7098) that can be ignored for now (or feel free to try fixing it :)).
+Codespaces are currently supported via VSCode in the browser or on your desktop. (IntelliJ is potentially coming soon, but it is still in beta). Some differences between the two include:
+  * Browser VSCode doesn't support many code navigation and analysis tools like Go to/Find All References, Show Type Hierarchy, etc.
+  * Desktop VSCode can't play .webm video files, while browser VSCode can.
+
+VSCode will show hundreds of compile errors like "controllers.routes cannot be resolved". You can ignore this [known issue](https://github.com/civiform/civiform/issues/7098) for now (or feel free to try fixing it :)).
 
 Once in a codespace, you can navigate to the terminal and run any of the [common commands](https://github.com/civiform/civiform/wiki/Common-CLI-Commands) to allow you to test and run CiviForm code changes.
 
