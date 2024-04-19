@@ -8,6 +8,8 @@ We can use these features for copying program and question data from an existing
 
 The following steps assume you have a deployed instance of CiviForm.
 
+The [AWS migration](https://github.com/civiform/civiform/issues/7119) has some examples of the commands described below.
+
 ## Steps to export data
 
 These are the steps to export data out of an existing CiviForm instance. The "dump" file that gets created in this step can be used for seeding another CiviForm instance in the steps below.
@@ -26,7 +28,9 @@ These are the steps to export data out of an existing CiviForm instance. The "du
    `aws ecs execute-command --cluster {APP_NAME_PREFIX}-civiform --task {TASK_ID} --container {APP_NAME_PREFIX}-cf-pgadmin --region {REGION} --interactive --command "/bin/sh"`
 6. In exec mode (provided in step 5), run (with the host and username values from step 3):
    `/usr/local/pgsql-12/pg_dump --host "{HOST_PREFIX}.rds.amazonaws.com" --port "5432" --username "{DBADMIN_USERNAME}" --dbname "postgres" --no-privileges --no-owner -Fc -d postgres  -t programs -t questions -t versions -t versions_programs -t versions_questions > program_data_backup.dump`
-7. Then, you can use this command to copy the data to your computer (with the correct cluster, task and container):
+7. Then, you can either:
+  * Run the command in step 6 but store the file in pgadmin, so change the last part to `> /var/lib/pgadmin/storage/{USERNAME}/program_data.dump` and then go into pgadmin and download the file locally
+  * Use this command to copy the data to your computer (with the correct cluster, task and container):
    `aws ecs execute-command --cluster {APP_NAME_PREFIX}-civiform --task {TASK_ID} --container {APP_NAME_PREFIX}-cf-pgadmin --region {REGION} --interactive --command "cp /program_data_backup.dump {FILE_LOCATION_FOR_SAVING}/program_data_backup.dump"`
 Note: for this step, you may need to [install the Session Manager plugin](https://docs.aws.amazon.com/systems-manager/latest/userguide/session-manager-working-with-install-plugin.html) if you don't yet have it.
 
