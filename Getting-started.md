@@ -53,9 +53,7 @@ Codespaces are currently supported via VSCode in the browser or on your desktop.
 
 VSCode will show hundreds of compile errors like "controllers.routes cannot be resolved". You can ignore this [known issue](https://github.com/civiform/civiform/issues/7098) for now (or feel free to try fixing it :)).
 
-Once in a codespace, you can navigate to the terminal and run any of the [common commands](https://github.com/civiform/civiform/wiki/Common-CLI-Commands) to allow you to test and run CiviForm code changes.
-
-You can also access the codespace CLI through [gh_codespace_ssh](https://cli.github.com/manual/gh_codespace_ssh). You will just need to [authenticate the CLI](https://cli.github.com/manual/gh_auth_login) first.
+Once in a codespace, you can navigate to the terminal and run any of the [common commands](https://github.com/civiform/civiform/wiki/Common-CLI-Commands) to allow you to test and run CiviForm code changes. You can also access the codespace CLI on your local terminal through [gh_codespace_ssh](https://cli.github.com/manual/gh_codespace_ssh). You will just need to [authenticate the CLI](https://cli.github.com/manual/gh_auth_login) first.
 
 Additionally, the codespace will automatically install extensions, such as docker and java tools. If you find there are other extensions that would be beneficial, please add them to the [devcontainer.json file](https://github.com/civiform/civiform/blob/main/.devcontainer/devcontainer.json), so all contributors can benefit from them.
 
