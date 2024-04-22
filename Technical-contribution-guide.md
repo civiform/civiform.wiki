@@ -145,6 +145,7 @@ If you're editing files that others have merged changes to you may need to resol
 When you're ready to have your code reviewed, open a pull request. After pushing a new branch there should be a "Compare & pull request" button on the github repository. Alternatively, go to the [new pull request](https://github.com/civiform/civiform/compare) page in github.
 
 #### Guidelines for pull requests
+
 - We want to generally follow the best practices in [these code author recommendation pages](https://google.github.io/eng-practices/review/developer/). We don't require strict adherence to them, but use these practices as inspiration when writing PRs.
 - When possible, create [small PRs](https://google.github.io/eng-practices/review/developer/small-cls.html) that are focused on one self-contained change. This speeds up the review process and submission process.
 - Ensure the PR references the relevant issue it relates to in the PR comment. At the bottom of the PR template is a place to add "Fixes #X" which will link your PR to the issue and close it once the PR is merged.
@@ -156,8 +157,9 @@ When you're ready to have your code reviewed, open a pull request. After pushing
 - A PR is ready for review when it is code complete, unit and browser tests are created (where appropriate), `bin/fmt` has been run, all checkboxes listed in the PR template that are relevant are checked and completed, all PR checks are passing, and manual testing has been performed.
 - Manual testing should ideally be performed with both Chrome and Firefox if your PR includes a front-end change. Note that some accessibility functionality, such as tabbing through buttons, may not work on Firefox.
 - If appropriate, add instructions in PR comments for reviewers on how to manually test it.
-- Optionally, you can post a message in the #pull-request-discuss Slack channel and ping the reviewer.
-- Press the "re-request review" button (the "arrows pointing in a circle" icon next to the reviewer's name in the Reviewers section on the Conversation tab) when you've fixed all the things mentioned in the comments and are ready for the reviewers to re-review.
+- GitHub will notify reviewers you add even when the PR is in Draft, so you may prefer to add reviewers only after you've completed the above steps and marked it ready for review.
+- Once you've marked it ready for review and added reviewers, tag the reviewer(s) in a message in the #eng-pull-request-discuss Slack channel.
+- Press the "re-request review" button (the "arrows pointing in a circle" icon next to the reviewer's name in the Reviewers section on the Conversation tab) when you've fixed all the things mentioned in the comments and are ready for the reviewer to re-review.
 - Resolve any minor, non-blocking comments. Blocking comments should only be resolved by the reviewer.
 
 #### Review guidelines
