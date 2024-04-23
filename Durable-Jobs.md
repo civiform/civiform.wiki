@@ -12,6 +12,10 @@ We recommend scheduling jobs so that they won't run at the same time as other Du
 
 When creating your new Durable Job and adding it to `DurableJobModule`, use the new class you've defined in `RecurringJobExecutionTimeResolvers` for the time resolver.
 
+## Removing a Durable Job
+
+It is safe to remove all code related to a single durable job at once. Make sure to remove the call to register the job from `DurableJobModule`. When the job runner finds a job in the db that does not have a corresponding job in the registry, it will delete the job from the db and no new jobs will be scheduled.
+
 ## Testing a Durable Job during development
 
 Durable jobs are scheduled when the server starts. To test a durable job in the course of development, use the following steps to schedule it to run immediately on server start:
