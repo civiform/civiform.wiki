@@ -1,3 +1,6 @@
+> [!NOTE]
+> There is some work to be able to do this through the UI. We also have a command to [dump](https://github.com/civiform/cloud-deploy-infra/blob/main/cloud/aws/bin/dumpdb.py) and [restore](https://github.com/civiform/cloud-deploy-infra/blob/main/cloud/aws/bin/restoredb.py) the whole database. If you want to dump and restore only program and question data programmatically, let us know and we can update those scripts to do so.
+
 We support on-demand deployment of the pgadmin web UI to temporarily access the CiviForm database, which is described [here](https://docs.civiform.us/it-manual/sre-playbook/production-database-access#running-the-access-script).
 
 The pgadmin UI can be difficult to use in isolation, so we have enabled "execute" access on the pgadmin task, so the task could be accessed through the command line.
