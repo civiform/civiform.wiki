@@ -2,12 +2,12 @@
 
 Our AWS staging instance is available at https://staging-aws.civiform.dev
 
-Configuration and deployment of our staging instance is managed by the [`civiform_staging_deploy` repository](https://github.com/civiform/civiform-staging-deploy) which is forked from the [`civiform_deploy` repository](https://github.com/civiform/civiform-deploy). Our AWS instance specifically is configured in the [`aws_staging_civiform_config.sh` file](https://github.com/civiform/civiform-staging-deploy/blob/main/aws_staging_civiform_config.sh).
+Configuration and deployment of our staging instance is managed by the [`civiform_staging_deploy` repository](https://github.com/civiform/civiform-staging-deploy) which is forked from the [`civiform_deploy` repository](https://github.com/civiform/civiform-deploy). Our AWS instance specifically is configured in the [`aws_staging_civiform_config.sh` file](https://github.com/civiform/civiform-staging-deploy/blob/main/aws_staging_civiform_config.sh). This repo also contains configuration for various demo instances.
 
 Staging is re-deployed with the latest code on the main branch of the [`civiform` repository](https://github.com/civiform/civiform) daily at 6pm PDT (1am UTC). Deploys are managed by [this github workflow](https://github.com/civiform/civiform-staging-deploy/blob/main/.github/workflows/aws_deploy.yaml). You can see details of previous deploy runs, including deploy logs, by clicking into a specific deploy in Github Actions [here](https://github.com/civiform/civiform-staging-deploy/actions/workflows/aws_deploy.yaml). Results of deploys and links to specific runs are also posted in the #ci channel in Slack.
 
 ## Other staging instances
-We have two additional staging/test instances whose database don't get wiped out every night by our prober tests. `civiform-demo.civiform.dev` is primarily used as a test bed by the Product team and `civiform-eng.civiform.dev` is used by the engineering team to test various things.
+We have two additional staging/test instances whose database don't get wiped out every night by our prober tests. `civiform-demo.civiform.dev` is primarily used as a test bed by the Product team and `civiform-eng.civiform.dev` is used by the engineering team to test various things. Additionally, we have a number of demo instances set up for each civic entity.
 
 ## How to trigger a staging deploy
 
@@ -50,6 +50,23 @@ It's possible to trigger a manual run from the main branch or another working br
 ## How to deploy from your local host
 
 Clone the `civiform-staging-deploy` repo and run `bin/deploy-instance`.  This will provide you with an interactive chooser to determine which instance you'd like to deploy.  There is a similar script called `bin/setup-instance` if you need to set it up from scratch.  You'll be able to deploy any of the instances that have a config file in the repo.  You will need to set up your `~/.aws/credentials` file to point to the right account for the instance you are trying to deploy to. Contact an Exygy engineer if this is something you need to do, as you will need some secrets in this file.
+
+## Setting up the ability to deploy via GitHub action
+If you're adding a new demo site, add the config file to the list [here](https://github.com/civiform/civiform-staging-deploy/blob/1e93b10e70ab097460c86997ad79f99b7b2c2cae/.github/workflows/aws_deploy_demo.yaml#L12-L19) and [here](https://github.com/civiform/civiform-staging-deploy/blob/main/.github/workflows/aws_deploy_all_demos.yaml).
+
+In the AWS console, log in to the staging/demo account, and then go to [IAM -> Identity Providers](https://us-east-1.console.aws.amazon.com/iam/home?region=us-east-1#/identity_providers).
+1. Click "Add provider".
+2. Choose "OpenID Connect", enter https://token.actions.githubusercontent.com for the Provider URL and sts.amazonaws.com for the Audience.
+3. Click "Get thumbprint".
+4. Click "Add provider".
+5. Click on the token.actions.githubusercontent.com provider.
+6. Click "Assign role", leave "Create a new role" selected, and click "Next".
+7. Leave "Web identity" selected, choose sts.amazonaws.com for the Audience. Enter "civiform" for the GitHub organization, and "civiform-staging-deploy" for the repository. Click "Next".
+8. Choose "AdministratorAccess". Click "Next".
+9. Enter a descriptive role name, like "civiform-demo-staging-deploy". Click "Create role".
+10. Click on the new role to see its details. Copy the ARN shown for this role.
+
+In the civiform-staging-deploy repo, go to Settings -> Secrets and variables -> Actions.  Add a new repository secret, named what you used when you updated the actions, like AWS_ROLE_ARN_DEMO, and use the value from step 10 above.
 
 ## How to check AWS logs (staging)
 
