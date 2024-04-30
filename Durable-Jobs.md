@@ -14,7 +14,7 @@ When creating your new Durable Job and adding it to `DurableJobModule`, use the 
 
 ## Removing a Durable Job
 
-It is safe to remove all code related to a single durable job at once. Make sure to remove the call to register the job from `DurableJobModule`. When the job runner finds a job in the db that does not have a corresponding job in the registry, it will delete the job from the db and no new jobs will be scheduled.
+When removing a durable job, you must leave the job name listed in the `DurableJobName` enum to prevent an `IllegalArgumentException` being thrown. Move the job name below the line that says "Jobs below this line are deprecated" in `DurableJobName`. It is otherwise safe to remove all code related to running and scheduling the job. Make sure to remove the call to register the job from `DurableJobModule`. When the job runner finds a job in the db that does not have a corresponding job in the registry, it will delete the job from the db and no new jobs will be scheduled.
 
 ## Testing a Durable Job during development
 
