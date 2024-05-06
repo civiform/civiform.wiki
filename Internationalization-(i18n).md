@@ -4,6 +4,7 @@
 - [Internationalization for Programs & Questions (admin-configured)](#internationalization-for-programs--questions-admin-configured)  
 - [Adding a new supported language](#adding-a-new-supported-language)  
 - [Getting new translations](#getting-new-translations)  
+- [Workflow for adding or changing translations](#workflow-for-adding-or-changing-translations)
 
 ## Types of i18n in CiviForm
 
@@ -77,3 +78,18 @@ initiating a manual sync:
 
 ### Manual sync pane
 ![Manual sync pane](https://github.com/civiform/civiform/assets/195162/a3b80db4-0de6-401d-a751-24b536540ade)
+
+## Workflow for adding or editing translations
+Does your PR include brand new strings in the `messages` file?
+1. Transifex will open a PR that includes the English text in all of the localized files.
+2. Ensure wherever the text is used, it is behind a feature flag so that it isn't used until translations are available.
+3. Add yourself to the Transifex PR along with one other reviewer, noting that these are new strings and the English strings in the localized files is fine for now.
+4. Once translations are available, enter them in the Transifex UI.
+5. Add yourself and one other reviewer to the Transifex PR.
+6. Remove the feature flag when ready to do so.
+
+Does your PR edit an existing string in the `messages` file?
+1. Transifex will open a PR that includes the new text in English in all of the localized files.
+2. Close this PR, as we don't want to revert the existing strings back into English.
+3. Once translations are available, enter them in the Transifex UI.
+4. Add yourself and one other reviewer to the Transifex PR.
