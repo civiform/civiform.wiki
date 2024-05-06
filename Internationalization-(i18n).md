@@ -89,7 +89,6 @@ Does your PR include brand new strings in the `messages` file?
 6. Remove the feature flag when ready to do so.
 
 Does your PR edit an existing string in the `messages` file?
-1. Transifex will open a PR that includes the new text in English in all of the localized files.
-2. Close this PR, as we don't want to revert the existing strings back into English.
-3. Once translations are available, enter them in the Transifex UI.
-4. Add yourself and one other reviewer to the Transifex PR.
+1. Instead, create a new string in `messages` and append `v2` to the end (or `v3` or whatever is appropriate). Leave the code using the original string.
+2. Follow the workflow for a brand new string above.
+3. Change the code to use the new `v2` version of the string.
