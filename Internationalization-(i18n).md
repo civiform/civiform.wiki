@@ -89,6 +89,6 @@ Does your PR include brand new strings in the `messages` file?
 6. Remove the feature flag when ready to do so.
 
 Does your PR edit an existing string in the `messages` file?
-1. Instead, create a new string in `messages` and append `v2` to the end (or `v3` or whatever is appropriate). Leave the code using the original string.
+1. Instead, create a new string in `messages` and append `v2` to the end of the message key name (or `v3` or whatever is appropriate). Leave the code using the original string.
 2. Follow the workflow for a brand new string above.
 3. Change the code to use the new `v2` version of the string.
