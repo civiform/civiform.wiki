@@ -4,7 +4,7 @@
 - [Internationalization for Programs & Questions (admin-configured)](#internationalization-for-programs--questions-admin-configured)  
 - [Adding a new supported language](#adding-a-new-supported-language)  
 - [Getting new translations](#getting-new-translations)  
-- [Workflow for adding or editing translations](##workflow-for-adding-or-editing-translations)
+- [Workflow for adding or editing translations](#workflow-for-adding-or-editing-translations)
 
 ## Types of i18n in CiviForm
 
