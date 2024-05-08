@@ -220,7 +220,7 @@ Sometimes, the browser test environment script will fail with compiler errors li
  
 ## Running browser tests locally
 
-### "No space left on device" error
+### Low disk space or "No space left on device" error
 
 When running browser tests locally, every image layer is stored forever, which means they add up and eventually result in a "No space left on device" error shown in the terminal window running the browser test environment:
 
