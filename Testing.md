@@ -8,7 +8,6 @@
 - [TypeScript unit tests](#typescript-unit-tests)  
 - [Functional browser tests](#functional-browser-tests)  
   - [Guidelines for functional browser tests](#guidelines-for-functional-browser-tests)
-    - [Migrating tests to use Playwright fixtures](#migrating-tests-to-use-playwright-fixtures)
     - [Browser test reliability](#browser-test-reliability)
     - [Screenshot diffing](#screenshot-diffing)
     - [De-randomizing](#de-randomizing)
@@ -270,15 +269,6 @@ since it checks the final generated HTML for a11y violations. All applicant
 facing features should be covered by an a11y test check. See the
 [accessibility test section](#axe-accessibility-tests) for more details.
 
-
-### Migrating tests to use Playwright fixtures
-
-Older tests manually managed page and browser context lifecycle. Playwright supports a Dependency Injection like feature called [fixtures](https://playwright.dev/docs/test-fixtures). We are in the process of migrating all tests over to using the built-in fixture support. Additionally we are working toward up passing [ESLint Playwright rules](https://github.com/playwright-community/eslint-plugin-playwright).
-
-The process of migrating a file to using fixtures is documented [here](https://github.com/civiform/civiform/wiki/Playwright-Feature-Migration-Guide).
-
-Files that have been migrated contain a Playwright tag named `@uses-fixtures` to make it easier to find completed files.
-
 ### Browser test reliability
 
 Browser tests can be flaky if they trigger actions on the page and don't wait
@@ -305,6 +295,19 @@ actions or validating page contents. Some examples of where this can happen:
    button). Browser tests can use specific selectors to have playwright wait for
    input validation to complete (e.g., specifying an *enabled* button to click
    instead of just specifying the button).
+
+### Use of `beforeAll` and `afterAll`
+
+The `beforeAll` and `afterAll` functions inherently cause tests to become less isolated by creating shared resources. The preference should be to use `beforeEach` and `afterEach`. If you need to assert multiple things on a page do so in the same `test` function.
+
+> [!WARNING]
+> The `beforeAll` and `afterAll` functions do not have access to the page object and many 
+> other fixtures. If a page is truly needed you have to manually create one via the browser
+> fixture. Aim to not do this.
+
+## Steps
+
+Use the `test.step` function to wrap multiple lines together into a logical group. This is preferred to using comments as the steps will show up in Playwrights reporters (i.e. such as the trace file). You'll probably see older tests using comments to group blocks of code, please update them to use steps if you happen to modify them.
 
 ### Screenshot diffing
 
