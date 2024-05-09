@@ -1,11 +1,12 @@
-This page will hold our API design principles, style guide, and best practices, once they're complete.
+> [!IMPORTANT]
+> This page will hold our API design principles, style guide, and best practices, once they're complete. For now, see the doc [Design: API Engineering and Design Principles](https://docs.google.com/document/d/1aKQ55fRdCxvYd9XMd2p9PJxQuSuEIPJoE9-O-pSjWsQ/edit#heading=h.bknox3ib8wpb)
 
-For now, see the doc [Design: API Engineering and Design Principles](https://docs.google.com/document/d/1aKQ55fRdCxvYd9XMd2p9PJxQuSuEIPJoE9-O-pSjWsQ/edit#heading=h.bknox3ib8wpb)
+> [!NOTE]
+> The key words _MUST_, _MUST NOT_, _REQUIRED_, _SHALL_, _SHALL NOT_, _SHOULD_, _SHOULD NOT_, _RECOMMENDED_,  _MAY_, and _OPTIONAL_ in this document are to be interpreted as described in [RFC 2119](https://www.ietf.org/rfc/rfc2119.txt).
 
 ## API Guiding Principles
 
-#### Terminology Note
-The key words _MUST_, _MUST NOT_, _REQUIRED_, _SHALL_, _SHALL NOT_, _SHOULD_, _SHOULD NOT_, _RECOMMENDED_,  _MAY_, and _OPTIONAL_ in this document are to be interpreted as described in [RFC 2119](https://www.ietf.org/rfc/rfc2119.txt).
+
 
 ### Do not break backwards compatibility
 Changes to the API itself _MUST NOT_ break API consumers. This covers both changes to the API itself, and changes CiviForm admins make to programs or questions.
