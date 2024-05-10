@@ -47,9 +47,7 @@ In order to start working on CiviForm, simply go to the GitHub repository, make 
 
 </details>
 
-Codespaces are currently supported via VSCode in the browser or on your desktop. (IntelliJ is potentially coming soon, but it is still in beta). Some differences between the two include:
-  * Browser VSCode doesn't support many code navigation and analysis tools like Go to/Find All References, Show Type Hierarchy, etc.
-  * Desktop VSCode can't play .webm video files, while browser VSCode can.
+Codespaces are currently supported via VSCode in the browser or on your desktop. (IntelliJ is potentially coming soon, but it is still in beta). We recommend using the desktop version, as it's generally faster, and most contributors use it (leaving the browser-based version mostly unsupported at the moment).
 
 VSCode will show hundreds of compile errors like "controllers.routes cannot be resolved". You can ignore this [known issue](https://github.com/civiform/civiform/issues/7098) for now (or feel free to try fixing it :)).
 
