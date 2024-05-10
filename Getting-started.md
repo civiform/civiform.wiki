@@ -289,13 +289,7 @@ To run the browser tests (includes all the [Playwright](https://playwright.dev) 
     bin/run-browser-tests
     ```
 
-    Or, to run a test in a specific file, you can pass the file path relative to the `browser-test/src` directory:
-
-    ```
-    bin/run-browser-tests landing_page.test.ts
-    ```
-
-Tip: browser tests are heavy handed and can take a while to run.  You can focus the run to only execute a single `it` test or `describe` suite per file by prefixing it with `f`.  EG: `fit` and `fdescribe`.
+The [Testing guide](https://github.com/civiform/civiform/wiki/Testing#functional-browser-tests) has more details on browser tests.
 
 # Creating fake data
 
