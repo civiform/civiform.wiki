@@ -6,7 +6,8 @@
   - [Controller tests](#controller-tests)  
   - [View tests](#view-tests)  
 - [TypeScript unit tests](#typescript-unit-tests)  
-- [Functional browser tests](#functional-browser-tests)  
+- [Functional browser tests](#functional-browser-tests)
+  - [Running browser tests](#running-browser-tests)
   - [Guidelines for functional browser tests](#guidelines-for-functional-browser-tests)
     - [Browser test reliability](#browser-test-reliability)
     - [Screenshot diffing](#screenshot-diffing)
@@ -184,6 +185,8 @@ Functional browser tests use the [Playwright](https://playwright.dev) browser au
 
 The code for those tests lives in the [browser-test/](https://github.com/civiform/civiform/tree/main/browser-test) subdirectory.
 
+## Running browser tests
+
 Browser tests run against an application stack that is very similar to the local
 development stack. The test stack has its own application server, postgres
 database, and fake IDCS server that all run in Docker, separate from the test
@@ -207,7 +210,7 @@ To run the tests:
     **TIP**: the server is accessible manually at http://localhost:9999.
     
     To run browser tests with the Azure browser test environment, using Azurite
-    (the Azure emnulator) instead of the AWS emulator, run:
+    (the Azure emulator) instead of the AWS emulator, run:
     ```
     bin/run-browser-test-env -–azure
     ```
@@ -221,25 +224,21 @@ To run the tests:
     ```
     bin/run-browser-tests
     ```
-    Or, to run a test in a specific file, pass the file path relative to the
+    To run the tests in a specific file, pass the file path relative to the
     `browser-test/src` directory. For example:
     ```
     bin/run-browser-tests landing_page.test.ts
     ```
     Use the `--debug` flag to print debug logs as the test runs.
-    
-> [!TIP]
-> To speed up the running of tests beyond selecting a specific test file,
-> you can focus the run to only execute a single it test by using the `only` annotation. 
-> For example, open the test file and find the line that begins with "test". 
-> ```typescript
-> test("", async => {})
-> ```
-> replace with
-> ```typescript
-> test.only("", async => {})
-> ```
 
+    To run a single test within a file, pass the line number of the `test` line in addition to the file name:
+    ```
+    bin/run-browser-tests landing_page.test.ts:###
+    ```
+    Alternatively, you can edit the test file to temporarily replace `test` with `test.only`:
+    ```typescript
+    test.only("my test", async => { ... })
+    ```
 
 ## Guidelines for functional browser tests
 
