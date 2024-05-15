@@ -234,7 +234,7 @@ USE_LOCAL_CIVIFORM=0 bin/pull-image
 
     The `bin/run-dev` script uses `docker-compose` (see [`docker-compose.yaml`](https://github.com/civiform/civiform/blob/main/docker-compose.yml)). It enables Java and Javascript hot-reloading: when you modify most files, the server will recompile and restart. This is pretty time-consuming on first page load, but after that, it's not so bad.
 
-**Note** Sometimes logging in as Civiform|Program admin leads to a `UnsupportedOperationException: You cannot create a fake admin unless you are running locally`. Running `bin/sbt clean` and then restarting your local server as a first step. It could also mean OIDC port is not yet ready so wait a bit and check again. 
+**Note** Sometimes logging in as Civiform|Program admin leads to a `UnsupportedOperationException: You cannot create a fake admin unless you are running locally`. Try clicking on the "Log in" button and if you get an UberProxy error check to see if the google proxy is still enabled.
 
 ### Setting up routing for local testing
 
