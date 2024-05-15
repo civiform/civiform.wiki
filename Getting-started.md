@@ -234,7 +234,7 @@ USE_LOCAL_CIVIFORM=0 bin/pull-image
 
     The `bin/run-dev` script uses `docker-compose` (see [`docker-compose.yaml`](https://github.com/civiform/civiform/blob/main/docker-compose.yml)). It enables Java and Javascript hot-reloading: when you modify most files, the server will recompile and restart. This is pretty time-consuming on first page load, but after that, it's not so bad.
 
-Sometimes logging in as Civiform|Program admin leads to a `UnsupportedOperationException: You cannot create a fake admin unless you are running locally`. Running `bin/sbt clean` and then restarting your local server should fix the issue. 
+**Note** Sometimes logging in as Civiform|Program admin leads to a `UnsupportedOperationException: You cannot create a fake admin unless you are running locally`. Running `bin/sbt clean` and then restarting your local server should fix the issue. 
 
 ### Setting up routing for local testing
 
