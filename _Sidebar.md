@@ -19,6 +19,7 @@
 - [[API Design Principles and Best Practices|API-Design-Principles-and-Best-Practices]]
 - [[File Storage Backend|File-Storage-Backend]]
 - [[Form Submission with Play|Form-Submission-with-Play]]
+- [[GitHub Codespaces]]
 - [[Internationalization (i18n)|Internationalization-(i18n)]]
 - [[Java Debugging|Java-Debugging]]
 - [[Android Debugging|Android-Debugging]]
