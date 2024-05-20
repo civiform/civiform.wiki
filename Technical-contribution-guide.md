@@ -218,7 +218,7 @@ Want to get up to speed on this project? Awesome! Please see the following:
 
 * Read the [code of conduct](https://github.com/civiform/civiform/blob/main/code\_of\_conduct.md).
 * Join our [Slack workgroup](https://join.slack.com/t/civiform/shared\_invite/zt-niap7ys1-RAICICUpDJfjpizjyjBr7Q).
-* Check out the [Google Drive](https://drive.google.com/drive/folders/1\_uVkq1uOD14p19DvQzbXs2s0XhSOQjgF?usp=sharing) containing our [design docs](https://drive.google.com/corp/drive/u/0/folders/109bb32dwMPiqSaDUAyAkViXJu6KYFUkQ). 
+* Check out the [Google Drive](https://drive.google.com/corp/drive/u/0/folders/109bb32dwMPiqSaDUAyAkViXJu6KYFUkQ) containing our design docs.
 * Read through the developer guide docs in the right nav. Here are some good docs to get you started:
   * [Getting started](https://github.com/civiform/civiform/wiki/Getting-started)
   * [Technology overview](https://github.com/civiform/civiform/wiki/Technology-overview)
