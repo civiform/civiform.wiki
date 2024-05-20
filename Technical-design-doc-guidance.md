@@ -20,6 +20,8 @@ Goal: write every doc with the intention that you could hand it to someone else 
 - Push for formal approval from all approvers
 - Do not modify the doc after it's been approved without also notifying approvers
 
+All this said, a TDD is an iterative process. Don't wait until it is "perfect" to send it out for comments, especially if there are open questions. By then you may have already invested a significant amount in approach with better alternatives.
+
 > [!TIP]
 > While spiking it can be faster/easier to turn off `-werror` and `ErrorProne` in the [build.sbt](https://github.com/civiform/civiform/blob/main/server/build.sbt) file.
 >
