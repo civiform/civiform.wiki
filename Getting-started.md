@@ -29,7 +29,10 @@ If you are a full-time SWE, first visit [New Full Time SWE Onboarding Material](
 
 # Quickstart
 
-In this section, you'll set up a GitHub Codespace with VSCode. VSCode is preferred over a web-based Codespace for performance reasons.
+In this section, you'll set up a GitHub Codespace with VSCode. VSCode is preferred over a web-based Codespace for to ease of port forwarding and because it's what most CiviForm contributors are using.
+
+> [!TIP]
+> For more about working with Codespaces, including how to sync your settings, see the [GitHub codespaces](https://github.com/civiform/civiform/wiki/github-codespaces) wiki page.
 
 1. [Install VSCode](https://code.visualstudio.com/)
 1. Open VSCode
@@ -51,13 +54,14 @@ In this section, you'll set up a GitHub Codespace with VSCode. VSCode is preferr
 >
 > Find the cheat sheet [here](https://github.com/civiform/civiform/wiki/Common-CLI-Commands).
 
+# Setting up your environment locally (Discouraged)
 The following steps indicate how to run CiviForm locally on your computer (which shouldn’t be needed for most developers). Note that to run CiviForm, you will need to install docker on your computer.
 
-# Setting up your environment locally (Discouraged)
+> [! IMPORTANT]
+> These steps won't be needed if you're using [GitHub codespaces](https://github.com/civiform/civiform/wiki/github-codespaces)
 
-Note: these steps won't be needed if you're using [GitHub codespaces](https://github.com/civiform/civiform/wiki/github-codespaces)
-
-Note: these instructions assume a unix environment.
+> [!NOTE]
+> These instructions assume a unix environment.
 
 1. [Join GitHub](https://github.com/join).
 2. [Install git](https://github.com/git-guides/install-git) on your machine.
