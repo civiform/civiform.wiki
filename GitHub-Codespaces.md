@@ -19,6 +19,8 @@ GitHub codespaces can be accessed via:
 </details>
 
 ## Accessing your codespace via SSH
+You can ssh into your codespace in the built-in terminal in VS Code, or via the Github CLI.
+
 The [Github CLI](https://cli.github.com/) makes it easy to start, stop, launch, and ssh into codespaces, with commands like `gh cs ssh`.
 
 You can also use the CLI to forward ports, copy files, and create or delete codespaces.
