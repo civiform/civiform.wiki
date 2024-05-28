@@ -419,7 +419,7 @@ $ BASE_URL=https://staging-aws.civiform.dev TEST_USER_LOGIN=<your auth0 user> TE
 
 ```json
 "playwright.env": {
-    "BASE_URL":"http://civiform:9999",
+    "BASE_URL":"http://localhost:9999",
     "LOCALSTACK_URL": "http://localhost.localstack.cloud:6645",
     "DISABLE_SCREENSHOTS": true
 }
