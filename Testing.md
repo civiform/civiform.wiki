@@ -412,10 +412,10 @@ $ BASE_URL=https://staging-aws.civiform.dev TEST_USER_LOGIN=<your auth0 user> TE
 
 ### Run and debug outside of Docker
 
-- Install the [Playwright Test for VSCode](https://marketplace.visualstudio.com/items?itemName=ms-playwright.playwright) extension.
-- Click the manage (gear icon) button for the extension > extension settings.
-- Click `Edit in settings.json`.
-- Set the `playwright.env` key to the following settings:
+1. Install the [Playwright Test for VSCode](https://marketplace.visualstudio.com/items?itemName=ms-playwright.playwright) extension.
+2. Click the manage (gear icon) button for the extension > extension settings.
+3. Click `Edit in settings.json`.
+4. Set the `playwright.env` key to the following settings:
 
 ```json
 "playwright.env": {
@@ -425,9 +425,10 @@ $ BASE_URL=https://staging-aws.civiform.dev TEST_USER_LOGIN=<your auth0 user> TE
 }
 ```
 
-Start `bin/run-browser-test-env --local`
+5. Start `bin/run-browser-test-env --local`
+6. In VSCode, click the green "Play" button next to a test.
 
-At this point you can run and debug Playwright tests. Tests that validate screenshots are likely to fail due to rendering differences to the docker container.
+Tests that validate screenshots are likely to fail due to rendering differences to the docker container.
 
 ### Run inside of Docker
 
