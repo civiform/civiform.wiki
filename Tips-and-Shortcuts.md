@@ -18,11 +18,3 @@ Some custom search engines that might be useful are below:
 |CiviForm Wiki        |cfw     |https://github.com/search?q=repo%3Aciviform%2Fciviform+%s&type=wikis                |                                                         |
 |CiviForm Github Issue|gh      |https://github.com/civiform/civiform/issues/%s                                      |Use like `gh` + \<tab\> + issue number + \<enter\>       |
 |Civiform SourceGraph |sg      |https://sourcegraph.com/search?q=context:global+repo:%5Egithub%5C.com/civiform/.*+%s|Update with your own SourceGraph context or default repos|
-
-## Low disk space available (<1%) in Codespace
-
-```Low disk space available (<1%). Please free some space to ensure your codespace continues to work correctly.```
-
-If you see this error, your builds will fail and you will be unable to save files.
-
-Run `docker system prune` to free up disk space.
