@@ -89,6 +89,27 @@ Instead, we cheat a little.  The docker client communicates with the docker daem
 
 If you find yourself needing to do this during a `docker build` command - for instance because you'd like to run unit tests during container build, as we used to be able to do - you're not likely to succeed and I'd recommend finding another way to do what you need to do.  Volume mounts (which allow this end-running of docker-in-docker) are not available at container build time.
 
+### Docker Pull Rate Limit
+
+```
+Error response from daemon: toomanyrequests: You have reached your pull rate limit. You may increase the limit by authenticating and upgrading: https://www.docker.com/increase-rate-limit
+```
+
+Docker allows unauthenticated requests to do 100 pulls per IP address per 6 hours. If you exceed this limit, you will be unable to pull from Docker to build CiviForm.
+
+To prevent this, do the following steps.
+
+1. Add the following to your `~/.bashrc`:
+    ```
+    export USE_LOCAL_CIVIFORM=1
+    ```
+1. Invoke the following:
+    ```
+    source ~/.bashrc
+    ```
+
+You can also use a [Docker access token](https://docs.docker.com/security/for-developers/access-tokens/) to authenticate your requests. Authenticated requests have a higher limit (200 pulls per 6 hours).
+
 ## auth
 
 ### Test `app.SecurityBrowserTest.basicOidcLogin` or Test `app.SecurityBrowserTest.mergeLogins` failed
