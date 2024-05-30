@@ -45,7 +45,22 @@ In this section, you'll set up a GitHub Codespace with VSCode. VSCode is preferr
 1. When asked for a repository, select "civiform/civiform"
 1. When asked for a branch, select "main"
 1. Wait about 6 minutes for the codespace to be built.
-1. Congratulations! You can now build and run CiviForm.
+1. In VSCode, open the Terminal
+1. Add the following to your `~/.bashrc`:
+    ```
+    export USE_LOCAL_CIVIFORM=1
+    ```
+1. Invoke the following:
+    ```
+    source ~/.bashrc
+    ```
+1. Start a local server
+    ```
+    bin/run-dev
+    ```
+1. In a web browser, go to http://localhost:9000/ to view CiviForm
+
+Congratulations! You can now build and run CiviForm.
 
 # Commonly Used CLI Commands
 
