@@ -6,8 +6,6 @@
 
 ## API Guiding Principles
 
-
-
 ### Do not break backwards compatibility
 Changes to the API itself _MUST NOT_ break API consumers. This covers both changes to the API itself, and changes CiviForm admins make to programs or questions.
 
@@ -62,3 +60,124 @@ Additionally, APIs _MAY_ respect the precedent set by existing functionality whe
 
 #### Further Reading
 - [AIP-200: Precedent](https://google.aip.dev/200)
+
+## Best Practices
+### Overall Design
+
+#### Use a Resource-Oriented API Architecture Style
+We use "resource-oriented" as a more specific term than RESTful. 
+
+For CiviForm, a "resource-oriented" API architecture style means:
+- The API _MUST_ be stateless. There is no "session" for the server to keep track of, and requests do not need to be made in a specific order to get the server to behave in a certain way.
+- JSON _SHOULD_ be the wire format.
+- Each path MUST represent a specific resource (noun) available over the API (such as applications, programs, etc.)
+- The API _MUST_ make standard use of HTTP verbs to modify resources. See the "Methods" section of [AIP-121](https://google.aip.dev/121) for more.
+- Available actions _MAY_ be included in the API response. See [State Transitions](#state_transitions) for more.
+
+##### Rationale
+A resource-oriented or RESTful architecture style follows industry norms and tooling expectations.
+
+##### Further Reading
+- [AIP-121: Resource-oriented design](https://google.aip.dev/121)
+- [Oreilly RESTful Web Services Chapter 4. The Resource-Oriented Architecture](https://www.oreilly.com/library/view/restful-web-services/9780596529260/ch04.html)
+- [REST - Wikipedia](https://en.wikipedia.org/wiki/REST)
+
+### Naming Conventions
+
+#### Endpoint Naming Conventions and HTTP Verbs
+As with the [HTML routing convention](https://github.com/civiform/civiform/wiki/Development-standards#html-routing-convention), the API paths _MUST_ be resource-oriented. (See the "Methods" section of [AIP-121](https://google.aip.dev/121) for more.)
+
+Additionally:
+- Multi-word values in paths _MUST_ be kabab-case, i.e. dashes instead of spaces.
+- Resource names _MUST_ be plural if the path refers to a collection.
+- Resources _SHOULD_ be nested under their logical parents. For example, `api/v1/admin/programs/:id/applications` fetches all the applications that belong to a specific program.
+
+##### Rationale
+Using standard HTTP verbs, as well as consistent pluralization, keeps interacting with the API predictable. 
+
+##### Example
+For paths fetching data about a trusted intermediary, this might look like this:
+
+**HTTP Verb**|**Path**|**Request Body**|**Response**
+-----|-----|-----|-----
+GET|`/api/v1/admin/trusted-intermediaries`|None|A list of all TIs
+POST|`/api/v1/admin/trusted-intermediaries`|New TI's data|The newly created TI
+GET|`/api/v1/admin/trusted-intermediaries/:id`|None|The TI with the specified id
+PUT|`/api/v1/admin/trusted-intermediaries/:id`|Used as a full replacement of the specified TI. Fields not in the request body are cleared.|The newly updated TI
+PATCH|`/api/v1/admin/trusted-intermediaries/:id`|Used as a partial update of the specified TI. Fields not in the request body are unmodified.|The newly updated TI
+DELETE|`/api/v1/admin/trusted-intermediaries/:id`|None|Deletes the TI with the specified id. No data is provided in the response.
+
+##### Further Reading
+- The "Methods" section of [AIP-121: Resource-oriented design](https://google.aip.dev/121)
+- [AIP-122: Resource names](https://google.aip.dev/122)
+
+#### API Versioning
+An API version bump is represented by a change in the path, from `/api/v1/` to `/api/v2/`, and _MUST_ be used for large, backwards incompatible changes such as a complete redesign of the API's semantics.
+
+##### Rationale
+A new API version _MUST_ be considered carefully, as it will require maintaining both versions of the API until all API consumers are fully migrated to the new version.
+
+#### JSON Field Naming Conventions
+Fields in JSON objects _MUST_ follow these conventions:
+- Names _SHOULD_ be in American English.
+- Names _SHOULD_ use `lower_snake_case`.
+- The same name _SHOULD_ be used for the same concept throughout the API.
+- If the field contains a list, the API _SHOULD_ use the plural form of the noun.
+- If the field is a single item, the API _SHOULD_ use the singular form of the noun.
+- Names _SHOULD NOT_ include prepositions: Use `submitter`, not `submitted_by`.
+- Names _SHOULD_ put the adjective before the noun: Use `submitted_applications`, not `applications_submitted`.
+- For booleans, the `is` _SHOULD_ be omitted: Use `submitted`, not `is_submitted`.
+- For booleans, positive booleans _SHOULD_ be used: Use `enabled`, not `disabled`, and use `required`, not `optional`. This is because `enabled: true` is easier to reason about than double-negatives, like `disabled: false` or `optional: false`.
+- Fields _SHOULD_ be named specifically: Use `author_name`, rather than `author`, to allow for a future `author_country` field.
+- If a field contains information about a resource's state, it `SHOULD` end in `_state`, such as `revision_state` or `submission_state`.
+- If a field contains a quantity with a clear unit of measurement, it _MUST_ include the unit of measurement  as the suffix: Use `distance_km`, not `distance`.
+- If a field contains a number of items, the field _SHOULD_ use the suffix `_count`: Use `applicant_count`, not `num_applicants`.
+- If a field represents a point in time, it _SHOULD_ be in UTC time and be suffixed with `_time`: Use `submission_time`, not `submitted_at`.
+- If a field represents a specific date, it _SHOULD_ use the suffix `_date`: Use `submission_date`, not `date_submitted`.
+- If a field represents a duration, the field _SHOULD_ use the suffix `_duration` and the unit of measure: Use `application_duration_seconds`, not `time_to_complete`. Fields _MAY_ use a more specific suffix, such as `_delay` or `_latency`.
+
+##### Rationale
+Consistent naming conventions keep interacting with the API predictable and simpler to reason about.
+
+##### Further Reading
+- [AIP-140: Field names](https://google.aip.dev/140)
+- [AIP-141: Quantities](https://google.aip.dev/141)
+- [AIP-142: Time and duration](https://google.aip.dev/142)
+- [AIP-148: Standard fields](https://google.aip.dev/148)
+- [AIP-216: States](https://google.aip.dev/216)
+
+#### Path Segments vs Query Parameters
+Path segments in the URL _SHOULD_ be used for defining the resource and its location within the API, and query parameters _SHOULD_ be used for requesting a variation of that resource, such as a filtered version.
+
+##### Example
+There are two ways to expose just the Trusted Intermediaries that belong to a specific org:
+1. As a nested entity list under the org:
+   ```
+   civiform.mystate.gov/api/v1/admin/trusted_intermediary_org/:id/trusted_intermediaries
+   ```
+2. As a query parameter:
+   ```
+   civiform.mystate.gov/api/v1/admin/trusted_intermediaries?parent_org=:id
+   ```
+
+APIs _SHOULD_ use the first option if the child resource is highly coupled to the parent, and only makes sense in the context of the parent (such as for applications to a program). APIs _MAY_ use the second option if the resource makes sense on its own, but it's useful to filter to a subset.
+
+##### Rationale
+In a resource-oriented architecture, a resource should be reachable at a specific path that communicates its relationship with other resources.
+
+#### Admin vs Applicant namespace
+APIs meant for admin use _MUST_ be namespaced under `/api/v1/admin`, APIs for applicants (e.g. if we were to build a PWA frontend that interacted with the server via APIs instead of server-rendered pages) _MUST_ be namespaced under `api/v1/applicant`.
+
+##### Rationale
+Namespacing applicant-facing APIs under a separate path clarifies their usage and makes securing them easier. In the future, we can move admin-facing APIs to a separate server if necessary.
+
+#### Enums
+Enum members _MUST_ be formatted in `ALL_CAPS_SNAKE_CASE`. 
+
+##### Rationale
+JSON doesn't have an enum type, so using consistent formatting for enums makes it clear which fields are enums. `ALL_CAPS_SNAKE_CASE` is the simplest string format for Java enums and doesn't require additional boilerplate code.
+
+##### Further Reading
+- [AIP-126: Enumerations](https://google.aip.dev/126)
+- [AIP-216: States](https://google.aip.dev/216)
+
