@@ -215,19 +215,114 @@ Having the applicant hold the state in a token keeps the API itself stateless. U
 ##### Further Reading
 - [Page Tokens from CiviForm API V1 design](https://docs.google.com/document/d/1yVMv-FA_UKrftsstSMlL5RW_4VyIn4lwqc0I57zAL6c/edit#bookmark=id.t8kh3b5e7y3m)
 
+### Data Model
 
+#### Don't remove identifiers
+Identifiers exposed in the API, such as question names, enums, and option admin names _MUST NOT_ be removed.
 
+##### Example
+Members of an enum _MUST NOT_ be removed from the API.
 
-
-#### Item
-paragraph
-
-- list item 1
-- list item 2
+This includes user-provided and configurable identifiers, such as the questions in a program. For example, an admin removing a question from a program _MUST NOT_ remove the question from the API response.
 
 ##### Rationale
-paragraph
+Client code might be built assuming the identifier is present, so removing it could cause client code to break.
 
 ##### Further Reading
-- item
-- item
+- [AIP-180: Backwards compatibility](https://google.aip.dev/180)
+
+#### Don't repurpose identifiers
+APIs _MUST NOT_ allow repurposing question names, option admin names, or other identifiers with specific meanings.
+
+##### Example
+If a question is named `applicant_income` and is a text question, the API must not allow it to be repurposed to refer to a number question, as this could break client code.
+
+##### Rationale
+Changing the type of object an identifier refers to can break client code. Changing the semantic meaning of identifiers, such as option admin names, can result in applications being incorrectly processed.
+
+##### Additional Considerations
+Additionally, it is _NOT RECOMMENDED_ for admins to reuse option admin names.
+
+For example, if a checkbox question has options with admin names `no_education`, `some_education`, and `finished_college`, and `some_education` is used to mean "started high school", the question _SHOULD NOT_ be updated such that `some_education` now means "finished high school" to applicants.
+
+An admin repurposing an option admin would result in the same value having a different meaning, depending on the program version, which could result in applications being incorrectly processed.
+
+CiviForm cannot prevent admins from making changes like this if it also allows them to change the user-facing text for an option, but it _SHOULD_ provide guidance to discourage admins from making such changes.
+
+##### Further Reading
+- [AIP-180: Backwards compatibility](https://google.aip.dev/180)
+
+#### Use caution when extending enums
+It is _NOT RECOMMENDED_ to extend enums, except in specific circumstances that don't change the meaning of existing enum members
+
+##### Example
+An enum called `application_state` might have the members `DRAFT`, `SUBMITTED`, and `OBSOLETE`. It might be desired to add more steps of the review process to this enum by adding `PENDING_REVIEW` and `REVIEWED` statuses, but this could break client code.
+
+A client might reasonably have code that filters for `SUBMITTED`, thinking it will get all submitted applications, but with this change it would need to filter for applications with three `application_state`s: `SUBMITTED`, `PENDING_REVIEW`, and `REVIEWED` to get the same set of applications that was covered previously by `SUBMITTED`.
+
+Instead, a new `review_state` field should be used to track the applications review state.
+
+##### Rationale
+Client code might be built assuming the enum is complete, and splitting a member into more specific members could cause consuming code to miss applications.
+
+##### Further Reading
+- [AIP-126: Enumerations](https://google.aip.dev/126)
+- [AIP-180: Backwards compatibility](https://google.aip.dev/180)
+
+#### Use enums instead of booleans
+APIs _SHOULD_ use enums instead of booleans.
+
+Additionally, APIs _MUST_ [Use caution when extending enums](#use_caution_when_extending_enums).
+
+##### Example
+Instead of `{"published": true}`, which leaves no room for extension, use `{"publish_state": "PUBLISHED"}`. This allows for an additional `UNPUBLISHED` state in the future, if necessary.
+
+##### Rationale
+Booleans lock the data model into two options that can never be extended. An enum _MAY_ be added to in the future (with care).
+
+##### Further Reading
+- [AIP-126: Enumerations](https://google.aip.dev/126)
+- [AIP-180: Backwards compatibility](https://google.aip.dev/180)
+- [AIP-216: States](https://google.aip.dev/216)
+
+#### Use a child object to group related fields
+APIs _MAY_ use child objects to group related fields and allow for future flexibility. When it's expected that there will be a lot of related fields, APIs _SHOULD_ use a child object to avoid cluttering the top level object.
+
+##### Example
+Instead of including all `author` fields in the top level object, such as `author_name` and `author_country`, we group them under an `author` child object.
+
+```json
+{
+  "title": "A Civic Technologist's Practice Guide",
+  "isbn": "978-1735286501",
+  "author": {
+    "name": "Cyd Harrell",
+    "country": "United States"
+  }
+}
+```
+
+##### Rationale
+Grouping related fields under a child object keeps the JSON cleaner and allow for future flexibility when introducing new related fields.
+
+
+#### Use caution when choosing or changing implementation details
+Implementation details of an API feature _MUST_ be chosen, and changed, with caution, because they might come to be relied on by API clients.
+
+Implementation details and the relationships they imply, although not explicitly promised by the specification, might come to be relied on by clients. More specifically:
+- APIs _SHOULD_ use a new identifier if they don't want to imply a relationship with an existing one.
+- API designers _MUST_ use caution when changing implementation details of an API, such as how a list is sorted.
+
+##### Example
+For example, the API might expose a `revision_set_id` that ties all revisions of the same application together. It could use an entirely new value for this ID, or it could use the `application_id` of the first application in the set.
+
+The way this ID is picked is an implementation detail because the API is not intending to promise a relationship between the `revision_set_id` and the `application_id`. However, if the `application_id` is used as the `revision_set_id`, clients may come to rely on this behavior even if it's not explicitly promised by the field name. In the future, if we wanted to change the ID to be generated a different way, we may break API clients.
+
+Similarly, the API documentation may not explicitly promise that results are sorted in reverse-chronological order, but if that is how the API has always behaved it is likely that clients will come to rely on that behavior.
+
+##### Rationale
+API clients may come to depend on the implementation behavior, even if it's not in the spec. Changing the implementation in the future would then break clients unintentionally, so it's best not to imply a relationship we don't intend to maintain.
+
+##### Further Reading
+- [Hyrum's Law](https://www.hyrumslaw.com/)
+
