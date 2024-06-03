@@ -181,3 +181,53 @@ JSON doesn't have an enum type, so using consistent formatting for enums makes i
 - [AIP-126: Enumerations](https://google.aip.dev/126)
 - [AIP-216: States](https://google.aip.dev/216)
 
+### Security
+
+#### Don't expose internal identifiers
+APIs _SHOULD NOT_ expose internal identifiers, such as internal enums or other implementation details.
+
+##### Rationale
+Using internal enums couples the external, API representation of the resources with the internal representation, making refactoring and feature development more difficult.
+
+##### Further Reading
+- See [Use caution when choosing or changing implementation details](#use_caution_when_choosing_or_changing_implementation_details) for more.
+
+#### Authorization
+APIs _MUST_ follow the Principle of Least Privilege.
+
+For example, an API key should be scoped to a particular program, or only allow read access.
+
+##### Rationale
+API Keys should provide as limited permissions as possible while still being useful, to limit the impact of a security incident.
+
+##### Further Reading
+- [Wikipedia - Principle of least privilege](https://en.wikipedia.org/wiki/Principle_of_least_privilege)
+
+#### Don't trust client inputs (maintain state with opaque and signed identifiers)
+APIs _MUST NOT_ trust inputs provided by clients. APIs _MUST_ sign and verify all values passed to the client that need to be trusted by the server in future requests.
+
+##### Example
+Sometimes the client needs to keep track of state, such as which page of results should be requested. Instead of letting the client pass the ID of the next item in the list, we create an opaque token containing this information on the server and sign it, and pass it to the client to pass back with their next request.
+
+##### Rationale
+Having the applicant hold the state in a token keeps the API itself stateless. Using a signed token allows us to validate the token's validity without trusting API clients.
+
+##### Further Reading
+- [Page Tokens from CiviForm API V1 design](https://docs.google.com/document/d/1yVMv-FA_UKrftsstSMlL5RW_4VyIn4lwqc0I57zAL6c/edit#bookmark=id.t8kh3b5e7y3m)
+
+
+
+
+
+#### Item
+paragraph
+
+- list item 1
+- list item 2
+
+##### Rationale
+paragraph
+
+##### Further Reading
+- item
+- item
