@@ -50,9 +50,16 @@ erDiagram
 | ----------------- | --------------------------- | -------- | --------------------------------- |
 | id                | bigint                      | not null | Primary key                       |
 | preferred\_locale | character varying           |          | Applicant selected default locale |
-| object            | jsonb                       | not null | ???                               |
+| object            | jsonb                       | not null | Map of questions to applicant answers. Used to hydrate the ApplicantData object. |
 | account\_id       | bigint                      |          | Foreign key to accounts           |
 | when\_created     | timestamp without time zone |          | Date applicant record was created |
+| first_name       | character varying           |           | Applicant first name. Set when an applicant answers a name question marked as "Primary Applicant Info" or when a TI enters a client's name. |
+| middle_name      | character varying           |           | Applicant middle name. Set when an applicant answers a name question marked as "Primary Applicant Info" or when a TI enters a client's name.|
+| last_name        | character varying           |           | Applicant last name. Set when an applicant answers a name question marked as "Primary Applicant Info" or when a TI enters a client's name. |
+| email_address    | character varying           |           | Applicant email address. Set when an applicant answers a name question marked as "Primary Applicant Info" or when a TI enters a client's email. |
+| country_code     | character varying           |           | Country code for applicant phone number. Set when an applicant answers a phone question marked as "Primary Applicant Info" or when a TI enters a client's phone number. |
+| phone_number     | character varying           |           | Applicant phone number. Set when an applicant answers a phone question marked as "Primary Applicant Info" or when a TI enters a client's phone number. |
+| date_of_birth    | date                        |           | Applicant date of birth. Set when an applicant answers a date question marked as "Primary Applicant Info" or when a TI enters a client's date of birth. |
 
 <details>
 
