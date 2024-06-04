@@ -14,15 +14,17 @@ erDiagram
 
 ## public.accounts
 
-| Column                 | Type                 | Nullable | Description                         |
-| ---------------------- | -------------------- | -------- | ----------------------------------- |
-| id                     | bigint               | not null | Primary key                         |
-| email\_address         | character varying    |          | Account email address               |
-| member\_of\_group\_id  | bigint               |          | Foreign key to ti\_organizations    |
-| managed\_by\_group\_id | bigint               |          | Foreign key to ti\_organizations    |
-| admin\_of              | character varying\[] |          | Administrator of specified programs |
-| global\_admin          | boolean              |          | Global system administrator         |
-| authority\_id          | character varying    |          | ???                                 |
+| Column                 | Type                 | Nullable | Description                                         |
+| ---------------------- | -------------------- | -------- | --------------------------------------------------- |
+| id                     | bigint               | not null | Primary key                                         |
+| email\_address         | character varying    |          | Account email address                               |
+| member\_of\_group\_id  | bigint               |          | Foreign key to ti\_organizations                    |
+| managed\_by\_group\_id | bigint               |          | Foreign key to ti\_organizations                    |
+| admin\_of              | character varying\[] |          | Administrator of specified programs                 |
+| global\_admin          | boolean              |          | Global system administrator                         |
+| authority\_id          | character varying    |          | ID that uniquely identifies the user of the Account |
+| id\_tokens             | jsonb                |          | A map of session ids to digitally-signed tokens that convey a profile in an authentication response. |
+| ti\_note               | character varying    |          | A note about a client added by a Trusted Intermediatry                                 |
 
 ## public.applicants
 
