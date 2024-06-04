@@ -48,7 +48,7 @@ Note: These steps are AWS specific as there are not any current production deplo
 2. [Create](#create-aws-account) and [configure](#configure-new-aws-account) an AWS account for your deployment.
 3. Ensure you can connect to your AWS account via the [command line](#setup-aws-cli).
 4. Fork [civiform-deploy](https://github.com/civiform/civiform-deploy), copy the `civiform_config.example.sh` file and rename it `civiform_config.sh`, and add [required values](#civiform-deploy) to `civiform_config.sh`.
-5. Clone [cloud-deploy-infra](https://github.com/civiform/cloud-deploy-infra) and setup your local forked copy of `civiform-deploy` to [track your changes](#cloud-deploy-infra) to `cloud-deploy-infra`.
+5. Clone or set up a codespace for [cloud-deploy-infra](https://github.com/civiform/cloud-deploy-infra) and setup your local forked copy of `civiform-deploy` to [track your changes](#cloud-deploy-infra) to `cloud-deploy-infra`.
 6. Run `bin/setup` from the root of `civiform-deploy`.
 7. To teardown/cleanup your instance, setup and run [AWS Nuke](#setup-aws-nuke).
 
@@ -368,7 +368,7 @@ Note: most civic entities don't use aws-nuke, so if there is part of the deploym
 
 ### [civiform-deploy](https://github.com/civiform/civiform-deploy)
 
-1. Fork [civiform-deploy](https://github.com/civiform/civiform-deploy) (name it something unique like `<your_first_name>-civiform-deploy`) and clone your forked copy to your local machine.
+1. Fork [civiform-deploy](https://github.com/civiform/civiform-deploy) (name it something unique like `<your_first_name>-civiform-deploy`) and clone your forked copy to your local machine (if you aren't using codspaces).
 2. `cd` into the repo and run `cp civiform_config.example.sh civiform_config.sh` in your terminal to copy the example config file into the config file you will be editing.
 3. Set the following values in the newly created `civiform_config.sh` file:
    - `CIVIFORM_APPLICANT_AUTH_PROTOCOL="oidc"`
@@ -383,14 +383,14 @@ Note: most civic entities don't use aws-nuke, so if there is part of the deploym
 
 ### [cloud-deploy-infra](https://github.com/civiform/cloud-deploy-infra)
 
-1. Clone [cloud-deploy-infra](https://github.com/civiform/cloud-deploy-infra) onto your local machine.
+1. Create a codespace for [cloud-deploy-infra](https://github.com/civiform/cloud-deploy-infra) or clone the repository onto your local machine.
 2. Set your local copy of `civiform-deploy` to track your your changes in `cloud-deploy-infra`. There are two options for how to do this:
-   - Track changes locally
-       - Add and commit all changes to the main branch locally.
-       - Set the `CLOUD_DEPLOY_INFRA_REMOTE` environment variable to override the location of the `cloud-deploy-infra` repo to your local clone by running `CLOUD_DEPLOY_INFRA_REMOTE=/path/to/cloud-deploy-infra bin/deploy` or `export CLOUD_DEPLOY_INFRA_REMOTE=/path/to/cloud-deploy-infra` if you would like for it to always apply.
    - Track changes via a Github branch
        - Push your changes to a branch of `cloud-deploy-infra` on Github.
        - Update references to `main` in [checkout.sh](https://github.com/civiform/civiform-deploy/blob/main/bin/lib/checkout.sh) to point to your branch.
+   - Track changes locally
+       - Add and commit all changes to the main branch locally.
+       - Set the `CLOUD_DEPLOY_INFRA_REMOTE` environment variable to override the location of the `cloud-deploy-infra` repo to your local clone by running `CLOUD_DEPLOY_INFRA_REMOTE=/path/to/cloud-deploy-infra bin/deploy` or `export CLOUD_DEPLOY_INFRA_REMOTE=/path/to/cloud-deploy-infra` if you would like for it to always apply.
 
 ## Try running `bin/setup`
 
