@@ -24,7 +24,25 @@ erDiagram
 | global\_admin          | boolean              |          | Global system administrator                         |
 | authority\_id          | character varying    |          | ID that uniquely identifies the user of the Account |
 | id\_tokens             | jsonb                |          | A map of session ids to digitally-signed tokens that convey a profile in an authentication response. |
-| ti\_note               | character varying    |          | A note about a client added by a Trusted Intermediatry                                 |
+| ti\_note               | character varying    |          | A note about a client added by a Trusted Intermediatry |
+
+## public.api_keys
+| Column               | Type                        | Collation | Nullable | Default                              | Description             |
+| -------------------- | --------------------------- | --------- | -------- | ------------------------------------ | ----------------------- |
+| id                   | bigint                      |           | not null | nextval('api_keys_id_seq'::regclass) | Primary key.            |
+| name                 | character varying           |           | not null |                                      | Human readable name of the ApiKey. |
+| create_time          | timestamp without time zone |           | not null |                                      | Timestamp of when the the ApiKey was created. |
+| update_time          | timestamp without time zone |           | not null |                                      | Timestamp of when the the ApiKey was last modified.|
+| created_by           | character varying           |           | not null |                                      | The authorityId of the account that created the ApiKey. |
+| retired_time         | timestamp without time zone |           |          |                                      | The time when the ApiKey was retired or empty if it is not retired. |
+| retired_by           | character varying           |           |          |                                      | The authority ID of the account that retired the ApiKey or empty if it is not retired. |
+| key_id               | character varying           |           | not null |                                      | Unique identifier for the ApiKey. Paired with the password, comprises the credentials for using the ApiKey. |
+| salted_key_secret    | character varying           |           | not null |                                      | The salted key secret (a.k.a. password) of the ApiKey. Created by signing the password with the API secret using the SHA-HMAC-256 algorithm. |
+| subnet               | character varying           |           | not null |                                      | An allowlist of IPv4 addresses that are permitted to authenticate with this ApiKey. Specified using CIDR notation: https://en.wikipedia.org/wiki/Classless_Inter-Domain_Routing. This attribute is a CSV, with multiple CIDR blocks separated by commas. |
+| expiration           | timestamp without time zone |           | not null |                                      | Timestamp of when the ApiKey is no longer valid. |
+| call_count           | bigint                      |           | not null | 0                                    | The number of requests that have been attempted using this API key. |
+| last_call_ip_address | character varying           |           |          |                                      | The client IPv4 address of the last request to successfully auth with the ApiKey. Empty if the ApiKey has never been used. |
+| grants               | jsonb                       |           | not null |                                      | Permissions granted to this ApiKey by the admin. |
 
 ## public.applicants
 
