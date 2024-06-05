@@ -17,14 +17,14 @@ erDiagram
 | Column                 | Type                 | Nullable | Description                                         |
 | ---------------------- | -------------------- | -------- | --------------------------------------------------- |
 | id                     | bigint               | not null | Primary key                                         |
-| email\_address         | character varying    |          | Account email address                               |
-| member\_of\_group\_id  | bigint               |          | Foreign key to ti\_organizations                    |
-| managed\_by\_group\_id | bigint               |          | Foreign key to ti\_organizations                    |
-| admin\_of              | character varying\[] |          | Administrator of specified programs                 |
-| global\_admin          | boolean              |          | Global system administrator                         |
-| authority\_id          | character varying    |          | ID that uniquely identifies the user of the Account |
+| email\_address         | character varying    |          | Account email address, either from the login provider or from TI client creation |
+| member\_of\_group\_id  | bigint               |          | Foreign key to ti\_organizations, indicates account is a Trusted Intermediary |
+| managed\_by\_group\_id | bigint               |          | Foreign key to ti\_organizations, indicates account is a client of a Trusted Intermediary |
+| admin\_of              | character varying\[] |          | Specified programs the account is an administrator of ("Program Admin") |
+| global\_admin          | boolean              |          | Global system administrator ("CiviForm Admin")      |
+| authority\_id          | character varying    |          | ID that uniquely identifies the user of the Account, from login provider |
 | id\_tokens             | jsonb                |          | A map of session ids to digitally-signed tokens that convey a profile in an authentication response. |
-| ti\_note               | character varying    |          | A note about a client added by a Trusted Intermediatry |
+| ti\_note               | character varying    |          | A note about a client added by a Trusted Intermediary |
 
 ## public.api_keys
 | Column               | Type                        | Collation | Nullable | Default                              | Description             |
@@ -51,7 +51,7 @@ erDiagram
 | id                | bigint                      | not null | Primary key                       |
 | preferred\_locale | character varying           |          | Applicant selected default locale |
 | object            | jsonb                       | not null | Map of questions to applicant answers. Used to hydrate the ApplicantData object. |
-| account\_id       | bigint                      |          | Foreign key to accounts           |
+| account\_id       | bigint                      |          | Foreign key to accounts. There is a 1:1 mapping of accounts to applicants. |
 | when\_created     | timestamp without time zone |          | Date applicant record was created |
 | first_name       | character varying           |           | Applicant first name. Set when an applicant answers a name question marked as "Primary Applicant Info" or when a TI enters a client's name. |
 | middle_name      | character varying           |           | Applicant middle name. Set when an applicant answers a name question marked as "Primary Applicant Info" or when a TI enters a client's name.|
@@ -91,6 +91,45 @@ For more information view the [backend data model page](../system-design/backend
         }
       }
     ]
+  }
+}
+```
+
+</details>
+
+## public.application_events
+
+| Column            | Type                        | Nullable | Description                                                     |
+| ----------------- | --------------------------- | -------- | --------------------------------------------------------------- |
+| id                | bigint                      | not null | Primary key                                                     |
+| application\_id   | bigint                      |          | Foreign key to applications. The application the event applies to. |
+| creator\_id       | bigint                      |          | Foreign key to accounts. The account that generated the event.  |
+| event\_type       | varchar                     | not null | While this is a varchar, it ends up being either a 0 or 1 based on [this enum](https://github.com/civiform/civiform/blob/14d4399f1be2ce3b40cb8bb6f0f66cf3faf90610/server/app/services/application/ApplicationEventDetails.java#L68-L73), which is also captured in the details. |
+| details           | jsonb                       | not null | Details about the event. |
+| create\_time      | timestamp                   | not null | The time the event was created.                                 |
+
+<details>
+<summary>About the table</summary>
+This table operates on database triggers for processing application status changes. See [this evolution](https://github.com/civiform/civiform/blob/main/server/conf/evolutions/default/44.sql) for details on how the triggers work.
+</details>
+<details>
+<summary>Details JSON blob</summary>
+
+```json
+{
+  "event_type": "STATUS_CHANGE",
+  "status_event": {
+    "email_sent": true,
+    "status_text": "text of the status"
+  }
+}
+```
+
+```json
+{
+  "event_type": "NOTE_CHANGE",
+  "note_event": {
+    "note": "this is a note about the application"
   }
 }
 ```
