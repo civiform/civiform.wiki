@@ -11,20 +11,21 @@ erDiagram
     VERSIONS_QUESTIONS ||--|{ VERSIONS : ""
     VERSIONS_QUESTIONS ||--|{ QUESTIONS : ""
 ```
+See [PostgreSQL documentation](https://www.postgresql.org/docs/16/datatype.html#DATATYPE-TABLE) for information about column data types. `varchar` is `character varying`, `timestamp` is `timestamp without time zone`.
 
 ## public.accounts
 
-| Column                 | Type                 | Nullable | Description                                         |
-| ---------------------- | -------------------- | -------- | --------------------------------------------------- |
-| id                     | bigint               | not null | PRIMARY KEY                                         |
-| email\_address         | varchar              |          | UNIQUE - Account email address, either from the login provider or from TI client creation |
-| member\_of\_group\_id  | bigint               |          | FOREIGN KEY to ti\_organizations, indicates account is a Trusted Intermediary |
-| managed\_by\_group\_id | bigint               |          | FOREIGN KEY to ti\_organizations, indicates account is a client of a Trusted Intermediary |
-| admin\_of              | varchar\[]           |          | Specified programs the account is an administrator of ("Program Admin") |
-| global\_admin          | boolean              |          | Global system administrator ("CiviForm Admin")      |
-| authority\_id          | varchar              |          | UNIQUE - ID that uniquely identifies the user of the Account, from login provider |
-| id\_tokens             | jsonb                |          | A map of session ids to digitally-signed tokens that convey a profile in an authentication response. |
-| ti\_note               | varchar              |          | A note about a client added by a Trusted Intermediary |
+| Column                 | Type      | Nullable | Properties  | Description                                         |
+| ---------------------- | --------- | -------- | ----------- | --------------------------------------------------- |
+| id                     | bigint    | not null | PRIMARY KEY |                                                     |
+| email\_address         | varchar.  |          | UNIQUE      | Account email address, either from the login provider or from TI client creation |
+| member\_of\_group\_id  | bigint    |          | FOREIGN KEY | To ti\_organizations, indicates account is a Trusted Intermediary |
+| managed\_by\_group\_id | bigint    |          | FOREIGN KEY | To ti\_organizations, indicates account is a client of a Trusted Intermediary |
+| admin\_of              | varchar   |          |             | Specified programs the account is an administrator of ("Program Admin") |
+| global\_admin          | boolean   |          |             | Global system administrator ("CiviForm Admin")      |
+| authority\_id          | varchar   |          | UNIQUE      | ID that uniquely identifies the user of the Account, from login provider |
+| id\_tokens             | jsonb     |          |             | A map of session ids to digitally-signed tokens that convey a profile in an authentication response. |
+| ti\_note               | varchar   |          |             | A note about a client added by a Trusted Intermediary |
 
 <details><summary>Indexes</summary>
 
@@ -34,22 +35,23 @@ erDiagram
 </details>
 
 ## public.api_keys
-| Column               | Type                        | Nullable | Description             |
-| -------------------- | --------------------------- | -------- | ----------------------- |
-| id                   | bigint                      | not null | PRIMARY KEY           |
-| name                 | varchar                     | not null | Human readable name of the ApiKey. |
-| create_time          | timestamp without time zone | not null | Timestamp of when the the ApiKey was created. |
-| update_time          | timestamp without time zone | not null | Timestamp of when the the ApiKey was last modified.|
-| created_by           | varchar                     | not null | The authorityId of the account that created the ApiKey. |
-| retired_time         | timestamp without time zone |          | The time when the ApiKey was retired or empty if it is not retired. |
-| retired_by           | varchar                     |          | The authority ID of the account that retired the ApiKey or empty if it is not retired. |
-| key_id               | varchar                     | not null | UNIQUE identifier for the ApiKey. Paired with the password, comprises the credentials for using the ApiKey. |
-| salted_key_secret    | varchar                     | not null | UNIQUE salted key secret (a.k.a. password) of the ApiKey. Created by signing the password with the API secret using the SHA-HMAC-256 algorithm. |
-| subnet               | varchar                     | not null | An allowlist of IPv4 addresses that are permitted to authenticate with this ApiKey. Specified using CIDR notation: https://en.wikipedia.org/wiki/Classless_Inter-Domain_Routing. This attribute is a CSV, with multiple CIDR blocks separated by commas. |
-| expiration           | timestamp without time zone | not null | Timestamp of when the ApiKey is no longer valid. |
-| call_count           | bigint                      | not null | The number of requests that have been attempted using this API key. |
-| last_call_ip_address | varchar                     |          | The client IPv4 address of the last request to successfully auth with the ApiKey. Empty if the ApiKey has never been used. |
-| grants               | jsonb                       | not null | Permissions granted to this ApiKey by the admin. |
+
+| Column                 | Type      | Nullable | Properties  | Description                                         |
+| ---------------------- | --------- | -------- | ----------- | --------------------------------------------------- |
+| id                     | bigint    | not null | PRIMARY KEY |                                                     |
+| name                   | varchar   | not null |             | Human readable name of the ApiKey.                  |
+| create_time            | timestamp | not null |             | Timestamp of when the the ApiKey was created.       |
+| update_time            | timestamp | not null |             | Timestamp of when the the ApiKey was last modified. |
+| created_by             | varchar   | not null |             | The authorityId of the account that created the ApiKey. |
+| retired_time           | timestamp |          |             | The time when the ApiKey was retired or empty if it is not retired. |
+| retired_by             | varchar   |          |             | The authority ID of the account that retired the ApiKey or empty if it is not retired. |
+| key_id                 | varchar   | not null | UNIQUE      | Identifier for the ApiKey. Paired with the password, comprises the credentials for using the ApiKey. |
+| salted_key_secret      | varchar   | not null | UNIQUE      | Salted key secret (a.k.a. password) of the ApiKey. Created by signing the password with the API secret using the SHA-HMAC-256 algorithm. |
+| subnet                 | varchar   | not null |             | An allowlist of IPv4 addresses that are permitted to authenticate with this ApiKey. Specified using CIDR notation: https://en.wikipedia.org/wiki/Classless_Inter-Domain_Routing. This attribute is a CSV, with multiple CIDR blocks separated by commas. |
+| expiration             | timestamp | not null |             | Timestamp of when the ApiKey is no longer valid.   |
+| call_count             | bigint    | not null |             | The number of requests that have been attempted using this API key. |
+| last_call_ip_address   | varchar   |          |             | The client IPv4 address of the last request to successfully auth with the ApiKey. Empty if the ApiKey has never been used. |
+| grants                 | jsonb     | not null |             | Permissions granted to this ApiKey by the admin.   |
 
 <details><summary>Indexes</summary>
 
@@ -60,20 +62,20 @@ erDiagram
 
 ## public.applicants
 
-| Column            | Type                        | Nullable | Description                       |
-| ----------------- | --------------------------- | -------- | --------------------------------- |
-| id                | bigint                      | not null | PRIMARY KEY                       |
-| preferred\_locale | varchar                     |          | Applicant selected default locale |
-| object            | jsonb                       | not null | Map of questions to applicant answers. Used to hydrate the ApplicantData object. |
-| account\_id       | bigint                      |          | FOREIGN KEY to accounts. There is a 1:1 mapping of accounts to applicants. |
-| when\_created     | timestamp without time zone |          | Date applicant record was created |
-| first_name       | varchar                      |          | Applicant first name. Set when an applicant answers a name question marked as "Primary Applicant Info" or when a TI enters a client's name. |
-| middle_name      | varchar                      |          | Applicant middle name. Set when an applicant answers a name question marked as "Primary Applicant Info" or when a TI enters a client's name.|
-| last_name        | varchar                      |          | Applicant last name. Set when an applicant answers a name question marked as "Primary Applicant Info" or when a TI enters a client's name. |
-| email_address    | varchar                      |          | Applicant email address. Set when an applicant answers an email question marked as "Primary Applicant Info" or when a TI enters a client's email. |
-| country_code     | varchar                      |          | Country code for applicant phone number. Set when an applicant answers a phone question marked as "Primary Applicant Info" or when a TI enters a client's phone number. |
-| phone_number     | varchar                      |          | Applicant phone number. Set when an applicant answers a phone question marked as "Primary Applicant Info" or when a TI enters a client's phone number. |
-| date_of_birth    | date                        |           | Applicant date of birth. Set when an applicant answers a date question marked as "Primary Applicant Info" or when a TI enters a client's date of birth. |
+| Column                 | Type      | Nullable | Properties  | Description                                         |
+| ---------------------- | --------- | -------- | ----------- | --------------------------------------------------- |
+| id                     | bigint    | not null | PRIMARY KEY |                                                     |
+| preferred\_locale      | varchar   |          |             | Applicant selected default locale |
+| object                 | jsonb     | not null |             | Map of questions to applicant answers. Used to hydrate the ApplicantData object. |
+| account\_id            | bigint    |          | FOREIGN KEY | To accounts. There is a 1:1 mapping of accounts to applicants. |
+| when\_created          | timestamp |          |             | Date applicant record was created |
+| first_name             | varchar   |          |             | Applicant first name. Set when an applicant answers a name question marked as "Primary Applicant Info" or when a TI enters a client's name. |
+| middle_name            | varchar   |          |             | Applicant middle name. Set when an applicant answers a name question marked as "Primary Applicant Info" or when a TI enters a client's name.|
+| last_name              | varchar   |          |             | Applicant last name. Set when an applicant answers a name question marked as "Primary Applicant Info" or when a TI enters a client's name. |
+| email_address          | varchar   |          |             | Applicant email address. Set when an applicant answers an email question marked as "Primary Applicant Info" or when a TI enters a client's email. |
+| country_code           | varchar   |          |             | Country code for applicant phone number. Set when an applicant answers a phone question marked as "Primary Applicant Info" or when a TI enters a client's phone number. |
+| phone_number           | varchar   |          |             | Applicant phone number. Set when an applicant answers a phone question marked as "Primary Applicant Info" or when a TI enters a client's phone number. |
+| date_of_birth          | date      |          |             | Applicant date of birth. Set when an applicant answers a date question marked as "Primary Applicant Info" or when a TI enters a client's date of birth. |
 
 <details><summary>Indexes</summary>
 
@@ -123,18 +125,18 @@ For more information view the [backend data model page](../system-design/backend
 
 ## public.application_events
 
-| Column            | Type                        | Nullable | Description                                                     |
-| ----------------- | --------------------------- | -------- | --------------------------------------------------------------- |
-| id                | bigint                      | not null | PRIMARY KEY                                                    |
-| application\_id   | bigint                      |          | FOREIGN KEY to applications. The application the event applies to. |
-| creator\_id       | bigint                      |          | FOREIGN KEY to accounts. The account that generated the event.  |
-| event\_type       | varchar                     | not null | While this is a varchar, it ends up being either a 0 or 1 based on [this enum](https://github.com/civiform/civiform/blob/14d4399f1be2ce3b40cb8bb6f0f66cf3faf90610/server/app/services/application/ApplicationEventDetails.java#L68-L73), which is also captured in the details. |
-| details           | jsonb                       | not null | Details about the event. |
-| create\_time      | timestamp                   | not null | The time the event was created.                                 |
+| Column                 | Type      | Nullable | Properties  | Description                                         |
+| ---------------------- | --------- | -------- | ----------- | --------------------------------------------------- |
+| id                     | bigint    | not null | PRIMARY KEY |                                                     |
+| application\_id        | bigint    |          | FOREIGN KEY | To applications. The application the event applies to. |
+| creator\_id            | bigint    |          | FOREIGN KEY | To accounts. The account that generated the event.  |
+| event\_type            | varchar   | not null |             | While this is a varchar, it ends up being either a 0 or 1 based on [this enum](https://github.com/civiform/civiform/blob/14d4399f1be2ce3b40cb8bb6f0f66cf3faf90610/server/app/services/application/ApplicationEventDetails.java#L68-L73), which is also captured in the details. |
+| details                | jsonb     | not null |             | Details about the event.                            |
+| create\_time           | timestamp | not null |             |The time the event was created.                      |
 
 This table operates on database triggers for processing application status changes. See [this evolution](https://github.com/civiform/civiform/blob/main/server/conf/evolutions/default/44.sql) for details on how the triggers work.
 
-<details><summary>Indexes</summarY
+<details><summary>Indexes</summary>
 
 * `application_events_pkey` PRIMARY KEY, btree (id)
 * `index_application_events_by_application` btree (application_id)
@@ -167,20 +169,20 @@ This table operates on database triggers for processing application status chang
 
 ## public.applications
 
-| Column            | Type                        | Nullable | Description                                                     |
-| ----------------- | --------------------------- | -------- | --------------------------------------------------------------- |
-| id                | bigint                      | not null | PRIMARY KEY                                                     |
-| applicant\_id     | bigint                      |          | FOREIGN KEY to applicants table                                 |
-| program\_id       | bigint                      |          | FOREIGN KEY to programs table                                   |
-| object            | jsonb                       | not null | A copy of the object from the applicants table for the applicant at the time of application submission, containing answers to all questions the applicant has answered. |
-| lifecycle\_stage  | varchar                     |          | Status of the application (draft or active)                     |
-| submit\_time      | timestamp without time zone |          | Date application record was submitted                           |
-| submitter\_email  | varchar(255)                |          | Email of the TI who submitted the application. This is null if the applicant submitted themselves. |
-| create\_time      | timestamp without time zone |          | Date application record was created                             |
-| preferred\_locale | varchar                     |          | Applicant selected default locale. |
-| latest\_status    | varchar                     |          | The status currently applied to the application. This column is updated by database triggers from the application\_events table. |
-| submission\_duration | interval                 |          | Calculated as (submit\_time - create\_time). See [this](https://github.com/civiform/civiform/blob/14d4399f1be2ce3b40cb8bb6f0f66cf3faf90610/server/conf/evolutions/default/50.sql#L5) |
-| is\_admin         | boolean                     |          | Indicates if the application belongs to an admin, used as part of the program preview features. See [this](https://github.com/civiform/civiform/pull/5135) for more details. |
+| Column                 | Type      | Nullable | Properties  | Description                                         |
+| ---------------------- | --------- | -------- | ----------- | --------------------------------------------------- |
+| id                     | bigint    | not null | PRIMARY KEY |                                                     |
+| applicant\_id          | bigint    |          | FOREIGN KEY | To applicants table                                 |
+| program\_id            | bigint    |          | FOREIGN KEY | To programs table                                   |
+| object                 | jsonb     | not null |             | A copy of the object from the applicants table for the applicant at the time of application submission, containing answers to all questions the applicant has answered. |
+| lifecycle\_stage       | varchar   |          |             | Status of the application (draft or active)         |
+| submit\_time           | timestamp |          |             | Date application record was submitted               |
+| submitter\_email       | varchar   |          |             | Email of the TI who submitted the application. This is null if the applicant submitted themselves. |
+| create\_time           | timestamp |          |             | Date application record was created                 |
+| preferred\_locale      | varchar   |          |             | Applicant selected default locale                   |
+| latest\_status         | varchar   |          |             | The status currently applied to the application. This column is updated by database triggers from the application\_events table. |
+| submission\_duration   | interval  |          |             | Calculated as (submit\_time - create\_time). See [this](https://github.com/civiform/civiform/blob/14d4399f1be2ce3b40cb8bb6f0f66cf3faf90610/server/conf/evolutions/default/50.sql#L5) |
+| is\_admin              | boolean   |          |             | Indicates if the application belongs to an admin, used as part of the program preview features. See [this](https://github.com/civiform/civiform/pull/5135) for more details. |
 
 <details><summary>Indexes</summary>
 
@@ -226,12 +228,12 @@ For more information view the [backend data model page](../system-design/backend
 
 ## public.civiform_setttings
 
-| Column            | Type                        | Nullable | Description                                                     |
-| ----------------- | --------------------------- | -------- | --------------------------------------------------------------- |
-| id                | bigint                      | not null | PRIMARY KEY                                                     |
-| settings          | jsonb                       | not null | JSON blob with ADMIN\_WRITEABLE settings                        |
-| create\_time      | timestamp without time zone | not null | The date this version of the settings was created               |
-| created\_by       | varchar                     | not null | What created the settings. Currently always "system" or "test" for unit tests. |
+| Column                 | Type      | Nullable | Properties  | Description                                         |
+| ---------------------- | --------- | -------- | ----------- | --------------------------------------------------- |
+| id                     | bigint    | not null | PRIMARY KEY |                                                     |
+| settings               | jsonb     | not null |             | JSON blob with ADMIN\_WRITEABLE settings            |
+| create\_time           | timestamp | not null |             | The date this version of the settings was created   |
+| created\_by            | varchar   | not null |             | What created the settings. Currently always "system", or "test" for unit tests. |
 
 <details><summary>Indexes</summary>
 
@@ -242,12 +244,12 @@ For more information view the [backend data model page](../system-design/backend
 
 ## public.files
 
-|       Column        |          Type          | Nullable |              Description           |
-| ------------------- | ---------------------- | -------- | ---------------------------------- |
-| id                  | bigint                 | not null | PRIMARY KEY                        |
-| name                | varchar(255)           |          | Name of the file as stored in S3.  |
-| original_file_name  | varchar                |          | Used primarily for Azure since files are stored as UUIDs. See [this](https://github.com/civiform/civiform/commit/e08dfcc97d9b0f630a21e8bdcced840426702f22) |
-| acls                | jsonb                  |          | Set which admins for a particular program have access to this file. See [this](https://github.com/civiform/civiform/blob/main/server/app/auth/StoredFileAcls.java) |
+| Column                 | Type      | Nullable | Properties  | Description                                         |
+| ---------------------- | --------- | -------- | ----------- | --------------------------------------------------- |
+| id                     | bigint    | not null | PRIMARY KEY |                                                     |
+| name                   | varchar   |          |             | Name of the file as stored in the file bucket.  |
+| original_file_name     | varchar   |          |             | Used primarily for Azure since files are stored as UUIDs. See [this](https://github.com/civiform/civiform/commit/e08dfcc97d9b0f630a21e8bdcced840426702f22) |
+| acls                   | jsonb     |          |             | Set which admins for a particular program have access to this file. See [this](https://github.com/civiform/civiform/blob/main/server/app/auth/StoredFileAcls.java) |
 
 <details><summary>Indexes</summary>
 
@@ -258,24 +260,50 @@ For more information view the [backend data model page](../system-design/backend
 
 ## public.persisted_durable_jobs
 
+| Column                 | Type      | Nullable | Properties  | Description                                         |
+| ---------------------- | --------- | -------- | ----------- | --------------------------------------------------- |
+| id                     | bigint    | not null | PRIMARY KEY |                                                     |
+| job_name               | varchar   | not null | Name of the job as defined [here](https://github.com/civiform/civiform/blob/fbca62c159a187ecc16468e7bc58d557d41607ac/server/app/durablejobs/DurableJobName.java#L11) |
+| execution_time         | timestamp | not null |             | The next scheduled time for the job to run.         |
+| success_time           | timestamp |          |             | The time when the job run succeeded.                |
+| create_time            | timestamp | not null |             | When this scheduled job entry was created.          |
+| remaining_attempts     | smallint  | not null |             | How many more times we will try rerunning a failed job before giving up. |
+| error_message          | varchar   |          |             | Error message that was logged when the job failed.  |
 
+<details><summary>Indexes</summary>
+
+* `persisted_durable_jobs_pkey` PRIMARY KEY, btree (id)
+* `index_persisted_durable_jobs_by_execution_time` btree (execution_time)
+* `index_persisted_durable_jobs_by_success_time` btree (success_time)
+
+</details>
+
+## public.play_evolutions and public.play_evolutions_lock
+
+Internal tables used by the Play Framework for applying and recording database evolutions. Should not be modified by application code.
 
 ## public.programs
 
-| Column                           | Type              | Nullable | Description                                                                                                |
-| -------------------------------- | ----------------- | -------- | ---------------------------------------------------------------------------------------------------------- |
-| id                               | bigint            | not null | Primary key                                                                                                |
-| name                             | varchar           |          | Name of the program                                                                                        |
-| description                      | varchar           |          | Description of the program                                                                                 |
-| block\_definitions               | jsonb             | not null | Screens are defined here along with linking questions to screens                                           |
-| legacy\_localized\_name          | jsonb             |          | ???                                                                                                        |
-| legacy\_localized\_description.  | jsonb             |          | ???                                                                                                        |
-| slug                             | varchar           |          | Used when creating a permalink to the new application of a program                                         |
-| localized\_name                  | jsonb             |          | Translated versions of the program name                                                                    |
-| localized\_description           | jsonb             |          | Translated versions of the program description                                                             |
-| external\_link                   | varchar           |          | URL to a resource outside of the application                                                               |
-| display\_mode                    | varchar           | not null | Determines whether the program is visible to the public or not (options are: HIDDEN\_IN\_INDEX and PUBLIC) |
-| localized\_confirmation\_message | jsonb             |          | Used to display a custom message on the application confirmation screen after an applicant submits an application |
+| Column                                 | Type      | Nullable | Properties  | Description                                         |
+| -------------------------------------- | --------- | -------- | ----------- | --------------------------------------------------- |
+| id                                     | bigint    | not null | PRIMARY KEY |                                                     |
+| name                                   | varchar   |          |             | Name of the program                                 |
+| description                            | varchar   |          |             | Description of the program                          |
+| block\_definitions                     | jsonb     | not null |             | Screens are defined here along with linking questions to screens |
+| slug                                   | varchar   |          |             | Used when creating a permalink to the new application of a program |
+| localized\_name                        | jsonb     |          |             | Translated versions of the program name             |
+| localized\_description                 | jsonb     |          |             | Translated versions of the program description      |
+| external\_link                         | varchar   |          |             | URL to a resource outside of the application        |
+| display\_mode                          | varchar   | not null |             | Determines whether the program is visible to the public or not (options are: HIDDEN\_IN\_INDEX and PUBLIC) |
+| create\_time                           | timestamp |          |             | Date this program revision was created              |
+| last\_modified\_time                   | timestamp |          |             | Last time this program was modified (when in draft state) |
+| status\_definitions                    | jsonb     |          |             | Statuses defined for the program to be applied to   |
+| program\_type                          | varchar   |          |             |                                                     |
+| eligibility\_is\_gating                | boolean   |          |             |                                                     |
+| localized\_confirmation\_message       | jsonb     |          |             | Used to display a custom message on the application confirmation screen after an applicant submits an application |
+| acls                                   | jsonb     |          |             |                                                     |
+| localized\_summary\_image\_description | jsonb     |          |             |                                                     |
+| summary\_image\_file\_key              | varchar   |          |             |                                                     |
 
 <details>
 
@@ -384,22 +412,22 @@ For more information view the [backend data model page](../system-design/backend
 
 ## public.questions
 
-| Column                       | Type                 | Nullable | Description                                                                                                                                               |
-| ---------------------------- | -------------------- | -------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| id                           | bigint               | not null | Primary key                                                                                                                                               |
-| name                         | varchar              |          | Name of the question                                                                                                                                      |
-| description                  | varchar              |          | Description of the question                                                                                                                               |
-| question\_type               | varchar              |          | Type of question (options are: ADDRESS, CHECKBOX, CURRENCY, DATE, DROPDOWN, EMAIL, ENUMERATOR, FILEUPLOAD, ID, NAME, NUMBER, RADIO\_BUTTON, STATIC, TEXT) |
-| legacy\_question\_text       | jsonb                |          | ???                                                                                                                                                       |
-| legacy\_question\_help\_text | jsonb                |          | ???                                                                                                                                                       |
-| validation\_predicates       | jsonb                |          | Configuration for question validation requirements                                                                                                        |
-| legacy\_question\_options    | jsonb                |          | ???                                                                                                                                                       |
-| enumerator\_id               | bigint               |          | This is a questions id of an ENUMERATOR question\_type. It signifies that this questions is part of the enumerator and repeats for each entry.            |
-| question\_options            | jsonb                |          | The list of valid options for questions that have pre-defined answers (e.g. CHECKBOX, DROPDOWN)                                                           |
-| question\_text               | jsonb                |          | Text of the question presented to the applicant in their preferred language                                                                               |
-| question\_help\_text         | jsonb                |          | Help Text of the question presented to the applicant in their preferred language                                                                          |
-| enumerator\_entity\_type     | jsonb                |          | ??? Enumerator text presented to the applicant in their preferred language                                                                                |
-| question\_tags               | varchar\[]           |          | ???                                                                                                                                                       |
+| Column                       | Type      | Nullable | Properties  | Description                                         |
+| ---------------------------- | --------- | -------- | ----------- | --------------------------------------------------- |
+| id                           | bigint    | not null | PRIMARY KEY |                                                     |
+| name                         | varchar   |          |             | Name of the question                                |
+| description                  | varchar   |          |             | Description of the question                         |
+| question\_type               | varchar   |          |             | Type of question (options are: ADDRESS, CHECKBOX, CURRENCY, DATE, DROPDOWN, EMAIL, ENUMERATOR, FILEUPLOAD, ID, NAME, NUMBER, RADIO\_BUTTON, STATIC, TEXT) |
+| legacy\_question\_text       | jsonb     |          |             | ???                                                 |
+| legacy\_question\_help\_text | jsonb     |          |             | ???                                                 |
+| validation\_predicates       | jsonb     |          |             | Configuration for question validation requirements  |
+| legacy\_question\_options    | jsonb     |          |             | ???                                                 |
+| enumerator\_id               | bigint    |          |             | This is a questions id of an ENUMERATOR question\_type. It signifies that this questions is part of the enumerator and repeats for each entry. |
+| question\_options            | jsonb     |          |             | The list of valid options for questions that have pre-defined answers (e.g. CHECKBOX, DROPDOWN) |
+| question\_text               | jsonb     |          |             | Text of the question presented to the applicant in their preferred language |
+| question\_help\_text         | jsonb     |          |             | Help Text of the question presented to the applicant in their preferred language |
+| enumerator\_entity\_type     | jsonb     |          |             | ??? Enumerator text presented to the applicant in their preferred language |
+| question\_tags               | varchar   |          |             | ???                                                 |
 
 For information on versioning questions and programs see the [data versioning model page.](../system-design/data-versioning-model.md)
 
@@ -484,37 +512,37 @@ For information on versioning questions and programs see the [data versioning mo
 
 ## public.ti\_organizations
 
-| Column      | Type              | Nullable | Description                     |
-| ----------- | ----------------- | -------- | ------------------------------- |
-| id          | bigint            | not null | Primary key                     |
-| name        | varchar           | not null | Name of the organization        |
-| description | varchar           |          | Description of the organization |
+| Column                 | Type      | Nullable | Properties  | Description                                         |
+| ---------------------- | --------- | -------- | ----------- | --------------------------------------------------- |
+| id                     | bigint    | not null | PRIMARY KEY |                                                     |
+| name                   | varchar   | not null |             | Name of the organization                            |
+| description            | varchar   |          |             | Description of the organization                     |
 
 ## public.versions
 
-| Column                      | Type                        | Nullable | Description                                            |
-| --------------------------- | --------------------------- | -------- | ------------------------------------------------------ |
-| id                          | bigint                      | not null | Primary key                                            |
-| lifecycle\_stage            | varchar                     | not null | Defines which versions are active, draft, or obsolete. |
-| submit\_time                | timestamp without time zone |          | Date when last saved ???                               |
-| tombstoned\_question\_names | varchar\[]                  |          | ???                                                    |
-| tombstoned\_program\_names  | varchar\[]                  |          | ???                                                    |
+| Column                      | Type      | Nullable | Properties  | Description                                         |
+| --------------------------- | --------- | -------- | ----------- | --------------------------------------------------- |
+| id                          | bigint    | not null | PRIMARY KEY |                                                     |
+| lifecycle\_stage            | varchar   | not null |             | Defines which versions are active, draft, or obsolete. |
+| submit\_time                | timestamp |          |             | Date when last saved ???                            |
+| tombstoned\_question\_names | varchar   |          |             | ???                                                 |
+| tombstoned\_program\_names  | varchar   |          |             | ???                                                 |
 
 For information on versioning `questions` and `programs` see the [data versioning model page](../system-design/data-versioning-model.md).
 
 ## public.versions\_programs
 
-| Column       | Type   | Nullable | Description                                                                |
-| ------------ | ------ | -------- | -------------------------------------------------------------------------- |
-| programs\_id | bigint | not null | !!! No actual foreign key reference in db. Foreign key to `programs` table |
-| versions\_id | bigint | not null | !!! No actual foreign key reference in db. Foreign key to `versions` table |
+| Column                 | Type      | Nullable | Properties  | Description                                         |
+| ---------------------- | --------- | -------- | ----------- | --------------------------------------------------- |
+| programs\_id           | bigint    | not null |             | !!! No actual foreign key reference in db. Foreign key to `programs` table |
+| versions\_id           | bigint    | not null |             | !!! No actual foreign key reference in db. Foreign key to `versions` table |
 
 ## public.versions\_questions
 
-| Column        | Type   | Nullable | Description                                                                 |
-| ------------- | ------ | -------- | --------------------------------------------------------------------------- |
-| questions\_id | bigint | not null | !!! No actual foreign key reference in db. Foreign key to `questions` table |
-| versions\_id  | bigint | not null | !!! No actual foreign key reference in db. Foreign key to `versions` table  |
+| Column                 | Type      | Nullable | Properties  | Description                                         |
+| ---------------------- | --------- | -------- | ----------- | --------------------------------------------------- |
+| questions\_id          | bigint    | not null |             | !!! No actual foreign key reference in db. Foreign key to `questions` table |
+| versions\_id           | bigint    | not null |             | !!! No actual foreign key reference in db. Foreign key to `versions` table  |
 
 # Writing database evolutions
 
