@@ -33,20 +33,24 @@ Indexes:
 ## public.api_keys
 | Column               | Type                        | Collation | Nullable | Default                              | Description             |
 | -------------------- | --------------------------- | --------- | -------- | ------------------------------------ | ----------------------- |
-| id                   | bigint                      |           | not null | nextval('api_keys_id_seq'::regclass) | Primary key.            |
+| id                   | bigint                      |           | not null | nextval('api_keys_id_seq'::regclass) | PRIMARY KEY           |
 | name                 | varchar                     |           | not null |                                      | Human readable name of the ApiKey. |
 | create_time          | timestamp without time zone |           | not null |                                      | Timestamp of when the the ApiKey was created. |
 | update_time          | timestamp without time zone |           | not null |                                      | Timestamp of when the the ApiKey was last modified.|
 | created_by           | varchar                     |           | not null |                                      | The authorityId of the account that created the ApiKey. |
 | retired_time         | timestamp without time zone |           |          |                                      | The time when the ApiKey was retired or empty if it is not retired. |
 | retired_by           | varchar                     |           |          |                                      | The authority ID of the account that retired the ApiKey or empty if it is not retired. |
-| key_id               | varchar                     |           | not null |                                      | Unique identifier for the ApiKey. Paired with the password, comprises the credentials for using the ApiKey. |
-| salted_key_secret    | varchar                     |           | not null |                                      | The salted key secret (a.k.a. password) of the ApiKey. Created by signing the password with the API secret using the SHA-HMAC-256 algorithm. |
+| key_id               | varchar                     |           | not null |                                      | UNIQUE identifier for the ApiKey. Paired with the password, comprises the credentials for using the ApiKey. |
+| salted_key_secret    | varchar                     |           | not null |                                      | UNIQUE salted key secret (a.k.a. password) of the ApiKey. Created by signing the password with the API secret using the SHA-HMAC-256 algorithm. |
 | subnet               | varchar                     |           | not null |                                      | An allowlist of IPv4 addresses that are permitted to authenticate with this ApiKey. Specified using CIDR notation: https://en.wikipedia.org/wiki/Classless_Inter-Domain_Routing. This attribute is a CSV, with multiple CIDR blocks separated by commas. |
 | expiration           | timestamp without time zone |           | not null |                                      | Timestamp of when the ApiKey is no longer valid. |
 | call_count           | bigint                      |           | not null | 0                                    | The number of requests that have been attempted using this API key. |
 | last_call_ip_address | varchar                     |           |          |                                      | The client IPv4 address of the last request to successfully auth with the ApiKey. Empty if the ApiKey has never been used. |
 | grants               | jsonb                       |           | not null |                                      | Permissions granted to this ApiKey by the admin. |
+
+Indexes:
+   - "api_keys_pkey" PRIMARY KEY, btree (id)
+   - "api_key_ids" UNIQUE, btree (key_id)
 
 ## public.applicants
 
@@ -55,7 +59,7 @@ Indexes:
 | id                | bigint                      | not null | Primary key                       |
 | preferred\_locale | varchar                     |          | Applicant selected default locale |
 | object            | jsonb                       | not null | Map of questions to applicant answers. Used to hydrate the ApplicantData object. |
-| account\_id       | bigint                      |          | Foreign key to accounts. There is a 1:1 mapping of accounts to applicants. |
+| account\_id       | bigint                      |          | FOREIGN KEY to accounts. There is a 1:1 mapping of accounts to applicants. |
 | when\_created     | timestamp without time zone |          | Date applicant record was created |
 | first_name       | varchar                      |          | Applicant first name. Set when an applicant answers a name question marked as "Primary Applicant Info" or when a TI enters a client's name. |
 | middle_name      | varchar                      |          | Applicant middle name. Set when an applicant answers a name question marked as "Primary Applicant Info" or when a TI enters a client's name.|
@@ -64,6 +68,16 @@ Indexes:
 | country_code     | varchar                      |          | Country code for applicant phone number. Set when an applicant answers a phone question marked as "Primary Applicant Info" or when a TI enters a client's phone number. |
 | phone_number     | varchar                      |          | Applicant phone number. Set when an applicant answers a phone question marked as "Primary Applicant Info" or when a TI enters a client's phone number. |
 | date_of_birth    | date                        |           | Applicant date of birth. Set when an applicant answers a date question marked as "Primary Applicant Info" or when a TI enters a client's date of birth. |
+
+Indexes:
+   - "applicants_pkey" PRIMARY KEY, btree (id)
+   - "index_date_of_birth", btree (date_of_birth)
+   - "index_email_address", gin_trgm_ops (email_address)
+   - "index_first_name", gin_trgm_ops (first_name)
+   - "index_middle_name", gin_trgm_ops (middle_name)
+   - "index_last_name", gin_trgm_ops (last_name)
+   - "index_phone_number", gin_trgm_ops (phone_number)
+   - "index_country_code", gin (country_code)
 
 <details>
 
@@ -105,14 +119,19 @@ For more information view the [backend data model page](../system-design/backend
 
 | Column            | Type                        | Nullable | Description                                                     |
 | ----------------- | --------------------------- | -------- | --------------------------------------------------------------- |
-| id                | bigint                      | not null | Primary key                                                     |
-| application\_id   | bigint                      |          | Foreign key to applications. The application the event applies to. |
-| creator\_id       | bigint                      |          | Foreign key to accounts. The account that generated the event.  |
+| id                | bigint                      | not null | PRIMARY KEY                                                    |
+| application\_id   | bigint                      |          | FOREIGN KEY to applications. The application the event applies to. |
+| creator\_id       | bigint                      |          | FOREIGN KEY to accounts. The account that generated the event.  |
 | event\_type       | varchar                     | not null | While this is a varchar, it ends up being either a 0 or 1 based on [this enum](https://github.com/civiform/civiform/blob/14d4399f1be2ce3b40cb8bb6f0f66cf3faf90610/server/app/services/application/ApplicationEventDetails.java#L68-L73), which is also captured in the details. |
 | details           | jsonb                       | not null | Details about the event. |
 | create\_time      | timestamp                   | not null | The time the event was created.                                 |
 
 This table operates on database triggers for processing application status changes. See [this evolution](https://github.com/civiform/civiform/blob/main/server/conf/evolutions/default/44.sql) for details on how the triggers work.
+
+Indexes:
+   - "application_events_pkey" PRIMARY KEY, btree (id)
+   - "index_application_events_by_application", btree (application_id)
+   - "index_application_events_by_creator", btree (creator_id)
 
 <details>
 <summary>Details JSON blob</summary>
@@ -142,9 +161,9 @@ This table operates on database triggers for processing application status chang
 
 | Column            | Type                        | Nullable | Description                                                     |
 | ----------------- | --------------------------- | -------- | --------------------------------------------------------------- |
-| id                | bigint                      | not null | Primary key                                                     |
-| applicant\_id     | bigint                      |          | Foreign key to applicants table                                 |
-| program\_id       | bigint                      |          | Foreign key to programs table                                   |
+| id                | bigint                      | not null | PRIMARY KEY.                                                    |
+| applicant\_id     | bigint                      |          | FOREIGN KEY to applicants table                                 |
+| program\_id       | bigint                      |          | FOREIGN KEY to programs table                                   |
 | object            | jsonb                       | not null | A copy of the object from the applicants table for the applicant at the time of application submission, containing answers to all questions the applicant has answered. |
 | lifecycle\_stage  | varchar                     |          | Status of the application (draft or active)                     |
 | submit\_time      | timestamp without time zone |          | Date application record was submitted                           |
@@ -154,6 +173,10 @@ This table operates on database triggers for processing application status chang
 | latest\_status    | varchar                     |          | The status currently applied to the application. This column is updated by database triggers from the application\_events table. |
 | submission\_duration | interval                 |          | Calculated as (submit\_time - create\_time). See [this](https://github.com/civiform/civiform/blob/14d4399f1be2ce3b40cb8bb6f0f66cf3faf90610/server/conf/evolutions/default/50.sql#L5) |
 | is\_admin         | boolean                     |          | Indicates if the application belongs to an admin, used as part of the program preview features. See [this](https://github.com/civiform/civiform/pull/5135) for more details. |
+
+Indexes:
+   - "applications_pkey" PRIMARY KEY, btree (id)
+   - "index_applications_by_submit_time", btree (submit_time)
 
 <details>
 
@@ -194,10 +217,14 @@ For more information view the [backend data model page](../system-design/backend
 ## public.civiform_setttings
 | Column            | Type                        | Nullable | Description                                                     |
 | ----------------- | --------------------------- | -------- | --------------------------------------------------------------- |
-| id                | bigint                      | not null | Primary key                                                     |
+| id                | bigint                      | not null | PRIMARY KEY.                                                    |
 | settings          | jsonb                       | not null | JSON blob with ADMIN\_WRITEABLE settings                        |
 | create\_time      | timestamp without time zone | not null | The date this version of the settings was created               |
 | created\_by       | varchar                     | not null | What created the settings. Currently always "system" or "test" for unit tests. |
+
+Indexes:
+   - "civiform_settings_pkey" PRIMARY KEY, btree (id)
+   - "civiform_settings_create_time" UNIQUE, btree (create_time) 
 
 ## public.files
 
