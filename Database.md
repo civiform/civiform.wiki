@@ -108,10 +108,8 @@ For more information view the [backend data model page](../system-design/backend
 | details           | jsonb                       | not null | Details about the event. |
 | create\_time      | timestamp                   | not null | The time the event was created.                                 |
 
-<details>
-<summary>About the table</summary>
 This table operates on database triggers for processing application status changes. See [this evolution](https://github.com/civiform/civiform/blob/main/server/conf/evolutions/default/44.sql) for details on how the triggers work.
-</details>
+
 <details>
 <summary>Details JSON blob</summary>
 
