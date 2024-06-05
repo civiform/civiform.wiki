@@ -19,7 +19,7 @@ A few things to note:
 Each Thymeleaf View should process one Template, which should render the entire page. The template file should be named `[ViewName]Template.html` Portions of DOM can be split up into Fragments. Fragments should be in files named `[FragmentName]Fragment.html`. Multiple fragments can be in one Fragment file, but they should be related and sufficiently large fragments should be broken into their own file.
 
 ## Commonly used Thymeleaf features
-* Variables are accessed using the `${variableName}` syntax. Example: `<div th:text=${variableName></div`
+* Variables are accessed using the `${variableName}` syntax. Example: `<div th:text="${variableName}"></div`
 * User facing strings are looked up from the messages file using `#{button.review}` syntax, with the value coming from the messages file
 * For variables used multiple times within a block, we can use `th:with="newVariable=${foo.bar().baz()}"` which can then be accessed as `${newVariable}` within that element.
 * `th:each` allows iterating through lists
