@@ -8,6 +8,7 @@
 - [[Testing|Testing]]
 - [[Development Testing|Development-Testing]]
 - [[Frontend Development|Frontend-Development]]
+- [[Thymeleaf Frontend Development|Thymeleaf-Frontend-Development]]
 - [[Design Contribution and Support|Design-Contribution-and-Support]]
 - [[Tips and Shortcuts|Tips-and-Shortcuts]]
 - [[Common CLI Commands|Common-CLI-Commands]]
