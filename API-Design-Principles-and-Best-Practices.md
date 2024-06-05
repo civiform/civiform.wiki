@@ -326,3 +326,42 @@ API clients may come to depend on the implementation behavior, even if it's not 
 ##### Further Reading
 - [Hyrum's Law](https://www.hyrumslaw.com/)
 
+#### Avoid depending on user-provided text
+APIs _SHOULD NOT_ use user-provided text as the property name in a JSON object or elsewhere in the data model, as it restricts future flexibility.
+
+##### Example
+If the answer to a "What colors do you like?" question was structured like below, with the admin-provided answer options as keys, we could never add additional metadata to the object because it might collide with an admin-provided option. If an admin added an option with the admin name `answer_date` it'd collide with the `answer_date` metadata property.
+
+```json
+{
+  "application": {
+    "liked_colors": {
+      "red": true,
+      "orange": false,
+      "yellow": true,
+      "answer_date": "2023-10-19"
+    }
+  }
+}
+```
+
+Instead, structure the API representation of the answers to multi-option questions as an array of selected options. Traversing the application object does not require knowing the admin name of an option, and there's no risk of collisions between object properties and admin-provided admin names. This structure looks like:
+
+```json
+{
+  "application": {
+    "liked_colors": {
+      "selections": ["red", "yellow"],
+      "answer_date": "2023-10-19"
+    }
+  }
+}
+```
+
+##### Rationale
+Using user-provided text in the data model restricts future flexibility and could result in name collisions with user-provided values.
+
+##### Exceptions
+The data model already relies on user-provided text in a critical way: The answers in the application object are keyed by the question name, which is provided by admins. In this instance, it was the best way to structure the application object in a way that could be processed by existing tools.
+
+Going forward, APIs _SHOULD_ avoid this unless it's been confirmed it's the best way to structure the data for export and works well with tools used to process data, such as IBM Cloud Pak for Data and Microsoft Dynamics.
