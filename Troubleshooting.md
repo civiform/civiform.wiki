@@ -237,7 +237,11 @@ If after trying everything, you are entering an infinite compile loop... try del
 
 ## Running browser tests
 
-Sometimes, the browser test environment script will fail with compiler errors like "cannot find symbol" for many, many classes. This failure can happen even when other things (like sbt tests or your local server) are working correctly. Try running `docker system prune` to fix this issue.
+Sometimes, the browser test environment script will fail with compiler errors like "cannot find symbol" for many, many classes. This failure can happen even when other things (like sbt tests or your local server) are working correctly.
+
+Things to try:
+* Run `docker system prune`
+* Pull the latest changes from main (e.g. `git pull origin main`)
  
 ## Running browser tests locally
 
