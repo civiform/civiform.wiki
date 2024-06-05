@@ -16,15 +16,19 @@ erDiagram
 
 | Column                 | Type                 | Nullable | Description                                         |
 | ---------------------- | -------------------- | -------- | --------------------------------------------------- |
-| id                     | bigint               | not null | Primary key                                         |
-| email\_address         | varchar              |          | Account email address, either from the login provider or from TI client creation |
-| member\_of\_group\_id  | bigint               |          | Foreign key to ti\_organizations, indicates account is a Trusted Intermediary |
-| managed\_by\_group\_id | bigint               |          | Foreign key to ti\_organizations, indicates account is a client of a Trusted Intermediary |
+| id                     | bigint               | not null | PRIMARY KEY                                         |
+| email\_address         | varchar              |          | UNIQUE - Account email address, either from the login provider or from TI client creation |
+| member\_of\_group\_id  | bigint               |          | FOREIGN KEY to ti\_organizations, indicates account is a Trusted Intermediary |
+| managed\_by\_group\_id | bigint               |          | FOREIGN KEY to ti\_organizations, indicates account is a client of a Trusted Intermediary |
 | admin\_of              | varchar\[]           |          | Specified programs the account is an administrator of ("Program Admin") |
 | global\_admin          | boolean              |          | Global system administrator ("CiviForm Admin")      |
-| authority\_id          | varchar              |          | ID that uniquely identifies the user of the Account, from login provider |
+| authority\_id          | varchar              |          | UNIQUE - ID that uniquely identifies the user of the Account, from login provider |
 | id\_tokens             | jsonb                |          | A map of session ids to digitally-signed tokens that convey a profile in an authentication response. |
 | ti\_note               | varchar              |          | A note about a client added by a Trusted Intermediary |
+
+Indexes:
+   - "accounts_pkey" PRIMARY KEY, btree (id)
+   - "idx_admin_of", gin (admin_of)
 
 ## public.api_keys
 | Column               | Type                        | Collation | Nullable | Default                              | Description             |
@@ -53,12 +57,12 @@ erDiagram
 | object            | jsonb                       | not null | Map of questions to applicant answers. Used to hydrate the ApplicantData object. |
 | account\_id       | bigint                      |          | Foreign key to accounts. There is a 1:1 mapping of accounts to applicants. |
 | when\_created     | timestamp without time zone |          | Date applicant record was created |
-| first_name       | varchar                      |           | Applicant first name. Set when an applicant answers a name question marked as "Primary Applicant Info" or when a TI enters a client's name. |
-| middle_name      | varchar                      |           | Applicant middle name. Set when an applicant answers a name question marked as "Primary Applicant Info" or when a TI enters a client's name.|
-| last_name        | varchar                      |           | Applicant last name. Set when an applicant answers a name question marked as "Primary Applicant Info" or when a TI enters a client's name. |
-| email_address    | varchar                      |           | Applicant email address. Set when an applicant answers an email question marked as "Primary Applicant Info" or when a TI enters a client's email. |
-| country_code     | varchar                      |           | Country code for applicant phone number. Set when an applicant answers a phone question marked as "Primary Applicant Info" or when a TI enters a client's phone number. |
-| phone_number     | varchar                      |           | Applicant phone number. Set when an applicant answers a phone question marked as "Primary Applicant Info" or when a TI enters a client's phone number. |
+| first_name       | varchar                      |          | Applicant first name. Set when an applicant answers a name question marked as "Primary Applicant Info" or when a TI enters a client's name. |
+| middle_name      | varchar                      |          | Applicant middle name. Set when an applicant answers a name question marked as "Primary Applicant Info" or when a TI enters a client's name.|
+| last_name        | varchar                      |          | Applicant last name. Set when an applicant answers a name question marked as "Primary Applicant Info" or when a TI enters a client's name. |
+| email_address    | varchar                      |          | Applicant email address. Set when an applicant answers an email question marked as "Primary Applicant Info" or when a TI enters a client's email. |
+| country_code     | varchar                      |          | Country code for applicant phone number. Set when an applicant answers a phone question marked as "Primary Applicant Info" or when a TI enters a client's phone number. |
+| phone_number     | varchar                      |          | Applicant phone number. Set when an applicant answers a phone question marked as "Primary Applicant Info" or when a TI enters a client's phone number. |
 | date_of_birth    | date                        |           | Applicant date of birth. Set when an applicant answers a date question marked as "Primary Applicant Info" or when a TI enters a client's date of birth. |
 
 <details>
@@ -187,14 +191,22 @@ For more information view the [backend data model page](../system-design/backend
 
 </details>
 
+## public.civiform_setttings
+| Column            | Type                        | Nullable | Description                                                     |
+| ----------------- | --------------------------- | -------- | --------------------------------------------------------------- |
+| id                | bigint                      | not null | Primary key                                                     |
+| settings          | jsonb                       | not null | JSON blob with ADMIN\_WRITEABLE settings                        |
+| create\_time      | timestamp without time zone | not null | The date this version of the settings was created               |
+| created\_by       | varchar                     | not null | What created the settings. Currently always "system" or "test" for unit tests. |
+
 ## public.files
 
 |       Column        |          Type          | Collation | Nullable |              Default               |
 | ------------------- | ---------------------- | --------- | -------- | ---------------------------------- |
-| id                  | bigint                 |           | not null | nextval('files_id_seq'::regclass)  |
-| name                | varchar(255)           |           |          |                                    |
-| original_file_name  | varchar                |           |          |                                    |
-| acls                | jsonb                  |           |          | '{}'::jsonb                        |
+| id                  | bigint                 |           | not null | Primary key. nextval('files_id_seq'::regclass)  |
+| name                | varchar(255)           |           |          | Name of the file as stored in S3.  |
+| original_file_name  | varchar                |           |          | Used primarily for Azure since files are stored as UUIDs. See [this](https://github.com/civiform/civiform/commit/e08dfcc97d9b0f630a21e8bdcced840426702f22) |
+| acls                | jsonb                  |           |          | '{}'::jsonb  Set which admins for a particular program have access to this file. See [this](https://github.com/civiform/civiform/blob/main/server/app/auth/StoredFileAcls.java) |
 
 Indexes:
    - "files_pkey" PRIMARY KEY, btree (id)
