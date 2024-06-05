@@ -17,31 +17,31 @@ erDiagram
 | Column                 | Type                 | Nullable | Description                                         |
 | ---------------------- | -------------------- | -------- | --------------------------------------------------- |
 | id                     | bigint               | not null | Primary key                                         |
-| email\_address         | character varying    |          | Account email address, either from the login provider or from TI client creation |
+| email\_address         | varchar              |          | Account email address, either from the login provider or from TI client creation |
 | member\_of\_group\_id  | bigint               |          | Foreign key to ti\_organizations, indicates account is a Trusted Intermediary |
 | managed\_by\_group\_id | bigint               |          | Foreign key to ti\_organizations, indicates account is a client of a Trusted Intermediary |
-| admin\_of              | character varying\[] |          | Specified programs the account is an administrator of ("Program Admin") |
+| admin\_of              | varchar\[]           |          | Specified programs the account is an administrator of ("Program Admin") |
 | global\_admin          | boolean              |          | Global system administrator ("CiviForm Admin")      |
-| authority\_id          | character varying    |          | ID that uniquely identifies the user of the Account, from login provider |
+| authority\_id          | varchar              |          | ID that uniquely identifies the user of the Account, from login provider |
 | id\_tokens             | jsonb                |          | A map of session ids to digitally-signed tokens that convey a profile in an authentication response. |
-| ti\_note               | character varying    |          | A note about a client added by a Trusted Intermediary |
+| ti\_note               | varchar              |          | A note about a client added by a Trusted Intermediary |
 
 ## public.api_keys
 | Column               | Type                        | Collation | Nullable | Default                              | Description             |
 | -------------------- | --------------------------- | --------- | -------- | ------------------------------------ | ----------------------- |
 | id                   | bigint                      |           | not null | nextval('api_keys_id_seq'::regclass) | Primary key.            |
-| name                 | character varying           |           | not null |                                      | Human readable name of the ApiKey. |
+| name                 | varchar                     |           | not null |                                      | Human readable name of the ApiKey. |
 | create_time          | timestamp without time zone |           | not null |                                      | Timestamp of when the the ApiKey was created. |
 | update_time          | timestamp without time zone |           | not null |                                      | Timestamp of when the the ApiKey was last modified.|
-| created_by           | character varying           |           | not null |                                      | The authorityId of the account that created the ApiKey. |
+| created_by           | varchar                     |           | not null |                                      | The authorityId of the account that created the ApiKey. |
 | retired_time         | timestamp without time zone |           |          |                                      | The time when the ApiKey was retired or empty if it is not retired. |
-| retired_by           | character varying           |           |          |                                      | The authority ID of the account that retired the ApiKey or empty if it is not retired. |
-| key_id               | character varying           |           | not null |                                      | Unique identifier for the ApiKey. Paired with the password, comprises the credentials for using the ApiKey. |
-| salted_key_secret    | character varying           |           | not null |                                      | The salted key secret (a.k.a. password) of the ApiKey. Created by signing the password with the API secret using the SHA-HMAC-256 algorithm. |
-| subnet               | character varying           |           | not null |                                      | An allowlist of IPv4 addresses that are permitted to authenticate with this ApiKey. Specified using CIDR notation: https://en.wikipedia.org/wiki/Classless_Inter-Domain_Routing. This attribute is a CSV, with multiple CIDR blocks separated by commas. |
+| retired_by           | varchar                     |           |          |                                      | The authority ID of the account that retired the ApiKey or empty if it is not retired. |
+| key_id               | varchar                     |           | not null |                                      | Unique identifier for the ApiKey. Paired with the password, comprises the credentials for using the ApiKey. |
+| salted_key_secret    | varchar                     |           | not null |                                      | The salted key secret (a.k.a. password) of the ApiKey. Created by signing the password with the API secret using the SHA-HMAC-256 algorithm. |
+| subnet               | varchar                     |           | not null |                                      | An allowlist of IPv4 addresses that are permitted to authenticate with this ApiKey. Specified using CIDR notation: https://en.wikipedia.org/wiki/Classless_Inter-Domain_Routing. This attribute is a CSV, with multiple CIDR blocks separated by commas. |
 | expiration           | timestamp without time zone |           | not null |                                      | Timestamp of when the ApiKey is no longer valid. |
 | call_count           | bigint                      |           | not null | 0                                    | The number of requests that have been attempted using this API key. |
-| last_call_ip_address | character varying           |           |          |                                      | The client IPv4 address of the last request to successfully auth with the ApiKey. Empty if the ApiKey has never been used. |
+| last_call_ip_address | varchar                     |           |          |                                      | The client IPv4 address of the last request to successfully auth with the ApiKey. Empty if the ApiKey has never been used. |
 | grants               | jsonb                       |           | not null |                                      | Permissions granted to this ApiKey by the admin. |
 
 ## public.applicants
@@ -49,16 +49,16 @@ erDiagram
 | Column            | Type                        | Nullable | Description                       |
 | ----------------- | --------------------------- | -------- | --------------------------------- |
 | id                | bigint                      | not null | Primary key                       |
-| preferred\_locale | character varying           |          | Applicant selected default locale |
+| preferred\_locale | varchar                     |          | Applicant selected default locale |
 | object            | jsonb                       | not null | Map of questions to applicant answers. Used to hydrate the ApplicantData object. |
 | account\_id       | bigint                      |          | Foreign key to accounts. There is a 1:1 mapping of accounts to applicants. |
 | when\_created     | timestamp without time zone |          | Date applicant record was created |
-| first_name       | character varying           |           | Applicant first name. Set when an applicant answers a name question marked as "Primary Applicant Info" or when a TI enters a client's name. |
-| middle_name      | character varying           |           | Applicant middle name. Set when an applicant answers a name question marked as "Primary Applicant Info" or when a TI enters a client's name.|
-| last_name        | character varying           |           | Applicant last name. Set when an applicant answers a name question marked as "Primary Applicant Info" or when a TI enters a client's name. |
-| email_address    | character varying           |           | Applicant email address. Set when an applicant answers an email question marked as "Primary Applicant Info" or when a TI enters a client's email. |
-| country_code     | character varying           |           | Country code for applicant phone number. Set when an applicant answers a phone question marked as "Primary Applicant Info" or when a TI enters a client's phone number. |
-| phone_number     | character varying           |           | Applicant phone number. Set when an applicant answers a phone question marked as "Primary Applicant Info" or when a TI enters a client's phone number. |
+| first_name       | varchar                      |           | Applicant first name. Set when an applicant answers a name question marked as "Primary Applicant Info" or when a TI enters a client's name. |
+| middle_name      | varchar                      |           | Applicant middle name. Set when an applicant answers a name question marked as "Primary Applicant Info" or when a TI enters a client's name.|
+| last_name        | varchar                      |           | Applicant last name. Set when an applicant answers a name question marked as "Primary Applicant Info" or when a TI enters a client's name. |
+| email_address    | varchar                      |           | Applicant email address. Set when an applicant answers an email question marked as "Primary Applicant Info" or when a TI enters a client's email. |
+| country_code     | varchar                      |           | Country code for applicant phone number. Set when an applicant answers a phone question marked as "Primary Applicant Info" or when a TI enters a client's phone number. |
+| phone_number     | varchar                      |           | Applicant phone number. Set when an applicant answers a phone question marked as "Primary Applicant Info" or when a TI enters a client's phone number. |
 | date_of_birth    | date                        |           | Applicant date of birth. Set when an applicant answers a date question marked as "Primary Applicant Info" or when a TI enters a client's date of birth. |
 
 <details>
@@ -141,12 +141,15 @@ This table operates on database triggers for processing application status chang
 | id                | bigint                      | not null | Primary key                                                     |
 | applicant\_id     | bigint                      |          | Foreign key to applicants table                                 |
 | program\_id       | bigint                      |          | Foreign key to programs table                                   |
-| object            | jsonb                       | not null | ???                                                             |
-| lifecycle\_stage  | character varying           |          | Status of the application (draft or active)                     |
+| object            | jsonb                       | not null | A copy of the object from the applicants table for the applicant at the time of application submission, containing answers to all questions the applicant has answered. |
+| lifecycle\_stage  | varchar                     |          | Status of the application (draft or active)                     |
 | submit\_time      | timestamp without time zone |          | Date application record was submitted                           |
-| submitter\_email  | character varying(255)      |          | TI email ??? is this assumed to be null if done by applicant    |
+| submitter\_email  | varchar(255)                |          | Email of the TI who submitted the application. This is null if the applicant submitted themselves. |
 | create\_time      | timestamp without time zone |          | Date application record was created                             |
-| preferred\_locale | character varying           |          | ??? Applicant selected default locale. Why here and applicants? |
+| preferred\_locale | varchar                     |          | Applicant selected default locale. |
+| latest\_status    | varchar                     |          | The status currently applied to the application. This column is updated by database triggers from the application\_events table. |
+| submission\_duration | interval                 |          | Calculated as (submit\_time - create\_time). See [this](https://github.com/civiform/civiform/blob/14d4399f1be2ce3b40cb8bb6f0f66cf3faf90610/server/conf/evolutions/default/50.sql#L5) |
+| is\_admin         | boolean                     |          | Indicates if the application belongs to an admin, used as part of the program preview features. See [this](https://github.com/civiform/civiform/pull/5135) for more details. |
 
 <details>
 
@@ -189,8 +192,8 @@ For more information view the [backend data model page](../system-design/backend
 |       Column        |          Type          | Collation | Nullable |              Default               |
 | ------------------- | ---------------------- | --------- | -------- | ---------------------------------- |
 | id                  | bigint                 |           | not null | nextval('files_id_seq'::regclass)  |
-| name                | character varying(255) |           |          |                                    |
-| original_file_name  | character varying      |           |          |                                    |
+| name                | varchar(255)           |           |          |                                    |
+| original_file_name  | varchar                |           |          |                                    |
 | acls                | jsonb                  |           |          | '{}'::jsonb                        |
 
 Indexes:
@@ -202,16 +205,16 @@ Indexes:
 | Column                           | Type              | Nullable | Description                                                                                                |
 | -------------------------------- | ----------------- | -------- | ---------------------------------------------------------------------------------------------------------- |
 | id                               | bigint            | not null | Primary key                                                                                                |
-| name                             | character varying |          | Name of the program                                                                                        |
-| description                      | character varying |          | Description of the program                                                                                 |
+| name                             | varchar           |          | Name of the program                                                                                        |
+| description                      | varchar           |          | Description of the program                                                                                 |
 | block\_definitions               | jsonb             | not null | Screens are defined here along with linking questions to screens                                           |
 | legacy\_localized\_name          | jsonb             |          | ???                                                                                                        |
 | legacy\_localized\_description.  | jsonb             |          | ???                                                                                                        |
-| slug                             | character varying |          | Used when creating a permalink to the new application of a program                                         |
+| slug                             | varchar           |          | Used when creating a permalink to the new application of a program                                         |
 | localized\_name                  | jsonb             |          | Translated versions of the program name                                                                    |
 | localized\_description           | jsonb             |          | Translated versions of the program description                                                             |
-| external\_link                   | character varying |          | URL to a resource outside of the application                                                               |
-| display\_mode                    | character varying | not null | Determines whether the program is visible to the public or not (options are: HIDDEN\_IN\_INDEX and PUBLIC) |
+| external\_link                   | varchar           |          | URL to a resource outside of the application                                                               |
+| display\_mode                    | varchar           | not null | Determines whether the program is visible to the public or not (options are: HIDDEN\_IN\_INDEX and PUBLIC) |
 | localized\_confirmation\_message | jsonb             |.         | Used to display a custom message on the application confirmation screen after an applicant submits an application |
 
 <details>
@@ -324,9 +327,9 @@ Indexes:
 | Column                       | Type                 | Nullable | Description                                                                                                                                               |
 | ---------------------------- | -------------------- | -------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | id                           | bigint               | not null | Primary key                                                                                                                                               |
-| name                         | character varying    |          | Name of the question                                                                                                                                      |
-| description                  | character varying    |          | Description of the question                                                                                                                               |
-| question\_type               | character varying    |          | Type of question (options are: ADDRESS, CHECKBOX, CURRENCY, DATE, DROPDOWN, EMAIL, ENUMERATOR, FILEUPLOAD, ID, NAME, NUMBER, RADIO\_BUTTON, STATIC, TEXT) |
+| name                         | varchar              |          | Name of the question                                                                                                                                      |
+| description                  | varchar              |          | Description of the question                                                                                                                               |
+| question\_type               | varchar              |          | Type of question (options are: ADDRESS, CHECKBOX, CURRENCY, DATE, DROPDOWN, EMAIL, ENUMERATOR, FILEUPLOAD, ID, NAME, NUMBER, RADIO\_BUTTON, STATIC, TEXT) |
 | legacy\_question\_text       | jsonb                |          | ???                                                                                                                                                       |
 | legacy\_question\_help\_text | jsonb                |          | ???                                                                                                                                                       |
 | validation\_predicates       | jsonb                |          | Configuration for question validation requirements                                                                                                        |
@@ -336,7 +339,7 @@ Indexes:
 | question\_text               | jsonb                |          | Text of the question presented to the applicant in their preferred language                                                                               |
 | question\_help\_text         | jsonb                |          | Help Text of the question presented to the applicant in their preferred language                                                                          |
 | enumerator\_entity\_type     | jsonb                |          | ??? Enumerator text presented to the applicant in their preferred language                                                                                |
-| question\_tags               | character varying\[] |          | ???                                                                                                                                                       |
+| question\_tags               | varchar\[]           |          | ???                                                                                                                                                       |
 
 For information on versioning questions and programs see the [data versioning model page.](../system-design/data-versioning-model.md)
 
@@ -424,18 +427,18 @@ For information on versioning questions and programs see the [data versioning mo
 | Column      | Type              | Nullable | Description                     |
 | ----------- | ----------------- | -------- | ------------------------------- |
 | id          | bigint            | not null | Primary key                     |
-| name        | character varying | not null | Name of the organization        |
-| description | character varying |          | Description of the organization |
+| name        | varchar           | not null | Name of the organization        |
+| description | varchar           |          | Description of the organization |
 
 ## public.versions
 
 | Column                      | Type                        | Nullable | Description                                            |
 | --------------------------- | --------------------------- | -------- | ------------------------------------------------------ |
 | id                          | bigint                      | not null | Primary key                                            |
-| lifecycle\_stage            | character varying           | not null | Defines which versions are active, draft, or obsolete. |
+| lifecycle\_stage            | varchar                     | not null | Defines which versions are active, draft, or obsolete. |
 | submit\_time                | timestamp without time zone |          | Date when last saved ???                               |
-| tombstoned\_question\_names | character varying\[]        |          | ???                                                    |
-| tombstoned\_program\_names  | character varying\[]        |          | ???                                                    |
+| tombstoned\_question\_names | varchar\[]                  |          | ???                                                    |
+| tombstoned\_program\_names  | varchar\[]                  |          | ???                                                    |
 
 For information on versioning `questions` and `programs` see the [data versioning model page](../system-design/data-versioning-model.md).
 
