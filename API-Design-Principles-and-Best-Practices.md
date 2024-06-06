@@ -284,10 +284,10 @@ CiviForm cannot prevent admins from making changes like this if it also allows t
 - [AIP-180: Backwards compatibility](https://google.aip.dev/180)
 
 #### Use caution when extending enums
-It is _NOT RECOMMENDED_ to extend enums, except in specific circumstances that don't change the meaning of existing enum members
+APIs _MUST NOT_ change the semantic meanings of existing members when extending enums.
 
 ##### Example
-An enum called `application_state` might have the members `DRAFT`, `SUBMITTED`, and `OBSOLETE`. It might be desired to add more steps of the review process to this enum by adding `PENDING_REVIEW` and `REVIEWED` statuses, but this could break client code.
+An enum called `application_state` might have the members `DRAFT`, `SUBMITTED`, and `OBSOLETE`. It may be desired to add more steps of the review process to this enum by adding `PENDING_REVIEW` and `REVIEWED` statuses, but this could break client code.
 
 A client might reasonably have code that filters for `SUBMITTED`, thinking it will get all submitted applications, but with this change it would need to filter for applications with three `application_state`s: `SUBMITTED`, `PENDING_REVIEW`, and `REVIEWED` to get the same set of applications that was covered previously by `SUBMITTED`.
 
