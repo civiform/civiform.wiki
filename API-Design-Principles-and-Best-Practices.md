@@ -70,7 +70,7 @@ We use "resource-oriented" as a more specific term than RESTful.
 For CiviForm, a "resource-oriented" API architecture style means:
 - The API _MUST_ be stateless. There is no "session" for the server to keep track of, and requests do not need to be made in a specific order to get the server to behave in a certain way.
 - JSON _SHOULD_ be the wire format.
-- Each path MUST represent a specific resource (noun) available over the API (such as applications, programs, etc.)
+- Each path _MUST_ represent a specific resource (noun) available over the API (such as applications, programs, etc.)
 - The API _MUST_ make standard use of HTTP verbs to modify resources. See the "Methods" section of [AIP-121](https://google.aip.dev/121) for more.
 - Available actions _MAY_ be included in the API response. See [State Transitions](#state-transitions) for more.
 
@@ -129,7 +129,7 @@ Fields in JSON objects _MUST_ follow these conventions:
 - For booleans, the `is` _SHOULD_ be omitted: Use `submitted`, not `is_submitted`.
 - For booleans, positive booleans _SHOULD_ be used: Use `enabled`, not `disabled`, and use `required`, not `optional`. This is because `enabled: true` is easier to reason about than double-negatives, like `disabled: false` or `optional: false`.
 - Fields _SHOULD_ be named specifically: Use `author_name`, rather than `author`, to allow for a future `author_country` field.
-- If a field contains information about a resource's state, it `SHOULD` end in `_state`, such as `revision_state` or `submission_state`.
+- If a field contains information about a resource's state, it _SHOULD_ end in `_state`, such as `revision_state` or `submission_state`.
 - If a field contains a quantity with a clear unit of measurement, it _MUST_ include the unit of measurement  as the suffix: Use `distance_km`, not `distance`.
 - If a field contains a number of items, the field _SHOULD_ use the suffix `_count`: Use `applicant_count`, not `num_applicants`.
 - If a field represents a point in time, it _SHOULD_ be in UTC time and be suffixed with `_time`: Use `submission_time`, not `submitted_at`.
@@ -472,7 +472,7 @@ Instrumentation enables admins and IT teams to track API response times, page si
 ### Processes
 #### Deprecating or Changing Features
 When deprecating an API feature or making backwards-incompatible updates, API developers _MUST_ follow one of two options:
-- Increment the version number, and make all new changes under that new path. See [API Versioning](# api-versioning) or more.
+- Increment the version number, and make all new changes under that new path. See [API Versioning](#api-versioning) or more.
 - API Features _MAY_ be removed or changed without incrementing the version number, but this _MUST_ be approached with caution using the process below.
 
 When removing a feature, API developers _MUST_ ensure that no deployment is currently using it. Developers _MUST_ follow these steps:
