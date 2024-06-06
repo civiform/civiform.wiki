@@ -72,7 +72,7 @@ For CiviForm, a "resource-oriented" API architecture style means:
 - JSON _SHOULD_ be the wire format.
 - Each path MUST represent a specific resource (noun) available over the API (such as applications, programs, etc.)
 - The API _MUST_ make standard use of HTTP verbs to modify resources. See the "Methods" section of [AIP-121](https://google.aip.dev/121) for more.
-- Available actions _MAY_ be included in the API response. See [State Transitions](#state_transitions) for more.
+- Available actions _MAY_ be included in the API response. See [State Transitions](#state-transitions) for more.
 
 ##### Rationale
 A resource-oriented or RESTful architecture style follows industry norms and tooling expectations.
@@ -190,7 +190,7 @@ APIs _SHOULD NOT_ expose internal identifiers, such as internal enums or other i
 Using internal enums couples the external, API representation of the resources with the internal representation, making refactoring and feature development more difficult.
 
 ##### Further Reading
-- See [Use caution when choosing or changing implementation details](#use_caution_when_choosing_or_changing_implementation_details) for more.
+- See [Use caution when choosing or changing implementation details](#use-caution-when-choosing-or-changing-implementation-details) for more.
 
 #### Authorization
 APIs _MUST_ follow the Principle of Least Privilege.
@@ -272,7 +272,7 @@ Client code might be built assuming the enum is complete, and splitting a member
 #### Use enums instead of booleans
 APIs _SHOULD_ use enums instead of booleans.
 
-Additionally, APIs _MUST_ [Use caution when extending enums](#use_caution_when_extending_enums).
+Additionally, APIs _MUST_ [Use caution when extending enums](#use-caution-when-extending-enums).
 
 ##### Example
 Instead of `{"published": true}`, which leaves no room for extension, use `{"publish_state": "PUBLISHED"}`. This allows for an additional `UNPUBLISHED` state in the future, if necessary.
@@ -365,3 +365,108 @@ Using user-provided text in the data model restricts future flexibility and coul
 The data model already relies on user-provided text in a critical way: The answers in the application object are keyed by the question name, which is provided by admins. In this instance, it was the best way to structure the application object in a way that could be processed by existing tools.
 
 Going forward, APIs _SHOULD_ avoid this unless it's been confirmed it's the best way to structure the data for export and works well with tools used to process data, such as IBM Cloud Pak for Data and Microsoft Dynamics.
+
+### Behavior
+#### Error Codes
+APIs _MUST_ use HTTP standard error codes. For example:
+- A malformed request should return `400`.
+- Unauthenticated should return `401`.
+- Unauthorized should return `403`.
+
+If a request is rate-limited, the response _MUST_ include a `Retry-After` header field.
+
+##### Rationale
+Using standard HTTP conventions keeps the API predictable to use.
+
+#### Idempotence
+Making a request multiple times _SHOULD_ have the same result as making it once.
+
+##### Example
+If a client needs to update a value, it _MUST_ set that value explicitly or be provided a state-transition endpoint to change it. APIs _MUST NOT_ use an action like `increment` that increments the value each time it's called, because it's not idempotent.
+
+##### Strategies and Exceptions
+`POST` and `PATCH` are not idempotent by default. `POST` creates a new resource or initiates an action, while `PATCH` updates a resource and is dependent on the initial state of the resource. There are several strategies to make these safe to call multiple times. Among them are:
+- Use a state-transition endpoint to modify a resource. If the resource is already in the requested state, calling the endpoint is a no-op.
+- Add a client-generated idempotency key to the request, which is checked by the server. If the key has been seen before, stop executing the request.
+- Add ETags to a `GET` request, and return it in a follow-up `PATCH`. If the provided ETag doesn't match the current state of the resource then the `PATCH` is invalid and should be rejected.
+
+Ultimately, it may be that failing a request or creating duplicate resources is the right behavior for a use-case, but APIs _SHOULD_ default to having endpoints that are safe to retry.
+
+##### Rationale
+Sending requests over the network is sometimes unreliable and requests often need to be retried.
+
+##### Further Reading
+- [AIP-155: Request identification](https://google.aip.dev/155)
+
+#### State Transitions
+State transitions _SHOULD_ be exposed via URLs provided in the API response for that resource.
+
+##### Example
+The actions available on an application _MAY_ be exposed in the response in a manner similar to the example below, where the `opaque_token` includes the application ID, the action to take, and is signed by the server. Additionally, a `PUT` request _SHOULD_ be used for state transitions.
+
+```json
+{
+  "applicant_id": 1123,
+  "application_id": 5813,
+  "application": {...},
+  "actions": {
+	"approve": "https://civiform.gov/api/v1/admin/actions/{opaque_token}",
+	"deny": "https://civiform.gov/api/v1/admin/actions/{opaque_token}"
+  }
+}
+```
+_The above is an example. The actual interaction will be defined in a future TDD._
+
+##### Rationale
+Exposing the available state transitions in the response makes it easy for API clients to understand the available actions. It allows for future flexibility because API clients should always look up the URL to use from the API response, instead of hand-crafting it based on the documentation.  
+
+Using an opaque, signed identifier in these URLs prevents API clients from attempting to hand-craft URLs, which could be error-prone.
+
+##### Further Reading
+- [Wikipedia - HATEOAS](https://en.wikipedia.org/wiki/HATEOAS) (Hypermedia as the Engine of Application State)
+- [Wikipedia - Richardson Maturity Model](https://en.wikipedia.org/wiki/Richardson_Maturity_Model)
+- [AIP-216: States](https://google.aip.dev/216)
+
+### Miscellaneous
+#### Pagination
+Endpoints that return unbounded collections _MUST_ provide pagination in their initial version, as adding pagination later is a backwards-incompatible change.
+
+The existing pagination logic _SHOULD_ be re-used when writing new endpoints, as it provides the following required features:
+- Pagination _MUST_ be provided via an opaque token provided to the client.
+- This token _MUST_ include a signature signed with the application secret.
+- This token _SHOULD_ be a base64 encoding of the following information:
+  - The page size and page number of the next page.
+  - An identifier for the last item of the previous page, to use in the query for the next page.
+  - The parameters of the original API request, such as filters and ordering.
+  - A signature signed with the application secret.
+
+##### Rationale
+APIs _SHOULD NOT_ provide `page_size` and `offset` query params because they may not always refer to the same resource set. For example, if a new application is submitted between requests, the "10th application" has changed.
+
+APIs _SHOULD_ use an opaque token to prevent API clients from hand-crafting a URL to reach a specific application, and it should be signed to follow [Don't trust client inputs (maintain state with opaque and signed identifiers)](#dont-trust-client-inputs-maintain-state-with-opaque-and-signed-identifiers).
+
+##### Further Reading
+- Page Tokens in the [CiviForm API V1 Design](https://docs.google.com/document/d/1yVMv-FA_UKrftsstSMlL5RW_4VyIn4lwqc0I57zAL6c/edit#bookmark=id.t8kh3b5e7y3m)
+- [AIP-158: Pagination](https://google.aip.dev/158)
+
+#### Keep scale in mind
+APIs _SHOULD NOT_ implement API features that won't scale to a state-wide CiviForm instance under high traffic (such as an unemployment program during a pandemic).
+
+##### Example
+Including the total number of results that match a query in the response does not have a large performance cost for a city-scale CiviForm instance, but may have a large performance cost for a state-wide program in California.
+
+##### Rationale
+While a feature may be trivial to implement now, the API _MUST_ maintain the same behavior even if the underlying performance characteristics change.
+
+#### Instrumentation
+APIs _SHOULD_ be instrumented with as much granularity as the rest of the application. Adding logging and metrics should be part of any API feature's design.
+
+##### Example
+Logs might include errors and filters applied.
+
+Metrics worth tracking might include API response time, counters for the number of requests to an endpoint, and the number of items returned.
+
+##### Rationale
+Instrumentation enables admins and IT teams to track API response times, page sizes, and find candidates for optimization.
+
+
