@@ -469,4 +469,36 @@ Metrics worth tracking might include API response time, counters for the number 
 ##### Rationale
 Instrumentation enables admins and IT teams to track API response times, page sizes, and find candidates for optimization.
 
+### Processes
+#### Deprecating or Changing Features
+When deprecating an API feature or making backwards-incompatible updates, API developers _MUST_ follow one of two options:
+- Increment the version number, and make all new changes under that new path. See [API Versioning](# api-versioning) or more.
+- API Features _MAY_ be removed or changed without incrementing the version number, but this _MUST_ be approached with caution using the process below.
+
+When removing a feature, API developers _MUST_ ensure that no deployment is currently using it. Developers _MUST_ follow these steps:
+1. Reach out to every civic entity individually to confirm the feature is no longer used. Asking at a large meeting like the Governance Committee is a good first step, but not all Civic Entities attend every meeting.
+1. Move the feature behind a feature flag that is defaulted to `true` and named to avoid double-negatives. (e.g. use `apiRevisionStateFieldEnabled: true`, not `removeApiRevisionStateField: false`.)
+1. Wait for every Civic Entity to deploy the release containing this feature flag.
+1. Wait for every Civic Entity to turn the feature flag off, and confirm that their data pipelines still work as expected.
+1. Wait a release after every civic entity has turned off the feature flag, and then default the flag to `false` in the next release.
+1. After another release, remove the flag and any code that's now unused.
+
+##### Rationale
+Using a feature flag to carefully disable the API feature lets CiviForm Admins control when the feature is turned off for their instance, and quickly re-enable it if it turns out an API client is using it.
+
+##### Exceptions
+Only in exceptional circumstances should a feature be removed without using a feature flag. For example, if the feature was just added, there's a problem with it, and no Civic Entity is using it yet.
+
+##### Further Reading
+- [Feature Flags](https://github.com/civiform/civiform/wiki/Feature-Flags) in the CiviForm Wiki
+
+## Additional guidance we're not including
+#### Don't expose internal IDs
+Don't expose internal identifiers, such as primary keys or IDs.
+
+##### Rationale
+Clients may come to rely on internal IDs, making future database migrations difficult.
+
+##### Reason for not including
+We already expose applicant IDs, program IDs, and application IDs throughout CiviForm. If we needed to do a database migration that changed IDs, we'd need to preserve the existing IDs anyway.
 
