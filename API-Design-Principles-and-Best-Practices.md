@@ -1,5 +1,45 @@
-> [!IMPORTANT]
-> This page will hold our API design principles, style guide, and best practices, once they're complete. For now, see the doc [Design: API Engineering and Design Principles](https://docs.google.com/document/d/1aKQ55fRdCxvYd9XMd2p9PJxQuSuEIPJoE9-O-pSjWsQ/edit#heading=h.bknox3ib8wpb)
+## Table of Contents
+
+- [API Guiding Principles](#api-guiding-principles)
+  - [Do not break backwards compatibility](#do-not-break-backwards-compatibility)
+  - [Plan for future flexibility](#plan-for-future-flexibility)
+  - [The CSV is (primarily) for people, JSON is for machines](#the-csv-is-primarily-for-people-json-is-for-machines)
+  - [Use Google AIPs and JSON:API as a reference](#use-google-aips-and-jsonapi-as-a-reference)
+
+- [Best Practices](#best-practices)
+  - [Overall Design](#overall-design)
+    - [Use a Resource-Oriented API Architecture Style](#use-a-resource-oriented-api-architecture-style)
+  - [Naming Conventions](#naming-conventions)
+    - [Endpoint Naming Conventions and HTTP Verbs](#endpoint-naming-conventions-and-http-verbs)
+    - [API Versioning](#api-versioning)
+    - [JSON Field Naming Conventions](#json-field-naming-conventions)
+    - [Path Segments vs Query Parameters](#path-segments-vs-query-parameters)
+    - [Admin vs Applicant namespace](#admin-vs-applicant-namespace)
+    - [Enums](#enums)
+  - [Security](#security)
+    - [Authorization](#authorization)
+    - [Don't trust client inputs (maintain state with opaque and signed identifiers)](#dont-trust-client-inputs-maintain-state-with-opaque-and-signed-identifiers)
+  - [Data Model](#data-model)
+    - [Don't remove identifiers](#dont-remove-identifiers)
+    - [Don't repurpose identifiers](#dont-repurpose-identifiers)
+    - [Use caution when extending enums](#use-caution-when-extending-enums)
+    - [Use enums instead of booleans](#use-enums-instead-of-booleans)
+    - [Use a child object to group related fields](#use-a-child-object-to-group-related-fields)
+    - [Use caution when choosing or changing implementation details](#use-caution-when-choosing-or-changing-implementation-details)
+    - [Avoid depending on user-provided text](#avoid-depending-on-user-provided-text)
+  - [Behavior](#behavior)
+    - [Error Codes](#error-codes)
+    - [Idempotence](#idempotence)
+    - [State Transitions](#state-transitions)
+  - [Miscellaneous](#miscellaneous)
+    - [Pagination](#pagination)
+    - [Keep scale in mind](#keep-scale-in-mind)
+    - [Instrumentation](#instrumentation)
+  - [Processes](#processes)
+    - [Deprecating or Changing Features](#deprecating-or-changing-features)
+- [Additional guidance we're not including](#additional-guidance-were-not-including)
+  - [Don't expose internal IDs](#dont-expose-internal-ids)
+
 
 > [!NOTE]
 > The key words _MUST_, _MUST NOT_, _REQUIRED_, _SHALL_, _SHALL NOT_, _SHOULD_, _SHOULD NOT_, _RECOMMENDED_,  _MAY_, and _OPTIONAL_ in this document are to be interpreted as described in [RFC 2119](https://www.ietf.org/rfc/rfc2119.txt).
@@ -182,15 +222,6 @@ JSON doesn't have an enum type, so using consistent formatting for enums makes i
 - [AIP-216: States](https://google.aip.dev/216)
 
 ### Security
-
-#### Don't expose internal identifiers
-APIs _SHOULD NOT_ expose internal identifiers, such as internal enums or other implementation details.
-
-##### Rationale
-Using internal enums couples the external, API representation of the resources with the internal representation, making refactoring and feature development more difficult.
-
-##### Further Reading
-- See [Use caution when choosing or changing implementation details](#use-caution-when-choosing-or-changing-implementation-details) for more.
 
 #### Authorization
 APIs _MUST_ follow the Principle of Least Privilege.
