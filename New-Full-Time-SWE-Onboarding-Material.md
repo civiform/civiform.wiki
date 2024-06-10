@@ -38,6 +38,7 @@ Ask for access to the following resources:
   * [playwright](https://playwright.dev/docs/writing-tests)
   * [tailwindcss](https://tailwindcss.com/docs/utility-first)
   * [jest](https://jestjs.io/docs/using-matchers)
+  * [Thymeleaf](https://www.thymeleaf.org/doc/tutorials/3.1/usingthymeleaf.html)
 * Deployment infra
   * [terraform framework tutorial](https://learn.hashicorp.com/tutorials/terraform/infrastructure-as-code)
 
