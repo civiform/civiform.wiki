@@ -14,6 +14,7 @@ erDiagram
 See [PostgreSQL documentation](https://www.postgresql.org/docs/16/datatype.html#DATATYPE-TABLE) for information about column data types. `varchar` is `character varying`, `timestamp` is `timestamp without time zone`.
 
 ## public.accounts
+[AccountModel](https://github.com/civiform/civiform/blob/main/server/app/models/AccountModel.java)
 
 | Column                 | Type      | Nullable | Properties  | Description                                         |
 | ---------------------- | --------- | -------- | ----------- | --------------------------------------------------- |
@@ -35,6 +36,7 @@ See [PostgreSQL documentation](https://www.postgresql.org/docs/16/datatype.html#
 </details>
 
 ## public.api_keys
+[ApiKeyModel](https://github.com/civiform/civiform/blob/main/server/app/models/ApiKeyModel.java)
 
 | Column                 | Type      | Nullable | Properties  | Description                                         |
 | ---------------------- | --------- | -------- | ----------- | --------------------------------------------------- |
@@ -61,6 +63,7 @@ See [PostgreSQL documentation](https://www.postgresql.org/docs/16/datatype.html#
 </details>
 
 ## public.applicants
+[ApplicantModel](https://github.com/civiform/civiform/blob/main/server/app/models/ApplicantModel.java)
 
 | Column                 | Type      | Nullable | Properties  | Description                                         |
 | ---------------------- | --------- | -------- | ----------- | --------------------------------------------------- |
@@ -124,6 +127,7 @@ For more information view the [backend data model page](../system-design/backend
 </details>
 
 ## public.application_events
+[ApplicationEventModel](https://github.com/civiform/civiform/blob/main/server/app/models/ApplicationEventModel.java)
 
 | Column                 | Type      | Nullable | Properties  | Description                                         |
 | ---------------------- | --------- | -------- | ----------- | --------------------------------------------------- |
@@ -168,6 +172,7 @@ This table operates on database triggers for processing application status chang
 </details>
 
 ## public.applications
+[ApplicationModel](https://github.com/civiform/civiform/blob/main/server/app/models/ApplicationModel.java)
 
 | Column                 | Type      | Nullable | Properties  | Description                                         |
 | ---------------------- | --------- | -------- | ----------- | --------------------------------------------------- |
@@ -227,6 +232,7 @@ For more information view the [backend data model page](../system-design/backend
 </details>
 
 ## public.civiform_setttings
+[SettingsGroupModel](https://github.com/civiform/civiform/blob/main/server/app/models/SettingsGroupModel.java)
 
 | Column                 | Type      | Nullable | Properties  | Description                                         |
 | ---------------------- | --------- | -------- | ----------- | --------------------------------------------------- |
@@ -243,6 +249,7 @@ For more information view the [backend data model page](../system-design/backend
 </details>
 
 ## public.files
+[StoredFileModel](https://github.com/civiform/civiform/blob/main/server/app/models/StoredFileModel.java)
 
 | Column                 | Type      | Nullable | Properties  | Description                                         |
 | ---------------------- | --------- | -------- | ----------- | --------------------------------------------------- |
@@ -259,6 +266,7 @@ For more information view the [backend data model page](../system-design/backend
 </details>
 
 ## public.persisted_durable_jobs
+[PersistedDurableJobModel](https://github.com/civiform/civiform/blob/main/server/app/models/PersistedDurableJobModel.java)
 
 | Column                 | Type      | Nullable | Properties  | Description                                         |
 | ---------------------- | --------- | -------- | ----------- | --------------------------------------------------- |
@@ -283,7 +291,6 @@ For more information view the [backend data model page](../system-design/backend
 Internal tables used by the Play Framework for applying and recording database evolutions. Should not be modified by application code.
 
 ## public.programs
-
 [ProgramModel](https://github.com/civiform/civiform/blob/main/server/app/models/ProgramModel.java)
 
 | Column                                 | Type      | Nullable | Properties  | Description                                         |
@@ -441,6 +448,7 @@ Internal tables used by the Play Framework for applying and recording database e
     }
   ]
 }
+```
 
 </details>
 
@@ -457,6 +465,7 @@ Internal tables used by the Play Framework for applying and recording database e
 </details>
 
 ## public.questions
+[QuestionModel](https://github.com/civiform/civiform/blob/main/server/app/models/QuestionModel.java)
 
 | Column                       | Type      | Nullable | Properties  | Description                                         |
 | ---------------------------- | --------- | -------- | ----------- | --------------------------------------------------- |
@@ -473,7 +482,7 @@ Internal tables used by the Play Framework for applying and recording database e
 | question\_text               | jsonb     |          |             | Text of the question presented to the applicant in their preferred language |
 | question\_help\_text         | jsonb     |          |             | Help Text of the question presented to the applicant in their preferred language |
 | enumerator\_entity\_type     | jsonb     |          |             | ??? Enumerator text presented to the applicant in their preferred language |
-| question\_tags               | varchar   |          |             | ???                                                 |
+| question\_tags               | varchar   |          |             | Corresponds to the [QuestionTag enum](https://github.com/civiform/civiform/blob/main/server/app/models/QuestionTag.java) |
 
 For information on versioning questions and programs see the [data versioning model page.](../system-design/data-versioning-model.md)
 
@@ -557,6 +566,7 @@ For information on versioning questions and programs see the [data versioning mo
 </details>
 
 ## public.ti\_organizations
+[TrustedIntermediaryGroupModel](https://github.com/civiform/civiform/blob/main/server/app/models/TrustedIntermediaryGroupModel.java)
 
 | Column                 | Type      | Nullable | Properties  | Description                                         |
 | ---------------------- | --------- | -------- | ----------- | --------------------------------------------------- |
@@ -565,11 +575,12 @@ For information on versioning questions and programs see the [data versioning mo
 | description            | varchar   |          |             | Description of the organization                     |
 
 ## public.versions
+[VersionModel](https://github.com/civiform/civiform/blob/main/server/app/models/VersionModel.java)
 
 | Column                      | Type      | Nullable | Properties  | Description                                         |
 | --------------------------- | --------- | -------- | ----------- | --------------------------------------------------- |
 | id                          | bigint    | not null | PRIMARY KEY |                                                     |
-| lifecycle\_stage            | varchar   | not null |             | Defines which versions are active, draft, or obsolete. |
+| lifecycle\_stage            | varchar   | not null |             | Defines which versions are active, draft, or obsolete. Corresponds to the [LifecycleStage enum](https://github.com/civiform/civiform/blob/main/server/app/models/LifecycleStage.java) |
 | submit\_time                | timestamp |          |             | Date when last saved ???                            |
 | tombstoned\_question\_names | varchar   |          |             | ???                                                 |
 | tombstoned\_program\_names  | varchar   |          |             | ???                                                 |
