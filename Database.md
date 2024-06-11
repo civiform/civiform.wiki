@@ -314,6 +314,12 @@ Internal tables used by the Play Framework for applying and recording database e
 | localized\_summary\_image\_description | jsonb     |          |             | A localized description of the summary image used for the program, used as alt text on the image. |
 | summary\_image\_file\_key              | varchar   |          |             | A key used to fetch the program's summary image from cloud storage |
 
+<details><summary>Indexes</summary>
+
+* `programs_pkey` PRIMARY KEY, btree (id)
+
+</details>
+
 <details>
 
 <summary>Sample JSON of the <code>block_definitions</code> column</summary>
@@ -470,21 +476,27 @@ Internal tables used by the Play Framework for applying and recording database e
 | Column                       | Type      | Nullable | Properties  | Description                                         |
 | ---------------------------- | --------- | -------- | ----------- | --------------------------------------------------- |
 | id                           | bigint    | not null | PRIMARY KEY |                                                     |
-| name                         | varchar   |          |             | Name of the question                                |
+| name                         | varchar   |          |             | Immutable name of the question                      |
 | description                  | varchar   |          |             | Description of the question                         |
-| question\_type               | varchar   |          |             | Type of question (options are: ADDRESS, CHECKBOX, CURRENCY, DATE, DROPDOWN, EMAIL, ENUMERATOR, FILEUPLOAD, ID, NAME, NUMBER, RADIO\_BUTTON, STATIC, TEXT) |
-| legacy\_question\_text       | jsonb     |          |             | ???                                                 |
-| legacy\_question\_help\_text | jsonb     |          |             | ???                                                 |
+| question\_type               | varchar   |          |             | Type of question. Corresponds to the [QuestionType enum](https://github.com/civiform/civiform/blob/main/server/app/services/question/types/QuestionType.java) |
 | validation\_predicates       | jsonb     |          |             | Configuration for question validation requirements  |
-| legacy\_question\_options    | jsonb     |          |             | ???                                                 |
-| enumerator\_id               | bigint    |          |             | This is a questions id of an ENUMERATOR question\_type. It signifies that this questions is part of the enumerator and repeats for each entry. |
+| enumerator\_id               | bigint    |          |             | The question id of an ENUMERATOR question\_type. It signifies that this questions is part of the enumerator and repeats for each entry. |
 | question\_options            | jsonb     |          |             | The list of valid options for questions that have pre-defined answers (e.g. CHECKBOX, DROPDOWN) |
 | question\_text               | jsonb     |          |             | Text of the question presented to the applicant in their preferred language |
-| question\_help\_text         | jsonb     |          |             | Help Text of the question presented to the applicant in their preferred language |
-| enumerator\_entity\_type     | jsonb     |          |             | ??? Enumerator text presented to the applicant in their preferred language |
-| question\_tags               | varchar   |          |             | Corresponds to the [QuestionTag enum](https://github.com/civiform/civiform/blob/main/server/app/models/QuestionTag.java) |
+| question\_help\_text         | jsonb     |          |             | Help text of the question presented to the applicant in their preferred language |
+| enumerator\_entity\_type     | jsonb     |          |             | Text of the thing we are enumerating presented to the applicant in their preferred language |
+| question\_tags               | varchar\[] |          |             | An array of [QuestionTags](https://github.com/civiform/civiform/blob/main/server/app/models/QuestionTag.java), denoting things such as whether the question answer should be marked as demographic information, or if the question is a Primary Applicant Info question. |
+| create\_time                 | timestamp |          |             | Date this revision of the question was created 
 
 For information on versioning questions and programs see the [data versioning model page.](../system-design/data-versioning-model.md)
+
+<details><summary>Indexes</summary>
+
+* `questions_pkey` PRIMARY KEY, btree (id)
+* `idx_question_tags` gin (question_tags)
+* `questions_by_name` btree (name)
+
+</details>
 
 <details>
 
@@ -574,6 +586,12 @@ For information on versioning questions and programs see the [data versioning mo
 | name                   | varchar   | not null |             | Name of the organization                            |
 | description            | varchar   |          |             | Description of the organization                     |
 
+<details><summary>Indexes</summary>
+
+* `ti_organizations_pkey` PRIMARY KEY, btree (id)
+
+</details>
+
 ## public.versions
 [VersionModel](https://github.com/civiform/civiform/blob/main/server/app/models/VersionModel.java)
 
@@ -581,11 +599,17 @@ For information on versioning questions and programs see the [data versioning mo
 | --------------------------- | --------- | -------- | ----------- | --------------------------------------------------- |
 | id                          | bigint    | not null | PRIMARY KEY |                                                     |
 | lifecycle\_stage            | varchar   | not null |             | Defines which versions are active, draft, or obsolete. Corresponds to the [LifecycleStage enum](https://github.com/civiform/civiform/blob/main/server/app/models/LifecycleStage.java) |
-| submit\_time                | timestamp |          |             | Date when last saved ???                            |
-| tombstoned\_question\_names | varchar   |          |             | ???                                                 |
-| tombstoned\_program\_names  | varchar   |          |             | ???                                                 |
+| submit\_time                | timestamp |          |             | Date when last saved                                |
+| tombstoned\_question\_names | varchar\[]|          |             | When a question is marked as "archived" in a draft, it shows up in this                                                  |
+| tombstoned\_program\_names  | varchar\[]|          |             | In the future, if we support archiving programs, this will be used. Currently unused. |
 
 For information on versioning `questions` and `programs` see the [data versioning model page](../system-design/data-versioning-model.md).
+
+<details><summary>Indexes</summary>
+
+* `versions_pkey` PRIMARY KEY, btree (id)
+
+</details>
 
 ## public.versions\_programs
 
@@ -594,12 +618,24 @@ For information on versioning `questions` and `programs` see the [data versionin
 | programs\_id           | bigint    | not null |             | !!! No actual foreign key reference in db. Foreign key to `programs` table |
 | versions\_id           | bigint    | not null |             | !!! No actual foreign key reference in db. Foreign key to `versions` table |
 
+<details><summary>Indexes</summary>
+
+* `versions_programs_pkey` PRIMARY KEY, btree (id)
+
+</details>
+
 ## public.versions\_questions
 
 | Column                 | Type      | Nullable | Properties  | Description                                         |
 | ---------------------- | --------- | -------- | ----------- | --------------------------------------------------- |
 | questions\_id          | bigint    | not null |             | !!! No actual foreign key reference in db. Foreign key to `questions` table |
 | versions\_id           | bigint    | not null |             | !!! No actual foreign key reference in db. Foreign key to `versions` table  |
+
+<details><summary>Indexes</summary>
+
+* `versions_questions_pkey` PRIMARY KEY, btree (id)
+
+</details>
 
 # Writing database evolutions
 
