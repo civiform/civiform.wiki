@@ -332,6 +332,10 @@ When run as a GitHub action, screenshot diff images will be uploaded on test
 failure. These are available in the Artifacts section of the Summary tab on the
 GitHub action run.
 
+> [!IMPORTANT]
+> Use screenshots judiciously. They should be used as a second layer of verification, rather than the primary method, which should be using assertions and checking for elements on the page. Not every test needs a screenshot, and we should generally have one per page. We may want additional screenshots if content is significantly changing on the page during a particular test, and consider taking a screenshot of the particular element you are looking at. Don't take a screenshot that looks basically the same as another.
+
+
 ### De-randomizing
 
 Timestamp/Dates and applicant IDs will change each time a test is run, to
