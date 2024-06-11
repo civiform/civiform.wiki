@@ -6,11 +6,14 @@ erDiagram
     ACCOUNTS
     APPLICANTS ||--|{ APPLICATIONS : ""
     PROGRAMS ||--o{ APPLICATIONS : ""
+    APPLICATION_STATUSES ||--|{ PROGRAMS : ""
     VERSIONS_PROGRAMS ||--|{ VERSIONS : ""
     VERSIONS_PROGRAMS ||--|{ PROGRAMS : ""
     VERSIONS_QUESTIONS ||--|{ VERSIONS : ""
     VERSIONS_QUESTIONS ||--|{ QUESTIONS : ""
 ```
+See [this link](https://www.databasestar.com/entity-relationship-diagram/) for information on what Entity Relationship Diagrams mean.
+
 See [PostgreSQL documentation](https://www.postgresql.org/docs/16/datatype.html#DATATYPE-TABLE) for information about column data types. `varchar` is `character varying`, `timestamp` is `timestamp without time zone`.
 
 ## public.accounts
