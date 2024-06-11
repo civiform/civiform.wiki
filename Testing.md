@@ -455,7 +455,17 @@ At this point you can run Playwright tests.
 
 Use the `bin/dev-show-trace-file` script to easily view a trace file. This script will let you select which run and which artifact to load into the the Playwright Trace Viewer.
 
-### Downloading Trace Files
+### How to Get a Trace File
+
+#### Local
+
+When running browser tests in a codespace/VSCode, traces are found in:
+
+```browser-test/tmp/test-output/```
+
+Right-click the file and click "Download".
+
+#### GitHub
 
 Video and Trace artifacts can be downloaded from a failed GitHub action run. They are both found in `test video (aws) - batch-#-run-#` artifacts.
 
