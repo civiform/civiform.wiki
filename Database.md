@@ -778,3 +778,8 @@ Back to the cluster page, click update service:
 
 And configure like so, selecting your new task definition and ticking "force new deployment":
 ![](https://imgur.com/oGCMenV.jpg)
+
+# Database GUI
+
+We use [pgAdmin](https://www.pgadmin.org/) as a tool to visualize the database and view database logs.  
+When working locally, run `bin/dev-pgadmin` and then go to "http://localhost:8012/browser/".  The dev DB password is "example".
