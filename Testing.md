@@ -147,8 +147,11 @@ should have corresponding [browser test(s)](#functional-browser-tests) that
 assert the key interactions for a user on that page.
 
 Question type rendering and client-side logic deserves a special mention since
-they can have complex interaction logic. These should be unit tested in
-isolation, in browser test(s).
+they can have complex interaction logic. These should be unit tested in isolation, in browser test(s).
+
+## Repository and Model tests
+
+Add models to the list of models in `Model.java` so that the test database will be cleared between tests.  
 
 # TypeScript unit tests
 
