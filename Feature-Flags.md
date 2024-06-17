@@ -50,7 +50,7 @@ The following process should be used to implement a feature flag, release it in 
 
 ### Adding a new flag
 
-1. Pick a name for your flag using the [naming conventions](#flag_naming_conventing) listed above.
+1. Pick a name for your flag using the [naming conventions](#flag-naming-conventions) listed above.
 1.  Add the flag to the `"Feature Flags"` section of [server/conf/env-var-docs.json](https://sourcegraph.com/github.com/civiform/civiform/-/blob/server/conf/env-var-docs.json). Ensure it is ADMIN_WRITEABLE.
 1.  Run `bin/fmt` to regenerated `SettingsManifest.java`
 1.  Add new FeatureFlag env vars to [server/conf/helper/feature-flags.conf](https://github.com/civiform/civiform/blob/main/server/conf/helper/feature-flags.conf).
