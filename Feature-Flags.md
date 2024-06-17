@@ -36,13 +36,21 @@ The following process should be used to implement a feature flag, release it in 
     - Update the `SettingsManifest#getYourFeatureFlag` method to not take in a `Request` object. This is done automatically when you run `bin/fmt` after changing it to `ADMIN_READABLE` in `env-var-docs.json`. You will then need to fix up all the call sites to not take the request, which may involve removing passing the request down into functions in which it was used for this purpose.
     - In browser tests, the flag will now always be enabled and cannot be disabled because it's no longer changeable from the admin settings page. Remove any `enableFeatureFlag(page, 'your_feature_flag')` and `disableFeatureFlag(page, 'your_feature_flag')` calls and remove any browser tests that were testing cases when the flag is off.
 
+> [!IMPORTANT]
+> Changing the default value of the flag to `true` launches it for all civic entities unless they explicitly disable it in their config. Ensure every civic entity has already enabled it in production before defaulting it to `true`.
+
 9. Ensure that the feature is enabled in an actual production build, because each deployment can choose to enable or disable the flags of their choosing (often the easiest deployment to use will be in Seattle) and note the date when it was enabled in the Github issue.
 10. Leave the flag in the codebase for at least another month after it went live in production (e.g. Seattle).
 11. Remove the flag, remove the guards in the code looking for the flag, note in the PR release notes that the flag is being removed, then close the Github issue. Ensure the email sent for the next release includes a note about the removal of the feature flag.
 
+### Flag naming conventions
+- All flags should end in `_ENABLED`, such as `MAGIC_SHOE_ENABLED`.
+- If a flag is removing a feature, it should be named following the pattern `REMOVE_FEATURE_ENABLED`. Don't use `DISABLED` in the flag name as this results in confusing double-negatives when using generated getter methods or setting the flag status in the settings UI.
+- If the flag is for a feature under development and not ready for civic entities to enable, put `(NOT FOR PRODUCTION USE)` in the flag description.
 
 ### Adding a new flag
 
+1. Pick a name for your flag using the [naming conventions](#flag_naming_conventing) listed above.
 1.  Add the flag to the `"Feature Flags"` section of [server/conf/env-var-docs.json](https://sourcegraph.com/github.com/civiform/civiform/-/blob/server/conf/env-var-docs.json). Ensure it is ADMIN_WRITEABLE.
 1.  Run `bin/fmt` to regenerated `SettingsManifest.java`
 1.  Add new FeatureFlag env vars to [server/conf/helper/feature-flags.conf](https://github.com/civiform/civiform/blob/main/server/conf/helper/feature-flags.conf).
