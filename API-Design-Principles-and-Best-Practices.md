@@ -508,10 +508,10 @@ When deprecating an API feature or making backwards-incompatible updates, API de
 
 When removing a feature, API developers _MUST_ ensure that no deployment is currently using it. Developers _MUST_ follow these steps:
 1. Reach out to every civic entity individually to confirm the feature is no longer used. Asking at a large meeting like the Governance Committee is a good first step, but not all Civic Entities attend every meeting.
-1. Move the feature behind a feature flag that is defaulted to `true` and named to avoid double-negatives. (e.g. use `apiRevisionStateFieldEnabled: true`, not `removeApiRevisionStateField: false`.)
+1. Move the feature behind a feature flag that is defaulted to `false` and named to match the [[feature flag naming convention|Feature-Flags#flag-naming-conventions]] (e.g. use `REMOVE_API_REVISION_STATE_FIELD_ENABLED: false`, not `API_REVISION_STATE_FIELD_DISABLED: false` or `API_REVISION_STATE_FIELD_ENABLED: true`.)
 1. Wait for every Civic Entity to deploy the release containing this feature flag.
 1. Wait for every Civic Entity to turn the feature flag off, and confirm that their data pipelines still work as expected.
-1. Wait a release after every civic entity has turned off the feature flag, and then default the flag to `false` in the next release.
+1. Wait a release after every civic entity has turned off the feature flag, and then default the flag to `true` in the next release.
 1. After another release, remove the flag and any code that's now unused.
 
 ##### Rationale
