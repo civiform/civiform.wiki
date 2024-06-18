@@ -114,7 +114,7 @@ the issue is surfaced as early as possible.
 TypeScript files should not perform any side effects, for example adding
 listeners to elements on page load. If a file needs to be initialized during
 page load, the file should export `init()` function which will be called by one
-of entry points (see [Bundling](frontend-development.md#bundling) below).
+of entry points (see [Bundling](https://github.com/civiform/civiform/wiki/Frontend-Development#bundling)).
 
 Bad: 
 ```typescript
