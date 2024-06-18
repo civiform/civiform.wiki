@@ -99,7 +99,7 @@ Additionally, add a sentence or two to the top of the release notes summarizing 
 
 ### 4. Notify QA of the new release candidate
 
-Message Matthew Sprenke (City of Seattle) in the `#release-discussion` channel on Slack, notifying QA that a new release candidate is ready for review. Make sure to do this AFTER Seattle has deployed the release candidate to staging if it is not the most recent snapshot.
+Message Matthew Sprenke (City of Seattle) in the `#eng-release-discussion` channel on Slack, notifying QA that a new release candidate is ready for review. Make sure to do this AFTER Seattle has deployed the release candidate to staging if it is not the most recent snapshot.
 
 Also tag any engineers who made changes that are going out in the release so they can review the summary you wrote at the top of the release notes.
 
@@ -109,7 +109,7 @@ Draft release is available on the following stagings:
 https://civiformstage.seattle.gov/
 https://staging-aws.civiform.dev/
 
-Please perform necessary QA checks before EOD Wed [INSERT DATE] PT time. If you find any issues with the release - reply to this announcement.
+Please perform necessary QA checks before EOD Tuesday [INSERT DATE] PT time. If you find any issues with the release - reply to this announcement.
 
 Folks to notify: @Matthew Sprenke
 ```
