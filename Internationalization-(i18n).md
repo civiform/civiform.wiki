@@ -5,6 +5,7 @@
 - [Application strings](#application-strings)
   - [Adding new strings](#adding-new-strings)
   - [Changing existing strings](#changing-existing-strings)
+  - [Removing localized strings](#removing-localized-strings)
   - [Using localized strings](#using-localized-strings)
   - [Translating strings](#translating-strings)
   - [Adding a new CiviForm supported language](#adding-a-new-civiform-supported-language)
@@ -40,7 +41,14 @@ Notes:
 
 ### Changing existing strings
 
-The current process does not handle updates to existing strings. Instead of changing a string in the `messages` file, add a new string with `v2` (or `v3`, etc.) appended to the end of the name. Then follow the workflow above for new strings.
+You should not change an existing string, because Transifex will overwrite the existing translations with the new English version. Instead:
+
+1. Add a new string to the `messages` file with `v2` (or `v3`, etc.) appended to the end of the name. Follow the instructions above for adding a new string.
+2. Once the new string is translated, update all usages from the old string to the new one and remove the old string.
+
+### Removing localized strings
+
+To remove a localized string, remove all usages then remove the string from `messages` and `MessageKey.java`.
 
 ### Using localized strings
 
@@ -53,15 +61,16 @@ You should not release un-translated content to users. You have two options to a
 
 ### Translating strings
 
-CiviForm's [Transifex project](https://app.transifex.com/civiform/) monitors the `messages` file for new strings. When a new string is added, it will show up in the Transifex UI and a translation can be entered for each supported language. You can [watch the project in Transifex](https://help.transifex.com/en/articles/6304539-notifications#h_eace884dbe) to get notified when there are new untranslated strings.
+CiviForm's [Transifex project](https://app.transifex.com/civiform/) monitors the `messages` file for new strings and reflects changes in its UI. When a new string is added:
 
-Note: If you don't have access to Transifex, ask an Organization Administrator (Nick Burgan is one) to add you to the project with a [role that makes sense for you](https://help.transifex.com/en/articles/6223416-understanding-user-roles).
+1. Transifex generates a pull request on the CiviForm source code to copy the default English string into all the other language files.  We don't actually want this (the localization framework already defaults to English when a translation is not available, and it's a big reason you can't edit an existing string) but we haven't found a way to disable it.
+1. Anybody with a Translator role or higher can add translations in Transifex. Currently the Google.org team processes translations manually every couple of weeks.
+1. Once translations are submitted and marked as "Reviewed" (we do not currently have extra review steps), Transifex automatically opens a pull request and assigns it to civiform/developers to update CiviForm source code with the new translations. Once this pull request is merged, translation is complete.
 
-Anybody with a Translator role or higher can add translations in Transifex. Once translations are submitted, mark them as "Reviewed" (we do not currently have extra review steps). Once they are marked as reviewed, Transifex will automatically open a pull request to update CiviForm source code with the translations.
-
-If Transifex is not opening pull requests as expected, you can debug by initiating a manual sync on the [GitHub integration](https://github.apps.transifex.com/projects/o:civiform:p:civiform/civiform/civiform) page (navigate to Settings > Integrations > GitHub > Manage). You will need to connect your GitHub account the first time you access this page. Set the threshold percentage to 1% for a manual sync.
-
-When Transifex opens a pull request, it will assign to civiform/developers for a round-robin reviewer. Once this pull request is submitted, translation is complete.
+Related notes:
+* To get access to Transifex, ask an Organization Administrator (Nick Burgan is one) to add you to the project with a [role that makes sense for you](https://help.transifex.com/en/articles/6223416-understanding-user-roles).
+* You can [watch the project in Transifex](https://help.transifex.com/en/articles/6304539-notifications#h_eace884dbe) to get notified when there are new untranslated strings.
+* If Transifex is not opening pull requests as expected, you can debug by initiating a manual sync on the [GitHub integration](https://github.apps.transifex.com/projects/o:civiform:p:civiform/civiform/civiform) page (navigate to Settings > Integrations > GitHub > Manage). You will need to connect your GitHub account the first time you access this page. Set the threshold percentage to 1% for a manual sync.
 
 ### Adding a new CiviForm supported language
 
