@@ -20,19 +20,19 @@ The two formats we allow the JMeter tests to be output in are csv and jtl. jtl i
 
 The easiest way to run the tests will be through the [GitHub action](https://github.com/civiform/civiform/actions/workflows/run_jmeter_test.yaml) since it doesn’t require any installation and you can specify your local site (i.e. localhost:9000) as the URL if you have a local instance up and running.
 
-If you’d like to run the JMeter tests locally from your computer or a codespace (and not use the github action), you’ll want to install either Taurus or JMeter. 
+If you’d like to run the JMeter tests locally from your computer or a codespace (and not use the github action), you’ll want to install either Taurus or JMeter. JMeter is a bit of a heavier install, but it provides access to the GUI. If you don’t need access to the GUI, but want to run tests locally, you should only need Taurus.
 
 To run using [JMeter](https://jmeter.apache.org/):
-Download and install [JMeter](https://jmeter.apache.org/download_jmeter.cgi) 
-For mac, run brew install jmeter
-Run jmeter -n -t load-test/applicant_landing_page.jmx or whatever file you want to test in the [load-test directory](https://github.com/civiform/civiform/tree/main/load-test)
-You can specify optional parameters by [overriding](https://jmeter.apache.org/usermanual/get-started.html#override) certain properties. For example, you can put -J civiformUrl=civiform-eng.civiform.dev to run with civiform-eng. If you’re testing locally, you’ll likely want to replace the URL with localhost
-If you don’t want a log file to be created, you can add -j /dev/null
+* Download and install [JMeter](https://jmeter.apache.org/download_jmeter.cgi)
+  * For mac, run `brew install jmeter`
+* Run `jmeter -n -t load-test/applicant_landing_page.jmx` or whatever file you want to test in the [load-test directory](https://github.com/civiform/civiform/tree/main/load-test)
+  * You can specify optional parameters by [overriding](https://jmeter.apache.org/usermanual/get-started.html#override) certain properties. For example, you can put `-J civiformUrl=civiform-eng.civiform.dev` to run with civiform-eng. If you’re testing locally, you’ll likely want to replace the URL with localhost
+  * If you don’t want a log file to be created, you can add `-j /dev/null`
 
 To run using [Taurus](https://github.com/Blazemeter/taurus):
-[Install](https://github.com/Blazemeter/taurus?tab=readme-ov-file#installation-or-upgrade) by running pip install bzt 
-Run bzt load-test/applicant_landing_page.jmx or whatever file you want to test in the [load-test directory](https://github.com/civiform/civiform/tree/main/load-test)
-Note that when running these files, taurus will create a bunch of files and directories, which can be annoying
+* [Install](https://github.com/Blazemeter/taurus?tab=readme-ov-file#installation-or-upgrade) by running `pip install bzt`
+* Run `bzt load-test/applicant_landing_page.jmx` or whatever file you want to test in the [load-test directory](https://github.com/civiform/civiform/tree/main/load-test)
+* Note that when running these files, taurus will create a bunch of files and directories, which can be annoying
 
 
 ### Creating and updating JMeter tests
@@ -42,8 +42,8 @@ In order to create and update JMeter tests, you can either edit the [jmx files](
 #### Downloading and running JMeter on a mac
 
 To run JMeter on a mac, run the following commands:
-brew install jmeter
-Simply type jmeter in the terminal to open the GUI
+* `brew install jmeter`
+* Simply type `jmeter` in the terminal to open the GUI
 
 ## Load tests
 
@@ -61,7 +61,7 @@ We can configure the load testing setup to happen through terraform in the futur
 
 Once the URL is available, you can simply create a new load test through the UI, using a JMeter file downloaded from the [load-test github directory](https://github.com/civiform/civiform/tree/main/load-test). 
 
-
+<img width="1220" alt="Load test UI" src="https://github.com/civiform/civiform/assets/86739416/41ce1b1c-1ab6-46d5-8e7e-10be6b680ede">
 
 The name or description should note which jmeter test in the load test directory it is pointing to and have the date that it was downloaded, so we know which version of the test is running.
 
@@ -69,7 +69,7 @@ The name or description should note which jmeter test in the load test directory
 
 The UI of the load test environment shows the results, but in order to get load test results in bulk, you can go to DynamoDB in the AWS console where the load testing solution was deployed. You can click explore table items and then download the results to a CSV
 
-
+<img width="576" alt="DynamoDB items" src="https://github.com/civiform/civiform/assets/86739416/19fde86c-715e-4a23-b10b-2608249510ad">
 
 If you want to get a full picture of the instance’s behavior, it also can be helpful to look at the AWS resources of the instance you’re testing. 
 
