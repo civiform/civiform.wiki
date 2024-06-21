@@ -43,8 +43,8 @@ Notes:
 
 You should not change an existing string, because Transifex will overwrite the existing translations with the new English version. Instead:
 
-1. Add a new string to the `messages` file with `v2` (or `v3`, etc.) appended to the end of the name. Follow the instructions above for adding a new string.
-2. Once the new string is translated, update all usages from the old string to the new one and remove the old string.
+1. Add a new string to the `messages` file with `v2` (or `v3`, etc.) appended to the end of the name. You don't need to add a new entry to MessageKey.
+2. Once the new string is translated, update the existing MessageKey entry from the old string to the new string and remove the old string from `messages`.
 
 ### Removing localized strings
 
