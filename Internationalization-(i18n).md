@@ -27,7 +27,7 @@ Application strings include button text, page titles, and validation messages co
 
 CiviForm uses [Play framework i18n support](https://www.playframework.com/documentation/2.8.x/JavaI18N) to manage localization in code, and [Transifex](https://app.transifex.com/civiform/) to interface with translators.
 
-### Adding new strings
+### Adding new strings {#adding-new-strings}
 
 To add a localized string:
 
@@ -43,8 +43,9 @@ Notes:
 
 You should not change an existing string, because Transifex will overwrite the existing translations with the new English version. Instead:
 
-1. Add a new string to the `messages` file with `v2` (or `v3`, etc.) appended to the end of the name. You don't need to add a new entry to MessageKey.
-2. Once the new string is translated, update the existing MessageKey entry from the old string to the new string and remove the old string from `messages`.
+1. Follow the instructions above for adding a new string, appending `.v2` to the name (`_V2` for the MessageKey name).
+2. Wait for translations to be completed.
+3. Update all usages from the old MessageKey to the new one, then follow the instructions below to remove the old string. You may also want to rename the new MessageKey to the old MessageKey to avoid unnecessary diffs.
 
 ### Removing localized strings
 
