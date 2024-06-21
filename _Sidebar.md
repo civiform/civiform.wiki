@@ -34,6 +34,7 @@
 - [[Updating Can I Use Lite|Updating-Can-I-Use-Lite]]
 - [[Troubleshooting|Troubleshooting]]
 - [[Scheduled Maintenance Site|Scheduled-Maintenance-Site]]
+- [[Performance Testing|Performance Testing]]
 #### System Design
 - [[Backend Data Model|System-Design-Backend-Data-Model]]
 - [[Data Versioning Model|Data-Versioning-Model]]
