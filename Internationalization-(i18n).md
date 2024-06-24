@@ -27,7 +27,7 @@ Application strings include button text, page titles, and validation messages co
 
 CiviForm uses [Play framework i18n support](https://www.playframework.com/documentation/2.8.x/JavaI18N) to manage localization in code, and [Transifex](https://app.transifex.com/civiform/) to interface with translators.
 
-### Adding new strings {#adding-new-strings}
+### Adding new strings
 
 To add a localized string:
 
