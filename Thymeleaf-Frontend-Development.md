@@ -31,6 +31,7 @@ Each Thymeleaf View should process one Template, which should render the entire 
 * We can [parameterize fragments](https://www.baeldung.com/spring-thymeleaf-fragments#parametrized-fragments) in order to invoke a fragment with different arguments, know which variables are available, and reduce the risk of accidentally accessing the wrong variable, since by default all variables in the Thymeleaf context are available globally.
 * We generally use `th:replace` to invoke a fragment, instead of `th:insert`. This replaces the element in the calling template with the top level HTML tag of the fragment. It's important not to put any other attributes on the element being replaced, as they will be lost (for instance, if you write `<div th:if="${showCondition}" th:replace="~{file :: fragmentName)}>"` the fragment will always be shown, because `th:replace` happens first, and overwriting the element, so the `th:if` is lost).
 * We have not been able to get static method calls or enums working in Thymeleaf (See [#6910](https://github.com/civiform/civiform/issues/6910)).
+* Instances of embedding HTML within a message can be difficult in Thymeleaf (e.g. a message that includes a link on some of the text). This is because to include the HTML, the outer message element needs to use th:utext instead of th:text. But then on the inner HTML, Thymeleaf can no longer evaluate, so you can't use th:text or other attributes to populate content inside of the html. [This PR](https://github.com/civiform/civiform/pull/7900) is a good example of how to get around this.
 
 ## USWDS
 
