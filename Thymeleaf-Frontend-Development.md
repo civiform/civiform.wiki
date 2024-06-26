@@ -2,6 +2,11 @@
 
 [Thymeleaf](https://www.thymeleaf.org/) is a template engine that allows us to generate HTML on the server side using HTML-like syntax, rather than Java, which is what is used for J2HTML. It has the ability to process variable expressions and internationalize strings, among other features, while retaining the look and feel of HTML.
 
+> **_NOTE:_**  General Thymeleaf documentation can be found [here](https://www.thymeleaf.org/documentation.html)
+
+## Video
+We had a tech talk on Thymeleaf which contains a lot of similar info to this page, and the video can be found[here](https://drive.google.com/file/d/10Vwbsc6Rv2WJnmu_pzVoQmd_RVnRwdO1/view)
+
 ## Code Structure
 
 When a request comes in at a URL, it is handled by the [routes](https://github.com/civiform/civiform/blob/cef99f1fbac4ba4d0a13d165e913d1c4bb8b22c2/server/conf/routes#L4) file, which tells the app where to send those HTTP requests. The java controller that handles each requests delegates it to a Java view. The View classes are where Thymeleaf diverges from the J2HTML implementation. In general, for each unique page we show the user, there are two Views: one that uses J2HTML, and the other that uses Thymeleaf. Thymeleaf Views should be named `NorthStar[ViewName]View.java` to distinguish them.
@@ -18,9 +23,12 @@ A few things to note:
 
 Each Thymeleaf View should process one Template, which should render the entire page. The template file should be named `[ViewName]Template.html` Portions of DOM can be split up into Fragments. Fragments should be in files named `[FragmentName]Fragment.html`. Multiple fragments can be in one Fragment file, but they should be related and sufficiently large fragments should be broken into their own file.
 
+All template and fragment files should be placed in `views/applicant` or `views/questiontypes`
+
 ## Commonly used Thymeleaf features
 * Variables are accessed using the `${variableName}` syntax. Example: `<div th:text="${variableName}"></div`
 * User facing strings are looked up from the messages file using `#{button.review}` syntax, with the value coming from the messages file
+* We can specify placeholder values in messages like this: `#{button.review(${foo}, ${bar}}` 
 * For variables used multiple times within a block, we can use `th:with="newVariable=${foo.bar().baz()}"` which can then be accessed as `${newVariable}` within that element.
 * `th:each` allows iterating through lists
 * `th:if` allows conditionally adding an element to the DOM.
@@ -37,7 +45,7 @@ Each Thymeleaf View should process one Template, which should render the entire 
 
 Where one exists, we prefer to use [USWDS components](https://designsystem.digital.gov/components/overview/) and styles. This provides a UX consistent with other government websites, and USWDS components are designed with a11y in mind. We want to use USWDS styles over Tailwind styles where possible.
 
-USWDS uses some JavaScript to make the elements dynamic in some cases (launching modals, opening a date picker, etc). For the most part, this means that we don't need to use much TypeScript on the frontend, and most of it can go away when the Thymeleaf code is live.
+When we talk about USWDS "components", we mostly mean that we are adding appropriate CSS classes to elements. USWDS uses some JavaScript to look for those CSS classes and make the elements dynamic in some cases (launching modals, opening a date picker, accordions, etc). For the most part, this means that we don't need to use much TypeScript on the frontend, and most of it can go away when the Thymeleaf code is live. The few exceptions are modals, toasts, and enumerator questions.
 
 We try to modify the styles on USWDS components as little as possible, but there are instances where the default style creates an unintended result. In those cases, we can add custom styles to [_uswds-theme-custom-styles.scss](https://github.com/civiform/civiform/blob/main/server/app/assets/stylesheets/uswds/_uswds-theme-custom-styles.scss). As this file gets bigger, we can think about a refactor to split up the styles into a more modular setup.
 
