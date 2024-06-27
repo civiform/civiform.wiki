@@ -2,6 +2,8 @@
 
 All existing durable jobs can be found in [`durablejobs/jobs`](https://github.com/civiform/civiform/tree/main/server/app/durablejobs/jobs)
 
+Durable jobs should generally be used for jobs that need to be recurring, although they can also be used for one time data updates that are too complex for evolutions (eg. updates to complex jsonb objects like `block_definitions` on the `programs` table). For simpler one time data updates, consider using an [evolution](https://github.com/civiform/civiform/wiki/Database#writing-database-evolutions).
+
 ## Adding a new Durable Job
 
 See https://github.com/civiform/civiform/pull/5956 as an example for how to create a new Durable Job. This PR shows all the different files that need to be modified/added for the job to work correctly.
