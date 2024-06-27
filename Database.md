@@ -693,6 +693,8 @@ For information on versioning `questions` and `programs` see the [data versionin
 
 Be very careful when writing a new database evolution! Once it goes out in a release, if it needs fixes, it's pretty hard to untangle. Evolutions should generally be considered immutable, and should only be changed in the most dire of circumstances, such as it being likely to break new deployments in the future.
 
+Evolutions can be used to update jsonb column values if the JSON blobs are relatively flat and simple (eg. `validation_predicates` on the `questions` table). When updating a more complex JSON blob (eg. `block_definitions` on the `programs` table), a Durable Job is preferred. 
+
 Ensure creation/removal of resources is guarded by `IF NOT EXISTS` and `IF EXISTS`. This allows manual fixes to happen without preventing the evolution from being applied.
 
 When possible, do not go back and change a previously released evolution. Try to create a new evolution that fixes the problem. If this is not possible, an existing evolution can be changed, but be aware that the `Downs` section will be run before the new version of the evolution `Ups` is applied. If this involves destructively removing data, make sure this isn't going to remove critical user data. Also, most production environments will not allow destructive downs by default, and will require turning on the `DATABASE_APPLY_DESTRUCTIVE_CHANGES` flag temporarily in order to apply the new revision of the evolution.
