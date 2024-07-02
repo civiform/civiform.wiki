@@ -558,6 +558,7 @@ For information on versioning questions and programs see the [data versioning mo
 
 ```json
 {
+    "type": "address",
     "disallowPoBox": false
 }
 ```
@@ -566,6 +567,7 @@ For information on versioning questions and programs see the [data versioning mo
 
 ```json
 {
+    "type": "multioption",
     "maxChoicesAllowed": 2,
     "minChoicesRequired": 1
 }
@@ -575,6 +577,7 @@ For information on versioning questions and programs see the [data versioning mo
 
 ```json
 {
+    "type": "text",
     "maxLength": 9,
     "minLength": 5
 }
@@ -584,6 +587,7 @@ For information on versioning questions and programs see the [data versioning mo
 
 ```json
 {
+    "type": "number",
     "max": 200,
     "min": 1
 }
