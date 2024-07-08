@@ -254,6 +254,8 @@ list and click "Create new record" (note: the UI is a little buggy you might hav
 
 ## Setup AWS CLI
 
+Using codespaces or running locally are the easiest ways to set up an environment to run deployment commands. Cloudshell can also be used (see docs [here](https://docs.civiform.us/it-manual/sre-playbook/initial-deployment/terraform-deploy-system#aws-notes-on-using-cloudshell-for-deployment)), but requires re-installing terraform and java each time the cloudshell is opened. If you plan to deploy more frequently, codespaces or running locally is recommended.
+
 ### Using codespaces
 
 1.  Open a codespace in the [staging deploy repository](https://github.com/civiform/civiform-staging-deploy)
