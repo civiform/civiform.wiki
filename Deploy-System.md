@@ -262,15 +262,15 @@ list and click "Create new record" (note: the UI is a little buggy you might hav
     * Enter the start URL as https://d-9067ac8222.awsapps.com/start/
     * Enter the region as us-east-1
     * Press enter for the registration scopes prompt
-<details>
-  <summary>Screenshots</summary>
-<img width="815" alt="aws configure sso" src="https://github.com/civiform/civiform/assets/86739416/fe55fd96-d3cf-43d9-b0be-933bbecf7d97">
-</details>
+    <details>
+      <summary>Screenshots</summary>
+      <img width="815" alt="aws configure sso" src="https://github.com/civiform/civiform/assets/86739416/fe55fd96-d3cf-43d9-b0be-933bbecf7d97">
+    </details>
 3.  Select the account you'd like to use
-<details>
-  <summary>Screenshots</summary>
-<img width="619" alt="account selection" src="https://github.com/civiform/civiform/assets/86739416/be32a832-26b9-4e64-b611-0a4140b240eb">
-</details>
+    <details>
+      <summary>Screenshots</summary>
+      <img width="619" alt="account selection" src="https://github.com/civiform/civiform/assets/86739416/be32a832-26b9-4e64-b611-0a4140b240eb">
+    </details>
 4.  Select the region and no need to select an output format (can just press enter), then name the profile
 5.  Run `export AWS_PROFILE=`, with the value being whatever you named it in step 4
 6.  You can now run any deploy commands under that AWS account
