@@ -275,6 +275,10 @@ list and click "Create new record" (note: the UI is a little buggy you might hav
 5.  Run `export AWS_PROFILE=`, with the value being whatever you named it in step 4
 6.  You can now run any deploy commands under that AWS account
 
+Note: if you'd like to change any of the settings or add profiles, you can run the `aws configure sso` command again or you can access the config file by running `sudo nano /home/vscode/.aws/config`
+
+More aws cli commands can be found [here](https://docs.aws.amazon.com/cli/latest/userguide/cli-chap-welcome.html).
+
 ### Locally
 
 1.  Create the credentials file
