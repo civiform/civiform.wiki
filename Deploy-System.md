@@ -61,10 +61,143 @@ Note: These steps are AWS specific as there are not any current production deplo
 - [yapf](https://github.com/google/yapf#installation) -- Python formatter
 - [aws-nuke](https://github.com/rebuy-de/aws-nuke) -- Used to cleanup/destroy AWS resources at the end of your work session
 
-## Get AWS Account Access
+## AWS User/Account
 
-- Ask your employer to create an AWS root account for you.
-- In the [#eng-deployment channel](https://civiform.slack.com/archives/C04QU24UJSF) on Slack, ask to be added to the list of Users for civiform.dev in [Google Domains](https://domains.google.com)
+In AWS, a "user" and "account" are two different things.  
+- Account: A container for AWS resources, and represents the top-level entity that owns and manages resources like EC2 instances, S3 buckets, and RDS databases. An AWS account is associated with a single identity, typically an email address, which serves at the root user of the account.
+- User: An entity created within an AWS account under the Identity and Access Management (IAM) services. Users represent individual people or applications that need access to AWS resources. Users are identified by their unique user names within the AWS account (or within the IAM Identity Center in the root account, which is what we use).
+
+To access the Exygy CiviForm instances, ask an Exygy engineer in the #eng-general channel to make you a user, and optionally, a development account to deploy your own test CiviForm instance into.
+
+### (For Exygy engineers) How to create a new user
+1. Log in with your AWS root user (ask Nick to set one up for you if you don't already have one).
+2. Navigate to [IAM Identity Center Users](https://us-east-1.console.aws.amazon.com/singlesignon/home?region=us-east-1#!/instances/72233fa322bcade3/users).
+3. Click "Add user"
+<details>
+  <summary>Screenshots</summary>
+
+![image](https://github.com/civiform/civiform/assets/122842472/4063be24-ce58-4f89-a40e-151c63510901)
+
+</details>
+4. Use the person's email address as the username, and also enter it in the email address fields. Enter their first and last name, and make the display name their full first/last name. Leave all other optional fields empty, then click Next.
+<details>
+  <summary>Screenshots</summary>
+
+![image](https://github.com/civiform/civiform/assets/122842472/6b4cdd30-c2d8-4a9f-8653-219c8eff9195)
+
+</details>
+5. For Exygy engineers, select the System Admins group. For others, select Power Users. Click Next.
+<details>
+  <summary>Screenshots</summary>
+
+![image](https://github.com/civiform/civiform/assets/122842472/e46220cf-80e2-407b-807b-bfb44cb2d430)
+</details>
+6. Click "Add user".
+
+### (For Exygy engineers) How to assign permissions to users on a particular AWS account
+Note that you may need to do this process on an existing account if the resources in that account were nuked with aws-nuke with an incorrect [nuke filter list](https://github.com/civiform/cloud-deploy-infra/blob/main/e2e-test/nuke.yaml). If some of the SSO items that IAM Identity Center uses get removed, a user may not be able to log in to that account.
+
+1. Log in with your AWS root user (ask Nick to set one up for you if you don't already have one).
+2. Navigate to [IAM Identity Center AWS accounts](https://us-east-1.console.aws.amazon.com/iamv2/home?region=us-east-1#/instances/72233fa322bcade3/organization/accounts).
+3. Select the account(s) you need to give users access to. Note that for a new account, you will not see any permission sets applied yet, unlike this image. Click "Assign users or groups". 
+<details>
+  <summary>Screenshots</summary>
+
+![image](https://github.com/civiform/civiform/assets/122842472/ebc799eb-bd45-4f2f-b11a-2a84d66514b2)
+
+</details>
+4. Select "System Admins" and click "Next".
+<details>
+  <summary>Screenshots</summary>
+
+![image](https://github.com/civiform/civiform/assets/122842472/8bd93b89-323e-4dfc-8047-02d12e559ba5)
+
+</details>
+5. Select "SystemAdministrator" and click "Next".
+<details>
+  <summary>Screenshots</summary>
+
+![image](https://github.com/civiform/civiform/assets/122842472/83fa2c01-620b-487b-a8b6-82b46939ecbd)
+
+</details>
+6. Click "Submit".
+<details>
+  <summary>Screenshots</summary>
+
+![image](https://github.com/civiform/civiform/assets/122842472/61ecf9ad-c30f-49ed-93ff-db8e7b7b4a20)
+
+</details>
+7. Repeat steps 3 through 7, but use the "Power Users" group and "PowerUserAccess" permission set.
+
+## Get access to CloudFlare for DNS
+We currently use [CloudFlare](https://dash.cloudflare.com) to manage DNS for our civiform.dev account where our staging and test instances live. Ask an Exygy engineer to invite you to the "dev-services@exygy.com" account in CloudFlare to gain access.
+
+### (For Exygy engineers) How to add a new user
+1. Log into your [CloudFlare](https://dash.cloudflare.com) account, and click the "Dev-services@exygy.com's Account" button.
+<details>
+  <summary>Screenshots</summary>
+
+![image](https://github.com/civiform/civiform/assets/122842472/3c0cd3d8-b83f-4564-a8ac-94752d4e8ccc)
+
+</details>
+2. Go to Manage Account -> Members.
+<details>
+  <summary>Screenshots</summary>
+
+![image](https://github.com/civiform/civiform/assets/122842472/7ee7fdae-9c5f-491c-b864-669e513136dd)
+
+</details>
+3. Click "Invite Members to join Dev-services@exygy.com's account" 
+<details>
+  <summary>Screenshots</summary>
+
+![image](https://github.com/civiform/civiform/assets/122842472/d17c0617-6b10-45bb-9782-e267877cfd35)
+
+</details>
+4. Enter the email address. For scope, choose Include - A specific domain - civiform.dev. Choose "Domain DNS" and "Domain Administrator Read Only" options.
+<details>
+  <summary>Screenshots</summary>
+
+![image](https://github.com/civiform/civiform/assets/122842472/d0898c55-60ba-43f6-ac78-7678863aa133)
+
+</details>
+
+### How to accept an invite
+
+After the above steps are performed by an Exygy engineer, an email will be sent to you. If you do not currently have an account, you can create one with the "Sign Up" link after following the link in the email.
+<details>
+  <summary>Screenshots</summary>
+
+![image](https://github.com/civiform/civiform/assets/122842472/a807707e-e573-4e56-a11d-c31998071e4b)
+
+</details>
+
+After creating the account, you may need to click the invite link in the email again. Once you do and you are logged in with your new account, you'll see a prompt to accept the invite. Accept it.
+<details>
+  <summary>Screenshots</summary>
+
+![image](https://github.com/civiform/civiform/assets/122842472/3de8150b-a8aa-4f61-bfd7-e1bbba99ace3)
+
+</details>
+
+### How to manage DNS settings
+
+1. When you [log in](https://dash.cloudflare.com), you will see two different accounts, the dev-services@exygy.com account, and a personal account that is automatically generated. Choose the dev-services@exygy.com account.
+2. Go to Websites, then choose the civiform.dev domain.
+<details>
+  <summary>Screenshots</summary>
+
+![image](https://github.com/civiform/civiform/assets/122842472/ab5a5545-e131-467d-ada0-933ca16d08a5)
+
+</details>
+3. Go to DNS -> Records.
+<details>
+  <summary>Screenshots</summary>
+
+![image](https://github.com/civiform/civiform/assets/122842472/144dfe2d-8ce5-4774-bb90-32e679b98ce9)
+
+</details>
+4. Follow instructions in other sections for adding CNAME entries as appropriate.
 
 ## Setup AWS Account
 
@@ -215,32 +348,27 @@ Note: You only have to log in to your dev account one time. After that, it will 
 
 </details>
 
-8. In a new tab, open the [civiform.dev DNS configuration page](https://domains.google.com/registrar/civiform.dev/dns) and click "Manage custom records".
+8. In a new tab, open the [civiform.dev DNS configuration page](https://dash.cloudflare.com/68220b9d8cff1abfc09573211e46d21d/civiform.dev/dns/records).
 <details>
   <summary>Screenshots</summary>
 
-![Manage civiform.dev dns records](https://github.com/civiform/civiform/assets/195162/5c97f496-3d41-4ae5-83fd-8270d95d739c)
+![image](https://github.com/civiform/civiform/assets/122842472/e5d63da9-2b1e-4977-b4cf-b6df1cbde763)
 
 </details>
 
-9. Scroll to the bottom of this
-list and click "Create new record" (note: the UI is a little buggy you might have to click this twice to get an empty row to appear).
-<details>
-  <summary>Screenshots</summary>
- 
-![Create new dns record](https://github.com/civiform/civiform/assets/195162/4dab75c8-5d05-40bc-b353-687aa8a439f2)
+9. Click "Add record".
 
-</details>
-
-10. Input the following details into the new row and click "Save":
-    * Host name: Input the value of the "CNAME name" column you copied in step 7 above. Remove the `civiform.dev` part at the end of the string. Google Domains automatically appends this to whatever you enter. If you do not remove it, you will add a CNAME record for `<random_id>.<dev-account>.civiform.dev.civiform.dev` which is incorrect.
+10. Input the following details and click "Save":
     * Type: Select "CNAME"
-    * TTL: Leave the default value "3600"
-    * Data: Input the value of the "CNAME value" column you copied in step 7 above.
+    * Name: Input the value of the "CNAME name" column you copied in step 7 above.
+    * Target: Input the value of the "CNAME value" column you copied in step 7 above.
+    * Proxy status: Unchecked (DNS only)
+    * TTL: Leave the default value "Auto"
+
 <details>
   <summary>Screenshots</summary>
 
-![Save new record details](https://github.com/civiform/civiform/assets/195162/70c86be0-08d8-4dd6-9273-b2e2f1383dba)
+![image](https://github.com/civiform/civiform/assets/122842472/143f0a5e-b168-4bfd-9e4f-71ed88de82c3)
 
 </details>
 
