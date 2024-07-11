@@ -13,6 +13,7 @@ A high-level view of actions that each entity type must support, for use when pl
 - It can be archived
 - It can have admin-specified translations
 - It can be marked as universal
+- It can be tagged as a Primary Applicant Info question
 
 # Things that can happen to a program
 - It can be created by an admin
