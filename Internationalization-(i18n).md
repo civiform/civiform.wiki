@@ -49,7 +49,9 @@ You should not change an existing string, because Transifex will overwrite the e
 
 ### Removing localized strings
 
-To remove a localized string, remove all usages then remove the string from `messages` and `MessageKey.java`.
+To remove a localized string
+1. Remove all usages.
+2. Remove the string from `MessageKey.java` and the `messages` files for all languages.
 
 ### Using localized strings
 
