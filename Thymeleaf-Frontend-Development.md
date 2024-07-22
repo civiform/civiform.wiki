@@ -27,7 +27,7 @@ All template and fragment files should be placed in `views/applicant` or `views/
 
 ## Commonly used Thymeleaf features
 * Variables are accessed using the `${variableName}` syntax. Example: `<div th:text="${variableName}"></div`
-* User facing strings are looked up from the messages file using `#{button.review}` syntax, with the value coming from the messages file
+* Localized strings are looked up from the messages file using `#{button.review}` syntax, with the value coming from the messages file
 * We can specify placeholder values in messages like this: `#{button.review(${foo}, ${bar}}` 
 * For variables used multiple times within a block, we can use `th:with="newVariable=${foo.bar().baz()}"` which can then be accessed as `${newVariable}` within that element.
 * `th:each` allows iterating through lists
