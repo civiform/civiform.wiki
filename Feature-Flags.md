@@ -1,10 +1,8 @@
-Feature flags are a mechanism to customize or hide behavior until explicitly enabled.
+Feature flags allow CiviForm admins to enable and disable a feature or behavior dynamically at runtime. They are built on top of the [configuration variable](https://github.com/civiform/civiform/wiki/Server-configuration-variables) system and add features such as:
 
-The FeatureFlag system is built on the environment `Config` system and adds features such as
-
-1.  Cleaner, less error-prone code.
-1.  Manual overrides in non prod environments.
-1.  Ability to write browser tests.
+* Cleaner, less error-prone code.
+* Manual overrides in non-prod environments.
+* Ability to write browser tests.
 
 Currently we only have boolean flags, but others could be added as necessary.
 
@@ -33,8 +31,8 @@ The following process should be used to implement a feature flag, release it in 
 8. Change the setting type of the feature flag to `ADMIN_READABLE` and set the default value of the flag to `true` to make it default enabled in production (e.g. [changing this to true](https://sourcegraph.com/github.com/civiform/civiform/-/blob/server/conf/helper/feature-flags.conf?L27)). It must be changed to `ADMIN_READABLE` because `ADMIN_WRITEABLE` values are not read from the configuration file after they are first created.  In the PR, include release notes, which mention that the specific feature flag's default value was changed and what feature it enables. Update the feature flag Github issue to note when the default was changed. Assign the issue to yourself or someone who will be around in the future.
 
     When you change the flag to `ADMIN_READABLE`, you will also need to make some additional changes (see [this PR](https://github.com/civiform/civiform/pull/6836) as an example):
-    - Update the `SettingsManifest#getYourFeatureFlag` method to not take in a `Request` object. This is done automatically when you run `bin/fmt` after changing it to `ADMIN_READABLE` in `env-var-docs.json`. You will then need to fix up all the call sites to not take the request, which may involve removing passing the request down into functions in which it was used for this purpose.
-    - In browser tests, the flag will now always be enabled and cannot be disabled because it's no longer changeable from the admin settings page. Remove any `enableFeatureFlag(page, 'your_feature_flag')` and `disableFeatureFlag(page, 'your_feature_flag')` calls and remove any browser tests that were testing cases when the flag is off.
+    * Update the `SettingsManifest#getYourFeatureFlag` method to not take in a `Request` object. This is done automatically when you run `bin/fmt` after changing it to `ADMIN_READABLE` in `env-var-docs.json`. You will then need to fix up all the call sites to not take the request, which may involve removing passing the request down into functions in which it was used for this purpose.
+    * In browser tests, the flag will now always be enabled and cannot be disabled because it's no longer changeable from the admin settings page. Remove any `enableFeatureFlag(page, 'your_feature_flag')` and `disableFeatureFlag(page, 'your_feature_flag')` calls and remove any browser tests that were testing cases when the flag is off.
 
 > [!IMPORTANT]
 > Changing the default value of the flag to `true` launches it for all civic entities unless they explicitly disable it in their config. Ensure every civic entity has already enabled it in production before defaulting it to `true`.
@@ -44,24 +42,24 @@ The following process should be used to implement a feature flag, release it in 
 11. Remove the flag, remove the guards in the code looking for the flag, note in the PR release notes that the flag is being removed, then close the Github issue. Ensure the email sent for the next release includes a note about the removal of the feature flag.
 
 ### Flag naming conventions
-- All flags should end in `_ENABLED`, such as `MAGIC_SHOE_ENABLED`.
-- If a flag is removing a feature, it should be named following the pattern `REMOVE_FEATURE_ENABLED`. Don't use `DISABLED` in the flag name as this results in confusing double-negatives when using generated getter methods or setting the flag status in the settings UI.
-- If the flag is for a feature under development and not ready for civic entities to enable, put `(NOT FOR PRODUCTION USE)` in the flag description.
+
+* All flags should end in `_ENABLED`, such as `MAGIC_SHOE_ENABLED`.
+* If a flag is removing a feature, it should be named following the pattern `REMOVE_FEATURE_ENABLED`. Don't use `DISABLED` in the flag name as this results in confusing double-negatives when using generated getter methods or setting the flag status in the settings UI.
+* If the flag is for a feature under development and not ready for civic entities to enable, put `(NOT FOR PRODUCTION USE)` in the flag description.
 
 ### Adding a new flag
 
 1. Pick a name for your flag using the [naming conventions](#flag-naming-conventions) listed above.
-1.  Add the flag to the `"Feature Flags"` section of [server/conf/env-var-docs.json](https://sourcegraph.com/github.com/civiform/civiform/-/blob/server/conf/env-var-docs.json). Ensure it is ADMIN_WRITEABLE.
-1.  Run `bin/fmt` to regenerated `SettingsManifest.java`
-1.  Add new FeatureFlag env vars to [server/conf/helper/feature-flags.conf](https://github.com/civiform/civiform/blob/main/server/conf/helper/feature-flags.conf).
-1.  Inject `SettingsManifest` where you want to consume the flag
-1.  Call the generated method on `SettingsManifest` that matches the name of your flag. For example, a flag named `MAGIC_SHOE_ENABLED` will have generated getter methods named `getMagicShoeEnabled`. Unless infeasible, use the version of the method that takes a `play.mvc.Http.Request` argument so that the flag can be overridden in non-prod environments.
-1.  For browser tests that rely on your feature being enabled (or disabled), use [`enableFeatureFlag`](https://github.com/civiform/civiform/blob/da99ae7f4335566974ab923dfcdf92afff81e995/browser-test/src/support/index.ts#L474) (or [`disableFeatureFlag`](https://github.com/civiform/civiform/blob/da99ae7f4335566974ab923dfcdf92afff81e995/browser-test/src/support/index.ts#L470)) to enable or disable your feature. This ensures the browser tests will still pass when the staging prober tests run. If you can't use `enableFeatureFlag` for some reason, add the feature flag to our [AWS Staging config](https://github.com/civiform/civiform-staging-deploy/blob/150009d20aad95d607db67413a9589d42d7f8dfc/aws_staging_civiform_config.sh#L215) to prevent the staging prober tests from failing.
+1. Add the flag to the `"Feature Flags"` section of [server/conf/env-var-docs.json](https://sourcegraph.com/github.com/civiform/civiform/-/blob/server/conf/env-var-docs.json). Ensure it is ADMIN_WRITEABLE.
+1. Run `bin/fmt` to regenerated `SettingsManifest.java`
+1. Add new FeatureFlag env vars to [server/conf/helper/feature-flags.conf](https://github.com/civiform/civiform/blob/main/server/conf/helper/feature-flags.conf).
+1. Inject `SettingsManifest` where you want to consume the flag
+1. Call the generated method on `SettingsManifest` that matches the name of your flag. For example, a flag named `MAGIC_SHOE_ENABLED` will have generated getter methods named `getMagicShoeEnabled`. Unless infeasible, use the version of the method that takes a `play.mvc.Http.Request` argument so that the flag can be overridden in non-prod environments.
+1. For  browser tests that rely on your feature being enabled (or disabled), use [`enableFeatureFlag`](https://github.com/civiform/civiform/blob/da99ae7f4335566974ab923dfcdf92afff81e995/browser-test/src/support/index.ts#L474) (or [`disableFeatureFlag`](https://github.com/civiform/civiform/blob/da99ae7f4335566974ab923dfcdf92afff81e995/browser-test/src/support/index.ts#L470)) to enable or disable your feature. This ensures the browser tests will still pass when the staging prober tests run. If you can't use `enableFeatureFlag` for some reason, add the feature flag to our [AWS Staging config](https://github.com/civiform/civiform-staging-deploy/blob/150009d20aad95d607db67413a9589d42d7f8dfc/aws_staging_civiform_config.sh#L215) to prevent the staging prober tests from failing.
 
 If the feature flag guards/will guard functionality that is not ready for public use, prefix the description with `(NOT FOR PRODUCTION USE)` or similar. See [GH issue #6087](https://github.com/civiform/civiform/issues/6087) for more discussion.
 
 When cleaning up a feature flag, please ensure to remove all references in the above-mentioned files.  
-
 
 ## Manual overrides
 
@@ -71,20 +69,19 @@ They and are done through the browser and apply to the current user session only
 
 ### Enable
 
-
 To enable the ability to override all the following must be true:
 
-1.  Enable `feature_flag_overrides_enabled` in the environment configuration.
-2.  Use a dev or staging server.
-3.  Are a Global or Program admin.
+1. Enable `feature_flag_overrides_enabled` in the environment configuration.
+2. Use a dev or staging server.
+3. Are a Global or Program admin.
 
 ### Access
 
 Boolean flags can be enabled or disabled via url and persist for the browser
 session.
 
-*   `/dev/feature/feature_flag_name/enable`
-*   `/dev/feature/feature_flag_name/disable`
+* `/dev/feature/feature_flag_name/enable`
+* `/dev/feature/feature_flag_name/disable`
 
 For example: `/dev/feature/application_status_tracking_enabled/enable` enables
 the status tracking feature for the current user.
@@ -134,7 +131,7 @@ in the existing tests until you also update them.
 
 ## Best Practices
 
-1. Always guard DB write code, even if a path can't be reached unless upstream guarded code was enabled. 
+1. Always guard DB write code, even if a path can't be reached unless upstream guarded code was enabled.
 2. Consider what will happen if your flag is enabled for some time then disabled. Should data views still be accessible? etc.
 3. Always test code with your feature off and on, or other variations.  Our dev environments make it easy to only see the bleeding-edge of features, but real users will be seeing the stable released version of your code.
 4. Name your feature flag so it's clear what is being enabled and it's easy to understand at the callsite. A name like `my_feature_enabled`, which results in a callsite like `if(settingsManifest.getMyFeatureEnabled(request)) {...}`, is simple to reason about. In contrast, a name like `if(settingsManifest.getMyFeature(request)) {...}` is less clear about what's going to be different in the `if` block. Additionally, avoid using `disabled` in feature flag names, as this results in double-negatives that can be difficult to reason about.
