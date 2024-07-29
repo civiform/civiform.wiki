@@ -42,14 +42,6 @@ In contrast, [browser tests](#functional-browser-tests) should cover all major
 user-facing features to make sure the system generally works from a user's point
 of view, rather than exhaustively test all execution paths.
 
-# Tip: Java Debugging
-
-When attaching a Java debugger and sitting at a breakpoint, by default, Play will retry the code path you are in when it gets no response. To avoid this, set the following in `application.conf`.
-```
-play.server.http.idleTimeout = 1h
-play.http.server.requestTimeout = 1h
-```
-
 # Java unit tests
 
 For Java, classes generally have their own unit tests. The unit test file should
