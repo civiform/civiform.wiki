@@ -2,6 +2,7 @@
 - [[Getting Started|Getting-started]]
 - [[New Full Time SWE Onboarding Material|New-Full-Time-SWE-Onboarding-Material]]
 - [[Development Standards|Development-standards]]
+- [[Work Delivery Lifecycle|Work-delivery-lifecycle]]
 - [[Technical Contribution Guide|Technical-contribution-guide]]
 - [[Technical Design Document Guidance|Technical-design-doc-guidance]]
 - [[Technology Overview|Technology-overview]]
