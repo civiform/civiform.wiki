@@ -436,6 +436,7 @@ $ BASE_URL=https://staging-aws.civiform.dev TEST_USER_LOGIN=<your auth0 user> TE
 6. In another terminal, run `bin/run-browser-tests-local`. This lets VSCode index the browser tests.
 7. In VSCode, click the green "Play" button next to the file or test you want to run.
 
+Note: If the "Play" button doesn't show up, you may need to open just the `browser-tests` folder in VSCode.
 Tests that validate screenshots are likely to fail due to rendering differences to the docker container.
 
 ### Run inside of Docker
