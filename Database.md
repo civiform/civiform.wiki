@@ -358,7 +358,6 @@ Internal tables used by the Play Framework for applying and recording database e
 | display\_mode                          | varchar   | not null |             | Determines the visibility of the program to different users. See the [DisplayMode enum](https://github.com/civiform/civiform/blob/main/server/app/models/DisplayMode.java) |
 | create\_time                           | timestamp |          |             | Date this program revision was created              |
 | last\_modified\_time                   | timestamp |          |             | Last time this program was modified (when in draft state) |
-| status\_definitions                    | jsonb     |          |             | Statuses defined for the program to be applied to applications. Note that this column is migrating to the application\_statuses table. |
 | program\_type                          | varchar   |          |             | Denotes if it is a standard program or a common intake form. See [ProgramType](https://github.com/civiform/civiform/blob/main/server/app/services/program/ProgramType.java) |
 | eligibility\_is\_gating                | boolean   |          |             | If true, eligibility conditions should gate application submission for this program. If false, ineligible applications will still be allowed to be submitted. |
 | localized\_confirmation\_message       | jsonb     |          |             | Used to display a custom message on the application confirmation screen after an applicant submits an application |
@@ -480,35 +479,6 @@ Internal tables used by the Play Framework for applying and recording database e
 </details>
 
 <details>
-
-<summary>Sample JSON of the <code>status_definitions</code> column</summary>
-
-```json
-{
-  "statuses": [
-    {
-      "status": "Pending",
-      "defaultStatus": true,
-      "status_localized": {
-        "isRequired": true,
-        "translations": {
-          "en_US": "Pending",
-          "es_US": "Pendiente"
-        }
-      },
-      "email_body_localized": {
-        "isRequired": true,
-        "translations": {
-          "en_US": "This application is pending",
-          "es_US": "Esta solicitud está pendiente"
-        }
-      }
-    }
-  ]
-}
-```
-
-</details>
 
 <details>
 
