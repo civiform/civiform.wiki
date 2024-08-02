@@ -2,7 +2,8 @@
 
 [Thymeleaf](https://www.thymeleaf.org/) is a template engine that allows us to generate HTML on the server side using HTML-like syntax, rather than Java, which is what is used for J2HTML. It has the ability to process variable expressions and internationalize strings, among other features, while retaining the look and feel of HTML.
 
-> **_NOTE:_**  General Thymeleaf documentation can be found [here](https://www.thymeleaf.org/documentation.html)
+> [!NOTE]
+> General Thymeleaf documentation can be found [here](https://www.thymeleaf.org/documentation.html)
 
 ## Video
 We had a tech talk on Thymeleaf which contains a lot of similar info to this page, and the video can be found[here](https://drive.google.com/file/d/10Vwbsc6Rv2WJnmu_pzVoQmd_RVnRwdO1/view)
@@ -53,8 +54,3 @@ We try to modify the styles on USWDS components as little as possible, but there
 * [Creating a new page](https://github.com/civiform/civiform/pull/7448)
 * [Creating a modal](https://github.com/civiform/civiform/pull/7612)
 * [Render a question type](https://github.com/civiform/civiform/pull/7005)
-
-## Migration Plan
-
-TODO
-
