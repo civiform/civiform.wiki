@@ -6,7 +6,7 @@
 > General Thymeleaf documentation can be found [here](https://www.thymeleaf.org/documentation.html)
 
 ## Video
-We had a tech talk on Thymeleaf which contains a lot of similar info to this page, and the video can be found[here](https://drive.google.com/file/d/10Vwbsc6Rv2WJnmu_pzVoQmd_RVnRwdO1/view)
+We had a tech talk on Thymeleaf which contains a lot of similar info to this page, and the video can be found [here](https://drive.google.com/file/d/10Vwbsc6Rv2WJnmu_pzVoQmd_RVnRwdO1/view)
 
 ## Code Structure
 
