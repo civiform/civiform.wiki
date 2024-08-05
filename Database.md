@@ -758,4 +758,6 @@ And configure like so, selecting your new task definition and ticking "force new
 # Database GUI
 
 We use [pgAdmin](https://www.pgadmin.org/) as a tool to visualize the database and view database logs.  
-When working locally, run `bin/dev-pgadmin` and then go to "http://localhost:8012/browser/".  The dev DB password is "example".
+When working locally, run `bin/dev-pgadmin` and then go to "http://localhost:8012/browser/".  The dev DB password is "example". 
+
+If you get an error when running `bin/dev-pgadmin` that `/tmp/servers.json: Is a directory`, run `sudo rmdir /tmp/servers.json`
