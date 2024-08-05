@@ -82,6 +82,8 @@ To set the state of a flag in a browser test, call one of two utility functions 
 
 These functions call the override API described above to set the feature flag state in the CiviForm instance.
 
+When writing browser tests, copy an existing test, keeping the same setup, screenshots, etc. Put that copy behind the feature flag and include the new functionality.  Once we remove the flag, we can replace the old test with the new.
+
 ### Environments
 
 The feature flag can be overridden at the config level for specific environments.
