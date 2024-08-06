@@ -11,6 +11,8 @@ erDiagram
     VERSIONS_PROGRAMS ||--|{ PROGRAMS : ""
     VERSIONS_QUESTIONS ||--|{ VERSIONS : ""
     VERSIONS_QUESTIONS ||--|{ QUESTIONS : ""
+    PROGRAMS_CATEGORIES ||--|{ CATEGORIES : ""
+    PROGRAMS_CATEGORIES ||--|{ PROGRAMS : ""
 ```
 See [this link](https://www.databasestar.com/entity-relationship-diagram/) for information on what Entity Relationship Diagrams mean.
 
@@ -660,6 +662,59 @@ For information on versioning `questions` and `programs` see the [data versionin
 * `versions_questions_pkey` PRIMARY KEY, btree (id)
 
 </details>
+
+## public.categories
+[CategoryModel](https://github.com/civiform/civiform/blob/main/server/app/models/CategoryModel.java)
+
+| Column                 | Type      | Nullable | Properties  | Description                                         |
+| ---------------------- | --------- | -------- | ----------- | --------------------------------------------------- |
+| id                     | bigint    | not null | PRIMARY KEY |                                                     |
+| localized_name         | jsonb     | not null |             | Translations of the category name                   |
+| create_time            | timestamp | not null |             | Timestamp of when the the category was created.     |
+| last_modified_time     | timestamp |          |             | Timestamp of when the the category was last modified. |
+| lifecycle_stage        | varchar   | not null |             | Defines which categories are active or obsolete.    |
+
+<details><summary>Indexes</summary>
+
+* `categories_pkey` PRIMARY KEY, btree (id)
+
+</details>
+<details>
+
+<summary>Sample JSON of the <code>localized_name</code> column</summary>
+
+```json
+{
+  "isRequired": true,
+  "translations": {
+    "am": "ኢኮኖሚያዊ",
+    "ko": "경제",
+    "lo": "ເສດຖະກິດ",
+    "so": "Dhaqaale",
+    "tl": "Pang-ekonomiya",
+    "vi": "Kinh tế",
+    "en_US": "Economic",
+    "es_US": "Economía",
+    "zh_TW": "經濟"
+  }
+}
+```
+
+</details>
+
+## public.programs_categories
+
+| Column                 | Type      | Nullable | Properties  | Description                                         |
+| ---------------------- | --------- | -------- | ----------- | --------------------------------------------------- |
+| programs_id            | bigint    | not null |             | Foreign key to the programs table.                  |
+| categories_id          | bigint    | not null |             | Foreign key to the categories table.                |
+
+<details><summary>Indexes</summary>
+
+* `programs_categories_pkey` PRIMARY KEY, btree (programs_id, categories_id)
+
+</details>
+
 
 # Writing database evolutions
 
