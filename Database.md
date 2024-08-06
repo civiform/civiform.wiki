@@ -480,8 +480,6 @@ Internal tables used by the Play Framework for applying and recording database e
 
 <details>
 
-<details>
-
 <summary>Sample JSON of the <code>acls</code> column</summary>
 
 ```json
