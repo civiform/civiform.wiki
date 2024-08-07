@@ -55,11 +55,14 @@ Note: These steps are AWS specific as there are not any current production deplo
 ## Install Required Tooling
 
 - [Terraform CLI](https://developer.hashicorp.com/terraform/tutorials/aws-get-started/install-cli)
-- [AWS CLI v2](https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html)
 - [python3](https://www.python.org/downloads/) -- Deployment scripts are mostly written in python
 - [pip](https://pip.pypa.io/en/stable/installation/) -- Package installer for python (note: pip is usually installed with python)
 - [yapf](https://github.com/google/yapf#installation) -- Python formatter
-- [aws-nuke](https://github.com/rebuy-de/aws-nuke) -- Used to cleanup/destroy AWS resources at the end of your work session
+- For AWS:
+  - [AWS CLI v2](https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html)
+  - [aws-nuke](https://github.com/rebuy-de/aws-nuke) -- Used to cleanup/destroy AWS resources at the end of your work session
+- For Azure:
+  - [Azure CLI](https://learn.microsoft.com/en-us/cli/azure/install-azure-cli)
 
 ## AWS User/Account
 
