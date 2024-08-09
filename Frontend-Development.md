@@ -10,10 +10,10 @@
     - [Sample implementation](#sample-implementation)
     - [Becomes this Java code](#becomes-this-java-code)
 - [U.S. Web Design System (USWDS)](#us-web-design-system-uswds)
-  - [What It Is](#what-it-is)
   - [Why We Include It](#why-we-include-it)
   - [Where We Use It](#where-we-use-it)
   - [How to Bring In a USWDS Component](#how-to-bring-in-a-uswds-component)
+  - [Modifying USWDS](#modifying-uswds)
   - [More details](#more-details)
 
 ## Frontend code
@@ -60,7 +60,7 @@ There are no strict rules around TypeScript code organization. This codebase is 
 
 ### Bundling
 
-Client-side code is bundled into a few bundle JS files and a CSS file. Our custom TypeScript files are bundled into `admin.bundle.js` and applicant.bundle.js` (see below). Only one of those two bundles should be loaded on any given CiviForm page. Each of those two bundles is built from a file ending with `_entry_point.ts`. Entry point file imports a subset of TS files and calls corresponding `init()` functions. We also bundle USWDS JS and CSS, mostly directly from the `@uswds` node module but with some customization within the CiviForm project. At the moment we have the following bundles:
+Client-side code is bundled into a few bundle JS files and a CSS file. Our custom TypeScript files are bundled into `admin.bundle.js` and applicant.bundle.js` (see below). Only one of those two bundles should be loaded on any given CiviForm page. Each of those two bundles is built from a file ending with `_entry_point.ts`. Entry point file imports a subset of TS files and calls corresponding`init()` functions. We also bundle USWDS JS and CSS, mostly directly from the `@uswds` node module but with some customization within the CiviForm project. At the moment we have the following bundles:
 
 - admin.bundle.js - loaded on admin pages (CiviForm admin, Program admin). Entry point: [admin_entry_point.ts](https://github.com/civiform/civiform/blob/main/server/app/assets/javascripts/admin_entry_point.ts).
 - applicant.bundle.js - loaded on applicant pages. Should be kept small. Entry point: [applicant_entry_point.ts](https://github.com/civiform/civiform/blob/main/server/app/assets/javascripts/applicant_entry_point.ts).
@@ -155,8 +155,6 @@ Once we've got Tailwind prototypes in place, it all comes down to the implementa
 
 ## U.S. Web Design System (USWDS)
 
-### What It Is
-
 USWDS is a web design system and component library that is maintained by the U.S. General Services Administration. It aims to provide familiar design across government sites through a common design language. Many government sites already make use of USWDS. The USWDS component library is a package with styles, scripts, fonts and images that any project can import with a package manager such as [npm](https://www.npmjs.com/package/uswds). Our Renovate tool will alert us when there is an update to the USWDS package and we can update it like we do other dependencies.
 
 ### Why We Include It
@@ -165,7 +163,7 @@ USWDS follows UX best practices. It is based on human-centered design. Every com
 
 ### Where We Use It
 
-USWDS is meant to be adopted [incrementally and flexibly](https://designsystem.digital.gov/how-to-use-uswds/#adopt-uswds-incrementally-2). We are slowly replacing our existing components with [USWDS components](https://designsystem.digital.gov/components/overview/), focusing on applicant-facing content first. Right now, it is a tool in our toolbox. Our Tailwind CSS styles still take precedence, so we can easily customize the USWDS styles.
+USWDS is meant to be adopted [incrementally and flexibly](https://designsystem.digital.gov/how-to-use-uswds/#adopt-uswds-incrementally-2). We are gradually replacing our existing components with [USWDS components](https://designsystem.digital.gov/components/overview/), focusing on applicant-facing content first. Right now, it is a tool in our toolbox. Our Tailwind CSS styles still take precedence, so we can easily customize the USWDS styles.
 
 ### How to Bring In a USWDS Component
 
@@ -178,6 +176,20 @@ USWDS is meant to be adopted [incrementally and flexibly](https://designsystem.d
    - By adding your style changes to [_uswds-theme-custom-styles.scss](https://github.com/civiform/civiform/blob/main/server/app/assets/stylesheets/uswds/_uswds-theme-custom-styles.scss), either as regular CSS or as Sass, using a USWDS [mixin](https://designsystem.digital.gov/utilities/height-and-width/#utility-mixins-2) or not. There are mixins for each of the USWDS Utilities, which are categories like: border, color, margin and padding, flex, etc. As a rule-of-thumb, use a mixin if you need to reference a USWDS design token (for example, to get a particular color).
 
 If the USWDS component differs from what you see on the USWDS website, it is because one of our project styles or scripts is overriding it. For example, a button will have a blue background and other differing styles because of our [base stylesheet](https://github.com/civiform/civiform/blob/88e5b9c94c80f825a2272d9000a8540811e199a5/server/app/assets/stylesheets/styles.css#L27). To overcome this, you may want to apply specific Tailwind styles at the component level.
+
+### Modifying USWDS
+
+If you need to make changes to the USWDS library, the [GitHub repository](https://github.com/uswds/uswds) has some instructions. The [`uswds-sandbox` project](https://github.com/uswds/uswds-sandbox) also provides a simpler test environment for running locally than the `uswds` one.
+
+To test your version of USWDS with CiviForm, you can follow these steps:
+
+1. In your fork of USWDS, push your changes to a branch on GitHub.
+2. In your local CiviForm working copy, run `npm install "https://github.com/YOUR_USERNAME/uswds/tree/YOUR_BRANCH_NAME" --save` with your username and branch filled in.
+3. Stop and remove the existing docker containers that have the standard version of USWDS: `docker rm -f $(docker ps --filter=name=civiform --quiet)`.
+4. Run `bin/build-dev` and `bin/build-browser-tests` to rebuild the civiform-dev image for running the application and browser tests, respectively, which picks up the new version of USWDS.
+5. Run `bin/run-dev` and/or `bin/run-browser-test-env` as normal, and they should reflect the version of USWDS on your branch.
+
+Note: theoretically you can use [npm link](https://docs.npmjs.com/cli/v10/commands/npm-link) to link directly to a local working copy of USWDS in place of step 2, but I was not able to get this to work and it's more complicated than the method here anyway.
 
 ### More details
 
