@@ -3,6 +3,7 @@
   - [HTMX](#htmx)
   - [Code organization](#code-organization)
   - [Bundling](#bundling)
+  - [Content Security Policy](#content-security-policy)
   - [Prototypes (HTML and Tailwind CSS)](#prototypes-html-and-tailwind-css)
     - [Tailwind Play Examples](#tailwind-play-examples)
   - [Implementation](#implementation)
@@ -24,7 +25,7 @@ _Nope! No two ways about it._\
 _Just... it's really weird._
 
 **The HTML?** Java ([J2HTML](https://j2html.com))\
-**The CSS?** Java (Class wrappers around [Tailwind](https://tailwindcss.com) styles.)\
+**The CSS?** Java (Class wrappers around [Tailwind](https://tailwindcss.com) styles)\
 **The JavaScript?** Well, okay... that part isn't Java, but it's pretty minimal.
 
 ### Client-side code (TypeScript)
