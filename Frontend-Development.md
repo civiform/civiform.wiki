@@ -60,7 +60,7 @@ There are no strict rules around TypeScript code organization. This codebase is 
 
 ### Bundling
 
-Client-side code is bundled into a few bundle JS files and a CSS file. Our custom TypeScript files are bundled into `admin.bundle.js` and applicant.bundle.js` (see below). Only one of those two bundles should be loaded on any given CiviForm page. Each of those two bundles is built from a file ending with `_entry_point.ts`. Entry point file imports a subset of TS files and calls corresponding`init()` functions. We also bundle USWDS JS and CSS, mostly directly from the `@uswds` node module but with some customization within the CiviForm project. At the moment we have the following bundles:
+Client-side code is bundled into a few bundle JS files and a CSS file. Our custom TypeScript files are bundled into `admin.bundle.js` and applicant.bundle.js` (see below). Only one of those two bundles should be loaded on any given CiviForm page. Each of those two bundles is built from a file ending with `_entry_point.ts`. Entry point file imports a subset of TS files and calls corresponding` init()` functions. We also bundle USWDS JS and CSS, mostly directly from the `@uswds` node module but with some customization within the CiviForm project. At the moment we have the following bundles:
 
 - admin.bundle.js - loaded on admin pages (CiviForm admin, Program admin). Entry point: [admin_entry_point.ts](https://github.com/civiform/civiform/blob/main/server/app/assets/javascripts/admin_entry_point.ts).
 - applicant.bundle.js - loaded on applicant pages. Should be kept small. Entry point: [applicant_entry_point.ts](https://github.com/civiform/civiform/blob/main/server/app/assets/javascripts/applicant_entry_point.ts).
