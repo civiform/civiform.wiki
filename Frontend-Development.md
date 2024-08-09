@@ -1,5 +1,23 @@
+- [Frontend code](#frontend-code)
+  - [Client-side code (TypeScript)](#client-side-code-typescript)
+  - [HTMX](#htmx)
+  - [Code organization](#code-organization)
+  - [Bundling](#bundling)
+  - [Prototypes (HTML and Tailwind CSS)](#prototypes-html-and-tailwind-css)
+    - [Tailwind Play Examples](#tailwind-play-examples)
+  - [Implementation](#implementation)
+    - [Sample implementation](#sample-implementation)
+    - [Becomes this Java code](#becomes-this-java-code)
+- [U.S. Web Design System (USWDS)](#us-web-design-system-uswds)
+  - [What It Is](#what-it-is)
+  - [Why We Include It](#why-we-include-it)
+  - [Where We Use It](#where-we-use-it)
+  - [How to Bring In a USWDS Component](#how-to-bring-in-a-uswds-component)
+  - [More details](#more-details)
 
-## Everything is mostly Java.
+## Frontend code
+
+Everything is mostly Java.
 
 _Our frontend is weird._\
 _Nope! No two ways about it._\
@@ -7,36 +25,33 @@ _Just... it's really weird._
 
 **The HTML?** Java ([J2HTML](https://j2html.com))\
 **The CSS?** Java (Class wrappers around [Tailwind](https://tailwindcss.com) styles.)\
-**The JavaScript?** Well, okay... that part isn't Java. But, JavaScript usage is pretty discouraged for CiviForm.
-
-If you already know Java, you're probably going to be pretty comfortable. If you don't there are still plenty of places where you can help.
+**The JavaScript?** Well, okay... that part isn't Java, but it's pretty minimal.
 
 ### Client-side code (TypeScript)
 
-CiviForm has some amount of client-side code used for adding dynamic behavior to
-the app. At the moment no XHR/AJAX is done through client-side code, all network
-interactions are done via HTML forms which are server-side rendered.
+CiviForm uses [Typescript](https://www.typescriptlang.org/) client-side code to add dynamic behavior to the app. The code is located in [server/app/assets/javascripts](https://github.com/civiform/civiform/tree/main/server/app/assets/javascripts).
 
-We use TypeScript for client-side code. It is a very popular alternative to JavaScript that adds type safety and improves developer experience. The code is located in [server/app/assets/javascripts](https://github.com/civiform/civiform/tree/main/server/app/assets/javascripts).
+For more information:
 
-See [TypeScript best practices](development-standards.md#typescript-code).
-
-For testing see [TypeScript unit testing](testing.md#typescript-unit-tests).
+- [TypeScript best practices](development-standards.md#typescript-code)
+- [TypeScript unit testing](testing.md#typescript-unit-tests)
 
 ### HTMX
 
 [HTMX](https://htmx.org) is a Javascript library that we use to create dynamic components without needing client side scripting. At a high level, it allows HTTP requests to be sent in response to various events (page load, click, etc) and replace the contents of an element with the response of that HTTP request. To use HTMX, we need to import it in the appropriate bundle (via the appropriate entry point).
 
 A typical usage of HTMX would consist of something like:
+
 1. An element with HTMX attributes on it in the DOM: ```<button hx-get="some/route" hx-trigger="click">I have not been clicked</button>```
 1. A route matching the value of the hx-get attribute (or different AJAX request).
 1. Methods in the controller and view to render a new piece of DOM to put in place
 
-The most commonly used htmx attributes are:
-* AJAX requests (`hx-get`, `hx-post`, `hx-put`, `px-patch`, or `hx-delete`). `hx-get` and `hx-post` are by far the most common values
-* A trigger condition [`hx-trigger`](https://htmx.org/attributes/hx-trigger/).
-* A target `hx-target`. You can specify a CSS selector for this attribute to have the HTTP response update the content of a different element than the one that triggered the request. For instance, imagine clicking a tab header, which would render the tab content in a different container.
-* Swapping `hx-swap`. By default, the response will become the innerHTML of the target element, but that can be altered.
+The most commonly used HTMX attributes are:
+
+- AJAX requests (`hx-get`, `hx-post`, `hx-put`, `px-patch`, or `hx-delete`). `hx-get` and `hx-post` are by far the most common values
+- A trigger condition [`hx-trigger`](https://htmx.org/attributes/hx-trigger/).
+- A target `hx-target`. You can specify a CSS selector for this attribute to have the HTTP response update the content of a different element than the one that triggered the request. For instance, imagine clicking a tab header, which would render the tab content in a different container.
+- Swapping `hx-swap`. By default, the response will become the innerHTML of the target element, but that can be altered.
 
 ### Code organization
 
@@ -47,25 +62,25 @@ consider adding it as a separate file.
 
 ### Bundling
 
-Client-side code is bundled into a few bundle JS files and a CSS file. Our custom TypeScript files are bundled into `admin.bundle.js` and `applicant.bundle.js` (see below).  Only one of those two bundles should
+Client-side code is bundled into a few bundle JS files and a CSS file. Our custom TypeScript files are bundled into `admin.bundle.js` and `applicant.bundle.js` (see below). Only one of those two bundles should
 be loaded on any given CiviForm page. Each of those two bundles is built from a file ending
 with `_entry_point.ts`. Entry point file imports a subset of TS files and calls
-corresponding `init()` functions. We also bundle USWDS JS and CSS, mostly directly from the `@uswds` node module but with some customization within the CiviForm project.  At the moment we have the following bundles:
+corresponding `init()` functions. We also bundle USWDS JS and CSS, mostly directly from the `@uswds` node module but with some customization within the CiviForm project. At the moment we have the following bundles:
 
-* admin.bundle.js - loaded on admin pages (CiviForm admin, Program admin). Entry
+- admin.bundle.js - loaded on admin pages (CiviForm admin, Program admin). Entry
   point: [admin_entry_point.ts](https://github.com/civiform/civiform/blob/main/server/app/assets/javascripts/admin_entry_point.ts)
   .
-* applicant.bundle.js - loaded on applicant pages. Should be kept small. Entry
+- applicant.bundle.js - loaded on applicant pages. Should be kept small. Entry
   point: [applicant_entry_point.ts](https://github.com/civiform/civiform/blob/main/server/app/assets/javascripts/applicant_entry_point.ts)
   .
-* uswds.bundle.js - loaded on all pages. Directly copied from `node_modules`. Entry
+- uswds.bundle.js - loaded on all pages. Directly copied from `node_modules`. Entry
   point: `./node_modules/@uswds/uswds/dist/js/uswds.min.js`
   .
-* uswds.min.css - loaded on all pages. Consists of compiled CSS which Webpack builds from Sass. Entry
+- uswds.min.css - loaded on all pages. Consists of compiled CSS which Webpack builds from Sass. Entry
   point: [styles.scss](https://github.com/civiform/civiform/blob/main/server/app/assets/stylesheets/uswds/styles.scss)
   .
 
-Bundling is done using [webpack](https://webpack.js.org/). Webpack config is [webpack.config.js](https://github.com/civiform/civiform/blob/main/server/webpack.config.js).  Webpack bundling is part of the `bundleWebAssets` SBT task which is defined here:  [WebAssetsBundler.scala](https://github.com/civiform/civiform/blob/main/server/project/WebAssetsBundler.scala).
+Bundling is done using [webpack](https://webpack.js.org/). Webpack config is [webpack.config.js](https://github.com/civiform/civiform/blob/main/server/webpack.config.js). Webpack bundling is part of the `bundleWebAssets` SBT task which is defined here: [WebAssetsBundler.scala](https://github.com/civiform/civiform/blob/main/server/project/WebAssetsBundler.scala).
 
 ### Content Security Policy
 
@@ -92,7 +107,7 @@ Once we've got Tailwind prototypes in place, it all comes down to the implementa
 
 [This Tailwind example](https://play.tailwindcss.com/ZVevfWqRdz)
 
-```
+```html
 <div class="absolute transform -translate-x-1/2 left-1/2">
   <div class="relative flex flex-row bg-red-400 border border-red-500 bg-opacity-90 px-2 py-1 mb-4 text-gray-700 top-4 rounded-sm shadow-lg">
     <div class="flex-none pr-2">
@@ -109,7 +124,7 @@ Once we've got Tailwind prototypes in place, it all comes down to the implementa
 
 #### Becomes this Java code
 
-```
+```Java
     ContainerTag wrappedWarningSvg =
         div()
             .withClasses(Styles.FLEX_NONE, Styles.PR_2)
@@ -150,29 +165,33 @@ Once we've got Tailwind prototypes in place, it all comes down to the implementa
             Styles.HIDDEN);
   }
 ```
-## 3rd-Party Component Libraries
 
-### U.S. Web Design System (USWDS)
+## U.S. Web Design System (USWDS)
 
-#### What It Is
-USWDS is a web design system and component library that is maintained by the U.S. General Services Administration.  It aims to provide familiar design across government sites through a common design language.  Many government sites already make use of USWDS.  The USWDS component library is a package with styles, scripts, fonts and images that any project can import with a package manager such as [npm](https://www.npmjs.com/package/uswds).  Our Renovate tool will alert us when there is an update to the USWDS package and we can update it like we do other dependencies.
+### What It Is
 
-#### Why We Include It
-USWDS follows UX best practices.  It is based on human-centered design.  Every component is 508-compliant (follows WCAG accessibility standards).  It also closely follows the 21st Century IDEA law and the associated memo, which are guidance for how government websites should provide a better user experience [21st Century IDEA](https://digital.gov/resources/delivering-digital-first-public-experience/).  By integrating USWDS components into CiviForm, we are delegating UI work to specialists in accessibility and UX best practices.  We are also partnering with an organization that is doing the same thing we are, rather than working in isolation.
+USWDS is a web design system and component library that is maintained by the U.S. General Services Administration. It aims to provide familiar design across government sites through a common design language. Many government sites already make use of USWDS. The USWDS component library is a package with styles, scripts, fonts and images that any project can import with a package manager such as [npm](https://www.npmjs.com/package/uswds). Our Renovate tool will alert us when there is an update to the USWDS package and we can update it like we do other dependencies.
 
-#### Where We Use It
-Here are the components which are currently available in the [USWDS library](https://designsystem.digital.gov/components/overview/).  We can also choose to adopt some of their general styles or design tokens.  USWDS is meant to be adopted [incrementally and flexibly](https://designsystem.digital.gov/how-to-use-uswds/#adopt-uswds-incrementally-2).  In CiviForm, we are slowly replacing our existing components with USWDS, focusing on applicant-facing content first.  Right now, it is a tool in our toolbox.  Our Tailwind CSS styles still take precedence, so we can easily customize the USWDS styles.
+### Why We Include It
 
-#### How to Bring In a USWDS Component
+USWDS follows UX best practices. It is based on human-centered design. Every component is 508-compliant (follows WCAG accessibility standards). It also closely follows the [21st Century IDEA](https://digital.gov/resources/delivering-digital-first-public-experience/) law and the associated memo, which are guidance for how government websites should provide a better user experience. By integrating USWDS components into CiviForm, we are delegating UI work to specialists in accessibility and UX best practices. We are also partnering with an organization that is doing the same thing we are, rather than working in isolation.
+
+### Where We Use It
+
+USWDS is meant to be adopted [incrementally and flexibly](https://designsystem.digital.gov/how-to-use-uswds/#adopt-uswds-incrementally-2). We are slowly replacing our existing components with [USWDS components](https://designsystem.digital.gov/components/overview/), focusing on applicant-facing content first. Right now, it is a tool in our toolbox. Our Tailwind CSS styles still take precedence, so we can easily customize the USWDS styles.
+
+### How to Bring In a USWDS Component
+
 1. Find the component on the [USWDS component list](https://designsystem.digital.gov/components/overview/) and click into it.
 2. Open the “Component code” section.
 3. Translate the HTML into j2html, if needed, and include it in our code.
-4. Customize in one of these 3 ways: 
-- By adding our base styles or Tailwind styles to the HTML element
-- If the component you're working on has component-specific settings (look for a "settings" section on the component page), you can go to [USWDS settings](https://designsystem.digital.gov/documentation/settings), find the setting you need to change and add the setting and its new value to [_uswds-theme.scss](https://github.com/civiform/civiform/blob/main/server/app/assets/stylesheets/uswds/_uswds-theme.scss).  
-- By adding your style changes to [_uswds-theme-custom-styles.scss](https://github.com/civiform/civiform/blob/main/server/app/assets/stylesheets/uswds/_uswds-theme-custom-styles.scss), either as regular CSS or as Sass, using a USWDS [mixin](https://designsystem.digital.gov/utilities/height-and-width/#utility-mixins-2) or not.  There are mixins for each of the USWDS Utilities, which are categories like: border, color, margin and padding, flex, etc.  As a rule-of-thumb, use a mixin if you need to reference a USWDS design token (for example, to get a particular color).
+4. Customize in one of these 3 ways:
+   - By adding our base styles or Tailwind styles to the HTML element
+   - If the component you're working on has component-specific settings (look for a "settings" section on the component page), you can go to [USWDS settings](https://designsystem.digital.gov/documentation/settings), find the setting you need to change and add the setting and its new value to [_uswds-theme.scss](https://github.com/civiform/civiform/blob/main/server/app/assets/stylesheets/uswds/_uswds-theme.scss).
+   - By adding your style changes to [_uswds-theme-custom-styles.scss](https://github.com/civiform/civiform/blob/main/server/app/assets/stylesheets/uswds/_uswds-theme-custom-styles.scss), either as regular CSS or as Sass, using a USWDS [mixin](https://designsystem.digital.gov/utilities/height-and-width/#utility-mixins-2) or not. There are mixins for each of the USWDS Utilities, which are categories like: border, color, margin and padding, flex, etc. As a rule-of-thumb, use a mixin if you need to reference a USWDS design token (for example, to get a particular color).
 
-If the USWDS component differs from what you see on the USWDS website, it is because one of our project styles or scripts is overriding it.  For example, a button will have a blue background and other differing styles because of our [base stylesheet](https://github.com/civiform/civiform/blob/88e5b9c94c80f825a2272d9000a8540811e199a5/server/app/assets/stylesheets/styles.css#L27).  To overcome this, you may want to apply specific Tailwind styles at the component level.
+If the USWDS component differs from what you see on the USWDS website, it is because one of our project styles or scripts is overriding it. For example, a button will have a blue background and other differing styles because of our [base stylesheet](https://github.com/civiform/civiform/blob/88e5b9c94c80f825a2272d9000a8540811e199a5/server/app/assets/stylesheets/styles.css#L27). To overcome this, you may want to apply specific Tailwind styles at the component level.
 
-#### More details
+### More details
+
 For more details and background, refer to this [TDD](https://docs.google.com/document/d/1EzBlasVoe9C3D0_AquYOsGy5FYubIHCpPeZFSm5ZGYk) and [PR](https://github.com/civiform/civiform/pull/5870).
