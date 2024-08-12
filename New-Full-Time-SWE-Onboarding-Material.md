@@ -4,6 +4,7 @@ Ask for access to the following resources:
 
 * Slack (https://civiform.slack.com)
     * Ask your team lead to add you to relevant channels and the @engineers group.
+    * We use our Slack status to keep each other updated on our availability. If you are going to be OOO or otherwise have reduced capacity for responding to requests, please update your Slack status accordingly.
 * Google Groups - ask an Exygy engineer or send a message to @engineers in the #eng-general Slack channel for the following memberships:
   * civiform-engineers: This will give you access to the CiviForm shared calendar, which contains items such as on-call rotations and holidays for the different engineering teams.
   * civiform-announce
