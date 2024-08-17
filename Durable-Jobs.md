@@ -14,6 +14,22 @@ We recommend scheduling jobs so that they won't run at the same time as other Du
 
 When creating your new Durable Job and adding it to `DurableJobModule`, use the new class you've defined in `RecurringJobExecutionTimeResolvers` for the time resolver.
 
+## Startup Jobs
+
+Recurring background jobs are **preferred** in nearly all cases. However, sometimes a specific change needs to be done during the startup phase of the application. One example is if a jsonb column needs to have properties renamed or replaced with a new type, but is also too complex to change in an evolution. Changes like this can't easily be done as a background job because the java data model may be incompatible at startup with the stored data.
+
+> [!CAUTION]
+> Great care should be taken with Startup Jobs. 
+> - Ensure they are well tested and as fault tolerant as possible.
+> - Try to only operate only on records that need changing.
+> - Be very mindful of the run time with a large amount of data. This will block the application from starting.
+
+### Startup Job Types
+
+- RUN_ONCE: Runs a job once, at application startup, prior to the site being accessible to users.
+- RUN_ON_EACH_STARTUP: Runs a job once, each time the application is started, prior to the site being accessible to users.
+
+
 ## Removing a Durable Job
 
 When removing a durable job, you must leave the job name listed in the `DurableJobName` enum to prevent an `IllegalArgumentException` being thrown. Move the job name below the line that says "Jobs below this line are deprecated" in `DurableJobName`. It is otherwise safe to remove all code related to running and scheduling the job. Make sure to remove the call to register the job from `DurableJobModule`. When the job runner finds a job in the db that does not have a corresponding job in the registry, it will delete the job from the db and no new jobs will be scheduled.
