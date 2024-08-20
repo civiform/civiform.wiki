@@ -51,7 +51,7 @@ To familiarize yourself with OIDC, it is useful to go through a setup using any 
     1. The Domain, Client ID, and Client Secret are fixed, and will be used in your Civiform config.
     1. For Allowed Callback URLs, enter `http://localhost:9000/callback/auth0`.
     1. For Allowed Logout URLs, enter `http://localhost:9000/`. 
-3. **Configure local CiviForm in [docker_compose.yml](https://github.com/civiform/civiform/blob/main/docker_compose.yml).**  
+3. **Configure local CiviForm in [docker-compose.yml](https://github.com/civiform/civiform/blob/main/docker-compose.yml).**  
     1. Set `CIVIFORM_APPLICANT_IDP=auth0`
     1. Set `APPLICANT_OIDC_PROVIDER_NAME=generic-oidc`.
     1. Set `APPLICANT_OIDC_CLIENT_ID` to the Client ID from the auth0 config for your test application.
