@@ -76,7 +76,13 @@ Specify which authentication mechanism is supported by the Identity Provider for
 
 Azure Active Directory (Azure AD) is an identity provider designed by Microsoft. Active Directory Federation Services (ADFS) is a companion tool for single sign on.
 
-Below, you'll find instructions on how to use Azure AD to authenticate applicants and Program Admins in CiviForm. High-level steps are to create an app in Azure AD, create a group that contains CiviForm admins, and finally update the CiviForm server config to use the app and the group we created. These instructions are one example of how to get basic authentication working. Administrators are encouraged to adapt Azure AD to fit their needs.
+Below, you'll find instructions on how to use Azure AD to authenticate applicants and Program Admins in CiviForm. The high-level steps are:
+
+1. Create an app in Azure AD
+2. Create a group that contains CiviForm admins
+3. Update the CiviForm server config to use the app and the group you created
+
+These instructions are one example of how to get basic authentication working. Administrators are encouraged to adapt Azure AD to fit their needs.
 
 #### Configure Azure AD
 
