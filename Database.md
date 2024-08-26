@@ -718,13 +718,17 @@ For information on versioning `questions` and `programs` see the [data versionin
 
 # Writing database evolutions
 
-Be very careful when writing a new database evolution! Once it goes out in a release, if it needs fixes, it's pretty hard to untangle. Evolutions should generally be considered immutable, and should only be changed in the most dire of circumstances, such as it being likely to break new deployments in the future.
+Be very careful when writing a new database evolution! Once it goes out in a release, if it needs fixes, it's pretty hard to untangle. Evolutions should generally be considered immutable, and should only be changed in the most dire of circumstances, such as it being likely to break new deployments in the future. We should avoid one-way destructive evolutions, and always have a way of reversing the destructive actions in the downs.
 
-Evolutions can be used to update jsonb column values if the JSON blobs are relatively flat and simple (eg. `validation_predicates` on the `questions` table). When updating a more complex JSON blob (eg. `block_definitions` on the `programs` table), a Durable Job is preferred. 
+Evolutions should really just be for changing the structure of the database and not the data itself. When updating data, a Durable Job is preferred. 
 
 Ensure creation/removal of resources is guarded by `IF NOT EXISTS` and `IF EXISTS`. This allows manual fixes to happen without preventing the evolution from being applied.
 
 When possible, do not go back and change a previously released evolution. Try to create a new evolution that fixes the problem. If this is not possible, an existing evolution can be changed, but be aware that the `Downs` section will be run before the new version of the evolution `Ups` is applied. If this involves destructively removing data, make sure this isn't going to remove critical user data. Also, most production environments will not allow destructive downs by default, and will require turning on the `DATABASE_APPLY_DESTRUCTIVE_CHANGES` flag temporarily in order to apply the new revision of the evolution.
+
+# Durable jobs for data updates
+
+Durable jobs allow updates to data to occur either on startup or as a recurring background job, but we expect data migrations to be done through a [startup job](https://github.com/civiform/civiform/blob/926681daa09a8854b59d846883a260fd990c1cdc/server/app/durablejobs/StartupJobScheduler.java#L36). For any data changes via durable jobs, we should thoroughly test the change and include a rollback plan (which would likely involve adding a rollback job to the PR - see example [here](https://github.com/civiform/civiform/pull/8390)). We also shouldn't do a migration and delete data in one go to avoid data loss. 
 
 # SQL Cookbook
 
