@@ -818,3 +818,5 @@ We use [pgAdmin](https://www.pgadmin.org/) as a tool to visualize the database a
 When working locally, run `bin/dev-pgadmin` and then go to "http://localhost:8012/browser/".  The dev DB password is "example". 
 
 If you get an error when running `bin/dev-pgadmin` that `/tmp/servers.json: Is a directory`, run `sudo rmdir /tmp/servers.json`
+
+Note: if you're changing any program or question data through pgadmin or psql, you'll have to clear the cache in [DevTools](https://staging-aws.civiform.dev/dev/seed) to see the change reflected.
