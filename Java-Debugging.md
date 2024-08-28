@@ -1,3 +1,10 @@
+## Reading the logs
+Application logs are located at `server/logs/application.log`.
+
+> [!Tip]
+> `System.out.println()` is not logged to the application.log file, you'll need to use the logger if you want to persist your logs to the logfile for further debugging. The log file is also reset when the application starts.
+
+You can change the logging levels by editing [conf/logback.xml](https://github.com/civiform/civiform/blob/main/server/conf/logback.xml). You'll also need to update logback.xml to explicitly include the logger class you want to log.
 
 ## Setting up your debugger
 
