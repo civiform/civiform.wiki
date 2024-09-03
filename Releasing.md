@@ -32,10 +32,11 @@ Before proceding you'll need to determine the Commit SHA and the next Release nu
 This is the middle item in the SNAPSHOT-sha-hash ID from Step 1.
 
 #### Release number
-* Release number is based on the [semver format](https://semver.org).
-* Review the version number from the [last release](https://github.com/civiform/civiform/releases) and use the [rules defining version numbers](https://docs.civiform.us/it-manual/sre-playbook/upgrading-to-a-new-release#version-numbers) to determine the new release number. To see which commits are going into the release, you can compare the main branch to the last tag ([example](https://github.com/civiform/civiform/compare/v1.48.0...main)).  Note that we aren't actually releasing HEAD of main, so only look at commits up to the SHA determined in step 1.
+* The release version string looks like "vX.Y.Z". Previously, this followed [semver](https://semver.org/). Now, while this still looks like semver, it isn't semver. Generally, we'll always increment Y on a release and set Z to 0. If we do an unscheduled release in order to fix a bug in the last release, we'll increment Z. 
+* Incrementing X will only happen after discussion with the wider team, and is reserved for major changes that require IT admins to deploy the release with care (e.g. we've updated the PostgreSQL version and there's a risk of data loss if things go wrong deploying the release), or perhaps a major change in how CiviForm works.
+* [Docs explanation about versioning](https://docs.civiform.us/it-manual/sre-playbook/upgrading-to-a-new-release#version-numbers)
+* Review the version number from the [last release](https://github.com/civiform/civiform/releases) and determine the new release number. To see which commits are going into the release, you can compare the main branch to the last tag ([example](https://github.com/civiform/civiform/compare/v1.48.0...main)).  Note that we aren't actually releasing HEAD of main, so only look at commits up to the SHA determined in step 1.
 * Make sure to include the 'v' prefix.
-* Discuss with the dev team before changing the major version number.
 
 With those values create the draft release with one of the following options.
 
