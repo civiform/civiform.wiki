@@ -36,5 +36,5 @@ There are a few additional statuses which don't currently show up on the [work b
 * Needs Triage - This is the default status for a new issue, which means it needs triaging to determine its priority and labels. PMs and Eng leadership regularly triages issues with this status to disposition them.
 * Needs Scoping - Typically these are feature request issues that need attention by PMs and Eng leadership to figure out details before moving to Ready for Development.
 * PRDs/TDDs - This is an issue for working on a PRD or TDD for a feature.
-* Needs Design - This issue needs mocks or design input before moving forward.
+* Needs Design - [DEPRECATED] Do not use this anymore. This issue needs mocks or design input before moving forward.
 
