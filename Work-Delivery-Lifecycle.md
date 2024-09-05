@@ -20,6 +20,9 @@ Our [work board](https://github.com/orgs/civiform/projects/1/views/68) is the pr
 An issue is Ready for Development when it has sufficient detail in the issue to be picked up by an engineer, with any relevant PRD/Mocks/TDD linked in it. When it shows up on the [work board](https://github.com/orgs/civiform/projects/1/views/68) in this column, it has also been prioritized for work in this sprint.
 
 2. Blocked - An "In Progress" issue that requires additional input or is waiting on something else in order to move forward.
+
+This includes issues that are waiting on UX or product decisions.
+
 3. In Progress - The issue is actively being worked on.
 
 An In Progress issue should always have a developer assigned to it who is working on the issue.
