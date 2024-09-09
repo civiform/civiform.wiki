@@ -26,6 +26,25 @@ Each Thymeleaf View should process one Template, which should render the entire 
 
 All template and fragment files should be placed in `views/applicant` or `views/questiontypes`
 
+### Icons
+
+Icons are supported by a [custom processor](https://github.com/civiform/civiform/blob/main/server/app/views/tags/IconElementTagProcessor.java) to make usage easy.
+
+#### New Icons
+
+1. Find a new USDWS standard icon at https://designsystem.digital.gov/components/icon/
+    * If the icon is not a USWDS standard icon, ask UX to provide an SVG.
+1. Download the SVG file
+1. Add the SVG to [server/app/assets/Images/uswds/](https://github.com/civiform/civiform/blob/main/server/app/assets/Images/uswds/)
+
+#### Existing Icons
+
+Icons can be used with the following snippet. Replace `foo` with the name of the icon.
+
+```
+<cf:icon type="icon-foo" />
+```
+
 ## Commonly used Thymeleaf features
 * Variables are accessed using the `${variableName}` syntax. Example: `<div th:text="${variableName}"></div`
 * Localized strings are looked up from the messages file using `#{button.review}` syntax, with the value coming from the messages file
