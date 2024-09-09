@@ -23,7 +23,9 @@
 
 ## 5. Allow the admin to create questions of this new type
 1. Update [`QuestionConfig`](https://github.com/civiform/civiform/blob/main/server/app/views/admin/questions/QuestionConfig.java) to handle the new type. If the new question type has custom validation or configuration options, add logic for rendering those inputs here.
-1. Select an appropriate icon for this question type from [Heroicons](https://heroicons.com/). Copy the SVG code for the desired icon and use it in [`Icons`](https://github.com/civiform/civiform/blob/main/server/app/views/components/Icons.java) for your new type
+1. Add an icon
+    * Legacy: Select an appropriate icon for this question type from [Heroicons](https://heroicons.com/). Copy the SVG code for the desired icon and use it in [`Icons`](https://github.com/civiform/civiform/blob/main/server/app/views/components/Icons.java) for your new type
+    * Thymeleaf: [Follow these instructions](https://github.com/civiform/civiform/wiki/Thymeleaf-Frontend-Development#icons)
 
 ## 5. Test!
 1. Add unit tests for the new types
