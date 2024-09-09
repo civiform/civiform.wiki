@@ -16,9 +16,13 @@
   - [Modifying USWDS](#modifying-uswds)
   - [More details](#more-details)
 
-## Frontend code
+## Frontend Code
 
-Everything is mostly Java.
+As of Q32024, CiviForm is migrating to [Thymeleaf](https://github.com/civiform/civiform/wiki/Thymeleaf-Frontend-Development). As the migration proceeds, this page will be updated.
+
+## Legacy Frontend Code
+
+In the legacy stack, everything is mostly Java.
 
 _Our frontend is weird._\
 _Nope! No two ways about it._\
