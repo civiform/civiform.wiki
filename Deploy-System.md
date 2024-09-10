@@ -489,38 +489,16 @@ More aws cli commands can be found [here](https://docs.aws.amazon.com/cli/latest
 > [!CAUTION]
 > AWS Nuke is a destructive command. Improper use may cause data loss.
 
-[AWS Nuke](https://github.com/rebuy-de/aws-nuke) is a package that makes it easy to remove all resources from an AWS account. You will want to run this at the end of each working session (at least at the end of each day so we don't leave resources running overnight) and anytime you need to cleanup your AWS account to test new changes. It is destructive, so it's very important to set up your config file correctly to only clear out resources from your dev account. Check out the [README for the `aws-nuke` repository](https://github.com/rebuy-de/aws-nuke) for more information about the inner workings of `aws-nuke`.
+[AWS Nuke](https://github.com/ekristen/aws-nuke) is a package that makes it easy to remove all resources from an AWS account. You will want to run this at the end of each working session (at least at the end of each day so we don't leave resources running overnight) and anytime you need to cleanup your AWS account to test new changes. It is destructive, so it's very important to set up your config file correctly to only clear out resources from your dev account. Note that the original aws-nuke is now deprecated, and we use the fork by ekristen that is being actively maintained. Check out the [docs](https://ekristen.github.io/aws-nuke/) for more information about the inner workings of `aws-nuke`.
 
-1. Download the correct binary for your machine's architecture/OS from the [aws-nuke repo](https://github.com/rebuy-de/aws-nuke/releases). Or on mac run `brew install aws-nuke` (go [here](https://brew.sh/) to install Homebrew if you don't already have it).
-2. If you downloaded the binary, unpack the tarball, rename the binary to `aws-nuke` and put it somewhere in your shell's path.
+1. Download the correct binary for your machine's architecture/OS from the [aws-nuke repo](https://github.com/ekristen/aws-nuke/releases). Or on Mac run `brew install ekristen/tap/aws-nuke@3` (go [here](https://brew.sh/) to install Homebrew if you don't already have it).
+2. If you downloaded the binary, unpack the tarball and move the `aws-nuke` binary somewhere in your shell's path.
 3. Run `aws-nuke -h` to make sure it is installed correctly.
 4. In the root directory of your local `civiform-deploy` repo, create a `nuke.yaml` file. Make sure to name the file `nuke.yaml` so it is ignored by `.gitignore`.
-5. Add regions, account-blocklist, and accounts to the file. See the [nuke.yaml docs](https://github.com/rebuy-de/aws-nuke#usage) for an example config setup. Be sure to include the AWS root account number in the account-blocklist, along with any other subaccounts you want to protect (eg. the CiviForm Staging account if you are working out of Exygy's AWS account). If in doubt, ask a coworker for their `nuke.yaml` setup. Take care to update the ACMCertificate value to the correct domain for your cert or the script will delete it every time (not the end of the world, but definitely annoying). The config file will look different depending on the AWS root account you are using, but should end up looking something like:
+5. Add regions, blocklist, and accounts to the file. See the [nuke.yaml we use for e2e testing](https://github.com/civiform/cloud-deploy-infra/blob/main/e2e-test/nuke.yaml) for an example config setup (you will not need the lines that have something with `e2e` in them). Be sure to include the AWS root account number in the blocklist, along with any other subaccounts you want to protect (eg. the CiviForm Staging account if you are working out of Exygy's AWS account). If in doubt, ask NickB or another coworker for their `nuke.yaml` setup. Take care to update the ACMCertificate value to the correct domain for your cert or the script will delete it every time (not the end of the world, but definitely annoying), as well as the IAM options (except IAMOpenIDConnectProvider) in order to maintain proper SSO access to your account. 
 
-   ```yaml
-   regions:
-     - us-east-1
-     - global
-
-   account-blocklist:
-     - "<account_number_1_to_blocklist>" # Description of account number 1
-     - ... additional accounts to blocklist if have them ...
-
-   accounts:
-     "<your_new_account_number>":
-       filters:
-         ACMCertificate:
-           - property: "DomainName"
-             value: "<your_user_name>.civiform.dev"
-         IAMRole:
-           - "OrganizationAccountAccessRole"
-         IAMRolePolicyAttachment:
-           - "OrganizationAccountAccessRole -> AdministratorAccess"
-   ```
-Additionally, take a look at https://github.com/civiform/cloud-deploy-infra/blob/main/e2e-test/nuke.yaml for the latest set of filters you should be using for your own config file. These may change over time with different aws-nuke versions. If one of the filters contains an ID, ensure you replace it with the ID for your account.
-
-6. To test your configuration setup, you can run `aws-nuke --config nuke.yaml` to list all nukeable resources. You need to add the flag `--no-dry-run` to actually delete resources.
-7. When you want to clean your account, run `aws-nuke --config nuke.yaml --no-dry-run`. You will be asked for confirmation twice and need to enter the account alias you chose when you created the account (eg. `jdoe-dev`). You may see error messages and `failed` messages as the script runs. These are generally safe to ignore as the error messages are related to `aws-nuke` attempting to delete resources for services we don't have setup. `failed` messages mean the script was unable to delete the resource, but it automatically retries until all specified resources are successfully deleted.
+6. To test your configuration setup, you can run `aws-nuke run --config nuke.yaml` to list all nukeable resources. You need to add the flag `--no-dry-run` to actually delete resources.
+7. When you want to clean your account, run `aws-nuke run --config nuke.yaml --no-dry-run`. You will be asked for confirmation twice and need to enter the account alias you chose when you created the account (eg. `jdoe-dev`). You may see error messages and `failed` messages as the script runs. These are generally safe to ignore as the error messages are related to `aws-nuke` attempting to delete resources for services we don't have set up, though you may consider updating the your (and the e2e) nuke.yaml file to filter out these resources to make the output cleaner. `failed` messages mean the script was unable to delete the resource, but it automatically retries until all specified resources are successfully deleted or retries too many times.
 
 Note: most civic entities don't use aws-nuke, so if there is part of the deployment workflow that fails and is only fixable by running aws-nuke, that part of the workflow should be updated
 
