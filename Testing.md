@@ -25,6 +25,7 @@
     - [Viewing Traces](#viewing-traces)
       - [View trace files on Playwright's Trace Website](#view-trace-files-on-playwrights-trace-website)
       - [View traces on local playwright server](#view-traces-on-local-playwright-server)
+- [Screen reader testing](#screen-reader-testing) 
 
 This guide offers best practices for writing unit and browser tests for
 CiviForm, as well as debugging tips and practices.
@@ -492,3 +493,10 @@ For traces run in CI, Download and unzip the artifact, then run:
 For traces generated on your local computer run:
 
 `npx playwright show-report "browser-test/tmp/html-output"`
+
+# Screen reader testing
+
+For any UI changes on the applicant side, please test manually with at least one screen reader.  The easiest is the built-in screen reader (see below for shortcuts). We recognize that not all screen readers behave alike, so this is not thorough testing.  The goal is to find any obvious screen reader issues.
+
+- On MacOS:  Turn on VoiceOver with the 'Command + F5' shortcut.
+- On Windows:  Turn on Narrator with the 'Ctrl + Windows key + Enter' shortcut.
