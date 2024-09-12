@@ -28,6 +28,10 @@ You can also get the emails from `bin/localstack/get-emails`, and clear them wit
 
 Make sure to add `localstack` and `azurite` to `/etc/hosts` prior to trying file upload within the dev stack. See [these docs](Getting-started#setting-up-routing-for-local-testing) for details.
 
+## Run locally with the production image
+
+Since we build the production image differently from the dev image, sometimes bugs only show up in staging/prod and not dev. In order to run the dev environment, but with the production image, run `bin/run-dev --prod`. Note that since we only build the prod image for linux/amd64, this will run in emulation on M1 Macs and you may see things run slowly.
+
 ## Deploy a branch to staging
 
 Some changes are difficult to test confidently in dev or hermetic testing environments. Usually these changes involve integrations with 3rd party services such as identity providers, ArcGIS servers, etc (note that cloud provider integrations can and should be tested locally using emulators). In cases where a developer is making such changes, they should build a prod image based on the branch they're working from and deploy it to a staging environment where they can exercise the integration with the relevant external service.
