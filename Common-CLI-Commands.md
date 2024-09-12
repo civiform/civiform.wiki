@@ -11,6 +11,7 @@ Description|Command
 -----------|-------
 Start normally|`bin/run-dev`
 With errorprone disabled|`DISABLE_ERRORPRONE=true bin/run-dev`
+Using the production image|`bin/run-dev --prod`
 
 ## Format and lint files
 
