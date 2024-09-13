@@ -31,7 +31,7 @@
 - [[Releasing|Releasing]]
 - [[Existing Instances|Existing-instances]]
 - [[Server Configuration Variables|Server-configuration-variables]]
-- [[Server-side Caching|Server-side-Caching]]
+- [[Server-side Caching|Server-side-caching]]
 - [[Staging|Staging]]
 - [[Updating Can I Use Lite|Updating-Can-I-Use-Lite]]
 - [[Troubleshooting|Troubleshooting]]
