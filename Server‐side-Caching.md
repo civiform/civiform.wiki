@@ -1,5 +1,3 @@
-# Server-side Caching
-
 ## Overview
 
 We use the play framework [Cache API](https://www.playframework.com/documentation/2.8.x/JavaCache) to cache expensive or frequent database calls that we make throughout the application.
