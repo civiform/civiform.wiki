@@ -6,7 +6,7 @@ Application logs are located at `server/logs/application.log`.
 
 You can change the logging levels by editing [conf/logback.xml](https://github.com/civiform/civiform/blob/main/server/conf/logback.xml). You'll also need to update logback.xml to explicitly include the logger class you want to log.
 
-A good way to see if something is happening, or how often it's happening, is to log when it happens and then `grep` the logs for that message. For example:
+A good way to see if something is happening, or how often it's happening, is to log when it happens and then `grep` the logs for that message. Using a unique identifier, like your username, can make it easier to grep for multiple interesting log lines. For example:
 1. Add `LOGGER.debug("atlee - just entered method");` where you're investigating.
 2. Clear the application logs before you perform the action you're testing with `$ truncate -s 0 server/logs/application.log`.
 3. Perform the action.
