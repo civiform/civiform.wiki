@@ -500,3 +500,26 @@ For any UI changes on the applicant side, please test manually with at least one
 
 - On MacOS:  Turn on VoiceOver with the 'Command + F5' shortcut.
 - On Windows:  Turn on Narrator with the 'Ctrl + Windows key + Enter' shortcut.
+
+Here are things to test with the screen reader:
+- All content must be presented in text (e.g., alt text for images or other non-text 
+objects).
+- All functionality must be available using only the 
+keyboard (Note: there are subtle 
+differences in keyboard behaviors when the screen 
+reader is on).
+- Users must receive immediate feedback after all 
+actions (Examples of feedback: Expanded/collapsed region, 
+value changed on a control (e.g., on a slider, 
+successful/unsuccessful form submission, etc.). 
+- Users must be able to navigate by landmarks and headings.
+- When a screen reader user is on a mobile 
+device, swipe actions are used by the screen reading 
+software. All features (controls, widgets) on a mobile 
+web page require a click action to work.
+- Link text clearly describes the purpose or 
+destination of a link.
+- All form labels are adequately descriptive and 
+instructive.
+- All interactions have success and failure feedback available with the screen reader
+- The screen reader announces the role of interactive elements (e.g. a text field, a tab panel widget, a tree view, a button, a link, a graphic, a dialog, etc.). 
