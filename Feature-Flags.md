@@ -102,7 +102,7 @@ Once your feature is ready to release:
 3. Enable the feature flag in [dev](https://github.com/civiform/civiform/blob/main/server/conf/application.dev.conf).
 4. Enable the feature flag in [staging](https://github.com/civiform/civiform-staging-deploy/blob/main/aws_staging_civiform_config.sh).
 5. Coordinate with Shreya Chatterjee to announce the new feature to CEs so that they can enable it in their staging and then prod environments.
-6. Move the flag settings in the `env-var-docs.json` file from the `"Experimental"` section to the `"Feature Flags"` section.
+6. When production ready, move the flag setting in the `env-var-docs.json` file from the `"Experimental"` section to the `"Feature Flags"` section.
 
 ## Deprecating a feature flag
 
