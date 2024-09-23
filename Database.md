@@ -240,6 +240,7 @@ This table operates on database triggers for processing application status chang
 | create\_time           | timestamp |          |             | Date application record was created                 |
 | preferred\_locale      | varchar   |          |             | Applicant selected default locale                   |
 | latest\_status         | varchar   |          |             | The status currently applied to the application. This column is updated by database triggers from the application\_events table. |
+| latest\_note           | varchar   |          |             | The note currently added to the application. This column is updated using database update statements at the ApplicationEventRepository. |
 | submission\_duration   | interval  |          |             | Calculated as (submit\_time - create\_time). See [this](https://github.com/civiform/civiform/blob/14d4399f1be2ce3b40cb8bb6f0f66cf3faf90610/server/conf/evolutions/default/50.sql#L5) |
 | is\_admin              | boolean   |          |             | Indicates if the application belongs to an admin, used as part of the program preview features. See [this](https://github.com/civiform/civiform/pull/5135) for more details. |
 
