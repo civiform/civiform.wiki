@@ -17,7 +17,7 @@ Feature flags can be used for:
 ## Creating a feature flag
 
 1. Create a Github issue using the [Feature Flag template](https://github.com/civiform/civiform/issues/new?template=feature_flag.md) to track the lifecycle of your flag.
-2. Add the flag to the `"Feature Flags"` section of [env-var-docs.json](https://github.com/civiform/civiform/blob/main/server/conf/env-var-docs.json).
+2. Add the flag to the `"Experimental"` section of [env-var-docs.json](https://github.com/civiform/civiform/blob/main/server/conf/env-var-docs.json).
    * The name should end in `_ENABLED`, e.g. `MY_FEATURE_ENABLED`. If your flag is removing a feature, it should be named following the pattern `REMOVE_FEATURE_ENABLED`. Don't use `DISABLED` in the flag name as this can cause confusion with the various override mechanisms.
    * Set `mode` to `ADMIN_WRITEABLE`.
    * Set `description` to a short explanation of the feature. If the feature is not ready for production use, prefix the description with `(NOT FOR PRODUCTION USE)`.
@@ -102,6 +102,7 @@ Once your feature is ready to release:
 3. Enable the feature flag in [dev](https://github.com/civiform/civiform/blob/main/server/conf/application.dev.conf).
 4. Enable the feature flag in [staging](https://github.com/civiform/civiform-staging-deploy/blob/main/aws_staging_civiform_config.sh).
 5. Coordinate with Shreya Chatterjee to announce the new feature to CEs so that they can enable it in their staging and then prod environments.
+6. Move the flag settings in the `env-var-docs.json` file from the `"Experimental"` section to the `"Feature Flags"` section.
 
 ## Deprecating a feature flag
 
