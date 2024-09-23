@@ -782,6 +782,55 @@ Sample output:
   6 | v37 program  | 2022-04-25 15:18:19.592 | active
 ```
 
+## Full text for question translation
+
+```
+SELECT
+ q.name,
+ q.description,
+ q.question_type,
+ q.question_text->'translations'->>'en_US' AS question_text,
+ q.question_help_text->'translations'->>'en_US' AS question_help_text,
+ q.enumerator_entity_type->'translations'->>'en_US' AS enumerator_entity_type,
+ (
+    SELECT STRING_AGG(qo->'localizedOptionText'->'translations'->>'en_US', '; ')
+    FROM jsonb_array_elements(q.question_options) qo
+ ) AS question_options,
+ q.last_modified_time
+FROM versions v
+LEFT JOIN versions_questions vq ON v.id = vq.versions_id
+LEFT JOIN questions q ON vq.questions_id = q.id
+WHERE v.lifecycle_stage = 'active';
+```
+
+This includes some fields that give information about the question, like the name, description and type, and the other fields are the english text for translation. Repeated fields will be in one cell and separated by a semi-colon. Note: this outputs all the text, so it shouldn't be used to find only text that hasn't been translated. 
+
+## Full text for program translation
+
+```
+SELECT
+ p.name,
+ p.description,
+ p.display_mode,
+ p.last_modified_time,
+  (
+    SELECT STRING_AGG(qo->'localizedName'->'translations'->>'en_US', '; ')
+    FROM jsonb_array_elements(p.block_definitions) qo
+ ) AS block_names,
+  (
+    SELECT STRING_AGG(qo->'localizedDescription'->'translations'->>'en_US', '; ')
+    FROM jsonb_array_elements(p.block_definitions) qo
+ ) AS block_descriptions,
+ p.localized_name->'translations'->>'en_US' AS localized_name,
+ p.localized_description->'translations'->>'en_US' AS localized_description,
+ p.localized_summary_image_description->'translations'->>'en_US' AS localized_summary_image_description
+FROM versions v
+LEFT JOIN versions_programs vp ON v.id = vp.versions_id
+LEFT JOIN programs p ON vp.programs_id = p.id
+WHERE v.lifecycle_stage = 'active';
+```
+This includes some fields that give information about the program, like the name, description, display mode and last modified time, and the other fields are the english text for translation. Repeated fields will be in one cell and separated by a semi-colon. Note: this outputs all the text, so it shouldn't be used to find only text that hasn't been translated. 
+
 # Editing a previously deployed Evolution
 Go to the cluster page.
 
