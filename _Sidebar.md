@@ -15,9 +15,11 @@
 #### Special topics
 
 - [[Adding a new question type]]
+- [[Adding secrets]]
 - [[Android Debugging]]
 - [[API Design Principles and Best Practices]]
 - [[Authentication Providers]]
+- [[Data versioning model]]
 - [[Database]]
 - [[Dependencies]]
 - [[Development Testing]]
@@ -30,6 +32,7 @@
 - [[GitHub Codespaces]]
 - [[Internationalization (i18n)]]
 - [[Java Debugging]]
+- [[Login and logout flows]]
 - [[Mock Web Services]]
 - [[Performance Testing]]
 - [[Releasing]]
