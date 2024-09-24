@@ -35,6 +35,7 @@
 - [[Releasing]]
 - [[Scheduled Maintenance Site]]
 - [[Server Configuration Variables]]
+- [[Server-side Caching]]
 - [[Staging]]
 - [[Thymeleaf Frontend Development]]
 - [[Troubleshooting]]
