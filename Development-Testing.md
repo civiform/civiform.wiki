@@ -15,6 +15,11 @@ We run a local fake OIDC that you can use to log in with fake credentials.
 
 You should now be logged in as a named Applicant.  You can re-login as that applicant to see previous submissions and otherwise exercise flow that require a non-guest applicant.
 
+### Scopes
+
+By default the fake OIDC is asked for data from the scopes `openid`, `profile`, and `email`.
+
+Optionally, you can also include the `phone` scope to get back a phone number. To do this either set the environment variable `APPLICANT_OIDC_ADDITIONAL_SCOPES` or `applicant_generic_oidc.additional_scopes` in one of the [conf files](https://github.com/civiform/civiform/blob/main/server/conf/helper/auth.conf#L69-L70) for the environment you need.
 
 ## Email
 
