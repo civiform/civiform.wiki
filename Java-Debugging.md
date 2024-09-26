@@ -41,3 +41,21 @@ The page should prepopulate with most of these options - fill in `8457` for the 
 ## Running the debugger
 
 First, run `bin/run-dev` to run a debuggable process. You'll know it's debuggable if it prints `Listening for transport dt_socket at address: 8457` in the startup logs. Then, click the bug icon to start debugging with your new debug configuration. You should see this: ![Debugger example.](https://imgur.com/NHbx2Km.png)
+
+## Connecting a Profiler like JDK Mission Control
+Connecting a profiler directly to the JVM is difficult when the jvm is in a docker container in a Codespace, so instead we run the profiler and then copy the file back to our local machine and open it with JDK Mission Control.
+
+Not all these steps may be necessary, but they're what worked for me.
+
+1. In bin/lib/docker.sh, add `-Dcom.sun.management.jmxremote.port=8080 -Dcom.sun.management.jmxremote.ssl=false -Dcom.sun.management.jmxremote.authenticate=false` to the `docker exec` command in `docker::dev_and_test_server_sbt_command()`, so it looks like
+   ```sh
+   docker exec -it $server_container_name ./entrypoint.sh -jvm-debug "$server_container_ip:$1" -Dsbt.offline -Dcom.sun.management.jmxremote.port=8080 -Dcom.sun.management.jmxremote.ssl=false -Dcom.sun.management.jmxremote.authenticate=false $2
+   ```
+1. In the Docker side panel in VS Code, right click on the container running `civiform-dev` and select `Attach Shell`
+1. In the shell that opens, run the Java Flight Recorder commands to start and stop the flight recorder. JFR docs are [here](https://docs.oracle.com/javacomponents/jmc-5-4/jfr-runtime-guide/run.htm#A1118227).
+   1. Use `jcmd` to list the running java processes determine the PID of the server.
+   1. Start a recording with `jcmd <pid> JFR.start duration=5m filename=test_flight.jfr`
+   1. Let the recording finish on its own, or end it with `jcmd <pid> JFR.stop name=1` where "name" is the name of the flight. The first flight is `1`.
+1. Copy the file back to your local machine.
+  1. The flight recorder leaves the file at /workspaces/civiform/server/, so move it to the home directory of your codespace with `mv server/test_flight.jfr ~/`
+  1. Then copy it back to your local machine by running this from your local using the GitHub CLI: `gh cs cp -e 'remote:test_flight.jfr' ~/Desktop`
