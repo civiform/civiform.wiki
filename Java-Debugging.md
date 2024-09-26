@@ -59,3 +59,5 @@ Not all these steps may be necessary, but they're what worked for me.
 1. Copy the file back to your local machine.
   1. The flight recorder leaves the file at /workspaces/civiform/server/, so move it to the home directory of your codespace with `mv server/test_flight.jfr ~/`
   1. Then copy it back to your local machine by running this from your local using the GitHub CLI: `gh cs cp -e 'remote:test_flight.jfr' ~/Desktop`
+
+More on understanding the profiler report is [here](https://bell-sw.com/announcements/2020/07/22/Hunting-down-code-hotspots-with-JDK-Flight-Recorder/).
