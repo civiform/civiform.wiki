@@ -19,7 +19,7 @@ Feature flags can be used for:
 1. Create a Github issue using the [Feature Flag template](https://github.com/civiform/civiform/issues/new?template=feature_flag.md) to track the lifecycle of your flag.
 2. Add the flag to the `"Experimental"` section of [env-var-docs.json](https://github.com/civiform/civiform/blob/main/server/conf/env-var-docs.json).
    * The name should end in `_ENABLED`, e.g. `MY_FEATURE_ENABLED`. If your flag is removing a feature, it should be named following the pattern `REMOVE_FEATURE_ENABLED`. Don't use `DISABLED` in the flag name as this can cause confusion with the various override mechanisms.
-   * Set `mode` to `ADMIN_WRITEABLE`.
+   * Set `mode` to `ADMIN_WRITEABLE` or `ADMIN_READABLE` depending on whether you want admins to be able to change the value on the admin settings page within CiviForm.
    * Set `description` to a short explanation of the feature. If the feature is not ready for production use, prefix the description with `(NOT FOR PRODUCTION USE)`.
    * Set `type` to `bool`.
 3. Run `bin/generate-settings-manifest` or `bin/fmt` to regenerate `SettingsManifest.java`, which will create a `getMyFeatureEnabled` method.
@@ -110,7 +110,7 @@ Once the feature is fully baked (typically a few weeks), change the default valu
 
 1. Confirm with Shreya Chatterjee that CEs are ready for the flag to be turned on by default.
 2. Remove the `RequestHeader` parameter from `SettingsManifest#getYourFeatureFlag` method and all its usages. The easiest way to do this is to use your IDE's refactor method signature function, then remove the request parameter from the call to `getBool`. The `bin/fmt` command will do this automatically (via `bin/generate-settings-manifest`) after the next step, but it's easier to do the refactor first while the code compiles.
-3. In `env-var-docs.json`, change the `mode` for the feature flag from `ADMIN_WRITEABLE` to `ADMIN_READABLE`. This removes the ability to change the value on the admin settings page within CiviForm.
+3. In `env-var-docs.json`, change the `mode` for the feature flag from `ADMIN_WRITEABLE` to `ADMIN_READABLE` if needed. This removes the ability to change the value on the admin settings page within CiviForm.
 4. Remove any now-unused `Request` objects from call sites to fix unused warnings that will cause compilation to fail. You may have to traverse up the call stack recursively.
 5. In `feature-flags.conf`, change the default value of the flag from `false` to `true`. This determines the default value if a CE has not overridden it in their deployment config.
 6. In browser tests, remove any calls to `enableFeatureFlag` or `disableFeatureFlag`, because the flag can no longer be overridden. Remove any browser tests that were only testing the disabled case.
