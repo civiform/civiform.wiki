@@ -40,6 +40,8 @@ Ask for access to the following resources:
   * [tailwindcss](https://tailwindcss.com/docs/utility-first)
   * [jest](https://jestjs.io/docs/using-matchers)
   * [Thymeleaf](https://www.thymeleaf.org/doc/tutorials/3.1/usingthymeleaf.html)
+* Accessibility
+  * [Free one hour training](https://www.udacity.com/course/web-accessibility--ud891) from Udacity (just the first "Overview" section)
 * Deployment infra
   * [terraform framework tutorial](https://learn.hashicorp.com/tutorials/terraform/infrastructure-as-code)
 
