@@ -1,3 +1,17 @@
+## Table of contents
+
+- [Getting started](#getting-started)
+- [Outside contributors (not part of Exygy, Google, or a Civic Entity)](#outside-contributors-not-part-of-exygy-google-or-a-civic-entity)
+- [Issue tracking](#issue-tracking)
+- [Git workflows](#git-workflows)
+- [Creating a pull request](#creating-a-pull-request)
+- [Workflow tips](#workflow-tips)
+- [Getting up to speed](#getting-up-to-speed)
+- [Technical Design Reviews](#technical-design-reviews)
+- [Outside Contributor Stewards](#outside-contributor-stewards)
+
+
+## Getting started
 
 This is a guide for making technical contributions to CiviForm.
 
@@ -5,15 +19,13 @@ If you haven't already, please **read our** [**code of conduct**](https://github
 
 Join the conversation in the [CiviForm Slack workspace](https://app.slack.com/client/T01Q6PJQAES/C01R3BWAL1E).
 
-### Getting started
-
 To set up your environment and learn how to run a local CiviForm server and tests, see [Getting started.](https://github.com/civiform/civiform/wiki/Getting-started)
 
-### Outside contributors (not part of Exygy, Google, or a Civic Entity)
+## Outside contributors (not part of Exygy, Google, or a Civic Entity)
 
 We welcome outside contributions! You will need to fork the repo you want to work on and submit a PR this way. Additionally, for any issues you'd like to work on, leave a comment in the issue and one of the Outside Contributor Stewards will add you to the Outside Contributors GitHub group and assign the issue to you. 
 
-### Issue tracking
+## Issue tracking
 
 Development tasks are managed in the [GitHub issues](https://github.com/civiform/civiform/issues) for this repository. When you begin working on an issue, please self-assign it to indicate you're beginning work to avoid duplicate effort. 
 
@@ -23,9 +35,9 @@ Please coordinate your work with Nick Burgan and Isabel Shaw to assist in coordi
 
 If you're just getting started, check out issues labeled with [Good First Issue](https://github.com/civiform/civiform/issues?q=is%3Aopen+is%3Aissue+label%3A%22good+first+issue%22). Also check out issues in the [next milestone](https://github.com/civiform/civiform/milestones?direction=asc\&sort=due\_date\&state=open) so you can work on the highest-priority tasks.
 
-### Git workflows
+## Git workflows
 
-#### Command line
+### Command line
 
 To start working on a change, get the latest state from the github repository into your main branch then create a new local development branch:
 
@@ -110,17 +122,17 @@ Re-push your local branch to the github repository:
 ```sh
 git push
 ```
-#### GitHub Desktop
+### GitHub Desktop
 
 This is a stand alone UI that is installed from https://desktop.github.com/
 
-##### Add your repository (Needs updating for outside contributors)
+#### Add your repository (Needs updating for outside contributors)
 
 1. In the upper left click Current Repository.
 2. Selected Add -> Add Existing Repository...
 3. Navigate to the /civiform directory for your repository and select it.
 
-##### Create a new branch
+#### Create a new branch
 
 For each PR you create you'll want to make a new branch.
 
@@ -129,7 +141,7 @@ For each PR you create you'll want to make a new branch.
 3. Type in a name for the branch. Branches are unique across the project repo so, prefixing it with you userid and being specific to the PR will help prevent conflicts with others.
 4. Base your branch off of main in most cases.
 
-##### Locally Commit changes
+#### Locally Commit changes
 
 As you change files they will appear in the "changed files" section on the left, both edited and added one.
 
@@ -141,13 +153,13 @@ You can do this many times as you work and want to commit where you are.
 
 Note: Try to be careful and only commit the files you mean to.  Until you Push your local commits (below) you can try to uncommit, however it's success is not always gauranteed.
 
-##### Push changes to GitHub
+#### Push changes to GitHub
 
 1. In the upper right section click Push Origin
 
 Your changes are now available to be added to a PR in GitHub as outlined below.  You can commit and push as much as desired.
 
-##### Sync your repo and branch with main
+#### Sync your repo and branch with main
 
 As others merge in new code you may want or need to update your local repo and branches to also contain them.
 
@@ -165,7 +177,7 @@ If you're editing files that others have merged changes to you may need to resol
 
 When you're ready to have your code reviewed, open a pull request. After pushing a new branch there should be a "Compare & pull request" button on the github repository. Alternatively, go to the [new pull request](https://github.com/civiform/civiform/compare) page in github. If you are an outside contributor, you will need to use the `new pull request` button on your fork, with the `civiform/civiform` repository as the base.
 
-#### Guidelines for pull requests
+### Guidelines for pull requests
 
 - We want to generally follow the best practices in [these code author recommendation pages](https://google.github.io/eng-practices/review/developer/). We don't require strict adherence to them, but use these practices as inspiration when writing PRs.
 - When possible, create [small PRs](https://google.github.io/eng-practices/review/developer/small-cls.html) that are focused on one self-contained change. This speeds up the review process and submission process.
@@ -183,19 +195,19 @@ When you're ready to have your code reviewed, open a pull request. After pushing
 - Press the "re-request review" button (the "arrows pointing in a circle" icon next to the reviewer's name in the Reviewers section on the Conversation tab) when you've fixed all the things mentioned in the comments and are ready for the reviewer to re-review.
 - Resolve any minor, non-blocking comments. Blocking comments should only be resolved by the reviewer.
 
-#### Review guidelines
+### Review guidelines
 - We want to generally follow the best practices in [these code reviewer recommendation pages](https://google.github.io/eng-practices/review/reviewer/). We don't require strict adherence to them, but use these practices as inspiration when reviewing PRs.
 - If you are tagged as a reviewer, aim to turnaround the PR [as soon as you've reached a natural stopping point](https://google.github.io/eng-practices/review/reviewer/speed.html#fast). If that's not possible, aim for a turnaround time of at most 24 hours. Responding to any subsequent changes to your comments should be a priority and addressed ASAP.
 - Use [conventional comments](https://conventionalcomments.org) and note `(blocking)` vs. `(non-blocking)` comments. There are browser extensions to make using conventional comments easier, like [this one](https://chromewebstore.google.com/detail/conventional-comments/pagggmojbbphjnpcjeeniigdkglamffk?hl=en)
 - Resolve blocking comments after re-reviewing. Minor, non-blocking comments should be resolved by the implementer.
 
-#### Getting reviews on a pull request
+### Getting reviews on a pull request
 
 It's easy for the intention of code review comments to be unclear or get misinterpreted. To help with communication, reviewers are encouraged to use [conventional comments](https://conventionalcomments.org) and explicitly indicate that comments are `(blocking)`, where the discussion must be resolved for PR to be merged, or `(non-blocking)` where resolving the discussion is optional for the implementer.
 
-#### Adding Reviewers
+### Adding Reviewers
 
-##### CiviForm staff
+#### CiviForm staff
 
 You can select the reviewer you feel most has context on your PR. If you want a round robin review, add `civiform/developers` as a reviewer and a team member will be chosen. More details on [how to add roundrobin reviews here](https://docs.github.com/en/organizations/organizing-members-into-teams/managing-code-review-settings-for-your-team). Once that is done you can add the name of the team (`civiform/developers`) in the reviewer box and it will auto assign someone. Alternatively, you may use one of the subsystem groups to get a domain expert to review. Currently, these are:
 - `civiform/auth-system`
@@ -206,12 +218,12 @@ You can select the reviewer you feel most has context on your PR. If you want a 
 
 The teams can be viewed by expanding the `Teams` dropdown under `Developers` at [https://github.com/orgs/civiform/teams](https://github.com/orgs/civiform/teams). If you are a member of the `civiform` GitHub organization, feel free to add yourself to any focus areas you would like to conduct reviews for.
 
-##### Outside Contributors
+#### Outside Contributors
 In a comment on your PR, ping `@civiform/outside-contributor-stewards` to review your PR.
 
-### Workflow tips
+## Workflow tips
 
-#### 1. Provide comments concisely
+### 1. Provide comments concisely
 
 There are two ways to leave comments (whether giving or replying), and two interfaces to reply to a PR review request.  
 
@@ -221,7 +233,7 @@ The `Files` tab, will allow you to do the above as well "Start a review" when yo
 
 It's recommended that you batch comments this way to reduce email noise, provide a clear review, as well let you edit/delete comments before sending.
 
-#### 2. View changes since your last review
+### 2. View changes since your last review
 
 You can view only changes since your last Review (using `Review Changes` above)
 
@@ -234,11 +246,11 @@ When new commits occur you can see only those changes by finding `Changes from a
 
 GitHub kinda lets you do this ad hoc, but the UI is hard to use and it doesn't track where you left off if you're doing multiple review rounds.
 
-#### 3. Incrementally see your own PR changes
+### 3. Incrementally see your own PR changes
 
 You can do Tip #2 on your own PRs through the same process of selection the check box and publishing a Review.  You can just do a "comment" review and give a perfunctory comment of "Baselining for review"
 
-### Getting up to speed
+## Getting up to speed
 
 Want to get up to speed on this project? Awesome! Please see the following:
 
@@ -252,11 +264,11 @@ Want to get up to speed on this project? Awesome! Please see the following:
 * Work on at least one issue tagged with [`good first issue`](https://github.com/civiform/civiform/issues?q=is%3Aopen+is%3Aissue+label%3A%22good+first+issue%22) before moving to others. Feel free to ask for task recommendations in Slack.
 * Pair program with one of the project's main engineers. Reach out on Slack - we're happy to help!
 
-### Technical Design Reviews
+## Technical Design Reviews
 
 See the [Governance Processes](https://docs.civiform.us/governance-and-management/governance/governance-processes#technical-design-decisions) page for an overview of how technical design decisions are made and the process for creating a technical design document.
 
-### Outside Contributor Stewards
+## Outside Contributor Stewards
 This group will be volunteers from the group of CiviForm developers who will review and manage issues being tackled by outside contributors.
 
 * All non-trivial PRs should have at least two reviewers from the CiviForm engineering team.
