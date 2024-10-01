@@ -15,7 +15,7 @@ We welcome outside contributions! You will need to fork the repo you want to wor
 
 ### Issue tracking
 
-Development tasks are managed in the [GitHub issues](https://github.com/civiform/civiform/issues) for this repository. When you begin working on an issue, please self-assign or comment on it indicating you're beginning work to avoid duplicate effort. 
+Development tasks are managed in the [GitHub issues](https://github.com/civiform/civiform/issues) for this repository. When you begin working on an issue, please self-assign it to indicate you're beginning work to avoid duplicate effort. 
 
 If you are an outside contributor (i.e. not a member of Exygy, Google, or Seattle), you will not be able to assign yourself to an issue. Leave a comment in the issue asking to pick it up and one of the Outside Contributor Stewards will assign you the issue.
 
