@@ -19,7 +19,7 @@ Development tasks are managed in the [GitHub issues](https://github.com/civiform
 
 If you are an outside contributor (i.e. not a member of Exygy, Google, or Seattle), you will not be able to assign yourself to an issue. Leave a comment in the issue asking to pick it up and one of the Outside Contributor Stewards will assign you the issue.
 
-Please coordinate your work with Nick Burgan and Isabel Shaw to assist in coordination of work across teams. A ping in the Civiform Slack would be appreciated.
+Please coordinate your work with Nick Burgan and Isabel Shaw to assist in coordination of work across teams. A ping in the [Civiform Slack](https://join.slack.com/t/civiform/shared\_invite/zt-niap7ys1-RAICICUpDJfjpizjyjBr7Q) would be appreciated.
 
 If you're just getting started, check out issues labeled with [Good First Issue](https://github.com/civiform/civiform/issues?q=is%3Aopen+is%3Aissue+label%3A%22good+first+issue%22). Also check out issues in the [next milestone](https://github.com/civiform/civiform/milestones?direction=asc\&sort=due\_date\&state=open) so you can work on the highest-priority tasks.
 
