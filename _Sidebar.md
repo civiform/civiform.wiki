@@ -48,8 +48,8 @@
 #### System Design
 
 - [[Actions supported by core entities]]
-- [[Backend Data Model|System-Design-Backend-Data-Model.md]]
-- [[Data Versioning Model|System-Design-Data-Versioning-Model.md]]
+- [[Backend Data Model|System-Design-Backend-Data-Model]]
+- [[Data Versioning Model|System-Design-Data-Versioning-Model]]
 
 #### Deploy System
 
