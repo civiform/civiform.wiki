@@ -9,9 +9,17 @@ Join the conversation in the [CiviForm Slack workspace](https://app.slack.com/cl
 
 To set up your environment and learn how to run a local CiviForm server and tests, see [Getting started.](https://github.com/civiform/civiform/wiki/Getting-started)
 
+### Outside contributors (not part of Exygy, Google, or a Civic Entity)
+
+We welcome outside contributions! You will need to fork the repo you want to work on and submit a PR this way. Additionally, for any issues you'd like to work on, leave a comment in the issue and one of the Outside Contributor Stewards will add you to the Outside Contributors GitHub group and assign the issue to you. 
+
 ### Issue tracking
 
-Development tasks are managed in the [GitHub issues](https://github.com/civiform/civiform/issues) for this repository. When you begin working on an issue, please self-assign or comment on it indicating you're beginning work to avoid duplicate effort. Please coordinate your work with Nick Burgan and Isabel Shaw to assist in coordination of work across teams. A ping in the Civiform Slack would be appreciated.
+Development tasks are managed in the [GitHub issues](https://github.com/civiform/civiform/issues) for this repository. When you begin working on an issue, please self-assign or comment on it indicating you're beginning work to avoid duplicate effort. 
+
+If you are an outside contributor (i.e. not a member of Exygy, Google, or Seattle), you will not be able to assign yourself to an issue. Leave a comment in the issue asking to pick it up and one of the Outside Contributor Stewards will assign you the issue.
+
+Please coordinate your work with Nick Burgan and Isabel Shaw to assist in coordination of work across teams. A ping in the Civiform Slack would be appreciated.
 
 If you're just getting started, check out issues labeled with [Good First Issue](https://github.com/civiform/civiform/issues?q=is%3Aopen+is%3Aissue+label%3A%22good+first+issue%22). Also check out issues in the [next milestone](https://github.com/civiform/civiform/milestones?direction=asc\&sort=due\_date\&state=open) so you can work on the highest-priority tasks.
 
@@ -34,9 +42,17 @@ git fetch origin
 git checkout -b your_username/dev-branch-description origin/main
 ```
 
+For outside contributors, fork the repo into your namespace, then:
+```sh
+git clone git@github.com:<username>/civiform
+git remote add upstream git@github.com:civiform/civiform
+git fetch upstream
+git checkout -b dev-branch-description upstream/main
+```
+
 Then start making your changes. In general, smaller commits that make "one" logical change are easier to manage and change as development progresses. The 'Commit Guidelines' section in [this guide](https://git-scm.com/book/en/v2/Distributed-Git-Contributing-to-a-Project) has more discussion on commit best practices. The repository is configured such that all commits in a pull request are squashed into one commit when the pull request is merged so having many commits poses no issues.
 
-When you make a change the change initially is 'unstaged'. To package a change into a commit you need to instruct git to 'stage' the change. See [this guide](https://git-scm.com/book/en/v2/Git-Basics-Recording-Changes-to-the-Repository) for details on staged vs unstaged changes.
+When you make a change, the change initially is 'unstaged'. To package a change into a commit you need to instruct git to 'stage' the change. See [this guide](https://git-scm.com/book/en/v2/Git-Basics-Recording-Changes-to-the-Repository) for details on staged vs unstaged changes.
 
 ```sh
 # Shows what branch you are on and what files you have modified. All changes will start as unstaged.
@@ -69,11 +85,16 @@ When you are ready to have your commits reviewed, create a branch on the github 
 ```sh
 git push --set-upstream origin your_username/dev-branch-description
 ```
+This will push it to a new branch on the civiform repo, or on your fork if you're an outside contributor.
 
-If you need to make any changes before merging into origin/main, first get any new commits from the github repository and merge them into your local branch:
+If you need to make any changes before merging into main, first get any new commits from the github repository and merge them into your local branch:
 
 ```sh
 git pull
+```
+Or for outside contributors on a fork:
+```sh
+git pull upstream
 ```
 
 Make the desired changes.  Then stage and package them into another commit:
@@ -93,7 +114,7 @@ git push
 
 This is a stand alone UI that is installed from https://desktop.github.com/
 
-##### Add your repository
+##### Add your repository (Needs updating for outside contributors)
 
 1. In the upper left click Current Repository.
 2. Selected Add -> Add Existing Repository...
@@ -142,7 +163,7 @@ If you're editing files that others have merged changes to you may need to resol
 
 ### Creating a pull request
 
-When you're ready to have your code reviewed, open a pull request. After pushing a new branch there should be a "Compare & pull request" button on the github repository. Alternatively, go to the [new pull request](https://github.com/civiform/civiform/compare) page in github.
+When you're ready to have your code reviewed, open a pull request. After pushing a new branch there should be a "Compare & pull request" button on the github repository. Alternatively, go to the [new pull request](https://github.com/civiform/civiform/compare) page in github. If you are an outside contributor, you will need to use the `new pull request` button on your fork, with the `civiform/civiform` repository as the base.
 
 #### Guidelines for pull requests
 
@@ -174,6 +195,8 @@ It's easy for the intention of code review comments to be unclear or get misinte
 
 #### Adding Reviewers
 
+##### CiviForm staff
+
 You can select the reviewer you feel most has context on your PR. If you want a round robin review, add `civiform/developers` as a reviewer and a team member will be chosen. More details on [how to add roundrobin reviews here](https://docs.github.com/en/organizations/organizing-members-into-teams/managing-code-review-settings-for-your-team). Once that is done you can add the name of the team (`civiform/developers`) in the reviewer box and it will auto assign someone. Alternatively, you may use one of the subsystem groups to get a domain expert to review. Currently, these are:
 - `civiform/auth-system`
 - `civiform/core-application`
@@ -182,6 +205,9 @@ You can select the reviewer you feel most has context on your PR. If you want a 
 - `civiform/export-api`
 
 The teams can be viewed by expanding the `Teams` dropdown under `Developers` at [https://github.com/orgs/civiform/teams](https://github.com/orgs/civiform/teams). If you are a member of the `civiform` GitHub organization, feel free to add yourself to any focus areas you would like to conduct reviews for.
+
+##### Outside Contributors
+In a comment on your PR, ping `@civiform/outside-contributor-stewards` to review your PR.
 
 ### Workflow tips
 
@@ -229,3 +255,12 @@ Want to get up to speed on this project? Awesome! Please see the following:
 ### Technical Design Reviews
 
 See the [Governance Processes](https://docs.civiform.us/governance-and-management/governance/governance-processes#technical-design-decisions) page for an overview of how technical design decisions are made and the process for creating a technical design document.
+
+### Outside Contributor Stewards
+This group will be volunteers from the group of CiviForm developers who will review and manage issues being tackled by outside contributors.
+
+* All non-trivial PRs should have at least two reviewers from the CiviForm engineering team.
+* Take extra care in reviewing these PRs to ensure they do not introduce vulnerabilities, such as XSS and SQL injection.
+* You will need to add people who would like to tackle issues to the [Outside Contributors](https://github.com/orgs/civiform/teams/outside-contributors/members) team.
+* When someone pings @civiform/outside-contributor-stewards to have their PR reviewed, assign two people from the civiform/developers team to review it.
+* Ensure the PR mentions the issue it addresses. When the PR is merged, close the issue and move the status to "Done".
