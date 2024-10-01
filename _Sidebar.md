@@ -53,5 +53,5 @@
 
 #### Deploy System
 
-- [[Developer Guide|Deploy-System.md]]
+- [[Developer Guide]]
 - [[Seeding and exporting database data]]
