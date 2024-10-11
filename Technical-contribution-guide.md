@@ -23,7 +23,11 @@ To set up your environment and learn how to run a local CiviForm server and test
 
 ## Outside contributors (not part of Exygy, Google, or a Civic Entity)
 
-We welcome outside contributions! You will need to fork the repo you want to work on and submit a PR this way. Additionally, for any issues you'd like to work on, leave a comment in the issue and one of the Outside Contributor Stewards will add you to the Outside Contributors GitHub group and assign the issue to you. 
+We welcome outside contributions!
+
+If you are interested in contributing to CiviForm, send a message to our [#outside-contributors](https://civiform.slack.com/archives/C07S691HDU0) Slack channel. Include the GitHub Issue you'd like to work on and one of the Outside Contributor Stewards will get back to you.
+
+Once approved to work on the issue you will need to fork the repo and submit pull requests via the fork. 
 
 ## Issue tracking
 
