@@ -27,7 +27,7 @@ We welcome outside contributions!
 
 If you are interested in contributing to CiviForm, send a message to our [#outside-contributors](https://civiform.slack.com/archives/C07S691HDU0) Slack channel. Include the GitHub Issue you'd like to work on and one of the Outside Contributor Stewards will get back to you. 
 
-Issues with the [good first issue](https://github.com/civiform/civiform/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) label are a good starting point for people new to the project.
+Issues with the [good first issue](https://github.com/civiform/civiform/issues?q=is%3Aopen+label%3A%22good+first+issue%22+no%3Aassignee) label are a good starting point for people new to the project.
 
 Once approved to work on the issue you will need to fork the repo and submit pull requests via the fork. 
 
