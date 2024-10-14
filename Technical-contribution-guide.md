@@ -1,14 +1,14 @@
 ## Table of contents
 
 - [Getting started](#getting-started)
-- [Outside contributors (not part of Exygy, Google, or a Civic Entity)](#outside-contributors-not-part-of-exygy-google-or-a-civic-entity)
+- [Community contributors (not part of Exygy, Google, or a Civic Entity)](#community-contributors-not-part-of-exygy-google-or-a-civic-entity)
 - [Issue tracking](#issue-tracking)
 - [Git workflows](#git-workflows)
 - [Creating a pull request](#creating-a-pull-request)
 - [Workflow tips](#workflow-tips)
 - [Getting up to speed](#getting-up-to-speed)
 - [Technical Design Reviews](#technical-design-reviews)
-- [Outside Contributor Stewards](#outside-contributor-stewards)
+- [Community Contributor Stewards](#community-contributor-stewards)
 
 
 ## Getting started
@@ -21,11 +21,11 @@ Join the conversation in the [CiviForm Slack workspace](https://app.slack.com/cl
 
 To set up your environment and learn how to run a local CiviForm server and tests, see [Getting started.](https://github.com/civiform/civiform/wiki/Getting-started)
 
-## Outside contributors (not part of Exygy, Google, or a Civic Entity)
+## Community contributors (not part of Exygy, Google, or a Civic Entity)
 
-We welcome outside contributions!
+We welcome community contributions!
 
-If you are interested in contributing to CiviForm, send a message to our [#outside-contributors](https://civiform.slack.com/archives/C07S691HDU0) Slack channel. Include the GitHub Issue you'd like to work on and one of the Outside Contributor Stewards will get back to you. 
+If you are interested in contributing to CiviForm, send a message to our [#community-contributors](https://civiform.slack.com/archives/C07S691HDU0) Slack channel. Include the GitHub Issue you'd like to work on and one of the Community Contributor Stewards will get back to you. 
 
 Issues with the [good first issue](https://github.com/civiform/civiform/issues?q=is%3Aopen+label%3A%22good+first+issue%22+no%3Aassignee) label are a good starting point for people new to the project.
 
@@ -34,8 +34,6 @@ Once approved to work on the issue you will need to fork the repo and submit pul
 ## Issue tracking
 
 Development tasks are managed in the [GitHub issues](https://github.com/civiform/civiform/issues) for this repository. When you begin working on an issue, please self-assign it to indicate you're beginning work to avoid duplicate effort. 
-
-If you are an outside contributor (i.e. not a member of Exygy, Google, or Seattle), you will not be able to assign yourself to an issue. Leave a comment in the issue asking to pick it up and one of the Outside Contributor Stewards will assign you the issue.
 
 Please coordinate your work with Nick Burgan and Isabel Shaw to assist in coordination of work across teams. A ping in the [Civiform Slack](https://join.slack.com/t/civiform/shared\_invite/zt-niap7ys1-RAICICUpDJfjpizjyjBr7Q) would be appreciated.
 
@@ -60,7 +58,7 @@ git fetch origin
 git checkout -b your_username/dev-branch-description origin/main
 ```
 
-For outside contributors, fork the repo into your namespace, then:
+For community contributors, fork the repo into your namespace, then:
 ```sh
 git clone git@github.com:<username>/civiform
 git remote add upstream git@github.com:civiform/civiform
@@ -103,14 +101,14 @@ When you are ready to have your commits reviewed, create a branch on the github 
 ```sh
 git push --set-upstream origin your_username/dev-branch-description
 ```
-This will push it to a new branch on the civiform repo, or on your fork if you're an outside contributor.
+This will push it to a new branch on the civiform repo, or on your fork if you're an community contributor.
 
 If you need to make any changes before merging into main, first get any new commits from the github repository and merge them into your local branch:
 
 ```sh
 git pull
 ```
-Or for outside contributors on a fork:
+Or for community contributors on a fork:
 ```sh
 git pull upstream
 ```
@@ -132,7 +130,7 @@ git push
 
 This is a stand alone UI that is installed from https://desktop.github.com/
 
-#### Add your repository (Needs updating for outside contributors)
+#### Add your repository (Needs updating for community contributors)
 
 1. In the upper left click Current Repository.
 2. Selected Add -> Add Existing Repository...
@@ -181,7 +179,7 @@ If you're editing files that others have merged changes to you may need to resol
 
 ### Creating a pull request
 
-When you're ready to have your code reviewed, open a pull request. After pushing a new branch there should be a "Compare & pull request" button on the github repository. Alternatively, go to the [new pull request](https://github.com/civiform/civiform/compare) page in github. If you are an outside contributor, you will need to use the `new pull request` button on your fork, with the `civiform/civiform` repository as the base.
+When you're ready to have your code reviewed, open a pull request. After pushing a new branch there should be a "Compare & pull request" button on the github repository. Alternatively, go to the [new pull request](https://github.com/civiform/civiform/compare) page in github. If you are an community contributor, you will need to use the `new pull request` button on your fork, with the `civiform/civiform` repository as the base.
 
 ### Guidelines for pull requests
 
@@ -224,8 +222,8 @@ You can select the reviewer you feel most has context on your PR. If you want a 
 
 The teams can be viewed by expanding the `Teams` dropdown under `Developers` at [https://github.com/orgs/civiform/teams](https://github.com/orgs/civiform/teams). If you are a member of the `civiform` GitHub organization, feel free to add yourself to any focus areas you would like to conduct reviews for.
 
-#### Outside Contributors
-In a comment on your PR, ping `@civiform/outside-contributor-stewards` to review your PR.
+#### Community Contributors
+In a comment on your PR, ping `@civiform/community-contributor-stewards` to review your PR.
 
 ## Workflow tips
 
@@ -274,11 +272,11 @@ Want to get up to speed on this project? Awesome! Please see the following:
 
 See the [Governance Processes](https://docs.civiform.us/governance-and-management/governance/governance-processes#technical-design-decisions) page for an overview of how technical design decisions are made and the process for creating a technical design document.
 
-## Outside Contributor Stewards
-This group will be volunteers from the group of CiviForm developers who will review and manage issues being tackled by outside contributors.
+## Community Contributor Stewards
+This group will be volunteers from the group of CiviForm developers who will review and manage issues being tackled by community contributors.
 
 * All non-trivial PRs should have at least two reviewers from the CiviForm engineering team.
 * Take extra care in reviewing these PRs to ensure they do not introduce vulnerabilities, such as XSS and SQL injection.
-* You will need to add people who would like to tackle issues to the [Outside Contributors](https://github.com/orgs/civiform/teams/outside-contributors/members) team.
-* When someone pings @civiform/outside-contributor-stewards to have their PR reviewed, assign two people from the civiform/developers team to review it.
+* You will need to add people who would like to tackle issues to the [Community Contributors](https://github.com/orgs/civiform/teams/community-contributors/members) team.
+* When someone pings @civiform/community-contributor-stewards to have their PR reviewed, assign two people from the civiform/developers team to review it.
 * Ensure the PR mentions the issue it addresses. When the PR is merged, close the issue and move the status to "Done".
