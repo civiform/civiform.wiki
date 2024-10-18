@@ -110,6 +110,23 @@ To prevent this, do the following steps.
 
 You can also use a [Docker access token](https://docs.docker.com/security/for-developers/access-tokens/) to authenticate your requests. Authenticated requests have a higher limit (200 pulls per 6 hours).
 
+### Error response from daemon: network ... not found
+
+This may happen when trying to `bin/run-dev`. Here's an example error message:
+
+```
+Error response from daemon: network 4ef09c890b81c45bb3cc700cbc2c3f2bfcccbbd3168378b2b00a74dccf682992 not found
+```
+
+To fix:
+1. In VS Code, open the docker side panel
+1. Right click each container
+1. Click "Compose down"
+1. Wait for all the containers to be stopped
+1. Invoke `docker system prune`
+1. Enter 'y'
+1. Your codespace should be clean and the error should go away!
+
 ## auth
 
 ### Test `app.SecurityBrowserTest.basicOidcLogin` or Test `app.SecurityBrowserTest.mergeLogins` failed
