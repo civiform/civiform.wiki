@@ -21,7 +21,6 @@
 - [[Authentication Providers]]
 - [[Data versioning model]]
 - [[Database]]
-- [[CiviForm Design System]]
 - [[Dependencies]]
 - [[Development Testing]]
 - [[Durable Jobs]]
@@ -47,7 +46,11 @@
 - [[Updating Can I Use Lite]]
 
 #### CiviForm Design System
+- [[Styles: Text, color, spacing]]
+- [[Alert]]
 - [[Button]]
+- [[Button group]]
+- [[Footer]]
 
 #### System Design
 
