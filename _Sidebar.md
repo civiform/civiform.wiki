@@ -46,6 +46,9 @@
 - [[Troubleshooting]]
 - [[Updating Can I Use Lite]]
 
+#### CiviForm Design System
+- [[Button]]
+
 #### System Design
 
 - [[Actions supported by core entities]]
