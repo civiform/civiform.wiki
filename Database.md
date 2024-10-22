@@ -352,7 +352,7 @@ Internal tables used by the Play Framework for applying and recording database e
 | -------------------------------------- | --------- | -------- | ----------- | --------------------------------------------------- |
 | id                                     | bigint    | not null | PRIMARY KEY |                                                     |
 | name                                   | varchar   |          |             | Name of the program, unique per program, but not in the database. Different versions of the same program are linked by their immutable name. |
-| description                            | varchar   |          |             | Description of the program                          |
+| description                            | varchar   |          |             | Private note about the program viewable only to admins.                          |
 | block\_definitions                     | jsonb     | not null |             | Screens are defined here along with linking questions to screens |
 | slug                                   | varchar   |          |             | Used when creating a permalink to the new application of a program. A URL-safe version of the name. |
 | localized\_name                        | jsonb     |          |             | Translated versions of the program name             |
