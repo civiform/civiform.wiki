@@ -1,4 +1,3 @@
-# CiviForm Design system
 Some blurb about how our design system works
 ## Styles
 [Color]
