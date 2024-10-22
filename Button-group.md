@@ -2,9 +2,9 @@
 `
 ## How we use the component
 ### Variants
-`.usa-button--outline`  Transparent button with a color stroke.
-`.usa-button--big` A bigger button.
-`.usa-button--unstyled`  A button that looks like a link.
+* `.usa-button--outline`  Transparent button with a color stroke.
+* `.usa-button--big` A bigger button.
+* `.usa-button--unstyled`  A button that looks like a link.
 
 ## Best practices
 ### When to use
