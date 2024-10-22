@@ -5,13 +5,13 @@ Ask for access to the following resources:
 * Slack (https://civiform.slack.com)
     * Ask your team lead to add you to relevant channels and the @engineers group.
     * We use our Slack status to keep each other updated on our availability. If you are going to be OOO or otherwise have reduced capacity for responding to requests, please update your Slack status accordingly.
-* Google Groups - ask an Exygy engineer or send a message to @engineers in the #eng-general Slack channel for the following memberships:
+* Google Groups - ask an Exygy engineer or send a message to @engineers in the #eng-general Slack channel for the following memberships (provide them with your email address):
   * civiform-engineers: This will give you access to the CiviForm shared calendar, which contains items such as on-call rotations and holidays for the different engineering teams.
   * civiform-announce
   * civiform-technical
   * civiform-governance (optional, but you'll want it if you're working with a civic entity)
 * Github (https://github.com/civiform)
-  * Ask an Exygy engineer to add you to [the "developers" team](https://github.com/orgs/civiform/teams/developers) (this link will 404 until you've been added). You will start receiving [round-robin pull request reviews](https://github.com/civiform/civiform/wiki/Technical-contribution-guide#adding-reviewers).
+  * Ask an Exygy engineer to add you to [the "developers" team](https://github.com/orgs/civiform/teams/developers) (this link will 404 until you've been added). Provide them with your github username. You will start receiving [round-robin pull request reviews](https://github.com/civiform/civiform/wiki/Technical-contribution-guide#adding-reviewers).
 * DockerHub (optional; if at Google, you need to pay for the professional one)
   * If you're running the code through [GitHub codespaces](https://github.com/civiform/civiform/wiki/Getting-started#using-github-codespaces), you shouldn't need docker access.
   * You probably won't need access to the Civiform org account, but you'll need an account to be able to pull images.
