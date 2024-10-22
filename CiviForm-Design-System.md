@@ -1,15 +1,15 @@
 Some blurb about how our design system works
 ## Styles
-[Color]
-[Spacing]
-[Text]
+* [Color](https://github.com/civiform/civiform/wiki/CiviForm-Design-System#alert)
+* [Spacing](https://github.com/civiform/civiform/wiki/CiviForm-Design-System#alert)
+* [Text](https://github.com/civiform/civiform/wiki/CiviForm-Design-System#alert)
 
 ## All components
-[Alert](https://github.com/civiform/civiform/wiki/CiviForm-Design-System#alert)
-[Buttons](https://github.com/civiform/civiform/wiki/CiviForm-Design-System#button)
-[Button group]
-[Footer]
-[Nav]
+* [Alert](https://github.com/civiform/civiform/wiki/CiviForm-Design-System#alert)
+* [Buttons](https://github.com/civiform/civiform/wiki/CiviForm-Design-System#button)
+* [Button group]
+* [Footer]
+* [Nav]
 If you aren't finding a specific component listed above, please see the [USWDS component documentation](https://designsystem.digital.gov/components/overview/).
 
 ## Button
