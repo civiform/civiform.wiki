@@ -1,0 +1,24 @@
+When to use
+When an action needs to be initiated by the user, such as submitting a form or making a selection.
+To provide clear and concise next steps for the user.
+Less popular or less important actions may be visually styled as links.
+When Not to Use
+When you have more than one link that constitutes navigation, consider using a menu.
+If you are using a button styled as a link, consider using a link element if possible.
+Usability
+
+Give the main action on a page the "primary" style. Styling the "primary" action distinguishes it from other buttons on the page.
+Place buttons in a prominent location on the page.
+Content Guidelines
+
+Use action-oriented language for the button text.
+Button text should be no longer than 4 words, with fewer than 20 characters including spaces and no punctuation.
+Keep the button text concise and to the point.
+Accessibility Notes
+
+Ensure that the button is properly labeled and accessible to screen readers.
+Provide clear visual indication of the button state (e.g., disabled, hover, active).
+Ensure that the button is keyboard accessible and can be triggered by the enter or space keys.
+When to use something else
+Links
+Button groups
