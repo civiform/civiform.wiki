@@ -21,6 +21,11 @@ Join the conversation in the [CiviForm Slack workspace](https://app.slack.com/cl
 
 To set up your environment and learn how to run a local CiviForm server and tests, see [Getting started.](https://github.com/civiform/civiform/wiki/Getting-started)
 
+<!--- 
+HEY YOU!!! Yes you!
+
+If you update this header you need to update the link in .github/workflows/contributor_response.yml
+-->
 ## Community contributors (not part of Exygy, Google, or a Civic Entity)
 
 We welcome community contributions!
