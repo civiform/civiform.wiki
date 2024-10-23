@@ -31,6 +31,7 @@
 * Ensure that the button is properly labeled and accessible to screen readers.
 * Provide clear visual indication of the button state (e.g., disabled, hover, active).
 * Ensure that the button is keyboard accessible and can be triggered by the enter or space keys.
+* [USWDS Button accessibility test](https://designsystem.digital.gov/components/button/accessibility-tests/)
 
 ### When to use something else
 * Links
