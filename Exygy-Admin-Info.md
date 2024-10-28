@@ -29,6 +29,7 @@ First, you will need to regenerate the certificate used for the target site (in 
 3. Add the CNAME/Value for the domain validation for the certificate as described in the previous link. Each domain needs to have a separate entry. Wait for each domain to be validated.
 3. Redeploy the target site with the updated certificate set in the config for `SSL_CERTIFICATE_ARN`.
 
+Next, we will set up the redirect in CloudFlare.
 1. Log in to CloudFlare -> Dev-services@exygy.com's account
 2. Click `civiform.dev`
 3. On the left nav, go to `Rules -> Redirect Rules`
