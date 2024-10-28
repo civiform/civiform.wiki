@@ -20,7 +20,7 @@
   * Choose the `civiform-resource-check-action` permission. Click `Next`.
   * Enter `civiform-resource-check-action` for the role name. Click `Create role`.
 
-## Redirect one domain to another (e.g. miami-demo.civiform.dev to civiform-demo.civiform.dev)
+## Redirect one domain to another
 Below as an example, we will redirect `miami-demo.civiform.dev` to `civiform-demo.civiform.dev`. The "redirected site" is `miami-demo` and the "target site" is `civiform-demo`.
 
 First, you will need to regenerate the certificate used for the target site (in this case `civiform-demo.civiform.dev`) to include the redirected site as a valid domain for the certificate. 
