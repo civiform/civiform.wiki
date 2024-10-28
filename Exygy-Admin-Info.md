@@ -23,11 +23,15 @@
 ## Redirect one domain to another
 Below as an example, we will redirect `miami-demo.civiform.dev` to `civiform-demo.civiform.dev`. The "redirected site" is `miami-demo` and the "target site" is `civiform-demo`.
 
+_**It seems this part actutally isn't necessary. When CloudFlare redirects the request, it seems the load balancer sees the request as civiform-demo.civiform.dev already, so no need to mess with the certificate. I'm leaving it here just in case we need to do this in the future.**_
+
 First, you will need to regenerate the certificate used for the target site (in this case `civiform-demo.civiform.dev`) to include the redirected site as a valid domain for the certificate. 
 1. Go to AWS Certificate Manager for the target site's account.
 2. Create a new certificate (see https://github.com/civiform/civiform/wiki/Deploy-System), adding the both the target and redirected sites (along with any others existing in the current certificate).
 3. Add the CNAME/Value for the domain validation for the certificate as described in the previous link. Each domain needs to have a separate entry. Wait for each domain to be validated.
 3. Redeploy the target site with the updated certificate set in the config for `SSL_CERTIFICATE_ARN`.
+
+_**This part we have to do.**_
 
 Next, we will set up the redirect in CloudFlare.
 1. Log in to CloudFlare -> Dev-services@exygy.com's account
