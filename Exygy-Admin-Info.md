@@ -19,3 +19,26 @@
   * Click `Next`
   * Choose the `civiform-resource-check-action` permission. Click `Next`.
   * Enter `civiform-resource-check-action` for the role name. Click `Create role`.
+
+## Redirect one domain to another (e.g. miami-demo.civiform.dev to civiform-demo.civiform.dev)
+Below as an example, we will redirect `miami-demo.civiform.dev` to `civiform-demo.civiform.dev`. The "redirected site" is `miami-demo` and the "target site" is `civiform-demo`.
+
+First, you will need to regenerate the certificate used for the target site (in this case `civiform-demo.civiform.dev`) to include the redirected site as a valid domain for the certificate. 
+1. Go to AWS Certificate Manager for the target site's account.
+2. Create a new certificate (see https://github.com/civiform/civiform/wiki/Deploy-System), adding the both the target and redirected sites (along with any others existing in the current certificate).
+3. Add the CNAME/Value for the domain validation for the certificate as described in the previous link. Each domain needs to have a separate entry. Wait for each domain to be validated.
+3. Redeploy the target site with the updated certificate set in the config for `SSL_CERTIFICATE_ARN`.
+
+1. Log in to CloudFlare -> Dev-services@exygy.com's account
+2. Click `civiform.dev`
+3. On the left nav, go to `Rules -> Redirect Rules`
+4. Create a new rule.
+  * Custom filter expression
+  * `Hostname` `equals` `miami-demo.civiform.dev`
+  * URL redirect type `Dynamic`, expression `concat("https://civiform-demo.civiform.dev", http.request.uri.path)`, Status code `301`. Ensure `Preserve query string` is checked.
+  * Order doesn't matter (where the rule fires after)
+5. On the left nav, go to `Rules -> Redirect Rules`
+6. Find and edit the entry for the one you want to change, or create a new one if it doesn't exist yet.
+  * `Name` should be the pre-redirected name (`miami-demo`)
+  * `Target` should be the load balancer address of the site you are redirecting to (`civiform-demo-civiform-lb-1366112934.us-east-1.elb.amazonaws.com`)
+  * Select `Proxy status` so the redirect rule can take place.
