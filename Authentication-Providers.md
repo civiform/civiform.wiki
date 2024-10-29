@@ -601,7 +601,7 @@ OIDC for the IDCS applicant flow can be tested locally.  Out of the box, `bin/ru
 The logged out landing page has a Log In button that will redirect to the dev OIDC server.  Enter any user/pass you like and accept the subsequent claims page.  You'll then be redirected back to CiviForm.
 
 Note:
-* You need to have a local IP route for the `dev-oidc` hostname in your /etc/hosts file so your browser can find the container: EG `127.0.0.1 dev-oidc`
+* You need to set up routing for local testing: [[[Setting up routing for local testing](Getting-started#setting-up-routing-for-local-testing)]]
 * You may need to disable any proxy setup in your browser if you can't access the login page when you click 'Log In'
 * The Login page will ask for an artbitrary User ID and email, enter anything you like.  The User ID will be used as your Account ID.
 * The second page in the login is confirming the claims. Just accept the request.
