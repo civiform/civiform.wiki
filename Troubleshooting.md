@@ -146,6 +146,23 @@ If no call is made to `play.test.Helpers.stop` after the test completes, the
 Postgres connection will be leaked and potentially cause unrelated tests to fail
 with the above error.
 
+### Broken down evolution script
+
+If the down script for an evolution is broken, Play can end up in a broken, difficult to resolve state if it needs to run the down script. Fixing the down script is similarly difficult. This is because:
+- For each evolution, Play stores the up script, down script, and a hash of the file in the `play_evolutions` table.
+- When Play notices that an evolution file has changed from its internal hash of that file, it tries to run all the down scripts it has stored to get back to that evolution, runs down script for the changed file, and then re-runs the up scripts for that file and all the evolutions after it.
+- If the down script is broken in some way, e.g. because of a syntax error, it can't run it, so it can never get back to the evolution before the file that was changed.
+
+The resolution is to manually update the down script in the database to allow it to run, with something like this, which clears the down script for evolution `78`:
+
+```sql
+UPDATE public.play_evolutions
+    SET revert_script = 'SELECT ''no-op'';'
+    WHERE id = 78;
+```
+
+If the down script is important to run for later down scripts, you'll need to change this query to set the `revert_script` to the query you want to run.
+
 ## Running locally
 
 ### type UntrailingController is not a member of package controllers
