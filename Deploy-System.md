@@ -72,6 +72,11 @@ In AWS, a "user" and "account" are two different things.
 
 To access the Exygy CiviForm instances, ask an Exygy engineer in the #eng-general channel to make you a user, and optionally, a development account to deploy your own test CiviForm instance into.
 
+If you get a development account, please also add your account to be tracked through the resource checker, so you can be alerted if you accidentally forget not to tear down resources. The steps to do that will be:
+* Create an [environment variable](https://github.com/civiform/civiform-staging-deploy/settings/environments) for the dev account that was created. Within that environment add the following environment secrets:
+  * ACCOUNT_ID - set to the AWS account ID, which can be found below the account name in [AWS](https://d-9067ac8222.awsapps.com/start/#/)
+  * SLACK_USER_ID - this ID can be found in slack by clicking on the user's full profile (by clicking on their name), navigating to the three dot menu, and clicking "Copy Member ID"
+
 ### (For Exygy engineers) How to create a new user
 1. Log in with your AWS root user (ask Nick to set one up for you if you don't already have one).
 2. Navigate to [IAM Identity Center Users](https://us-east-1.console.aws.amazon.com/singlesignon/home?region=us-east-1#!/instances/72233fa322bcade3/users).
