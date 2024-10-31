@@ -76,6 +76,7 @@ If you get a development account, please also add your account to be tracked thr
 * Create an [environment variable](https://github.com/civiform/civiform-staging-deploy/settings/environments) for the dev account that was created. Within that environment add the following environment secrets:
   * ACCOUNT_ID - set to the AWS account ID, which can be found below the account name in [AWS](https://d-9067ac8222.awsapps.com/start/#/)
   * SLACK_USER_ID - this ID can be found in slack by clicking on the user's full profile (by clicking on their name), navigating to the three dot menu, and clicking "Copy Member ID"
+* Add the new account to the resource check [inputs](https://github.com/civiform/civiform-staging-deploy/blob/main/.github/workflows/aws_multiple_account_resource_check.yaml#L9) and [jobs](https://github.com/civiform/civiform-staging-deploy/blob/main/.github/workflows/aws_multiple_account_resource_check.yaml#L45) sections
 
 ### (For Exygy engineers) How to create a new user
 1. Log in with your AWS root user (ask Nick to set one up for you if you don't already have one).
