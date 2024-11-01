@@ -314,6 +314,21 @@ Use the `test.step` function to wrap multiple lines together into a logical grou
 
 ### Screenshot diffing
 
+#### How to update screenshots
+
+Update screenshots locally with `-u`:
+
+```
+bin/run-browser-tests some_file.test.ts -u
+```
+
+Update screenshots from GitHub with:
+```
+bin/sync-failed-browser-test-images
+```
+
+#### How to add new screenshots
+
 Screenshot tests are implemented with
 [playwright](https://playwright.dev/docs/screenshots).
 To add a screenshot test, simply
