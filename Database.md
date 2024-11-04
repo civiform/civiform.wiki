@@ -367,6 +367,8 @@ Internal tables used by the Play Framework for applying and recording database e
 | acls                                   | jsonb     |          |             | In the Program Details screen, when the program visibility is set to "Visible to selected trusted intermediaries only", this contains the list of IDs of the TI organizations allowed to view this program. |
 | localized\_summary\_image\_description | jsonb     |          |             | A localized description of the summary image used for the program, used as alt text on the image. |
 | summary\_image\_file\_key              | varchar   |          |             | A key used to fetch the program's summary image from cloud storage |
+| localized\_short\_description          | jsonb     | not null |             | Translated versions of a short program description (< 100 characters) |
+| application\_steps                     | jsonb     | not null |             | Overall steps an application should be aware of when applying to a program |
 
 <details><summary>Indexes</summary>
 
