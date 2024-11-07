@@ -2,7 +2,7 @@
 
 - [Quickstart](#quickstart)
 - [Commonly Used CLI Commands](#commonly-used-cli-commands)
-- [Setting up your environment locally](#setting-up-your-environment-locally-discouraged)
+- [Setting up your environment locally](#setting-up-your-environment-locally)
   - [A note on IDEs](#a-note-on-ides)
     - [Running SBT](#running-sbt)
     - [Configuring IntelliJ](#configuring-intellij)
@@ -69,7 +69,7 @@ Congratulations! You can now build and run CiviForm.
 >
 > Find the cheat sheet [here](https://github.com/civiform/civiform/wiki/Common-CLI-Commands).
 
-# Setting up your environment locally (Discouraged)
+# Setting up your environment locally
 The following steps indicate how to run CiviForm locally on your computer (which shouldn’t be needed for most developers). Note that to run CiviForm, you will need to install docker on your computer.
 
 > [! IMPORTANT]
