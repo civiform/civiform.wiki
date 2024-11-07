@@ -72,7 +72,7 @@ Congratulations! You can now build and run CiviForm.
 # Setting up your environment locally
 The following steps indicate how to run CiviForm locally on your computer (which shouldn’t be needed for most developers). Note that to run CiviForm, you will need to install docker on your computer.
 
-> [!IMPORTANT]
+> [!TIP]
 > These steps won't be needed if you're using [GitHub codespaces](https://github.com/civiform/civiform/wiki/github-codespaces)
 
 > [!NOTE]
