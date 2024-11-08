@@ -30,7 +30,7 @@ If you update this header you need to update the link in .github/workflows/contr
 
 We welcome community contributions!
 
-If you are interested in contributing to CiviForm, send a message to our [#community-contributors](https://civiform.slack.com/archives/C07S691HDU0) Slack channel. Include the GitHub Issue you'd like to work on and one of the Community Contributor Stewards will get back to you. 
+If you are interested in contributing to CiviForm, send a message to our [#community-contributors](https://civiform.slack.com/archives/C07S691HDU0) Slack channel. Include the GitHub Issue you'd like to work on and a note about your interest in CiviForm and one of the Community Contributor Stewards will get back to you. 
 
 Issues with the [good first issue](https://github.com/civiform/civiform/issues?q=is%3Aopen+label%3A%22good+first+issue%22+no%3Aassignee) label are a good starting point for people new to the project.
 
