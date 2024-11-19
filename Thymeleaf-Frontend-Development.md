@@ -65,6 +65,9 @@ Icons can be used with the following snippet. Replace `foo` with the name of the
 
 Where one exists, we prefer to use [USWDS components](https://designsystem.digital.gov/components/overview/) and styles. This provides a UX consistent with other government websites, and USWDS components are designed with a11y in mind. We want to use USWDS styles over Tailwind styles where possible.
 
+> [!TIP]
+> USWDS has tailwind-like utility classes, which are listed on the (USWDS Utilities site](https://designsystem.digital.gov/utilities/)
+
 When we talk about USWDS "components", we mostly mean that we are adding appropriate CSS classes to elements. USWDS uses some JavaScript to look for those CSS classes and make the elements dynamic in some cases (launching modals, opening a date picker, accordions, etc). For the most part, this means that we don't need to use much TypeScript on the frontend, and most of it can go away when the Thymeleaf code is live. The few exceptions are modals, toasts, and enumerator questions.
 
 We try to modify the styles on USWDS components as little as possible, but there are instances where the default style creates an unintended result. In those cases, we can add custom styles to [_uswds-theme-custom-styles.scss](https://github.com/civiform/civiform/blob/main/server/app/assets/stylesheets/uswds/_uswds-theme-custom-styles.scss). As this file gets bigger, we can think about a refactor to split up the styles into a more modular setup.
