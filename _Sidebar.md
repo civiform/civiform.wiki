@@ -11,6 +11,7 @@
 - [[Design Contribution and Support]]
 - [[Tips and Shortcuts]]
 - [[Common CLI Commands]]
+- [[Glossary]]
 
 #### Special topics
 
