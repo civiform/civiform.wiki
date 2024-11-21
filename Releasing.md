@@ -6,7 +6,7 @@ Releases are created weekly by the on-call engineer on Tuesday before 12pm Pacif
 New releases go through a QA process that takes them from a draft state to fully published. The QA process is best-effort for official release images, and may be skipped if resources are not available.
 
 > [!IMPORTANT]
-> If the release is going to be late, email civiform-announce@googlegroups.com and civiform-technical@googlegroups.com to let admins know when to expect a new release.
+> If the release is going to be late, email civiform-announce@googlegroups.com and civiform-technical@googlegroups.com to let admins know when to expect the next release.
 
 ## Creating a new release
 
