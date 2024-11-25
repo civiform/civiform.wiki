@@ -18,7 +18,7 @@
 
 ## Frontend Code
 
-As of Q32024, CiviForm is migrating to [Thymeleaf](https://github.com/civiform/civiform/wiki/Thymeleaf-Frontend-Development). As the migration proceeds, this page will be updated.
+As of Q32024, CiviForm is migrating to [Thymeleaf](https://github.com/civiform/civiform/wiki/Thymeleaf-Frontend-Development). As the migration proceeds, this page will be updated.  Please see this presentation for an overview of the migration: [Frontend Overhaul](https://docs.google.com/presentation/d/1sKfD5rkkbZJxogunaDT4jMteYVSqAdicAXPsNlpbzvs/edit?usp=drive_link).
 
 ## Legacy Frontend Code
 
