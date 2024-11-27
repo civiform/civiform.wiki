@@ -14,6 +14,7 @@
     - [De-randomizing](#de-randomizing)
     - [Axe accessibility tests](#axe-accessibility-tests)
   - [Debugging browser tests](#debugging-browser-tests)
+    - [Playwright's UI mode](#playwright-ui-mode)
     - [Local debug mode](#local-debug-mode)
     - [Debugging failed GitHub actions](#debugging-failed-github-actions)
     - [Running probers locally against staging](#running-probers-locally-against-staging)
@@ -384,8 +385,19 @@ helpful here since you can manually inspect the html.
 Please see the [Playwright debug docs](https://playwright.dev/docs/debug) for a
 lot more info on this topic.
 
+> [!TIP]
+> The easiest ways to debug tests are to use Playwright's [UI mode](#playwright-ui-mode) or [trace viewer](#view-traces-on-local-playwright-server).
+
 Set the env var `RECORD_VIDEO=1` to tell playwright to record a video of the test run. 
 Videos are available in `browser-tests/tmp/videos` after the test run completes.
+
+### Playwright UI Mode
+Playwright's [UI Mode](https://playwright.dev/docs/test-ui-mode) lets you run, pause, and debug tests from a UI, even if the browser under test is in headless mode in a docker container or Codespace. It also lets you test and debug locators.
+
+To use UI mode:
+1. Start the test server, either in a Codespace or docker container, as normal, with `bin/run-browser-test-env`. It doesn't need to be the local version.
+2. Make sure the test server port `9999` is open to your local machine. In a Codespace, you can open that port with the VS Code instance that's connected to your Codespace.
+3. From your _local_ machine, not the Codespace, run `bin/run-browser-tests-local mytest.test.ts --ui` to launch the test runner in UI mode. Note that this will use the code checked out to your local machine, not the version in your Codespace. You may need to push your changes from you Codespace and then pull them back to your local machine in order to test them.
 
 ### Local debug mode
 
@@ -505,9 +517,11 @@ For traces run in CI, Download and unzip the artifact, then run:
 
 `npx playwright show-report "path/to/html-output"`
 
-For traces generated on your local computer run:
+For traces generated on your local computer or in a codespace run:
 
 `npx playwright show-report "browser-test/tmp/html-output"`
+
+If you're using a Codespace, you may need to forward the trace server port `9323` to your local machine.
 
 # Screen reader testing
 
