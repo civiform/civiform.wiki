@@ -1,5 +1,10 @@
 # Glossary of CiviForm Terms
 
+## Table of Contents
+- [Page names](#page-names)  
+- [Terms in Code](#terms-in-code)  
+  - [Question related terms and classes](#question-related-terms-and-classes)   
+
 ## Page names
 
 | Page name  | Previous names | Page clipping |
