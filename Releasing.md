@@ -139,6 +139,9 @@ Once you have the correct image tag, share it with the Government and instruct t
 > [!IMPORTANT]
 > Generating and deploying a fix with a snapshot tag should _only_ be used for bug fixes (ideally only issues that have a `bug` label) for a Government that cannot wait until the next release. This should not be used for releasing or testing features.
 
+> [!WARNING]
+> If `CIVIFORM_CLOUD_DEPLOYMENT_VERSION` is set to `${CIVIFORM_VERSION}` (this is what we currently recommend people do), you will need to set this to either the last CiviForm release version, or use `latest`.  Ensure it gets set back to `${CIVIFORM_VERSION}` when deploying the next release.
+
 ### Releasing a fix for everyone
  
 Cutting an official release mid-cycle is generally discouraged and should only be done if it is a significant issue that affects all Governments using CiviForm (eg. if there is risk of data loss or exposure). If this is the case, the preference is to cut a release from the tip of main the way we normally do. If there are already changes in main that you do not want to go out in this release, talk with the rest of the engineering team to figure out the best approach. It is possible to cut a release from a branch, but we have not had to do this yet 🤜 🪵 and would need to ensure it wouldn't affect subsequent releases.
