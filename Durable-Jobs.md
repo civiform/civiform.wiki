@@ -8,6 +8,17 @@ Durable jobs should generally be used for jobs that need to be recurring, althou
 
 See https://github.com/civiform/civiform/pull/5956 as an example for how to create a new Durable Job. This PR shows all the different files that need to be modified/added for the job to work correctly.
 
+### Naming new jobs
+
+> [!IMPORTANT]
+> When adding a new job to the [DurableJobName](https://github.com/civiform/civiform/blob/main/server/app/durablejobs/DurableJobName.java) enum make sure to suffix the name with an ISO 8601 calendar date (`YYYYMMDD`). This is done in order to prevent a new job from using the same name as a job that may have been removed. Just use the date when adding the new enum. It does not need to correspond to a release or merge date; it just needs to add a uniqueness factor.
+>
+> #### Examples:
+>
+> `NEW_JOB_NAME` Don't do this :no_entry: <br />
+> `NEW_JOB_NAME_20241201` Do this :heavy_check_mark: 
+
+ 
 ### Job scheduling
 
 We recommend scheduling jobs so that they won't run at the same time as other Durable Jobs. To do this, add a new `static final class` to [`RecurringJobExecutionTimeResolvers`](https://github.com/civiform/civiform/blob/256e6eccdd41ee48c2c4b5703a90d6753ac746f4/server/app/durablejobs/RecurringJobExecutionTimeResolvers.java#L4) that's different from other classes there. You can use those existing classes as examples for how to create a schedule that works for your job.
