@@ -47,3 +47,11 @@ Next, we will set up the redirect in CloudFlare.
   * `Name` should be the pre-redirected name (`miami-demo`)
   * `Target` should be the load balancer address of the site you are redirecting to (`civiform-demo-civiform-lb-1366112934.us-east-1.elb.amazonaws.com`)
   * Select `Proxy status` so the redirect rule can take place.
+
+## Add Auth0 to demo site
+All of our demo sites (except staging currently) are hooked up to the same Auth0 application. To add a new site:
+1. Log into Auth0 and edit the `CiviForm demo site` application.
+2. In `Allowed Callback URLs`, add `https://<sitename>.civiform.dev/callback/OidcClient` and `https://<sitename>.civiform.dev/callback/OidcAdmin`.  This is assuming you've set `APPLICANT_OIDC_PROVIDER_NAME` to `OidcClient` and `ADMIN_OIDC_PROVIDER_NAME` to `OidcAdmin`.
+3. Add `https://<sitename>.civiform.dev` to `Allowed Logout URLs`, `Allowed Web Origins`, and `Allowed Origins (CORS)`.
+4. Click `Save Changes`.
+5. Redeploy the application if you made these changes after deployment.
