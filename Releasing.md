@@ -1,7 +1,7 @@
 
 See [Upgrading to a New Release](https://docs.civiform.us/it-manual/sre-playbook/upgrading-to-a-new-release) for an overview of CiviForm release practices.
 
-Releases are created weekly by the on-call engineer on Tuesday before 12pm Pacific Time. Out-of-schedule releases may be created if requested by a civic entity (e.g. for an urgent bugfix).
+Releases are created weekly by the on-call engineer on Tuesday before 12pm Pacific Time. See [Out-of-schedule releases](#out-of-schedule-releases) for information about cutting a release at other times and other ways to release hotfixes.
 
 New releases go through a QA process that takes them from a draft state to fully published. The QA process is best-effort for official release images, and may be skipped if resources are not available.
 
@@ -125,3 +125,20 @@ If Matthew is not available, recruit engineers, PMs, and other contributors to e
 ### 5. Publish the release notes and email all stakeholders
 
 Once the release notes are looking good, publish the draft notes (click the edit button and then "Publish" at the bottom of the screen) and then email the release notes to civiform-announce@googlegroups.com and civiform-technical@googlegroups.com. Ensure the sentence or two summary you added to the release notes is also present in the emails, in addition to the link pointing to the release notes on GitHub.
+
+## Out-of-schedule releases
+
+### Releasing a fix for specific Governments
+
+If you need to release a change for one or more individual Governments, you can provide them with a Docker image tag that contains your changes. A tagged image is automatically created when changes are merged to main. If you have already merged your changes, you will need to find the correct tag in our [Docker Hub](https://hub.docker.com/r/civiform/civiform/tags). The correct `SNAPSHOT` tag will have your commit hash in the middle eg: `SNAPSHOT-[your commit hash]-12345`.
+
+If you want to release changes from a branch, you can use [this action](https://github.com/civiform/civiform/blob/main/.github/workflows/build-push-image-from-branch.yml) to build and push an image to Docker Hub from your branch. The created image will have a tag prepended with `DEV` with your commit hash in the middle eg. `DEV-[your commit hash]-12345`.
+
+Once you have the correct image tag, share it with the Government and instruct them to add it to their `civiform_config.sh` file (or whatever file controls the settings for their deployment) in their local copy of the `civiform-deploy` repo as the value for the `CIVIFORM_VERSION` var (eg. `export CIVIFORM_VERSION="SNAPSHOT-[your commit hash]-12345`).
+
+> [!IMPORTANT]
+> Generating and deploying a fix with a snapshot tag should _only_ be used for bug fixes (ideally only issues that have a `bug` label) for a Government that cannot wait until the next release. This should not be used for releasing or testing features.
+
+### Releasing a fix for everyone
+ 
+Cutting an official release mid-cycle is generally discouraged and should only be done if it is a significant issue that affects all Governments using CiviForm (eg. if there is risk of data loss or exposure). If this is the case, the preference is to cut a release from the tip of main the way we normally do. If there are already changes in main that you do not want to go out in this release, talk with the rest of the engineering team to figure out the best approach. It is possible to cut a release from a branch, but we have not had to do this yet 🤜 🪵 and would need to ensure it wouldn't affect subsequent releases.
