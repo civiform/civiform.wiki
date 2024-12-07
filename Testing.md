@@ -396,7 +396,7 @@ Playwright's [UI Mode](https://playwright.dev/docs/test-ui-mode) lets you run, p
 
 To use UI mode:
 1. Start the test server, either in a Codespace or docker container, as normal, with `bin/run-browser-test-env`. It doesn't need to be the local version.
-2. Make sure the test server port `9999` is open to your local machine. In a Codespace, you can open that port with the VS Code instance that's connected to your Codespace.
+2. Make sure the test server port `9999` is open to your local machine. In a Codespace, you can open that port from the Terminal window of the VS Code instance that's connected to your Codespace.
 3. From your _local_ machine, not the Codespace, run `bin/run-browser-tests-local mytest.test.ts --ui` to launch the test runner in UI mode. Note that this will use the code checked out to your local machine, not the version in your Codespace. You may need to push your changes from you Codespace and then pull them back to your local machine in order to test them.
 
 ### Local debug mode
