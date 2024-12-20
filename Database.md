@@ -248,6 +248,7 @@ This table operates on database triggers for processing application status chang
 
 * `applications_pkey` PRIMARY KEY, btree (id)
 * `index_applications_by_submit_time` btree (submit_time)
+* `index_applications_by_submit_time_and_id` btree (submit_time DESC, id DESC)
 
 </details>
 <details>
