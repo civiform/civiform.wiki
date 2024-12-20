@@ -499,7 +499,7 @@ More aws cli commands can be found [here](https://docs.aws.amazon.com/cli/latest
 
 ### Codespaces
 
-The [civiform-staging-deploy](https://github.com/civiform/civiform-staging-deploy/) codespace should have aws-nuke pre-installed, but if you're using a different codespace, you can check if aws-nuke is installed by running either install AWS nuke by running `aws-nuke -h`. If AWS nuke isn't installed, you can run the following commands to install it:
+The [civiform-staging-deploy](https://github.com/civiform/civiform-staging-deploy/) codespace should have aws-nuke pre-installed, but if you're using a different codespace, you can check if aws-nuke is installed by running either install AWS nuke by running `/aws-nuke -h` or `aws-nuke -h`. If AWS nuke isn't installed, you can run the following commands to install it:
 
 - wget -O aws-nuke-v3.17.3-linux-amd64.tar.gz https://github.com/ekristen/aws-nuke/releases/download/v3.17.3/aws-nuke-v3.17.3-linux-amd64.tar.gz
 - tar -xzf aws-nuke-v3.17.3-linux-amd64.tar.gz
@@ -507,11 +507,9 @@ The [civiform-staging-deploy](https://github.com/civiform/civiform-staging-deplo
 - sudo chmod u+x /aws-nuke
 - run `/aws-nuke -h` to validate correct install
 
-After AWS nuke is installed, you can create a `nuke.yaml` file in the root directory. Make sure to name the file `nuke.yaml` so it is ignored by `.gitignore`.
+There is a [nuke.yaml](https://github.com/civiform/civiform-staging-deploy/blob/main/nuke.yaml) file in the civiform-staging-deploy repository already, so all you need to do to nuke your dev resources is add your account number from AWS [within the file](https://github.com/civiform/civiform-staging-deploy/blob/main/nuke.yaml#L65).
 
-Add regions, blocklist, and accounts to the file. See the [nuke.yaml we use for e2e testing](https://github.com/civiform/cloud-deploy-infra/blob/main/e2e-test/nuke.yaml) for an example config setup (you will not need the lines that have something with `e2e` in them). Be sure to include the AWS root account number in the blocklist, along with any other subaccounts you want to protect (eg. the CiviForm Staging account if you are working out of Exygy's AWS account). If in doubt, ask NickB or another coworker for their `nuke.yaml` setup. Take care to update the ACMCertificate value to the correct domain for your cert or the script will delete it every time (not the end of the world, but definitely annoying), as well as the IAM options (except IAMOpenIDConnectProvider) in order to maintain proper SSO access to your account. 
-
-To test your configuration setup, you can run `aws-nuke run --config nuke.yaml` to list all nukeable resources. You need to add the flag `--no-dry-run` to actually delete resources. When you want to clean your account, run `aws-nuke run --config nuke.yaml --no-dry-run`. You will be asked for confirmation twice and need to enter the account alias you chose when you created the account (eg. `jdoe-dev`). You may see error messages and `failed` messages as the script runs. These are generally safe to ignore as the error messages are related to `aws-nuke` attempting to delete resources for services we don't have set up, though you may consider updating the your (and the e2e) nuke.yaml file to filter out these resources to make the output cleaner. `failed` messages mean the script was unable to delete the resource, but it automatically retries until all specified resources are successfully deleted or retries too many times.
+To test your configuration setup, you can run `/aws-nuke run --config nuke.yaml` or `aws-nuke run --config nuke.yaml` to list all nukeable resources. You need to add the flag `--no-dry-run` to actually delete resources. When you want to clean your account, run `aws-nuke run --config nuke.yaml --no-dry-run`. You will be asked for confirmation twice and need to enter the account alias you chose when you created the account (eg. `jdoe-dev`). You may see error messages and `failed` messages as the script runs. These are generally safe to ignore as the error messages are related to `aws-nuke` attempting to delete resources for services we don't have set up, though you may consider updating the your (and the e2e) nuke.yaml file to filter out these resources to make the output cleaner. `failed` messages mean the script was unable to delete the resource, but it automatically retries until all specified resources are successfully deleted or retries too many times.
 
 ### Locally
 
