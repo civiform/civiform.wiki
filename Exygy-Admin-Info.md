@@ -21,6 +21,9 @@
   * Choose the `civiform-resource-check-action` permission. Click `Next`.
   * Enter `civiform-resource-check-action` for the role name. Click `Create role`.
 
+## Setting up role for civiform-staging-deploy automatic deployment
+Same as above, but skip step 3 and in step 4, select `AdministratorAccess` for the policy and `civiform-staging-deploy-action` as the role name. The environment secret `ROLE_ARN` in `civiform-staging-deploy` will be the ARN for this particular role you create.
+
 ## Redirect one domain to another
 Below as an example, we will redirect `miami-demo.civiform.dev` to `civiform-demo.civiform.dev`. The "redirected site" is `miami-demo` and the "target site" is `civiform-demo`.
 
