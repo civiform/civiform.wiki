@@ -75,7 +75,7 @@ In this section, you'll set up a GitHub Codespace with VSCode. VSCode is preferr
     3. Open `Run and Debug`(Mac: `Shift + Cmd + D`)
     4. From `Run and Debug` dropdown, select "Attach to bin/run-dev" and start debugging(on Mac `F5`)
 
-Congratulations! You can now build and run CiviForm.
+Congratulations! You can now build, run and debug CiviForm.
 
 # Commonly Used CLI Commands
 
