@@ -35,30 +35,45 @@ In this section, you'll set up a GitHub Codespace with VSCode. VSCode is preferr
 > For more about working with Codespaces, including how to sync your settings, see the [GitHub codespaces](https://github.com/civiform/civiform/wiki/github-codespaces) wiki page.
 
 1. [Install VSCode](https://code.visualstudio.com/)
-1. Open VSCode
-1. Click the "Extensions" tab on the left
-1. Install the "GitHub Codespaces" Extension ("GitHub.codespaces")
-1. Open the command palette
+2. Open VSCode
+3. Click the "Extensions" tab on the left
+4. Install the "GitHub Codespaces" Extension ("GitHub.codespaces")
+5. Open the command palette
     * Mac: cmd+shft+p
     * Windows/Linux: ctrl+shift+p
-1. Search "create new codespace"
-1. When asked for a repository, select "civiform/civiform"
-1. When asked for a branch, select "main"
-1. Wait about 6 minutes for the codespace to be built.
-1. In VSCode, open the Terminal
-1. Add the following to your `~/.bashrc`:
+6. Search "create new codespace"
+7. When asked for a repository, select "civiform/civiform"
+8. When asked for a branch, select "main"
+9. Wait about 6 minutes for the codespace to be built.
+10. In VSCode, open the Terminal
+11. Add the following to your `~/.bashrc`:
     ```
     export USE_LOCAL_CIVIFORM=1
     ```
-1. Invoke the following:
+12. Invoke the following:
     ```
     source ~/.bashrc
     ```
-1. Start a local server
+13. Start a local server
     ```
     bin/run-dev
     ```
-1. In a web browser, go to http://localhost:9000/ to view CiviForm
+14. In a web browser, go to http://localhost:9000/ to view CiviForm
+
+15. To start a debugging session: 
+    1. In vscode, create a new run configuration `Run -> Add configurations...-> Attach to remote program`
+    2. Make sure that the new run configuration looks like this:
+        ```
+        {
+            "type": "java",
+            "name": "Attach to bin/run-dev",
+            "request": "attach",
+            "hostName": "localhost",
+            "port": 8457
+        }
+        ```
+    3. Open `Run and Debug`(Mac: `Shift + Cmd + D`)
+    4. From `Run and Debug` dropdown, select "Attach to bin/run-dev" and start debugging(on Mac `F5`)
 
 Congratulations! You can now build and run CiviForm.
 
