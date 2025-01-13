@@ -1,6 +1,8 @@
 # Table of Contents
 
 - [Quickstart](#quickstart)
+  - [VSCode](#vscode)
+  - [IntelliJ](#intellij)
 - [Commonly Used CLI Commands](#commonly-used-cli-commands)
 - [Setting up your environment locally](#setting-up-your-environment-locally)
   - [A note on IDEs](#a-note-on-ides)
@@ -29,10 +31,12 @@ If you are a full-time SWE, first visit [New Full Time SWE Onboarding Material](
 
 # Quickstart
 
-In this section, you'll set up a GitHub Codespace with VSCode. VSCode is preferred over a web-based Codespace for to ease of port forwarding and because it's what most CiviForm contributors are using.
+In this section, you'll set up a GitHub Codespace with VSCode and Intellij. VSCode is preferred over a web-based Codespace for to ease of port forwarding and because it's what most CiviForm contributors are using.
 
 > [!TIP]
 > For more about working with Codespaces, including how to sync your settings, see the [GitHub codespaces](https://github.com/civiform/civiform/wiki/github-codespaces) wiki page.
+
+## VSCode (Recommended)
 
 1. [Install VSCode](https://code.visualstudio.com/)
 2. Open VSCode
@@ -76,6 +80,17 @@ In this section, you'll set up a GitHub Codespace with VSCode. VSCode is preferr
     4. From `Run and Debug` dropdown, select "Attach to bin/run-dev" and start debugging(on Mac `F5`)
 
 Congratulations! You can now build, run and debug CiviForm.
+
+## IntelliJ
+GitHub codespaces plugin is currently [not available](https://youtrack.jetbrains.com/issue/GTW-7081/JetBrains-Gateway-doesnt-show-the-GitHub-Codespaces-provider) and only way to connect IntelliJ to Github codespaces is using JetBrains Gateway through SSH. 
+1. Install [JetBrains Gateway](https://www.jetbrains.com/remote-development/gateway/)
+2. Install [GitHub CLI](https://cli.github.com/)
+2. Follow the steps described [here](https://github.com/orgs/community/discussions/78982#discussioncomment-8442455) [Note: Verification in Step 9 may not work but the ssh connection can still be established successfully]
+3. In JetBrains Gateway, select SSH connection. Click on "Create new project" if you don't see "Connect to SSH" dialog.
+4. Obtain you Civiform codespace id by running `gh cs list` on command line(text under `NAME` column).
+5. Use username as `vscode` and host as your `\<Civiform codespace id\>.github.dev`.
+6. In `Choose IDE and Project` form, choose `IntelliJ IDEA` and Project Directory as `/workspaces/civiform/server/build.sbt`(This takes a long time to connect and is flaky. `/workspaces/civiform` works more reliably as project directory)
+7. To start a debug session, simply navigate to `Run -> Attach to Process...` and choose `runDevServer` process. Happy debugging!
 
 # Commonly Used CLI Commands
 
