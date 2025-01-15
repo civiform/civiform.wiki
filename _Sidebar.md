@@ -33,6 +33,7 @@
 - [[Frontend Development]]
 - [[GitHub Codespaces]]
 - [[Internationalization (i18n)]]
+- [[Intro to Figma Dev Mode]]
 - [[Java Debugging]]
 - [[Login and logout flows]]
 - [[Mock Web Services]]
