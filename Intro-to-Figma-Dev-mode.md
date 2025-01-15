@@ -1,7 +1,8 @@
 # Intro to Figma Dev mode
 Dev Mode introduces a suite of features focused just for developers’ needs, including moving some features from the previous Inspect panel to Dev Mode.
 [Intro to Dev Mode](https://help.figma.com/hc/en-us/articles/15023124644247-Guide-to-Dev-Mode)
-[Tutorial video](https://drive.google.com/file/d/14vj1MXmGMke18mcqUOy6heK4mITFOyGl/view)
+
+[Tutorial session with Exygy](https://drive.google.com/file/d/14vj1MXmGMke18mcqUOy6heK4mITFOyGl/view)
 
 ## When to use Dev Mode for this project
 * Viewing components and finding component documentation
