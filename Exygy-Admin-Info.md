@@ -78,7 +78,7 @@ Same as above, but skip step 3 and in step 4, select `AdministratorAccess` for t
   * `WHITELABEL_CIVIC_ENTITY_FULL_NAME`
   * `WHITELABEL_CIVIC_ENTITY_SHORT_NAME`
 11. Seed programs and questions, and publish them.
-12. Do the steps at [Setting up role for civiform-staging-deploy automatic deployment](setting-up-role-for-civiform-staging-deploy-automatic-deployment)
+12. Do the steps at [Setting up role for civiform-staging-deploy automatic deployment](#setting-up-role-for-civiform-staging-deploy-automatic-deployment)
 13. Modify the [`aws_deploy_all_demos.yaml`](https://github.com/civiform/civiform-staging-deploy/blob/main/.github/workflows/aws_deploy_all_demos.yaml) action to include the new demo site. Make sure to also change the `environment` in the job to a new name.
 14. In the [civiform-staging-deploy environments](https://github.com/civiform/civiform-staging-deploy/settings/environments), create a new environment.
 15. Create a `CONFIG_FILE` environment variable that is the name of the new config file.
