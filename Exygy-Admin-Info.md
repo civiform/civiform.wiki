@@ -24,6 +24,68 @@
 ## Setting up role for civiform-staging-deploy automatic deployment
 Same as above, but skip step 3 and in step 4, select `AdministratorAccess` for the policy and `civiform-staging-deploy-action` as the role name. The environment secret `ROLE_ARN` in `civiform-staging-deploy` will be the ARN for this particular role you create.
 
+## Setting up new demo site
+1. Create new account in [AWS Organizations](https://us-east-1.console.aws.amazon.com/organizations/v2/home?region=us-east-1). Set the email address to `civiform-instances+<instance-name>@googlegroups.com`.
+2. Once the account is created, move it into the `civiform-dev` folder in the organization.
+3. Switch to the OrganizationAccountAccessRole for the new account.
+  * To make this easier, you can create a bookmark that contains the following for the URL field. Replace `accountId` and `displayName` appropriately.
+    ```
+      javascript:(function(){   var accountId = '149536465499';   var displayName = 'allegheny-demo';   var currentUrl = encodeURIComponent(window.location.href);   var switchAccountUrl = 'https://signin.aws.amazon.com/switchrole?account=' + encodeURIComponent(accountId) + '&roleName=OrganizationAccountAccessRole&displayName=' + encodeURIComponent(displayName) + '&redirect_uri=' + currentUrl;   window.location.href = switchAccountUrl; })();
+    ```
+4. [Request a new certificate](https://us-east-1.console.aws.amazon.com/acm/home?region=us-east-1#/certificates/list). FQDN should be the full URL for the new site.  Leave the rest as default.
+5. In [Cloudflare](https://dash.cloudflare.com/68220b9d8cff1abfc09573211e46d21d/civiform.dev/dns/records), add a new CNAME record with the name and value given for the certificate in the last step.  After adding, ensure the AWS certificate page shows Status = Issued rather than Pending. Note the certificate ARN.
+6. Copy the most recently created config file in https://github.com/civiform/civiform-staging-deploy for the new account. Modify the following values appropriately:
+  * Comment at the top noting what the instance is, owner, purpose.
+  * `ACCOUNT_ID`
+  * `SENDER_EMAIL_ADDRESS`
+  * `STAGING_PROGRAM_ADMIN_NOTIFICATION_MAILING_LIST`
+  * `STAGING_TI_NOTIFICATION_MAILING_LIST`
+  * `STAGING_APPLICANT_NOTIFICATION_MAILING_LIST`
+  * `BASE_URL`
+  * `STAGING_HOSTNAME`
+  * `APP_PREFIX`
+  * `SSL_CERTIFICATE_ARN`
+8. Modify your AWS CLI to use the new account.
+  * The way Nick has it set up is to contain the sensitive credentials in `~/.aws/credentials`, and each profile in `~/.aws/config`.
+    
+    _`~/.aws/credentials`_
+    ```
+    [exygy-root]
+    aws_access_key_id = <ask Nick to help with this>
+    aws_secret_access_key = <ask Nick to help with this>
+    ```
+    
+    _`~/.aws/config`_
+    ```
+    [profile nickb-dev]
+    region = us-east-1
+    role_arn = arn:aws:iam::<account ID>:role/OrganizationAccountAccessRole
+    source_profile = exygy-root
+
+    [profile demo]
+    region = us-east-1
+    role_arn = arn:aws:iam::<account ID>:role/OrganizationAccountAccessRole
+    source_profile = exygy-root
+    ```
+
+    Then, set the `AWS_PROFILE` environment variable to choose which profile the AWS CLI should use.
+7. From your clone of `civiform-staging-deploy` run `bin/setup-instance` and get the initial deploy complete. When asked for secrets, you can put `none` for ADFS and ESRI secrets.  For OIDC, use the client ID and secret in the [`CiviForm demo site`](https://manage.auth0.com/dashboard/us/civiform-staging/applications) Auth0 application for both admin and applicant.
+8. Add the DNS record for the https://<demo name>.civiform.dev pointing to the load balancer given at the end of the deployment.
+9. Do the [Add Auth0 to demo site](#add-auth0-to-demo-site) instructions found below.
+10. Within the new demo instance, turn on feature flags (bias towards turning flags on, but don't turn on incomplete things) and set other variables as desired. In particular:
+  * `SHOW_NOT_PRODUCTION_BANNER_ENABLED` = `true`
+  * `STAGING_DISABLE_DEMO_MODE_LOGINS` = `false`
+  * `WHITELABEL_CIVIC_ENTITY_FULL_NAME`
+  * `WHITELABEL_CIVIC_ENTITY_SHORT_NAME`
+11. Seed programs and questions, and publish them.
+12. Do the steps at [Setting up role for civiform-staging-deploy automatic deployment](setting-up-role-for-civiform-staging-deploy-automatic-deployment)
+13. Modify the [`aws_deploy_all_demos.yaml`](https://github.com/civiform/civiform-staging-deploy/blob/main/.github/workflows/aws_deploy_all_demos.yaml) action to include the new demo site. Make sure to also change the `environment` in the job to a new name.
+14. In the [civiform-staging-deploy environments](https://github.com/civiform/civiform-staging-deploy/settings/environments), create a new environment.
+15. Create a `CONFIG_FILE` environment variable that is the name of the new config file.
+16. Create a `DEMO_NAME` environment variable that describes the site. This is only used for Slack notifications.
+17. Create a `ROLE_ARN` environment secret, set to the ARN for the `civiform-staging-deploy-action` role.
+18. Open a PR to civiform-staging-deploy with the new changes.
+
 ## Redirect one domain to another
 Below as an example, we will redirect `miami-demo.civiform.dev` to `civiform-demo.civiform.dev`. The "redirected site" is `miami-demo` and the "target site" is `civiform-demo`.
 
