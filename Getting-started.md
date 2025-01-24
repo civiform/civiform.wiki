@@ -94,7 +94,11 @@ GitHub codespaces plugin is currently [not available](https://youtrack.jetbrains
 7. To start a debug session, simply navigate to `Run -> Attach to Process...` and choose `runDevServer` process. Happy debugging!
 
 ## Gitpod
-Gitpod is another cloud-based development environment that provides developers with a ready-to-code workspace for their projects.  It's essentially a containerized environment that includes all the tools and dependencies you need to work on a specific project like github codespaces but you can run the dev container locally(even on M1 Mac and no need for installing docker). Another advantage is that it seamlessly connects with Intellij.
+Gitpod is another cloud-based development environment that provides developers with a ready-to-code workspace for their projects.  It's essentially a containerized environment that includes all the tools and dependencies you need to work on a specific project. It is similar to github codespaces but with advantages like: 
+- you can run the dev container locally using Gitpod desktop(even on M1 Mac and no need for installing docker).
+- It seamlessly connects with Intellij using ssh and make debugging setup much easier.
+- Since it is run locally, there is no extra cost for running the dev container but we can also utilize Gitpod's [open source program](https://www.gitpod.io/discover/opensource) which provides free credits for CDE usage.
+
 Below are the steps to setup gitpod dev enviromment for CiviForm.
 
 1. Open [app.gitpod.io](http://app.gitpod.io/)
