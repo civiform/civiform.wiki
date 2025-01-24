@@ -3,6 +3,7 @@
 - [Quickstart](#quickstart)
   - [VSCode](#vscode)
   - [IntelliJ](#intellij)
+  - [Gitpod](#gitpod)
 - [Commonly Used CLI Commands](#commonly-used-cli-commands)
 - [Setting up your environment locally](#setting-up-your-environment-locally)
   - [A note on IDEs](#a-note-on-ides)
@@ -91,6 +92,22 @@ GitHub codespaces plugin is currently [not available](https://youtrack.jetbrains
 5. Use username as `vscode` and host as your `\<Civiform codespace id\>.github.dev`.
 6. In `Choose IDE and Project` form, choose `IntelliJ IDEA` and Project Directory as `/workspaces/civiform/server/build.sbt`(This takes a long time to connect and is flaky. `/workspaces/civiform` works more reliably as project directory)
 7. To start a debug session, simply navigate to `Run -> Attach to Process...` and choose `runDevServer` process. Happy debugging!
+
+## Gitpod
+Gitpod is another cloud-based development environment that provides developers with a ready-to-code workspace for their projects.  It's essentially a containerized environment that includes all the tools and dependencies you need to work on a specific project like github codespaces but you can run the dev container locally(even on M1 Mac and no need for installing docker). Another advantage is that it seamlessly connects with Intellij.
+Below are the steps to setup gitpod dev enviromment for CiviForm.
+
+1. Open [app.gitpod.io](http://app.gitpod.io/)
+2. Sign in via your github account
+3. Create a personal organization(Maybe in future we want to create CiviForm org?)
+4. When setting up a runner, choose local runner. This will prompt to download Gitpod Desktop.
+5. Install Gitpod Desktop and follow the setup which will create ssh config to connect with the local runner through ssh and create a project that links to [github.com/civiform/civiform.git](http://github.com/civiform/civiform.git).
+6. Start the devContainer
+7. Open VS code via the link at the top right corner of GitPod desktop. This should install the Gitpod plugin and establish the connection between vscode and running dev container. Starting vscode is important because it establishes the port forwarding that we need for attaching the debugger from other IDEs like IntelliJ
+8. Install GitPod CLI: https://www.gitpod.io/docs/flex/integrations/cli
+9. Ssh into gitpod. See the container id from the ssh link on the top left corner in gitpod desktop.
+10. Start the server by running bin/run-dev
+11. Optionally, if you prefer IntelliJ for development, it is as simple as connecting via ssh to devContainer using Jetbrains Gateway. [Tip: When opening the workspace using Gateway, you may need to select workspaces/civiform as the project directory first. Later when you have installed the Scala plugin in IntelliJ, you should be able to just open the workspaces/civiform/server/build.sbt file that provides you with better IDE experience because now IDE has more information about your project build setup]
 
 # Commonly Used CLI Commands
 
