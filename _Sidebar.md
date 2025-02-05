@@ -26,6 +26,7 @@
 - [[Dependencies]]
 - [[Development Testing]]
 - [[Durable Jobs]]
+- [[Eligibility Alerts]]
 - [[Existing Instances]]
 - [[Feature Flags]]
 - [[File Storage Backend]]
