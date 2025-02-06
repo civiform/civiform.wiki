@@ -187,6 +187,12 @@ When calling another program within a script default to using the more verbose f
 
 One caveat is that sometimes the same program will have different flag names between Mac OS and Linux. If there is a common short flag, but different verbose names use the common value instead.
 
+## Python
+
+### Style Guide
+
+CiviForm uses the [yapf python formatter](https://github.com/google/yapf) which is automatically triggered when running `bin/fmt`. Code style that isn't managed by yapf should conform to [Python PEP](https://peps.python.org)'s specifically the style guide [PEP-0008](https://peps.python.org/pep-0008/).
+
 ## Routing and controller methods
 
 APIs should follow [REST](https://en.wikipedia.org/wiki/Representational\_state\_transfer) when possible with the appropriate HTTP verb. Routing should be [resource-oriented](https://www.oreilly.com/library/view/restful-web-services/9780596529260/ch04.html) ([relevant AIP](https://google.aip.dev/121)). Path names should be [kebab-case](https://en.wikipedia.org/wiki/Letter\_case#Special\_case\_styles).
