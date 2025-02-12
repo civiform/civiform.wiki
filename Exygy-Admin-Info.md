@@ -121,3 +121,6 @@ All of our demo sites (except staging currently) are hooked up to the same Auth0
 3. Add `https://<sitename>.civiform.dev` to `Allowed Logout URLs`, `Allowed Web Origins`, and `Allowed Origins (CORS)`.
 4. Click `Save Changes`.
 5. Redeploy the application if you made these changes after deployment.
+
+## Add new community contributor
+In GitHub, go to the "civiform/civiform" project -> Settings -> Collaborators and teams -> Add people.  Give them the Triage role.  That'll send the person an invite.  Once they accept the invite, you can assign them to issues.
