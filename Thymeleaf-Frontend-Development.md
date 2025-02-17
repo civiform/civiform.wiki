@@ -24,6 +24,8 @@ A few things to note:
 
 Each Thymeleaf View should process one Template, which should render the entire page. The template file should be named `[ViewName]Template.html` Portions of DOM can be split up into Fragments. Fragments should be in files named `[FragmentName]Fragment.html`. Multiple fragments can be in one Fragment file, but they should be related and sufficiently large fragments should be broken into their own file.
 
+When adding comments to a template or fragment, use [Thymeleaf parser-level comment blocks](https://www.thymeleaf.org/doc/tutorials/3.1/usingthymeleaf.html#thymeleaf-parser-level-comment-blocks) which are removed from the block when when Thymeleaf parses it. Plain HTML comment blocks get rendered to the client. 
+
 All template and fragment files should be placed in `views/applicant` or `views/questiontypes`
 
 ### Icons
