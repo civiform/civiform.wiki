@@ -199,6 +199,7 @@ When you're ready to have your code reviewed, open a pull request. After pushing
 - A PR is ready for review when it is code complete, unit and browser tests are created (where appropriate), `bin/fmt` has been run, all checkboxes listed in the PR template that are relevant are checked and completed, all PR checks are passing, and manual testing has been performed.
 - Manual testing should ideally be performed with both Chrome and Firefox if your PR includes a front-end change. Note that some accessibility functionality, such as tabbing through buttons, may not work on Firefox.
 - If appropriate, add instructions in PR comments for reviewers on how to manually test it.
+- You can also add screenshots (mac keyboard shortcut: `cmd+shift+4`) or a screen recording (mac keyboard shortcut: `cmd+shift+5`) to demo the expected behavior.
 - GitHub will notify reviewers you add even when the PR is in Draft, so you may prefer to add reviewers only after you've completed the above steps and marked it ready for review.
 - Once you've marked it ready for review and added reviewers, tag the reviewer(s) in a message in the #eng-pull-request-discuss Slack channel.
 - Press the "re-request review" button (the "arrows pointing in a circle" icon next to the reviewer's name in the Reviewers section on the Conversation tab) when you've fixed all the things mentioned in the comments and are ready for the reviewer to re-review.
