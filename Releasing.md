@@ -120,7 +120,7 @@ Folks to notify: @Matthew Sprenke
 
 Wait until Matthew provides feedback on the release to proceed to step 5, do not proceed if he reports any blocking issues with the release candidate.
 
-If Matthew is not available, recruit engineers, PMs, and other contributors to evaluate the release candidate. Direct them to specific areas of interest based on the release notes and the QA test plan.
+If Matthew is not available, recruit engineers, PMs, and other contributors to evaluate the release candidate. Direct them to specific areas of interest based on the release notes. You can also use Seattle's [QA test plan](https://docs.google.com/document/d/1vErerwCfEHydV74GrTz56xu6K0yXKYdL_a2Lq-zZj3w/edit?tab=t.0) as a guide for baseline functionality to test.
 
 ### 5. Publish the release notes and email all stakeholders
 
