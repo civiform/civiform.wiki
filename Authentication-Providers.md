@@ -33,6 +33,7 @@
   * [SamlCiviformProfileAdapter](#samlciviformprofileadapter)
 - [Testing](#testing)
 - [Debugging](#debugging)
+- [Importing Applicant Phone Number](#importing-applicant-phone-number)
 
 <small><i><a href='http://ecotrust-canada.github.io/markdown-toc/'>Table of contents generated with markdown-toc</a></i></small>
 
@@ -631,3 +632,19 @@ Sometimes we need to test auth provider code changes that we don't have an easy 
      Example command for Mac assuming the proxy is running on port 8888: `/Applications/Google\ Chrome.app/Contents/MacOS/Google\ Chrome --proxy-server=localhost:8888 --user-data-dir=$HOME/test_data --ignore-certificate-errors --allow-running-insecure-content`.
   6. **Go to the production URL and test**  
      In our example, the URL is `https://staging-aws.civiform.dev`. You should see your local CiviForm. Now you can test auth. To make sure the setup is correct, it's recommended to ensure that auth behavior matches production by removing all local changes to auth Java code.
+
+## Importing Applicant Phone Number
+
+CiviForm can import an applicant's phone number from OIDC servers that support the `phone` scope.
+
+To enable this option you need add `phone` to the `APPLICANT_OIDC_ADDITIONAL_SCOPES` in your deployment config file.
+
+By default CiviForm will look for the standard claim called `phone_number`. If phone number needs to come from a different claim set the `APPLICANT_OIDC_PHONE_NUMBER_ATTRIBUTE` with the alternate claim name in your deployment config file.
+
+While OIDC servers typically use the [E.164 format](https://www.itu.int/rec/t-rec-e.164/en) for phone numbers, CiviForm will attempt to validate the phone number in other common formats. The phone number must be valid in order for it to be imported.
+
+> [!NOTE]
+> If the phone number is changed in the OIDC server, CiviForm will NOT be updated with the new number. The number will be displayed to Applicants on any program with a phone number Universal Question.
+
+
+
