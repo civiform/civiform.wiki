@@ -380,6 +380,11 @@ to fix the accessibility problem, and will include a snippet of the problematic
 `html`. Running the tests locally with [debug mode](#debug-mode) is particularly
 helpful here since you can manually inspect the html.
 
+## HTMX
+
+When writing tests that rely on HTMX modifying the DOM, it is vital that `waitForHtmxReady` be called immediately after the triggering action (such as a button click). Leaving off `waitForHtmxReady` can result in the tests moving to the next step before HTMX has completed its action, leading to tests failing intermittently or all the time. Failures may not be apparent against faster localhost systems, but will become much more pronounced when running against deployed instances as they are slower and/or have higher latency.
+
+
 ## Debugging browser tests
 
 Please see the [Playwright debug docs](https://playwright.dev/docs/debug) for a
