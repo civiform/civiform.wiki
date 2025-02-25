@@ -649,16 +649,7 @@ bin/build-prod`
 
 ### Point your deployment at your docker image
 
-- Open [app.tf](https://github.com/civiform/cloud-deploy-infra/blob/66cc7db5d166b4069bc63dd1dea7cfa23ffce2a7/cloud/aws/templates/aws_oidc/app.tf#L37)
-- Change the container image to:
-     - `container_image          	= "${var.civiform_image_repo}:<my-image-tag>"` if you used option 1 ("Build the image on GitHub").
-     - `container_image          	= “<your_dockerhub_username>/civiform:latest”` if you used option 2 ("Build the image locally").
-- Commit the change to `app.tf` to the `main` branch locally.
-
-Note: If you're using an image tag rather than "latest", don't believe the terminal logs when they tell you they're deploying the latest snapshot.  For example, you may see:  `The provided tag "SNAPSHOT-71b8879-1698708014" does not reference a release tag and may not
-	be stable. `, but it will actually deploy your image tag, in spite of what the logs say.
-
-Note: If you are testing changes to `env-var-docs.json`, you will need to hardcode the commit sha with the changes [here](https://github.com/civiform/cloud-deploy-infra/blob/22f6ba121f19ba8b8a1db1200f9b7530d52f8cc5/cloud/shared/bin/lib/config_loader.py#L148). If you are testing changes to the `env-var-docs/parser-package` you will need to hardcode the commit sha with the changes [here](https://github.com/civiform/cloud-deploy-infra/blob/22f6ba121f19ba8b8a1db1200f9b7530d52f8cc5/cloud/shared/bin/run#L113).
+- Set `CIVIFORM_VERSION` to the dev image name you just built (without `civiform:`) and run `bin/deploy`.
 
 ## Adding new deployment-specific variables
 
