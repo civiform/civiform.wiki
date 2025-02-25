@@ -13,6 +13,7 @@
     - [Screenshot diffing](#screenshot-diffing)
     - [De-randomizing](#de-randomizing)
     - [Axe accessibility tests](#axe-accessibility-tests)
+    - [HTMX](#htmx)
   - [Debugging browser tests](#debugging-browser-tests)
     - [Playwright's UI mode](#playwright-ui-mode)
     - [Local debug mode](#local-debug-mode)
