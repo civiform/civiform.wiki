@@ -438,10 +438,10 @@ section of the Summary tab on the GitHub action run.
 
 Sometimes, we'll find a test that passes when run locally via `bin/run-browser-tests`, but fails when run via probers on [staging deploy](https://github.com/civiform/civiform-staging-deploy/actions/workflows/aws_deploy.yaml). These can be tricky to debug. You may want to modify some tests in your local Civiform repo clone and try them against staging.
 
-You can run a locally-modified browser test against AWS staging with the following command. You should create a test auth0 account for this purpose. Do not use your admin auth0 account.
+You can run a locally-modified browser test against AWS staging with the following command. You should create a test auth0 account for this purpose. Do not use your admin auth0 account.  Once you create an auth0 account, it'll be valid for all staging environments because they are all under the same tenant.
 
 ```
-$ BASE_URL=https://staging-aws.civiform.dev TEST_USER_LOGIN=<your auth0 user> TEST_USER_PASSWORD=<your auth0 password> bin/run-browser-tests-local <test-file-name>
+$ BASE_URL=https://staging-aws.civiform.dev TEST_USER_AUTH_STRATEGY=aws-staging TEST_USER_LOGIN=<your auth0 user> TEST_USER_PASSWORD=<your auth0 password> TEST_USER_DISPLAY_NAME=<your user email> bin/run-browser-tests-local <test-file-name>
 ```
 
 > [!WARNING]
