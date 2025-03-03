@@ -1,5 +1,15 @@
+# Table of Contents
+
+- [Add user to CloudFlare](#add-user-to-cloudflare)
+- [Setting up roles and resources needed for AWS Resource Check](#setting-up-roles-and-resources-needed-for-aws-resource-check)
+- [Setting up role for civiform-staging-deploy automatic deployment](#setting-up-role-for-civiform-staging-deploy-automatic-deployment)
+- [Setting up new demo site](#setting-up-new-demo-site)
+- [Redirect one domain to another](#redirect-one-domain-to-another)
+- [Add Auth0 to demo site](#add-auth0-to-demo-site)
+- [Add new community contributor](#add-new-community-contributor)
+
 ## [Add user to CloudFlare](https://github.com/civiform/civiform/wiki/Deploy-System#for-exygy-engineers-how-to-add-a-new-user)
-## Setting up roles/resources needed for [AWS Resource Check](https://github.com/civiform/civiform-staging-deploy/blob/main/.github/workflows/aws_resource_check.yaml)
+## Setting up roles and resources needed for [AWS Resource Check](https://github.com/civiform/civiform-staging-deploy/blob/main/.github/workflows/aws_resource_check.yaml)
 
 1. Log in to the given account you want to be able to check.
 2. IAM -> Identity providers
