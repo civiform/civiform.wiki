@@ -163,4 +163,4 @@ How does this work? Under `Access -> Policies` you'll find a policy called `civi
 
 In `Settings` -> `Authentication, you can see the `Google` login method. If you edit this, you'll see the App ID and a hidden secret.
 
-In the Exygy GCP org, there is a project called `civiform-demo-idp`.  If you go to `https://console.cloud.google.com/apis/credentials?project=civiform-demo-idp&supportedpurview=project` which is `APIs & Services` -> `Credentials`, you'll see the OAuth 2.0 client ID.
+In the Exygy GCP org, there is a project called `civiform-demo-idp`.  If you go to https://console.cloud.google.com/apis/credentials?project=civiform-demo-idp&supportedpurview=project which is `APIs & Services` -> `Credentials`, you'll see the OAuth 2.0 client ID.
