@@ -8,6 +8,7 @@
 - [Add Auth0 to demo site](#add-auth0-to-demo-site)
 - [Add new community contributor](#add-new-community-contributor)
 - [Prevent new-contributor auto-replies from Github](#prevent-new-contributor-auto-replies-from-github)
+- [Adding CloudFlare authentication to a dev site](#adding-cloudflare-authentication-to-a-dev-site)
 
 ## [Add user to CloudFlare](https://github.com/civiform/civiform/wiki/Deploy-System#for-exygy-engineers-how-to-add-a-new-user)
 ## Setting up roles and resources needed for [AWS Resource Check](https://github.com/civiform/civiform-staging-deploy/blob/main/.github/workflows/aws_resource_check.yaml)
