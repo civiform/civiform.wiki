@@ -146,3 +146,20 @@ We have a [script](https://github.com/civiform/civiform/blob/main/.github/workfl
 4. On the actions page, click on the "Variables" tab
 5. Click the "edit" icon next on the `CONTRIBUTOR_COMMENT_AUTO_REPLY_IGNORE_LIST` variable
 6. Add the new contributor's Github username to the list. Names should be separated by commas with no spaces in between.
+
+## Adding CloudFlare authentication to a dev site
+1. For the domain (civiform.dev), go to `SSL/TLS` -> `Overview` and click `Configure`.  Ensure the mode is set to `Full (Strict)` rather than the default `Flexible`.  When it's `Flexible` and you have a CNAME proxied through CloudFlare, it will try to connect to the server via HTTP instead of HTTPS, which will cause an infinite redirect. If it's set to anything else, choose `Custom SSL/TLS` and choose `Full (Strict)`.
+2. In DNS settings, make sure the CNAME for the site has `Proxied` enabled (orange).
+3. In the top level dev-services@exygy.com account, go to `Zero Trust`.
+4. Go to `Access` -> `Applications`.
+5. Click `civiform demo sites` and click `Configure`.
+6. Click `Add public hostname` and add the subdomain you want to protect, with `civiform.dev` as the domain.
+7. Click `Save application`.
+
+After a minute or two, you should get a login prompt when you try to access the site.  Log in with your `@exygy.com` or `@google.com` email address.
+
+How does this work? Under `Access -> Policies` you'll find a policy called `civiform demo site`. In here, you'll see the policy is `Emails ending in` with the two domains. You can also add specific Gmail addresses in here if you need to. Back in `Access -> Applications`, you can see the policy is applied in the `Policies` tab. In the `Login methods` tab, you can see we've got a `Google` method.
+
+In `Settings` -> `Authentication, you can see the `Google` login method. If you edit this, you'll see the App ID and a hidden secret.
+
+In the Exygy GCP org, there is a project called `civiform-demo-idp`.  If you go to `https://console.cloud.google.com/apis/credentials?project=civiform-demo-idp&supportedpurview=project` which is `APIs & Services` -> `Credentials`, you'll see the OAuth 2.0 client ID.
