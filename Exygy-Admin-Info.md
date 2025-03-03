@@ -7,6 +7,7 @@
 - [Redirect one domain to another](#redirect-one-domain-to-another)
 - [Add Auth0 to demo site](#add-auth0-to-demo-site)
 - [Add new community contributor](#add-new-community-contributor)
+- [Prevent new-contributor auto-replies from Github](#prevent-new-contributor-auto-replies-from-github)
 
 ## [Add user to CloudFlare](https://github.com/civiform/civiform/wiki/Deploy-System#for-exygy-engineers-how-to-add-a-new-user)
 ## Setting up roles and resources needed for [AWS Resource Check](https://github.com/civiform/civiform-staging-deploy/blob/main/.github/workflows/aws_resource_check.yaml)
@@ -137,7 +138,7 @@ In GitHub, go to the "civiform/civiform" project -> Settings -> Collaborators an
 
 If you run into an issue where there are no more seats to add, ping Nick Burgan or another Exygy engineer to see if we can clear up a seat or need to add more.
 
-## Preventing Github comment auto-replies to new contributors
+## Prevent new-contributor auto-replies from Github
 We have a [script](https://github.com/civiform/civiform/blob/main/.github/workflows/contributor_response.yml) that runs when a new contributor comments on a issue that comments on the same issue and directs them to our "How to get started" guide. This will respond to anyone who has never merged a commit, has not already commented on this issue, and is not on our "Ignore List". New full-time contributors should be added to the "Ignore List" to prevent these auto-replies. To add them to the Ignore List:
 1. Go to the "Settings" tab in the `civiform` repo.
 2. In the lefthand sidebar, expand the "Secrets and variables" drop down under the "Security" section
