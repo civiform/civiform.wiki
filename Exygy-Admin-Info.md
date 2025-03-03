@@ -133,4 +133,15 @@ All of our demo sites (except staging currently) are hooked up to the same Auth0
 5. Redeploy the application if you made these changes after deployment.
 
 ## Add new community contributor
-In GitHub, go to the "civiform/civiform" project -> Settings -> Collaborators and teams -> Add people.  Give them the Triage role.  That'll send the person an invite.  Once they accept the invite, you can assign them to issues.
+In GitHub, go to the "civiform/civiform" project -> Settings -> Collaborators and teams -> Add people.  Give them the Triage role.  That'll send the person an invite.  Once they accept the invite, you can assign them to issues. 
+
+If you run into an issue where there are no more seats to add, ping Nick Burgan or another Exygy engineer to see if we can clear up a seat or need to add more.
+
+## Preventing Github comment auto-replies to new contributors
+We have a [script](https://github.com/civiform/civiform/blob/main/.github/workflows/contributor_response.yml) that runs when a new contributor comments on a issue that comments on the same issue and directs them to our "How to get started" guide. This will respond to anyone who has never merged a commit, has not already commented on this issue, and is not on our "Ignore List". New full-time contributors should be added to the "Ignore List" to prevent these auto-replies. To add them to the Ignore List:
+1. Go to the "Settings" tab in the `civiform` repo.
+2. In the lefthand sidebar, expand the "Secrets and variables" drop down under the "Security" section
+3. Click on "Actions"
+4. On the actions page, click on the "Variables" tab
+5. Click the "edit" icon next on the `CONTRIBUTOR_COMMENT_AUTO_REPLY_IGNORE_LIST` variable
+6. Add the new contributor's Github username to the list. Names should be separated by commas with no spaces in between.
