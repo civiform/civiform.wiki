@@ -36,6 +36,7 @@
 - [[Internationalization (i18n)]]
 - [[Intro to Figma Dev Mode]]
 - [[Java Debugging]]
+- [[Local OIDC with Keycloak|Using-Keycloak-as-a-local-OIDC-Server]]
 - [[Login and logout flows]]
 - [[Mock Web Services]]
 - [[Performance Testing]]
