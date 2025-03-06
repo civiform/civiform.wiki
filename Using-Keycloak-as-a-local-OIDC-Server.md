@@ -27,7 +27,7 @@ Log in with the standard login links for both admin and applicant. Do not use th
 
 ## Creating accounts on CiviForm
 
-New applicant accounts can be created with the standard Create Account link in the application
+New applicant accounts can be created with the standard Create Account link in the application.
 
 Adding new CiviForm Admin or Program Admin users requires going to the admin realm.
 
