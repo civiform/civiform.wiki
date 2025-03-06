@@ -1,4 +1,4 @@
-# Using Keycloak as a local OIDC Server
+## Using Keycloak as a local OIDC Server
 
 > [!NOTE]
 > All keys/secrets/passwords are for local development environments and are safe to store.
