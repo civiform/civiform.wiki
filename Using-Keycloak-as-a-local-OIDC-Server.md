@@ -21,11 +21,11 @@ One time setup step, but if you already have CiviForm running this should alread
 
 To start Civiform with Keycloak, run `bin/run-dev --keycloak`. Everything is fully configured and should just work. 
 
-## Logging in to CiviForm
+### Logging in to CiviForm
 
 Log in with the standard login links for both admin and applicant. Do not use the links in the Dev Tools panel.
 
-## Creating accounts on CiviForm
+### Creating accounts on CiviForm
 
 New applicant accounts can be created with the standard Create Account link in the application.
 
