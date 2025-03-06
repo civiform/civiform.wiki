@@ -7,7 +7,7 @@ Uses [keycloak](https://www.keycloak.org/) as a local OIDC server for both appli
 
 **The dev-oidc server we currently use is still here and is the default.** That is unlikely to change anytime soon.
 
-### Using Keycloak
+### Setup
 
 One time setup step, but if you already have CiviForm running this should already be done. Must edit `/etc/hosts` and add
 
