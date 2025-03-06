@@ -1,8 +1,3 @@
-## Using Keycloak as a local OIDC Server
-
-> [!NOTE]
-> All keys/secrets/passwords are for local development environments and are safe to store.
-
 ## Background
 
 We currently a small custom fake OIDC server build on the nodejs oidc-provider. In many cases it serves its purpose, but it is not a full featured. There are cases, especially when testing OIDC aspects of CiviForm that it is lacking.
@@ -27,6 +22,9 @@ One time setup step, but if you already have CiviForm running this should alread
 To start Civiform with Keycloak, run `bin/run-dev --keycloak`. Everything is fully configured and should just work. Login with the standard login links and not the links in the Dev Tools panel.
 
 ## Configuration
+
+> [!NOTE]
+> All keys/secrets/passwords are for local development environments and are safe to store.
 
 ### Master Realm
 
