@@ -5,6 +5,8 @@
 
 ## Background
 
+We currently a small custom fake OIDC server build on the nodejs oidc-provider. In many cases it serves its purpose, but it is not a full featured. There are cases, especially when testing OIDC aspects of CiviForm that it is lacking.
+
 [Keycloak](https://www.keycloak.org/) is an open source identity and access management server. Within Keycloak multiple `realms` can be created to have fully isolated configuration and management. A default master realm exists for global configuration management.
 
 For local development Keycloak is configured to be used as a local OIDC server for both applicant and admin. Each have completely separate realms. This mimics real world installations.
