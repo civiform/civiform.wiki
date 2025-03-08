@@ -39,23 +39,25 @@
 - [[Sessions]]
 - [[Thymeleaf Frontend Development]]
 - [[Updating Can I Use Lite]]
+- [[Troubleshooting]]
 
-#### Testing and Debugging
+#### Debugging
 
-- [[Development Testing]]
 - [[Android Debugging]]
 - [[Java Debugging]]
+
+#### Testing
+
+- [[Development Testing]]
 - [[Performance Testing]]
 - [[Mock Web Services]]
 
 
-#### Placeholder Name
+#### Administrative
 
-- [[Existing Instances]]
-- [[Releasing]]
 - [[Staging]]
-- [[Troubleshooting]]
-
+- [[Releasing]]
+- [[Existing Instances]]
 
 #### CiviForm Design System
 
