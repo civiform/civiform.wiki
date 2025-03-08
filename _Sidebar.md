@@ -18,44 +18,52 @@
 
 - [[Adding a new question type]]
 - [[Adding secrets]]
-- [[Android Debugging]]
 - [[API Design Principles and Best Practices]]
 - [[Authentication Providers]]
 - [[Data versioning model]]
 - [[Database]]
 - [[Dependencies]]
-- [[Development Testing]]
 - [[Durable Jobs]]
 - [[Eligibility Alerts]]
-- [[Existing Instances]]
 - [[Feature Flags]]
 - [[File Storage Backend]]
 - [[Form Submission with Play]]
 - [[Frontend Development]]
 - [[GitHub Codespaces]]
 - [[Internationalization (i18n)]]
-- [[Intro to Figma Dev Mode]]
-- [[Java Debugging]]
 - [[Local OIDC with Keycloak|Using-Keycloak-as-a-local-OIDC-Server]]
 - [[Login and logout flows]]
-- [[Mock Web Services]]
-- [[Performance Testing]]
-- [[Releasing]]
 - [[Scheduled Maintenance Site]]
 - [[Server Configuration Variables]]
 - [[Server-side Caching]]
 - [[Sessions]]
-- [[Staging]]
 - [[Thymeleaf Frontend Development]]
-- [[Troubleshooting]]
 - [[Updating Can I Use Lite]]
 
+#### Testing and Debugging
+
+- [[Development Testing]]
+- [[Android Debugging]]
+- [[Java Debugging]]
+- [[Performance Testing]]
+- [[Mock Web Services]]
+
+
+#### Placeholder Name
+
+- [[Existing Instances]]
+- [[Releasing]]
+- [[Staging]]
+- [[Troubleshooting]]
+
+
 #### CiviForm Design System
+
+- [[Intro to Figma Dev Mode]]
 - [[Styles: Text, color, spacing]]
 - [[Alert]]
 - [[Button]]
 - [[Button group]]
-- [[Footer]]
 
 #### System Design
 
