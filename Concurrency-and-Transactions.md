@@ -48,7 +48,7 @@ Data integrity race conditions are race conditions or other failures that occur 
 
 For example, when creating a new question, the server:
 1. Checks if an existing question name collides with the new question name with a `SELECT` query.
-1. If there is no conflict, it inserts the new `question with an `INSERT` query.
+1. If there is no conflict, it inserts the new `question` with an `INSERT` query.
 
 If two users are attempting to add a question at the same time, we may end up with two colliding questions in the database even though both updates validated that there were no collisions. This is what that flow looks like:
 1. Admin A submits their new question form, kicking off a thread for to handle the form and serve a response.
