@@ -2,6 +2,8 @@ _This page is a work in progress_
 
 Several problems can occur when multiple users, or multiple threads, try to update the same entity concurrently. In CiviForm, these are mostly "lost update" race conditions and data integrity race conditions.
 
+Data integrity issues can also be caused when an update requires changes to two or more tables, and the server fails to make all the required updates because it dies, the database dies, or some other error occurs.
+
 ## Lost update race conditions
 In a "lost update" race condition, if two users are editing an entity at the same time, the second user to update can overwrite the first user's changes without ever seeing the first user's changes. This often occurs when the state is stored on the client, such as on the question edit page: It stores the question text, question help text, question options, and other pieces of the `QuestionDefinition` in the form fields on the client, and builds a new `QuestionDefinition` with those fields when the form is submitted.
 
@@ -34,8 +36,19 @@ In practice, this looks like:
 6. The server reloads a fresh form showing Admin B's changes with options `[spoon, knife, fork]`, so that Admin A can try their update again without overwriting Admin B's changes.
 
 #### In CiviForm
-In CiviForm, (as of [#9834](https://github.com/civiform/civiform/pull/9834)) the concurrency token is validated in the model's `@PrePersist` handler. This prevents services and repositories from having to deal with concurrency token creation and validation. The rest of the application only needs to worry about passing the token back and forth between the client and the server and handling concurrency failures.
+In CiviForm, (as of [#9834](https://github.com/civiform/civiform/pull/9834)) the concurrency token is validated in the model's `@PreUpdate` handler. This prevents services and repositories from having to deal with concurrency token creation and validation. The rest of the application only needs to worry about passing the token back and forth between the client and the server and handling concurrency failures.
 
-####keep in mind:
-- use the concurrency token from the client. if you load the entity from the db and use the concurrency token use just recieved, you're not validating correctly
-- reload a fresh form so the user sees the concurrent changes. if you reload the form with their changes, they'll never know there were concurrent changes 
+#### Potential issues when using concurrency tokens:
+- Always be sure to use the concurrency token received from the client when persisting updates to the database. If the server's update flow loads the entity from the database, the entity in memory may have a newer concurrency token than the one the client passed back. If you don't first set the concurrency token on the entity to the one received from the client the update is no longer guarded because it's guaranteed to have the same concurrency token as the one in the database. For example, this flow [AdminQuestionTranslationsController.update()](https://github.com/civiform/civiform/blob/044d0e5223344593427f88f0f1bffff17f2974ee/server/app/controllers/admin/AdminQuestionTranslationsController.java#L115-L121) first retrieves the current draft `QuestionDefinition` from the database and then applies the localization changes to it, rather than building an entire `QuestionDefinition` from scratch from the form contents.
+- If an update fails due to a concurrent update, always reload a fresh form so the user sees the changes that were made by the other user. If you reload the form with the user's changes, as we do for other validation errors, they'll never know there were concurrent changes and they'll never be able to submit their changes because the server will never have retrieved the other user's updates and newer concurrency token from the database.
+
+## Data integrity race conditions and issues
+Data integrity race conditions are race conditions or other failures that occur because two or more threads tries to update the same data at the same time. Often, this involves multistep update the requires multiple queries, so one thread is working with partially out-of-date data as it makes its changes.
+
+Data integrity issues are similar. They can happen when an update requires changes to two or more tables, but the server or database fail to persist all the changes because they die, are interrupted, etc.
+
+
+#### keep in mind
+- isolation level
+- requieres new
+- interrupting is especially likely when making a database call because you have to wait for a thread in the database thread pool, and there are fewer of those than the regular thread pool
