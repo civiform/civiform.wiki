@@ -47,8 +47,16 @@ Data integrity race conditions are race conditions or other failures that occur 
 
 Data integrity issues are similar. They can happen when an update requires changes to two or more tables, but the server or database fail to persist all the changes because they die, are interrupted, etc.
 
+The solution to both of these problems is to wrap the all the queries involved in the changes in a [Transaction](https://www.postgresql.org/docs/current/tutorial-transactions.html). From the Postgres docs:
+> The essential point of a transaction is that it bundles multiple steps into a single, all-or-nothing operation. The intermediate states between the steps are not visible to other concurrent transactions, and if some failure occurs that prevents the transaction from completing, then none of the steps affect the database at all.
+
+
+Transactions can have varying levels of isolation from each other:
+
 
 #### keep in mind
 - isolation level
-- requieres new
+- requieres new scope
+- defining a scope
 - interrupting is especially likely when making a database call because you have to wait for a thread in the database thread pool, and there are fewer of those than the regular thread pool
+- async workers
