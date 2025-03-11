@@ -43,15 +43,43 @@ In CiviForm, (as of [#9834](https://github.com/civiform/civiform/pull/9834)) the
 - If an update fails due to a concurrent update, always reload a fresh form so the user sees the changes that were made by the other user. If you reload the form with the user's changes, as we do for other validation errors, they'll never know there were concurrent changes and they'll never be able to submit their changes because the server will never have retrieved the other user's updates and newer concurrency token from the database.
 
 ## Data integrity race conditions and issues
+### Data integrity race conditions
 Data integrity race conditions are race conditions or other failures that occur because two or more threads tries to update the same data at the same time. Often, this involves multistep update the requires multiple queries, so one thread is working with partially out-of-date data as it makes its changes.
 
+For example, when creating a new question, the server:
+1. Checks if an existing question name collides with the new question name with a `SELECT` query.
+1. If there is no conflict, it inserts the new `question with an `INSERT` query.
+
+If two users are attempting to add a question at the same time, we may end up with two colliding questions in the database even though both updates validated that there were no collisions. This is what that flow looks like:
+1. Admin A submits their new question form, kicking off a thread for to handle the form and serve a response.
+1. At nearly the same time, Admin B submits their new question form, kicking off another thread to handle the form and serve the response.
+1. Admin A's thread validates that the new question is unique, and it is.
+1. Admin B's thread validates that the new question is unique. Because Admin A's `INSERT` query hasn't happened yet, the validation succeeds.
+1. Admin A's thread `INSERT`s the new question into the database.
+1. Admin B's thread `INSERT`s the new question into the database.
+1. The database now contains two colliding questions, even though both passed validation.
+
+### Data integrity issues
 Data integrity issues are similar. They can happen when an update requires changes to two or more tables, but the server or database fail to persist all the changes because they die, are interrupted, etc.
 
+For example, updating an application status requires querying multiple tables:
+1. The server `INSERT`s a new `ApplicationStatusEvent` to the `application_status_events` table.
+1. The server `UPDATE`s the corresponding application's `status` field to match.
+
+If the server or database fail between steps 1 and 2, the two tables will be out of sync. This is a relatively minor issue for application statuses, but can be catastrophic for workflows that update questions, version, and programs.
+
+### Solving data integrity race conditions and issues
+#### Transactions
 The solution to both of these problems is to wrap the all the queries involved in the changes in a [Transaction](https://www.postgresql.org/docs/current/tutorial-transactions.html). From the Postgres docs:
 > The essential point of a transaction is that it bundles multiple steps into a single, all-or-nothing operation. The intermediate states between the steps are not visible to other concurrent transactions, and if some failure occurs that prevents the transaction from completing, then none of the steps affect the database at all.
 
-
 Transactions can have varying levels of isolation from each other:
+- `READ_COMMITTED`
+- `REPEATABLE_READ`
+- `SERIALIZABLE`
+
+The [Postgres docs](https://www.postgresql.org/docs/current/transaction-iso.html) go into much more details, but in summary:
+
 
 
 #### keep in mind
@@ -60,3 +88,4 @@ Transactions can have varying levels of isolation from each other:
 - defining a scope
 - interrupting is especially likely when making a database call because you have to wait for a thread in the database thread pool, and there are fewer of those than the regular thread pool
 - async workers
+- example workflows
