@@ -96,6 +96,8 @@ Queries in a `REPEATABLE_READ` transaction all operate from the same snapshot of
 
 If a row is updated during a `REPEATABLE_READ` transaction, and a concurrent transaction also updated that row, the transaction will fail with a serialization failure and need to be retried.
 
+todo note about phantom reads
+
 ##### `SERIALIZABLE`
 todo
 
