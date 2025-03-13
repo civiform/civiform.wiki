@@ -52,7 +52,9 @@ In practice, this looks like:
 6. The server reloads a fresh form showing Admin B's changes with options `[spoon, knife, fork]`, so that Admin A can try their update again without overwriting Admin B's changes.
 
 #### In CiviForm
-In CiviForm, (as of [#9834](https://github.com/civiform/civiform/pull/9834)) the concurrency token is validated in the model's `@PreUpdate` handler. This prevents services and repositories from having to deal with concurrency token creation and validation. The rest of the application only needs to worry about passing the token back and forth between the client and the server and handling concurrency failures.
+In CiviForm, (as of [#9834](https://github.com/civiform/civiform/pull/9834)) the concurrency token for Questions is validated in the model's `@PreUpdate` handler. This prevents services and repositories from having to deal with concurrency token creation and validation. The rest of the application only needs to worry about passing the token back and forth between the client and the server and handling concurrency failures.
+
+As of 3/13/25, only the Question is guarded with concurrency tokens. They still need to be added to other entities, such as Programs.
 
 #### Potential issues when using concurrency tokens:
 > [!CAUTION]
