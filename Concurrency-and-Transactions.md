@@ -32,7 +32,7 @@ For example, when an admin user is updating the options to a multi-option questi
 6. Admin A's changes overwrote Admin B's, so the database now has options `[spoon, knife, chopsticks]`, with no `fork`.
 
 ### Preventing lost update race conditions
-If we could keep a transaction open for the entire time the user is editing the edit question form, we could rely on Postres's concurrent transaction handling to detect this race condition and fail the second update. We can't do this because the user will have an edit form open for multiple minutes, which is far longer than we would want a database transaction to be open, and if they start editing a question and never finish, the transaction could be open forever.
+If we could keep a transaction open for the entire time the user is editing the edit question form, we could rely on Postgres's concurrent transaction handling to detect this race condition and fail the second update. We can't do this because the user will have an edit form open for multiple minutes, which is far longer than we would want a database transaction to be open, and if they start editing a question and never finish, the transaction could be open forever.
 
 Additionally, wrapping just the service or controller's update logic in a transaction will not solve this race condition, because we're making an update using out of date data that was out of date before the transaction started.
 
