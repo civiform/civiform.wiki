@@ -39,8 +39,11 @@ In practice, this looks like:
 In CiviForm, (as of [#9834](https://github.com/civiform/civiform/pull/9834)) the concurrency token is validated in the model's `@PreUpdate` handler. This prevents services and repositories from having to deal with concurrency token creation and validation. The rest of the application only needs to worry about passing the token back and forth between the client and the server and handling concurrency failures.
 
 #### Potential issues when using concurrency tokens:
-- Always be sure to use the concurrency token received from the client when persisting updates to the database. If the server's update flow loads the entity from the database, the entity in memory may have a newer concurrency token than the one the client passed back. If you don't first set the concurrency token on the entity to the one received from the client the update is no longer guarded because it's guaranteed to have the same concurrency token as the one in the database. For example, this flow [AdminQuestionTranslationsController.update()](https://github.com/civiform/civiform/blob/044d0e5223344593427f88f0f1bffff17f2974ee/server/app/controllers/admin/AdminQuestionTranslationsController.java#L115-L121) first retrieves the current draft `QuestionDefinition` from the database and then applies the localization changes to it, rather than building an entire `QuestionDefinition` from scratch from the form contents.
-- If an update fails due to a concurrent update, always reload a fresh form so the user sees the changes that were made by the other user. If you reload the form with the user's changes, as we do for other validation errors, they'll never know there were concurrent changes and they'll never be able to submit their changes because the server will never have retrieved the other user's updates and newer concurrency token from the database.
+> [!CAUTION]
+> Always be sure to use the concurrency token received from the client when persisting updates to the database. If the server's update flow loads the entity from the database, the entity in memory may have a newer concurrency token than the one the client passed back. If you don't first set the concurrency token on the entity to the one received from the client the update is no longer guarded because it's guaranteed to have the same concurrency token as the one in the database. For example, this flow [AdminQuestionTranslationsController.update()](https://github.com/civiform/civiform/blob/044d0e5223344593427f88f0f1bffff17f2974ee/server/app/controllers/admin/AdminQuestionTranslationsController.java#L115-L121) first retrieves the current draft `QuestionDefinition` from the database and then applies the localization changes to it, rather than building an entire `QuestionDefinition` from scratch from the form contents.
+
+> [!CAUTION]
+> If an update fails due to a concurrent update, always reload a fresh form so the user sees the changes that were made by the other user. If you reload the form with the user's changes, as we do for other validation errors, they'll never know there were concurrent changes and they'll never be able to submit their changes because the server will never have retrieved the other user's updates or the newer concurrency token from the database.
 
 ## Data integrity race conditions and issues
 ### Data integrity race conditions
@@ -53,8 +56,8 @@ For example, when creating a new question, the server:
 If two users are attempting to add a question at the same time, we may end up with two colliding questions in the database even though both updates validated that there were no collisions. This is what that flow looks like:
 1. Admin A submits their new question form, kicking off a thread for to handle the form and serve a response.
 1. At nearly the same time, Admin B submits their new question form, kicking off another thread to handle the form and serve the response.
-1. Admin A's thread validates that the new question is unique, and it is.
-1. Admin B's thread validates that the new question is unique. Because Admin A's `INSERT` query hasn't happened yet, the validation succeeds.
+1. Admin A's thread validates that the new question is unique with a query that searches over multiple rows, and it is.
+1. Admin B's thread also validates that the new question is unique. Because Admin A's `INSERT` query hasn't happened yet, the validation succeeds.
 1. Admin A's thread `INSERT`s the new question into the database.
 1. Admin B's thread `INSERT`s the new question into the database.
 1. The database now contains two colliding questions, even though both passed validation.
@@ -98,12 +101,72 @@ Queries in a `REPEATABLE_READ` transaction all operate from the same partial-sna
 
 If a record is updated during a `REPEATABLE_READ` transaction, and a concurrent transaction also updated that record, the transaction will fail with a serialization failure and need to be retried.
 
-todo note about phantom reads and order of commits
-
 ##### `SERIALIZABLE`
+> [!TIP]
+> While `SERIALIZABLE` transactions do have the highest performance penalty, they're also the best way to prevent subtle errors that could occur with `REPEATABLE_READ` if used incorrectly. Unless there's a known performance issue with `SERIALIZABLE`, it's a good default to start with.
+
 `SERIALIZABLE` is the strictest isolation level. Queries in a `SERIALIZABLE` transaction all operate from the same snapshot of the database as the first query in the transaction. Unlike in `REPEATABLE_READ`, phantom reads are also prevented.
 
-The `SERIALIZABLE` isolation level guarantees that all transactions could have been executed serially and had the same result. Transactions containing
+The `SERIALIZABLE` isolation level guarantees that all transactions could have been executed serially and had the same result. When there are concurrent transactions containing queries that would conflict, such as one query adding a row that matches the search condition of 
+another query, the second query to commit will be rejected and need to be retried.
+
+> [!NOTE]
+> Postgres monitors what happens during a transaction to decide if it should reject it. If two concurrent transactions only read there is no possible conflict. However, if one reads a record, a second writes to the same record, and then first then writes anywhere, the first will be rejected. This is because Postgres knows you might have performed some calculation with out of date data, and so you should restart your calculation with the most up-to-date version of the record.
+
+#### Wrapping logic in transactions
+The [`TransactionManager`](https://github.com/civiform/civiform/blob/main/server/app/repository/TransactionManager.java) helper class provides methods to aid in wrapping a workflow in a serializable transaction. The calling code does not need to know anything about the transaction or have a database object to use it.
+
+It takes a provider for the work you want to execute in a transaction, and a provider it should execute if there's a serialization failure due to a concurrent transaction.
+
+> [!WARNING]
+> As of 3/13/25, `TransactionManager` has only been tested with synchronous provider methods. Ebeans keeps track of the current transaction with an object on the thread local storage, and if that object isn't copied to the thread local storage of the new thread when the async work is started, it may lose track of it. It _should_ already copy the thread local storage by default, so it may already work fine, but this hasn't been tested.
+
+#### "Nested" transactions
+> [!TIP]
+> Unless you're absolutely sure you know what you're doing, use the `TxScope.required()` ebeans scope for transactions that may be nested.
+
+It is convenient to wrap logic in a method in a transaction even if that method may itself be called from logic that's also wrapped in a transaction. For example, within the logic to create a question, we also call into `versionRepository.getDraftVersionOrCreate()`. The logic in `getDraftVersionOrCreate()` should be wrapped in a transaction, but so should all the logic in `questionService.create()`. This creates the appearance of a "nested" transaction, even though there is no such thing as a nested transaction as far as Postgres is concerned.
+
+Using the ebeans default `TxScope.required()` transaction scope is the best option in these scenarios. With a transaction is already open when `DB.beginTransaction()` is called, it just continues work in the current transaction. Similarly, calls to `transaction.commit()` in this "inner" transaction are ignored. This is almost definitely the behavior you want, as queries in a transaction can only see the results of other queries in their same transaction, and if you're making multiple queries you're probably expecting to build on the results of the previous ones, and if something goes wrong you probably want all the work to be rolled back.
+
+It is possible to treat the start and end points of the "inner" transaction as savepoints for the outer, real transaction, but we haven't used this in CiviForm very often.
+
+Using the `TxScope.requiresNew()` transaction scope is probably not what you want. It looks like a nested transaction, but what you actually get, from Postgres’s perspective, is an entirely new, parallel transaction that starts from its own distinct DB snapshot. Additionally, anything that happens in that ~inner~ parallel transaction isn’t seen by the outer transaction, even after you go back to it, because it’s operating from an earlier DB snapshot that doesn’t include the changes made by the inner transaction, which were made after the outer transaction’s starting snapshot.
+
+In other words, this test passes:
+```java
+  @Test
+  public void executeInTransaction_innerTransactionWithRequiresNewIsIndependent() {
+    try (Transaction transaction =
+        DB.beginTransaction(TxScope.required().setIsolation(TxIsolation.SERIALIZABLE))) {
+          // Check initial number of accounts in the outer transaction's snapshot
+          assertThat(DB.find(AccountModel.class).findCount()).isEqualTo(0);
+
+          try (Transaction innerTransaction =
+              DB.beginTransaction(TxScope.requiresNew().setIsolation(TxIsolation.SERIALIZABLE))) {
+            new AccountModel().insert();
+
+            // Assert that from within this inner transaction, we see the new account
+            assertThat(DB.find(AccountModel.class).findCount()).isEqualTo(1);
+            innerTransaction.commit();
+          }
+
+          // Assert that, back in the outer transaction, we still see the original 0 accounts
+          // because we're working from an earlier snapshot.
+          assertThat(DB.find(AccountModel.class).findCount()).isEqualTo(0);
+          transaction.commit();
+      }
+
+    // Outside of both transactions, we should see the new account
+    assertThat(DB.find(AccountModel.class).findCount()).isEqualTo(1);
+  }
+}
+```
+
+#### Troubleshooting
+
+
+### Patterns that should be wrapped in transactions
 
 #### keep in mind
 todo
