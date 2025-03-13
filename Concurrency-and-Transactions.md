@@ -58,10 +58,14 @@ As of [#9834](https://github.com/civiform/civiform/pull/9834), only the Question
 
 #### Potential issues when using concurrency tokens:
 > [!CAUTION]
-> Always be sure to use the concurrency token received from the client when persisting updates to the database. If the server's update flow loads the entity from the database, the entity in memory may have a newer concurrency token than the one the client passed back. If you don't first set the concurrency token on the entity to the one received from the client the update is no longer guarded because it's guaranteed to have the same concurrency token as the one in the database. For example, this flow [AdminQuestionTranslationsController.update()](https://github.com/civiform/civiform/blob/044d0e5223344593427f88f0f1bffff17f2974ee/server/app/controllers/admin/AdminQuestionTranslationsController.java#L115-L121) first retrieves the current draft `QuestionDefinition` from the database and then applies the localization changes to it, rather than building an entire `QuestionDefinition` from scratch from the form contents.
+> Always be sure to use the concurrency token received from the client when persisting updates to the database.
+>
+> If the server's update flow loads the entity from the database into memory, the entity in memory may have a newer concurrency token than the one the client passed back. If you don't first set the concurrency token on the entity to the one received from the client, the update is no longer guarded because it's guaranteed to have the same concurrency token as the one in the database. For example, this flow [AdminQuestionTranslationsController.update()](https://github.com/civiform/civiform/blob/044d0e5223344593427f88f0f1bffff17f2974ee/server/app/controllers/admin/AdminQuestionTranslationsController.java#L115-L121) first retrieves the current draft `QuestionDefinition` from the database and then applies the localization changes to it, rather than building an entire `QuestionDefinition` from scratch from the form contents, so we must be sure to also add the concurrency token to the `QuestionDefinition` before persisting it.
 
 > [!CAUTION]
-> If an update fails due to a concurrent update, always reload a fresh form so the user sees the changes that were made by the other user. If you reload the form with the user's changes, as we do for other validation errors, they'll never know there were concurrent changes and they'll never be able to submit their changes because the server will never have retrieved the other user's updates or the newer concurrency token from the database.
+> If an update fails due to a concurrent update, always reload a fresh form so the user sees the changes that were made by the other user.
+>
+> If you reload the form with the user's attempted changes, as we do for other validation errors, they'll never know there were concurrent changes and they won't be able to submit their changes because the server will never have retrieved the other user's updates or the newer concurrency token from the database.
 
 ## Data integrity race conditions and issues
 ### Data integrity race conditions
