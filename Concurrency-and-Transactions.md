@@ -1,5 +1,31 @@
 _This page is a work in progress_
 
+# Table of Contents
+
+* **Introduction**
+    * [_This page is a work in progress_](#this-page-is-a-work-in-progress)
+* **Lost Update Race Conditions**
+    * [Example Scenario](#example-scenario)
+    * [Preventing Lost Update Race Conditions](#preventing-lost-update-race-conditions)
+        * [Concurrency Token](#concurrency-token)
+        * [Example Update Flow](#example-update-flow)
+        * [In CiviForm](#in-civiform)
+        * [Potential Issues When Using Concurrency Tokens](#potential-issues-when-using-concurrency-tokens)
+* **Data Integrity Race Conditions and Issues**
+    * [Data Integrity Race Conditions](#data-integrity-race-conditions)
+        * [Example scenario](#example-scenario-1)
+    * [Data Integrity Issues](#data-integrity-issues)
+        * [Example scenario](#example-scenario-2)
+    * [Solving Data Integrity Race Conditions and Issues](#solving-data-integrity-race-conditions-and-issues)
+        * [Transactions](#transactions)
+            * [`READ_COMMITTED`](#read_committed)
+            * [`REPEATABLE_READ`](#repeatable_read)
+            * [`SERIALIZABLE`](#serializable)
+        * [Wrapping Logic in Transactions](#wrapping-logic-in-transactions)
+        * ["Nested" Transactions](#nested-transactions)
+        * [Troubleshooting](#troubleshooting)
+* **Patterns That Should Be Wrapped in Transactions**](#patterns-that-should-be-wrapped-in-transactions)
+
 Several problems can occur when multiple users, or multiple threads, try to update the same entity concurrently. In CiviForm, these are mostly "lost update" race conditions and data integrity race conditions.
 
 Data integrity issues can also be caused when an update requires changes to two or more tables, and the server fails to make all the required updates because it dies, the database dies, or some other error occurs.
@@ -62,6 +88,9 @@ If two users are attempting to add a question at the same time, we may end up wi
 1. Admin B's thread `INSERT`s the new question into the database.
 1. The database now contains two colliding questions, even though both passed validation.
 
+> [!IMPORTANT]
+> Making a database query is an especially likely place for a thread to be interrupted or pre-empted by another thread. There are fewer threads in the database thread pool than the regular thread pool, so a method may have to wait for a database thread to become available before proceeding and another thread may get to make its queries first.
+
 ### Data integrity issues
 Data integrity issues are similar. They can happen when an update requires changes to two or more tables, but the server or database fail to persist all the changes because they die, are interrupted, etc.
 
@@ -104,6 +133,8 @@ If a record is updated during a `REPEATABLE_READ` transaction, and a concurrent 
 ##### `SERIALIZABLE`
 > [!TIP]
 > While `SERIALIZABLE` transactions do have the highest performance penalty, they're also the best way to prevent subtle errors that could occur with `REPEATABLE_READ` if used incorrectly. Unless there's a known performance issue with `SERIALIZABLE`, it's a good default to start with.
+>
+> An example of a query that should _not_ be `SERIALIZABLE` is the query that fetches a large set of from the database. This is because it touches a large number of rows that Postgres would then need to keep track of in a `SERIALIZABLE` transaction, and since it is a single read-only query it will not be susceptible to non-repeatable read or phantom read anomalies. This does not incur as much as of a performance penalty in Postgres as it would in other database engines, however, because Postgres uses optimistic locking that still lets other queries proceed, rather than pessimistic locking that prevents other queries from reading until the queries that locked the rows is complete.
 
 `SERIALIZABLE` is the strictest isolation level. Queries in a `SERIALIZABLE` transaction all operate from the same snapshot of the database as the first query in the transaction. Unlike in `REPEATABLE_READ`, phantom reads are also prevented.
 
@@ -164,15 +195,16 @@ In other words, this test passes:
 ```
 
 #### Troubleshooting
-
+- If you get type-mismatch errors when a transaction is nested, it's probably because one was created without an explicit `TxScope`. Both transactions need to be created with a `TxScope` so they're the same type and can be compared by ebeans, like this:
+  ```java
+      DB.beginTransaction(TxScope.required().setIsolation(TxIsolation.SERIALIZABLE)))
+  ```
+> [!TIP]
+> If all transactions use the `TransactionManager` this won't be an issue.
 
 ### Patterns that should be wrapped in transactions
-
-#### keep in mind
-todo
-- isolation level
-- requieres new scope
-- defining a scope
-- interrupting is especially likely when making a database call because you have to wait for a thread in the database thread pool, and there are fewer of those than the regular thread pool
-- async workers
-- example workflows
+- Workflows that update multiple tables or require multiple queries, such as updating both the ApplicationEvents and the denormalized `status` field on the Applications table.
+- Workflows that read data from the database, modify it, and update the original record. We do this a lot when modifying `jsonb` fields or serialized objects like `LocalizedString`s.
+- Workflows that read data from the database, use it in a calculation, and then write something back to the database. An example of this is validating the uniqueness of a question name key.
+- Workflows that read from multiple tables in multiple queries, such as syncing questions into a ProgramDefinition.
+- Workflows that perform validation before proceeding, such as the checking the uniqueness of a question name or checking for an existing draft.
