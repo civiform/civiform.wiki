@@ -1,3 +1,40 @@
+# Alert
+
+<aside>
+💡
+
+> An alert appears when I need help or when something has changed. It may be time-sensitive.
+The Alert component distinguishes important information or errors that wouldn't normally appear in a layout or template. They may blend into or disrupt a user's workflow. Disruptive notices are most effective if used sparingly and appear after user interaction.
+
+## Details
+
+Extends: USWDS Alert component
+Customization: n/a
+
+## Examples
+# Alert
+
+<aside>
+💡
+
+An alert appears when I need help or when something has changed. It may be time-sensitive.
+
+</aside>
+
+The Alert component distinguishes important information or errors that wouldn't normally appear in a layout or template. They may blend into or disrupt a user's workflow. Disruptive notices are most effective if used sparingly and appear after user interaction.
+
+## Details
+
+Extends: USWDS Alert component
+Honeycrisp: Notice atom
+Customization: Design tokens and Styles
+Modifier: .cfa-alert
+More details
+
+## Examples
+
+<iframe style="border: 1px solid rgba(0, 0, 0, 0.1);" width="800" height="450" src="https://embed.figma.com/design/RmhVJCLgAKWGENJLWWAtNS/CiviForm%3A-Components%2C-Styles?node-id=5596-21838&m=dev&embed-host=share" allowfullscreen></iframe>
+
 ### When to use
 * ..
 * ..
