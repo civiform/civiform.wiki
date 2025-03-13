@@ -68,7 +68,7 @@ CiviForm's [Transifex project](https://app.transifex.com/civiform/) monitors the
 
 1. Transifex generates a pull request on the CiviForm source code to copy the default English string into all the other language files.  We don't actually want this (the localization framework already defaults to English when a translation is not available, and it's a big reason you can't edit an existing string) but we haven't found a way to disable it.
 1. Anybody with a Translator role or higher can add translations in Transifex. Currently the Google.org team processes translations manually every couple of weeks.
-1. Once translations are submitted and marked as "Reviewed" (we do not currently have extra review steps), Transifex automatically opens a pull request and assigns it to civiform/developers to update CiviForm source code with the new translations. Once this pull request is merged, translation is complete.
+1. Once translations are submitted and marked as "Reviewed" (we do not currently have extra review steps), Transifex [automatically opens a pull request](https://github.com/civiform/civiform/issues?q=is%3Apr%20author%3Aapp%2Ftransifex-integration) and assigns it to civiform/developers to update CiviForm source code with the new translations. Once this pull request is merged, translation is complete.
 
 Related notes:
 * To get access to Transifex, ask an Organization Administrator (Nick Burgan is one) to add you to the project with a [role that makes sense for you](https://help.transifex.com/en/articles/6223416-understanding-user-roles).
