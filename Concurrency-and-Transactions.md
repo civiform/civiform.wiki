@@ -92,14 +92,18 @@ Queries in a `READ_COMMITTED` transaction are the least isolated from other tran
 `UPDATE` queries behave similarly. An `UDPATE` query will wait until a concurrent query finishes, and then apply its changes. This means that an change that requires multiple `UPDATE` queries could result in invalid data if the tables are updated by a concurrent query.
 
 ##### `REPEATABLE_READ`
-Queries in a `REPEATABLE_READ` transaction all operate from the same snapshot of the database as the first query in the transaction. This means that unlike in `READ_COMMITTED`, a query made a second time won't see changes from a concurrent transaction. "Non-repeatable reads" are prevented.
+Queries in a `REPEATABLE_READ` transaction all operate from the same partial-snapshot of the database as the first query in the transaction. This means that unlike in `READ_COMMITTED`, a query made a second time won't see changes to a record from a concurrent transaction. "Non-repeatable reads" are prevented.
 
-If a row is updated during a `REPEATABLE_READ` transaction, and a concurrent transaction also updated that row, the transaction will fail with a serialization failure and need to be retried.
+`REPEATABLE_READ` _does not_ prevent phantom reads. Phantom reads occur when a query searches over multiple rows while a concurrent transaction inserts or removes a row that matches that same search condition. Running the original query again would return different results. This is because all queries in a transaction operate from the same snapshot of the database, but that snapshot can still change during the transaction to include records added by concurrent transactions. The data you've read won't change, but new data might still appear.
 
-todo note about phantom reads
+If a record is updated during a `REPEATABLE_READ` transaction, and a concurrent transaction also updated that record, the transaction will fail with a serialization failure and need to be retried.
+
+todo note about phantom reads and order of commits
 
 ##### `SERIALIZABLE`
-todo
+`SERIALIZABLE` is the strictest isolation level. Queries in a `SERIALIZABLE` transaction all operate from the same snapshot of the database as the first query in the transaction. Unlike in `REPEATABLE_READ`, phantom reads are also prevented.
+
+The `SERIALIZABLE` isolation level guarantees that all transactions could have been executed serially and had the same result. Transactions containing
 
 #### keep in mind
 todo
