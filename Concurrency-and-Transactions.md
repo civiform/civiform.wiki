@@ -69,14 +69,14 @@ As of [#9834](https://github.com/civiform/civiform/pull/9834), only the Question
 
 ## Data integrity race conditions and issues
 ### Data integrity race conditions
-Data integrity race conditions are race conditions or other failures that occur because two or more threads tries to update the same data at the same time. Often, this involves multistep update the requires multiple queries, so one thread is working with partially out-of-date data as it makes its changes.
+Data integrity race conditions are race conditions or other failures that occur because two or more threads tries to update the same data at the same time. Often, this involves multi-step updates that require multiple queries, so one thread is working with partially out-of-date data as it makes its changes.
 
 For example, when creating a new question, the server:
-1. Checks if an existing question name collides with the new question name with a `SELECT` query.
+1. Checks if an existing question name collides with the new question name by using a `SELECT` query.
 1. If there is no conflict, it inserts the new `question` with an `INSERT` query.
 
-If two users are attempting to add a question at the same time, we may end up with two colliding questions in the database even though both updates validated that there were no collisions. This is what that flow looks like:
-1. Admin A submits their new question form, kicking off a thread for to handle the form and serve a response.
+If two users are attempting to add a question at the same time, we may end up with two colliding questions in the database even though both updates validated that there were no collisions. That scenario looks like:
+1. Admin A submits their new question form, kicking off a thread to handle the form and serve a response.
 1. At nearly the same time, Admin B submits their new question form, kicking off another thread to handle the form and serve the response.
 1. Admin A's thread validates that the new question is unique with a query that searches over multiple rows, and it is.
 1. Admin B's thread also validates that the new question is unique. Because Admin A's `INSERT` query hasn't happened yet, the validation succeeds.
@@ -88,13 +88,13 @@ If two users are attempting to add a question at the same time, we may end up wi
 > Making a database query is an especially likely place for a thread to be interrupted or pre-empted by another thread. There are fewer threads in the database thread pool than the regular thread pool, so a method may have to wait for a database thread to become available before proceeding and another thread may get to make its queries first.
 
 ### Data integrity issues
-Data integrity issues are similar. They can happen when an update requires changes to two or more tables, but the server or database fail to persist all the changes because they die, are interrupted, etc.
+Data integrity issues are similar. They can happen when an update requires changes to two or more tables, but the server or database fails to persist all the changes because they die, are interrupted, etc.
 
 For example, updating an application status requires querying multiple tables:
 1. The server `INSERT`s a new `ApplicationStatusEvent` to the `application_status_events` table.
 1. The server `UPDATE`s the corresponding application's `status` field to match.
 
-If the server or database fail between steps 1 and 2, the two tables will be out of sync. This is a relatively minor issue for application statuses, but can be catastrophic for workflows that update questions, version, and programs.
+If the server or database fail between steps 1 and 2, the two tables will be out of sync. This is a relatively minor issue for application statuses, but can be catastrophic for workflows that update questions, versions, and programs.
 
 ### Solving data integrity race conditions and issues
 #### Transactions
