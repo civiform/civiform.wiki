@@ -154,7 +154,7 @@ It is possible to treat the start and end points of the "inner" transaction as s
 
 Using the `TxScope.requiresNew()` transaction scope is probably not what you want. It looks like a nested transaction, but what you actually get, from Postgres’s perspective, is an entirely new, parallel transaction that starts from its own distinct DB snapshot. Additionally, anything that happens in that ~inner~ parallel transaction isn’t seen by the outer transaction, even after you go back to it, because it’s operating from an earlier DB snapshot that doesn’t include the changes made by the inner transaction, which were made after the outer transaction’s starting snapshot.
 
-In other words, this test passes:
+In other words, this test passes even though that's not what you might expect:
 ```java
   @Test
   public void executeInTransaction_innerTransactionWithRequiresNewIsIndependent() {
