@@ -34,7 +34,7 @@ For example, when an admin user is updating the options to a multi-option questi
 ### Preventing lost update race conditions
 If we could keep a transaction open for the entire time the user is editing the edit question form, we could rely on Postgres's concurrent transaction handling to detect this race condition and fail the second update. We can't do this because the user will have an edit form open for multiple minutes, which is far longer than we would want a database transaction to be open, and if they start editing a question and never finish, the transaction could be open forever.
 
-Additionally, wrapping just the service or controller's update logic in a transaction will not solve this race condition, because we're making an update using out of date data that was out of date before the transaction started.
+Additionally, wrapping just the service or controller's update logic in a transaction will not solve this race condition, because we're making an update using out-of-date data that was out-of-date before the transaction started.
 
 Instead, we need a way of knowing if the entity changed while the user had the form open in their browser. We can achieve this with a `concurrency_token` field on the entity, which is just a UUID field that is updated every time the entity is updated. We pass this token to the frontend form, which passes it back to the server when the form is submitted, and then just before persisting the entity (in the same transaction as the entity is persisted) we check that the `concurrency_token` has not changed. If it _hasn't_ changed we set it to a new UIUD and persist our changes. If it _has_ changed it means another user edited the entity while we had the form open, so our update should fail.
 
@@ -132,7 +132,7 @@ The `SERIALIZABLE` isolation level guarantees that all transactions could have b
 another query, the second query to commit will be rejected and need to be retried.
 
 > [!NOTE]
-> Postgres monitors what happens during a transaction to decide if it should reject it. If two concurrent transactions only read there is no possible conflict. However, if one reads a record, a second writes to the same record, and then first then writes anywhere, the first will be rejected. This is because Postgres knows you might have performed some calculation with out of date data, and so you should restart your calculation with the most up-to-date version of the record.
+> Postgres monitors what happens during a transaction to decide if it should reject it. If two concurrent transactions only read there is no possible conflict. However, if one reads a record, a second writes to the same record, and then first then writes anywhere, the first will be rejected. This is because Postgres knows you might have performed some calculation with out-of-date data, and so you should restart your calculation with the most up-to-date version of the record.
 
 #### Wrapping logic in transactions
 The [`TransactionManager`](https://github.com/civiform/civiform/blob/main/server/app/repository/TransactionManager.java) helper class provides methods to aid in wrapping a workflow in a serializable transaction. The calling code does not need to know anything about the transaction or have a database object to use it.
