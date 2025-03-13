@@ -73,16 +73,34 @@ If the server or database fail between steps 1 and 2, the two tables will be out
 The solution to both of these problems is to wrap the all the queries involved in the changes in a [Transaction](https://www.postgresql.org/docs/current/tutorial-transactions.html). From the Postgres docs:
 > The essential point of a transaction is that it bundles multiple steps into a single, all-or-nothing operation. The intermediate states between the steps are not visible to other concurrent transactions, and if some failure occurs that prevents the transaction from completing, then none of the steps affect the database at all.
 
-Transactions can have varying levels of isolation from each other:
+Transactions can have varying levels of isolation from each other. They are:
 - `READ_COMMITTED`
 - `REPEATABLE_READ`
 - `SERIALIZABLE`
 
-The [Postgres docs](https://www.postgresql.org/docs/current/transaction-iso.html) go into much more details, but in summary:
+The [Postgres docs](https://www.postgresql.org/docs/current/transaction-iso.html) go into much more details, but are summarized below.
 
+> [!TIP]
+> See the [Postgres docs](https://www.postgresql.org/docs/current/transaction-iso.html) for the phenomena that can occur at different isolation levels, such as dirty reads, non-repeatable reads, phantom reads, and serialization anomalies.
 
+##### `READ_COMMITTED`
+> [!IMPORTANT]
+> `READ_COMMITTED` is the default transaction isolation level.
+
+Queries in a `READ_COMMITTED` transaction are the least isolated from other transactions. Each query sees a consistent snapshot of the database and only sees the changes that have been committed by other transactions. Importantly, _if another transaction commits between queries in a `READ_COMMITTED` transaction, the changes are visible to the second query_. This means that `READ_COMMITTED` is alright for single, simple reads, but not for complex workflows that require multiple queries to get all their data, since the data could change between queries.
+
+`UPDATE` queries behave similarly. An `UDPATE` query will wait until a concurrent query finishes, and then apply its changes. This means that an change that requires multiple `UPDATE` queries could result in invalid data if the tables are updated by a concurrent query.
+
+##### `REPEATABLE_READ`
+Queries in a `REPEATABLE_READ` transaction all operate from the same snapshot of the database as the first query in the transaction. This means that unlike in `READ_COMMITTED`, a query made a second time won't see changes from a concurrent transaction. "Non-repeatable reads" are prevented.
+
+If a row is updated during a `REPEATABLE_READ` transaction, and a concurrent transaction also updated that row, the transaction will fail with a serialization failure and need to be retried.
+
+##### `SERIALIZABLE`
+todo
 
 #### keep in mind
+todo
 - isolation level
 - requieres new scope
 - defining a scope
