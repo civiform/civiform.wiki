@@ -1,8 +1,5 @@
 # Alert
 
-<aside>
-💡
-
 > An alert appears when I need help or when something has changed. It may be time-sensitive.
 The Alert component distinguishes important information or errors that wouldn't normally appear in a layout or template. They may blend into or disrupt a user's workflow. Disruptive notices are most effective if used sparingly and appear after user interaction.
 
