@@ -1,30 +1,20 @@
-_This page is a work in progress_
-
-# Table of Contents
-
-* **Introduction**
-    * [_This page is a work in progress_](#this-page-is-a-work-in-progress)
-* **Lost Update Race Conditions**
-    * [Example Scenario](#example-scenario)
-    * [Preventing Lost Update Race Conditions](#preventing-lost-update-race-conditions)
-        * [Concurrency Token](#concurrency-token)
-        * [Example Update Flow](#example-update-flow)
-        * [In CiviForm](#in-civiform)
-        * [Potential Issues When Using Concurrency Tokens](#potential-issues-when-using-concurrency-tokens)
-* **Data Integrity Race Conditions and Issues**
-    * [Data Integrity Race Conditions](#data-integrity-race-conditions)
-        * [Example scenario](#example-scenario-1)
-    * [Data Integrity Issues](#data-integrity-issues)
-        * [Example scenario](#example-scenario-2)
-    * [Solving Data Integrity Race Conditions and Issues](#solving-data-integrity-race-conditions-and-issues)
-        * [Transactions](#transactions)
-            * [`READ_COMMITTED`](#read_committed)
-            * [`REPEATABLE_READ`](#repeatable_read)
-            * [`SERIALIZABLE`](#serializable)
-        * [Wrapping Logic in Transactions](#wrapping-logic-in-transactions)
-        * ["Nested" Transactions](#nested-transactions)
-        * [Troubleshooting](#troubleshooting)
-* **Patterns That Should Be Wrapped in Transactions**](#patterns-that-should-be-wrapped-in-transactions)
+- [Lost update race conditions](#lost-update-race-conditions)
+   * [Preventing lost update race conditions](#preventing-lost-update-race-conditions)
+      + [Example update flow](#example-update-flow)
+      + [In CiviForm](#in-civiform)
+      + [Potential issues when using concurrency tokens](#potential-issues-when-using-concurrency-tokens)
+- [Data integrity race conditions and issues](#data-integrity-race-conditions-and-issues)
+   * [Data integrity race conditions](#data-integrity-race-conditions)
+   * [Data integrity issues](#data-integrity-issues)
+   * [Solving data integrity race conditions and issues](#solving-data-integrity-race-conditions-and-issues)
+      + [Transactions](#transactions)
+         - [`READ_COMMITTED`](#read_committed)
+         - [`REPEATABLE_READ`](#repeatable_read)
+         - [`SERIALIZABLE`](#serializable)
+      + [Wrapping logic in transactions](#wrapping-logic-in-transactions)
+      + ["Nested" transactions](#nested-transactions)
+      + [Troubleshooting](#troubleshooting)
+   * [Patterns that should be wrapped in transactions](#patterns-that-should-be-wrapped-in-transactions)
 
 Several problems can occur when multiple users, or multiple threads, try to update the same entity concurrently. In CiviForm, these are mostly "lost update" race conditions and data integrity race conditions.
 
