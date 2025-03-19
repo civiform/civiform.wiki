@@ -1,1 +1,2 @@
-[View documentation site](https://exygy.notion.site/civiform-uswds-docs?v=1b53433f03d0808daefd000c5a3bf9c2&pvs=4)
+# CiviForm USWDS design system documentation
+Our documentation lives on an external website: [View documentation site](https://exygy.notion.site/civiform-uswds-docs?v=1b53433f03d0808daefd000c5a3bf9c2&pvs=4)
