@@ -8,7 +8,7 @@
    * [Data integrity issues](#data-integrity-issues)
    * [Solving data integrity race conditions and issues](#solving-data-integrity-race-conditions-and-issues)
       + [Transactions](#transactions)
-         - [Rules of thumb for picking isolation levels](#rules_of_thumb_for_picking_isolation_levels) 
+         - [Rules of thumb for picking isolation levels](#rules-of-thumb-for-picking-isolation-levels) 
          - [`READ_COMMITTED`](#read_committed)
          - [`REPEATABLE_READ`](#repeatable_read)
          - [`SERIALIZABLE`](#serializable)
@@ -17,7 +17,7 @@
       + [Handling retries](#handling_retries)
       + [Troubleshooting](#troubleshooting)
    * [Patterns that should be wrapped in transactions](#patterns-that-should-be-wrapped-in-transactions)
-      + [Strategies for wrapping code in transactions](#strategies_for_wrapping_code_in_transactions)
+      + [Strategies for wrapping code in transactions](#strategies-for-wrapping-code-in-transactions)
 
 Several problems can occur when multiple users, or multiple threads, try to update the same entity concurrently. In CiviForm, these are mostly "stale tab" or "lost update" race conditions, and data integrity race conditions.
 
