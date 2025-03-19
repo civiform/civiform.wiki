@@ -1,5 +1,5 @@
-- [Lost update race conditions](#lost-update-race-conditions)
-   * [Preventing lost update race conditions](#preventing-lost-update-race-conditions)
+- [Stale tab race conditions](#stale-tab-race-conditions)
+   * [Preventing stale tab race conditions](#preventing-stale-tab-race-conditions)
       + [Example update flow](#example-update-flow)
       + [In CiviForm](#in-civiform)
       + [Potential issues when using concurrency tokens](#potential-issues-when-using-concurrency-tokens)
@@ -8,20 +8,28 @@
    * [Data integrity issues](#data-integrity-issues)
    * [Solving data integrity race conditions and issues](#solving-data-integrity-race-conditions-and-issues)
       + [Transactions](#transactions)
+         - [Rules of thumb for picking isolation levels](#rules_of_thumb_for_picking_isolation_levels) 
          - [`READ_COMMITTED`](#read_committed)
          - [`REPEATABLE_READ`](#repeatable_read)
          - [`SERIALIZABLE`](#serializable)
       + [Wrapping logic in transactions](#wrapping-logic-in-transactions)
       + ["Nested" transactions](#nested-transactions)
+      + [Handling retries](#handling_retries)
       + [Troubleshooting](#troubleshooting)
    * [Patterns that should be wrapped in transactions](#patterns-that-should-be-wrapped-in-transactions)
+      + [Strategies for wrapping code in transactions](#strategies_for_wrapping_code_in_transactions)
 
-Several problems can occur when multiple users, or multiple threads, try to update the same entity concurrently. In CiviForm, these are mostly "lost update" race conditions and data integrity race conditions.
+Several problems can occur when multiple users, or multiple threads, try to update the same entity concurrently. In CiviForm, these are mostly "stale tab" or "lost update" race conditions, and data integrity race conditions.
 
 Data integrity issues can also be caused when an update requires changes to two or more tables, and the server fails to make all the required updates because it dies, the database dies, or some other error occurs.
 
-## Lost update race conditions
-In a "lost update" race condition, if two users are editing an entity at the same time, the second user to update can overwrite the first user's changes without ever seeing the first user's changes. This often occurs when the state is stored on the client, such as on the question edit page: It stores the question text, question help text, question options, and other pieces of the `QuestionDefinition` in the form fields on the client, and builds a new `QuestionDefinition` with those fields when the form is submitted.
+> [!TIP]
+> Most of the ideas on this page came from O'Reilly's [_Designing Data Intensive Applications_](https://www.oreilly.com/library/view/designing-data-intensive-applications/9781491903063/) book, in particular the chapters on transactions and concurrency.
+
+## Stale tab race conditions
+In a "stale tab" or "lost update" race condition, if two users are editing an entity at the same time, the second user to update can overwrite the first user's changes without ever seeing the first user's changes. This can also happen when a single user has the same question edit page open in two tabs, and submits one after the other. In both cases, the state stored in the second tab is "stale"; it's not up to date with what's in the database.
+
+This race condition occurs when state is stored on the client, such as on the question edit page: It stores the question text, question help text, question options, and other pieces of the `QuestionDefinition` in form fields on the client and builds a new `QuestionDefinition` with those fields when the form is submitted. If the contents of the database changed since the page was loaded, the tab isn't updated so the user never knows. 
 
 For example, when an admin user is updating the options to a multi-option question, the question options are held on the client as values in the form. If two admin users are concurrently updating the question options, we have this scenario:
 1. Admin User A loads the question edit page with options `[spoon, knife]`.
@@ -31,7 +39,7 @@ For example, when an admin user is updating the options to a multi-option questi
 5. Admin A adds the option `chopsticks` and submits the form with options `[spoon, knife, chopsticks]`.
 6. Admin A's changes overwrote Admin B's, so the database now has options `[spoon, knife, chopsticks]`, with no `fork`.
 
-### Preventing lost update race conditions
+### Preventing stale tab race conditions
 If we could keep a transaction open for the entire time the user is editing the edit question form, we could rely on Postgres's concurrent transaction handling to detect this race condition and fail the second update. We can't do this because the user will have an edit form open for multiple minutes, which is far longer than we would want a database transaction to be open, and if they start editing a question and never finish, the transaction could be open forever.
 
 Additionally, wrapping just the service or controller's update logic in a transaction will not solve this race condition, because we're making an update using out-of-date data that was out-of-date before the transaction started.
@@ -111,34 +119,48 @@ The [Postgres docs](https://www.postgresql.org/docs/current/transaction-iso.html
 > [!TIP]
 > See the [Postgres docs](https://www.postgresql.org/docs/current/transaction-iso.html) for the phenomena that can occur at different isolation levels, such as dirty reads, non-repeatable reads, phantom reads, and serialization anomalies.
 
+##### Rules of thumb for picking isolation levels
+- If your operation involves only making one single read or write, even if it's of lots of rows, the default level of `READ_COMMITTED` is fine.
+- If your operation involves multiple reads to get all the data it needs, or multiple writes to write all the data it needs to write, use `REPEATABLE_READ` so all reads are from the same snapshot of the database. If you're writing data, you'll need to be prepared to retry the operation in the event of a serialization conflict.
+- If your operation involves reading and then writing, use `SERIALIZABLE`. This ensures you're never writing an update to the database that's based on out-of-date data, such as a version ID that's no longer a draft. You'll need to be prepared to retry the operation in the event of a serialization conflict.
+
 ##### `READ_COMMITTED`
 > [!IMPORTANT]
 > `READ_COMMITTED` is the default transaction isolation level.
 
-Queries in a `READ_COMMITTED` transaction are the least isolated from other transactions. Each query sees a consistent snapshot of the database and only sees the changes that have been committed by other transactions. Importantly, _if another transaction commits between queries in a `READ_COMMITTED` transaction, the changes are visible to the second query_. This means that `READ_COMMITTED` is alright for single, simple reads, but not for complex workflows that require multiple queries to get all their data, since the data could change between queries.
+Queries in a `READ_COMMITTED` transaction are the least isolated from other transactions. Each query sees a consistent snapshot of the database and only sees the changes that have been committed by other transactions. Importantly, _if another transaction commits between queries in a `READ_COMMITTED` transaction, the changes are visible to the second query_.
+
+Additionally, `READ_COMMITTED` does not prevent phantom reads. Phantom reads occur when a query searches over multiple rows while a concurrent transaction inserts or removes a row that matches that same search condition. Running the original query again would return different results, because the rows that match the search condition have changed.
+
+This means that `READ_COMMITTED` is alright for single, simple reads, but not for complex workflows that require multiple queries to get all their data, since the data could change between queries.
 
 `UPDATE` queries behave similarly. An `UDPATE` query will wait until a concurrent query finishes and then apply its changes. This means that a change that requires multiple `UPDATE` queries could result in invalid data if the tables are also updated by a concurrent query.
 
 ##### `REPEATABLE_READ`
 Queries in a `REPEATABLE_READ` transaction all operate from the same snapshot of the database as the first query in the transaction. This means that unlike in `READ_COMMITTED`, a query made a second time won't see changes to a record from a concurrent transaction. "Non-repeatable reads" are prevented.
 
-`REPEATABLE_READ` _does not_ prevent phantom reads. Phantom reads occur when a query searches over multiple rows while a concurrent transaction inserts or removes a row that matches that same search condition. Running the original query again would return different results. This is because all queries in a transaction operate from the same snapshot of the database, but that snapshot can still be added to during the transaction to include records added by concurrent transactions. The data you've read won't change, but new data might still appear.
+`REPEATABLE_READ` in Postgres also prevents phantom reads. (This is more strict than the SQL standard, so other database engines may allow phantom reads in `REPEATABLE_READ`.)
 
-If a record is updated during a `REPEATABLE_READ` transaction, and a concurrent transaction also updated that record, the transaction will fail with a serialization failure and need to be retried.
+`REPEATABLE_READ` _does not_ prevent serialization anomalies. Serialization anomalies occur when there is no possible order to arrange a set of transactions in for them both to be valid, for example, if two concurrent queries each search over the rows the other query is writing to. See the [Postgres docs](https://www.postgresql.org/docs/current/transaction-iso.html#XACT-SERIALIZABLE) for more.
+
+If a record is updated during a `REPEATABLE_READ` transaction, and a concurrent transaction also updated that record, the transaction will fail with a serialization failure and need to be retried. Read-only transactions will never have serialization conflicts.
 
 ##### `SERIALIZABLE`
 > [!TIP]
 > While `SERIALIZABLE` transactions have the highest performance penalty, they're also the best way to prevent subtle errors that could occur with `REPEATABLE_READ` if it's used incorrectly. Unless there's a known performance issue with `SERIALIZABLE`, it's a good default to start with.
 >
-> An example of a query that should _not_ be `SERIALIZABLE` is the query that fetches a large set of applications from the database for export. This is because it touches a large number of rows that Postgres would then need to keep track of in a `SERIALIZABLE` transaction, and since it is a single read-only query it will not be susceptible to non-repeatable read or phantom read anomalies. This does not incur as much as of a performance penalty in Postgres as it would in other database engines, however, because Postgres uses optimistic locking that still lets other queries proceed, rather than pessimistic locking that prevents other queries from reading until the query that locked the rows is complete.
+> An example of a query that should _not_ be `SERIALIZABLE` is the query that fetches a large set of applications from the database for export. This is because it touches a large number of rows that Postgres would then need to keep track of in a `SERIALIZABLE` transaction, and since it is a single read-only query it will not be susceptible to non-repeatable read or phantom read anomalies. The `SERIALIZABLE` isolation level does not incur as large a performance penalty in Postgres as it would in other database engines, however, because Postgres uses optimistic locking that still lets other queries proceed, rather than pessimistic locking that prevents other queries from reading until the query that locked the rows is complete.
 
-`SERIALIZABLE` is the strictest isolation level. Queries in a `SERIALIZABLE` transaction all operate from the same snapshot of the database as the first query in the transaction. Unlike in `REPEATABLE_READ`, phantom reads are also prevented.
+`SERIALIZABLE` is the strictest isolation level. Queries in a `SERIALIZABLE` transaction all operate from the same snapshot of the database as the first query in the transaction.
 
 The `SERIALIZABLE` isolation level guarantees that all transactions could have been executed serially and had the same result. When there are concurrent transactions containing queries that would conflict, such as one query adding a row that matches the search condition of 
 another query, the second query to commit will be rejected and need to be retried.
 
 > [!NOTE]
-> Postgres monitors what happens during a transaction to decide if it should reject it. If two concurrent transactions only read there is no possible conflict. However, if one reads a record, a second writes to the same record, and then first then writes anywhere, the first will be rejected. This is because Postgres knows you might have performed some calculation with out-of-date data, and so you should restart your calculation with the most up-to-date version of the record.
+> Postgres monitors what happens during a transaction to decide if it should reject it. If two concurrent transactions only read then there is no possible conflict. However, if one reads a record, a second writes to the same record, and then first then writes anywhere, the first will be rejected. This is because Postgres knows you might have performed some calculation with out-of-date data, and so you should restart your calculation with the most up-to-date version of the record.
+
+> [!WARNING]
+> Data read from read-only queries should not be considered valid until the query has committed, so Postgres can guarantee there was not a serialization anomaly.
 
 #### Wrapping logic in transactions
 The [`TransactionManager`](https://github.com/civiform/civiform/blob/main/server/app/repository/TransactionManager.java) helper class provides methods to aid in wrapping a workflow in a serializable transaction. The calling code does not need to know anything about the transaction or have a database object to use it.
@@ -190,6 +212,13 @@ In other words, this test passes even though that's not what you might expect:
 }
 ```
 
+#### Handling retries
+How to handle a retry due to a serialization conflict depends on the operation we're attempting.
+
+If the operation is something transparent to the user, like creating a new draft version, the application should retry the transaction automatically because there is no action the user would need to take.
+
+If the operation could never succeed with an automatic retry, like two users attempting to insert new questions with conflicting keys, the application should fail out to the user and ask them to try again, as well as present them with the newest version of the entity they're trying to update.
+
 #### Troubleshooting
 - If you get type-mismatch errors when a transaction is nested, it's probably because one was created without an explicit `TxScope`. Both transactions need to be created with a `TxScope` so they're the same type and can be compared by ebeans, like this:
   ```java
@@ -204,3 +233,9 @@ In other words, this test passes even though that's not what you might expect:
 - Workflows that read data from the database, use it in a calculation, and then write something back to the database. An example of this is validating the uniqueness of a question name key.
 - Workflows that read from multiple tables in multiple queries, such as syncing questions into a ProgramDefinition.
 - Workflows that perform validation before proceeding, such as the checking the uniqueness of a question name or checking for an existing draft.
+
+#### Strategies for wrapping code in transactions
+- Every operation provided by a repository should be wrapped in a transaction, either the implicit transaction ebeans provides when making a single write, or an explicit transaction around writes to multiple tables. This way, services and other classes that call repository methods can treat their operations as atomic.
+- For operations that span multiple repositories and are coordinated at the service or constructor layer, the ideal place for wrapping a transaction may change. Ideally it could be at the service layer so controllers don't need to know about implementation details, but that is not always possible.
+- As a quick fix it is probably possible to wrap the entire contents of controller methods in transactions, however this will probably prove more difficult to maintain down the road because the controller now has to care about when database reads and writes are happening.
+- Admin operations are likely the most crucial to wrap in transactions first, as they are usually multi-step operations that could be impacted by concurrent users and data integrity issues could break entire programs. Applicant operations are much less likely to face concurrency issues, simply because it's highly unlikely that a user is attempting the same operation concurrently. There are likely some applicant operations that could conflict with admin operations if they're concurrent, however.
