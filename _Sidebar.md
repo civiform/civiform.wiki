@@ -64,9 +64,7 @@
 
 - [[Intro to Figma Dev Mode]]
 - [[Styles: Text, color, spacing]]
-- [[Alert]]
-- [[Button]]
-- [[Button group]]
+- [[CiviForm USWDS Design system documentation]]
 
 #### System Design
 
