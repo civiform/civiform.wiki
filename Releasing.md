@@ -14,20 +14,9 @@ Releases are ideally published on Tuesdays, but may be pushed to Wednesdays if Q
 
 ### 1. Find the most recent commit that is passing CI for all staging environments:
 
-Find the commit SNAPSHOT id from one of the following, and extract the SHA from it. The SHA is the middle item in the SNAPSHOT-sha-hash ID. For example for `SNAPSHOT-fa971bb-1666156765` ID the commit SHA is `fa971bb`.
+Check the #eng-ci Slack channel for the latest successful SNAPSHOT id that was deployed for AWS and Seattle and extract the commit SHA from it. The SHA is the middle item in the SNAPSHOT-sha-hash ID. For example for `SNAPSHOT-fa971bb-1666156765` ID the commit SHA is `fa971bb`. Check that that automated `AWS e2e test` also passed for that SNAPSHOT. 
 
 NOTE: If the last successful snapshot for ALL environments is not the most recent one, contact a Seattle software engineer to request that they deploy the release candidate to their staging environment.
-
-#### From Deployment-bot
-
-Check the #ci Slack channel for the latest successful SNAPSHOT for AWS and Seattle. This offers a history of previous auto pushes too.
-
-#### From Staging servers
-
-On the running servers inspect the DOM tree for `<head><meta name="civiform-build-tag">`. Its `content` attribute will only show the current SNAPSHOT for each though.
-
-* [staging-AWS](https://staging-aws.civiform.dev/)
-* [Seattle staging](https://civiformstage.seattle.gov/)
 
 ### 2. Create a New Draft Release
 
