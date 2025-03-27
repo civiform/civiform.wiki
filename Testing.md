@@ -536,7 +536,10 @@ For any UI changes on the applicant side, please test manually with at least one
 - On MacOS:  Turn on VoiceOver with the 'Command + F5' shortcut.
 - On Windows:  Turn on Narrator with the 'Ctrl + Windows key + Enter' shortcut.
 
-Here are things to test with the screen reader:
+- For feature-specific checklists:  [Accessibility checklists](https://drive.google.com/drive/folders/1HvVxTsJ15D1nvOnVvJCGgjgApOtONhgT)
+- For screen-reader commands cheat sheets:  [Cheat sheets](https://drive.google.com/drive/folders/1lgdVpuxRNyrBTdLeHkMMSxi9MSZSCtVL)
+
+## Here are most important things to test with the screen reader:
 - All content must be presented in text (e.g., alt text for images or other non-text 
 objects).
 - All functionality must be available using only the 
