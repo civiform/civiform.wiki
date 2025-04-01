@@ -78,7 +78,12 @@ createProgram(
 
 OK:
 setWidth(1);
-updateWithErrorMessage("Could not update program");
+
+OKish:
+updateWithErrorMessage("");
+
+Don't forget the =, this won't catch the typo/mismatch
+spellCheck(/* rawTexttt */ userText);
 
 ```
 
