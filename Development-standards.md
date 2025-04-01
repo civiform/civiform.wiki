@@ -59,6 +59,31 @@ Use of this prefix is up to your discretion. It may be useful if you have a vers
 
 For function names, prefix with `optionally` (e.g. `optionallyUpdateDatabase`), but before you do, evaluate if it makes sense to check the optional before calling the function (i.e. only call `updateDatabase` if the optional is present).
 
+#### Comment Magic Arguments using = syntax
+
+Method arguments should be "readable" either from the argument name or the method name.  When neither is true, in-line comment the argument with the parameter name and an '=' sign.
+
+```
+No: setDimensions(1, 2);
+Yes: setDimensions( /* length= */ 1, /* width= */ 2)'
+
+No: createProgram(programName, Optional.empty(), Optional.empty(), "", "some words");
+Yes:
+createProgram(
+    programName,
+    /* adminName= */ Optional.empty(),
+    /* adminId= */ Optional.empty(),
+    /* shortDescription= */ "",
+    /* longDescription= */ "some words");
+
+OK:
+setWidth(1);
+updateWithErrorMessage("Could not update program");
+
+```
+
+The (ParameterName)[https://errorprone.info/bugpattern/ParameterName] verifies that the argument name matches the comment when the '=' is present.  Aside from readability this can be useful during refactors when parameters are removed, moved, changed which is errorprone.
+
 ### Async request handling
 
 **Summary: Controllers handling requests from applicants or trusted intermediaries should be implemented asynchronously. All other controllers should be implemented synchronously.**
