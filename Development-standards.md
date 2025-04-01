@@ -82,7 +82,7 @@ updateWithErrorMessage("Could not update program");
 
 ```
 
-The (ParameterName)[https://errorprone.info/bugpattern/ParameterName] verifies that the argument name matches the comment when the '=' is present.  Aside from readability this can be useful during refactors when parameters are removed, moved, changed which is errorprone.
+The [ParameterName](https://errorprone.info/bugpattern/ParameterName) verifies that the argument name matches the comment when the '=' is present.  Aside from readability this can be useful during refactors when parameters are removed, moved, changed which is errorprone.
 
 ### Async request handling
 
