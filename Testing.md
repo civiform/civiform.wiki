@@ -58,6 +58,8 @@ default, using `extends play.test.WithApplication` will produce an application
 with a binding to an in-memory postgres database that is incompatible with
 everything and is pretty much useless.
 
+The latest coverage data is available in the [CodeCov dashboard](https://app.codecov.io/gh/civiform/civiform/tree/main/server/app).
+
 To run the unit tests (includes all tests under
 [`test/`](https://github.com/civiform/civiform/tree/main/server/test)), run the
 following:
