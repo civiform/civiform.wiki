@@ -47,19 +47,7 @@ When removing a durable job, you must leave the job name listed in the `DurableJ
 
 ## Testing a Durable Job during development
 
-Durable jobs are scheduled when the server starts. To test a durable job in the course of development, use the following steps to schedule it to run immediately on server start:
+You can trigger runs of your durable job via the dev UI at `/dev/seed`. Select your job from the drop down and click "Run job".
 
-1. In `RecurringJobExecutionTimeResolvers` Add "Immediately" as a `RecurringJobExecutionTimeResolver`:
-```
-public static final class Immediately implements RecurringJobExecutionTimeResolver {
-    @Override
-    public Instant resolveExecutionTime(Clock clock) {
-      return LocalDateTime.now(clock)
-          .toInstant(ZoneId.systemDefault().getRules().getOffset(Instant.now()));
-    }
-  }
-```
-Note: you will need to import `java.time.LocalDateTime`
+<img width="575" alt="image" src="https://github.com/user-attachments/assets/6666ddbe-5c28-48f0-a2f3-aef5d60befc7" />
 
-2. In `DurableJobModule.java`, pass in `new RecurringJobExecutionTimeResolvers.Immediately()` as the `RecurringJobExecutionTimeResolver` when registering your job.
-3. Run `bin/run-dev` and your job should run within 30 seconds of server start.
