@@ -262,10 +262,14 @@ should:
    [page object classes](https://playwright.dev/docs/pom/)
 -  as much as is practical navigate using the UI and not by directly referencing
    URL paths
--  use IDs and classes to select elements, rather than selecting based on text
-   inside the element, so the test does not need to change when copy changes.
-   If you only need the ID for testing purposes, consider setting `data-testid`
-   (using `.withData("testid", "value")`) and then Playwright's [page.getByTestId()](https://playwright.dev/docs/locators#locate-by-test-id).
+
+> [!TIP]
+> When selecting elements follow Playwright’s best practices which go by the philosophy that you test via user-visible behaviors. That means leveraging the built in [locator methods](https://playwright.dev/docs/best-practices#use-locators) like `page.getByRole` or other `page.getBy...` methods.  The reasoning is that if you test via user-visible behaviors you are using the site the same way users and assistive technologies would. 
+>
+> Aim to use one of these methods and avoid writing locators looking for specific ID or class names such as `page.locator("[id=firstName]")`
+>
+> If you only need the ID for testing purposes, consider setting `data-testid` and then Playwright's [page.getByTestId()](https://playwright.dev/docs/locators#locate-by-test-id).
+
 
 Screenshot diff tests should cover every question type, and should cover every
 page of the admin and applicant flow. See the
