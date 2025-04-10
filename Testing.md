@@ -462,13 +462,17 @@ $ BASE_URL=https://staging-aws.civiform.dev TEST_USER_AUTH_STRATEGY=aws-staging 
 1. Install the [Playwright Test for VSCode](https://marketplace.visualstudio.com/items?itemName=ms-playwright.playwright) extension.
 2. Click the manage (gear icon) button for the extension > extension settings.
 3. Click `Edit in settings.json`.
-4. Set the `playwright.env` key to the following settings:
+4. Set the `playwright.env` key to the following settings (:
 
 ```json
 "playwright.env": {
     "BASE_URL":"http://localhost:9999",
     "LOCALSTACK_URL": "http://localhost.localstack.cloud:6645",
-    "DISABLE_SCREENSHOTS": true
+    "DISABLE_SCREENSHOTS": true,
+    "TEST_USER_AUTH_STRATEGY": "fake-oidc",
+    "TEST_USER_LOGIN": <any string>,
+    "TEST_USER_PASSWORD": <any string>,
+    "TEST_USER_DISPLAY_NAME": <any string>,
 }
 ```
 
