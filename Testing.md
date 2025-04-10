@@ -513,12 +513,10 @@ At this point you can run Playwright tests.
 
 > [!TIP]
 > If you see the following error, uncheck `Show browser` in the Playwright extension settings.
-    ╔════════════════════════════════════════════════════════════════════════════════════════════════╗
-    ║ Looks like you launched a headed browser without having a XServer running.                     ║
-    ║ Set either 'headless: true' or use 'xvfb-run <your-playwright-app>' before running Playwright. ║
-    ║                                                                                                ║
-    ║ <3 Playwright Team                                                                             ║
-    ╚════════════════════════════════════════════════════════════════════════════════════════════════╝
+>>    Looks like you launched a headed browser without having a XServer running.                     
+>>    Set either 'headless: true' or use 'xvfb-run <your-playwright-app>' before running Playwright. 
+>>                                                                                                   
+>>    <3 Playwright Team                                                                             
 
 ## Using Playwright Trace Files
 
