@@ -457,6 +457,8 @@ $ BASE_URL=https://staging-aws.civiform.dev TEST_USER_AUTH_STRATEGY=aws-staging 
 
 ## Running and Debugging in VS Code
 
+It is easiest to make the choice between running locally or inside of Docker. They don't coexist well.
+
 ### Run and debug outside of Docker
 
 1. Install the [Playwright Test for VSCode](https://marketplace.visualstudio.com/items?itemName=ms-playwright.playwright) extension.
@@ -479,27 +481,44 @@ $ BASE_URL=https://staging-aws.civiform.dev TEST_USER_AUTH_STRATEGY=aws-staging 
 5. Start `bin/run-browser-test-env --local`
 6. (Optional) In another terminal, run `bin/run-browser-tests-local`. This runs all the browser tests, so VSCode can index them.
 7. In VSCode, click the green "Play" button next to the file or test you want to run.
+8. If you want to see the tests being run in the browser, check `Show browser` in the Playwright extension settings.
 
 Note: If the "Play" button doesn't show up, you may need to open just the `browser-tests` folder in VSCode.
 Tests that validate screenshots are likely to fail due to rendering differences to the docker container.
 
 ### Run inside of Docker
 
-- Install the [Dev Containers](https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.remote-containers) extension.
-- Start `bin/run-browser-test-env`.
-- Run `bin/run-browser-tests` once to get the container running.
-- In VSCode click on the Remote Explorer to go to the `Dev Containers`.
-- Click `civiform-browser-test-runner` to attach to the container, accept prompts to install components.
-- Install the Playwright Test for VSCode extension. This is installed inside the container.
-- Open the tests at the path `/usr/src/civiform-browser-tests`.
-    
+1. Install the [Dev Containers](https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.remote-containers) extension.
+1. Start `bin/run-browser-test-env`.
+1. (Optional) Run `bin/run-browser-tests` once to run all the browser tests and get the container running.
+1. In VSCode click on the Remote Explorer to go to the `Dev Containers`.
+1. Click `Attach in current window` on `civiform-browser-test-runner` to attach to the container, accept prompts to install components.
+1. Install the Playwright Test for VSCode extension. This is installed inside the container.
+1. Open the tests at the path `/usr/src/civiform-browser-tests`.
+1. Set the `playwright.env` key to the following settings (:
+
+```json
+"playwright.env": {
+    "TEST_USER_AUTH_STRATEGY": "fake-oidc",
+    "TEST_USER_LOGIN": "<any string>",
+    "TEST_USER_PASSWORD": "<any string>",
+    "TEST_USER_DISPLAY_NAME": "<any string>",
+}
+```
+
 At this point you can run Playwright tests. 
 
 > [!WARNING]
 > Because this is run within the container you can't debug them.
 
-> [!CAUTION]
-> If you overrode the VSCode Playwright settings for Debugging you'll need to remove them.
+> [!TIP]
+> If you see the following error, uncheck `Show browser` in the Playwright extension settings.
+    ╔════════════════════════════════════════════════════════════════════════════════════════════════╗
+    ║ Looks like you launched a headed browser without having a XServer running.                     ║
+    ║ Set either 'headless: true' or use 'xvfb-run <your-playwright-app>' before running Playwright. ║
+    ║                                                                                                ║
+    ║ <3 Playwright Team                                                                             ║
+    ╚════════════════════════════════════════════════════════════════════════════════════════════════╝
 
 ## Using Playwright Trace Files
 
