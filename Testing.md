@@ -470,9 +470,9 @@ $ BASE_URL=https://staging-aws.civiform.dev TEST_USER_AUTH_STRATEGY=aws-staging 
     "LOCALSTACK_URL": "http://localhost.localstack.cloud:6645",
     "DISABLE_SCREENSHOTS": true,
     "TEST_USER_AUTH_STRATEGY": "fake-oidc",
-    "TEST_USER_LOGIN": <any string>,
-    "TEST_USER_PASSWORD": <any string>,
-    "TEST_USER_DISPLAY_NAME": <any string>,
+    "TEST_USER_LOGIN": "<any string>",
+    "TEST_USER_PASSWORD": "<any string>",
+    "TEST_USER_DISPLAY_NAME": "<any string>",
 }
 ```
 
