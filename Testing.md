@@ -473,7 +473,7 @@ $ BASE_URL=https://staging-aws.civiform.dev TEST_USER_AUTH_STRATEGY=aws-staging 
 ```
 
 5. Start `bin/run-browser-test-env --local`
-6. In another terminal, run `bin/run-browser-tests-local`. This lets VSCode index the browser tests.
+6. (Optional) In another terminal, run `bin/run-browser-tests-local`. This runs all the browser tests, so VSCode can index them.
 7. In VSCode, click the green "Play" button next to the file or test you want to run.
 
 Note: If the "Play" button doesn't show up, you may need to open just the `browser-tests` folder in VSCode.
