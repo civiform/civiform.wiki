@@ -165,10 +165,12 @@ another query, the second query to commit will be rejected and need to be retrie
 #### Wrapping logic in transactions
 The [`TransactionManager`](https://github.com/civiform/civiform/blob/main/server/app/repository/TransactionManager.java) helper class provides methods to aid in wrapping a workflow in a serializable transaction. The calling code does not need to know anything about the transaction or have a database object to use it.
 
-It takes two parameters: a provider for the work you want to execute in a transaction, and a provider it should execute if there's a serialization failure due to a concurrent transaction.
+The various `execute()` methods take a provider for the work you want to execute in a transaction.  Some also take a provider that it should execute if there's a serialization failure due to a concurrent transaction.
 
-> [!WARNING]
-> As of 3/13/25, `TransactionManager` has only been tested with synchronous provider methods. Ebeans keeps track of the current transaction with an object on the thread local storage, and if that object isn't copied to the thread local storage of the new thread when the async work is started, it may lose track of it. It _should_ already copy the thread local storage by default, so it may already work fine, but this hasn't been tested.
+> [!CAUTION]
+> Transactions DO NOT work across Asynchronous code.
+>
+> [Details here](https://github.com/civiform/civiform/issues/10194)
 
 #### "Nested" transactions
 > [!TIP]
@@ -218,6 +220,8 @@ How to handle a retry due to a serialization conflict depends on the operation w
 If the operation is something transparent to the user, like creating a new draft version, the application should retry the transaction automatically because there is no action the user would need to take.
 
 If the operation could never succeed with an automatic retry, like two users attempting to insert new questions with conflicting keys, the application should fail out to the user and ask them to try again, as well as present them with the newest version of the entity they're trying to update.
+
+`TransactionManager.executeWithRetry()` will retry the provided workload once before failing.
 
 #### Troubleshooting
 - If you get type-mismatch errors when a transaction is nested, it's probably because one was created without an explicit `TxScope`. Both transactions need to be created with a `TxScope` so they're the same type and can be compared by ebeans, like this:
