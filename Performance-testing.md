@@ -10,15 +10,13 @@ JMeter can be used for testing a lower level of concurrent users, since it is li
 
 #### JMeter action
 
-We set up a JMeter action in GitHub to allow developers to easily run a JMeter test, with various configuration options.
+We set up a JMeter action in [GitHub](https://github.com/civiform/civiform/actions/workflows/run_jmeter_test.yaml) to allow developers to easily run a JMeter test, with various configuration options.
 
 The tests are run against staging by default, but any CiviForm URL can be used instead if you have changes on a different deployed environment you’d like to test. Just note that some tests involve filling out programs, so those will only work if the program exists on the site you’re using for testing.
 
 The two formats we allow the JMeter tests to be output in are csv and jtl. jtl is a JMeter extension, so when uploaded back into JMeter or other tools it provides various types of insights.
 
 #### Locally
-
-The easiest way to run the tests will be through the [GitHub action](https://github.com/civiform/civiform/actions/workflows/run_jmeter_test.yaml) since it doesn’t require any installation and you can specify your local site (i.e. localhost:9000) as the URL if you have a local instance up and running.
 
 If you’d like to run the JMeter tests locally from your computer or a codespace (and not use the github action), you’ll want to install either Taurus or JMeter. JMeter is a bit of a heavier install, but it provides access to the GUI. If you don’t need access to the GUI, but want to run tests locally, you should only need Taurus.
 
