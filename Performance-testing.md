@@ -24,8 +24,19 @@ To run using [JMeter](https://jmeter.apache.org/):
 * Download and install [JMeter](https://jmeter.apache.org/download_jmeter.cgi)
   * For mac, run `brew install jmeter`
 * Run `jmeter -n -t load-test/applicant_landing_page.jmx` or whatever file you want to test in the [load-test directory](https://github.com/civiform/civiform/tree/main/load-test)
-  * You can specify optional parameters by [overriding](https://jmeter.apache.org/usermanual/get-started.html#override) certain properties. For example, you can put `-J civiformUrl=civiform-eng.civiform.dev` to run with civiform-eng. If you’re testing locally, you’ll likely want to replace the URL with localhost
-  * If you don’t want a log file to be created, you can add `-j /dev/null`
+  * You can specify optional parameters by [overriding](https://jmeter.apache.org/usermanual/get-started.html#override) certain properties as defined in the `.jmx` file.
+    * For example, you can put `-J civiformUrl=civiform-eng.civiform.dev` to run with civiform-eng.
+    * Common properties are
+      * civiformUrl
+      * civifromPort
+      * protocol: https, http
+      * users: how many threads to use, EG simultaneous users 
+      * loop: how many times to repeat
+  * Log files
+    * Summary file: `-l jmetersummary.txt`
+    * Disable jmeter app log: `-j /dev/null`
+
+To run locally you will need to specify the following properties, likely with these values `-JciviformUrl=localhost -JciviformPort=9000 -Jprotocol=http`
 
 To run using [Taurus](https://github.com/Blazemeter/taurus):
 * [Install](https://github.com/Blazemeter/taurus?tab=readme-ov-file#installation-or-upgrade) by running `pip install bzt`
@@ -36,12 +47,6 @@ To run using [Taurus](https://github.com/Blazemeter/taurus):
 ### Creating and updating JMeter tests
 
 In order to create and update JMeter tests, you can either edit the [jmx files](https://github.com/civiform/civiform/tree/main/load-test) directly, use the GUI by installing and [running](https://jmeter.apache.org/usermanual/get-started.html#running) jmeter on your computer, or use the [jmeter online editor](https://jmeter-plugins.org/editor/).
-
-#### Downloading and running JMeter on a mac
-
-To run JMeter on a mac, run the following commands:
-* `brew install jmeter`
-* Simply type `jmeter` in the terminal to open the GUI
 
 ## Load tests
 
