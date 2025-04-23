@@ -167,6 +167,26 @@ The [`TransactionManager`](https://github.com/civiform/civiform/blob/main/server
 
 The various `execute()` methods take a provider for the work you want to execute in a transaction.  Some also take a provider that it should execute if there's a serialization failure due to a concurrent transaction.
 
+Example: [`AccountsRepository.getOrCreateApplicant()`](https://github.com/civiform/civiform/blob/8b26a99ef300cef3dd92f20d41e9b199c297abb9/server/app/repository/AccountRepository.java#L146)
+
+If this is called multiple times in parallel, perhaps due to multiple URLs being loaded at once or a browser reload issue, it's possible multiple applicants will be created if the transaction is not used. The utility class helps so the client code doesn't need to manage the transaction.  This is also a situation were `executeWithRetry()` is applicable so that the other threads will retry, see the newly created Applicant and return it.  This retries once and is typically not applicable, so take care using it.
+
+[`TransactionManagerTest.java`](https://github.com/civiform/civiform/blob/8b26a99ef300cef3dd92f20d41e9b199c297abb9/server/test/repository/TransactionManagerTest.java#L150) has examples of how this works with real race-conditions
+
+```
+private ApplicantModel getOrCreateApplicant(AccountModel account) {
+    return transactionManager.execute(
+        () -> {
+          Optional<ApplicantModel> applicantOpt =
+              account.getApplicants().stream()
+                  .max(Comparator.comparing(ApplicantModel::getWhenCreated));
+          return applicantOpt.orElseGet(
+              () -> new ApplicantModel().setAccount(account).saveAndReturn());
+        });
+  }
+
+```
+
 > [!CAUTION]
 > Transactions DO NOT work across Asynchronous code.
 >
