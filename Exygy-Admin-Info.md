@@ -9,6 +9,7 @@
 - [Add new community contributor](#add-new-community-contributor)
 - [Prevent new-contributor auto-replies from Github](#prevent-new-contributor-auto-replies-from-github)
 - [Adding CloudFlare authentication to a dev site](#adding-cloudflare-authentication-to-a-dev-site)
+- [Add WAF to AWS instance](#add-waf-to-aws-instance)
 
 ## [Add user to CloudFlare](https://github.com/civiform/civiform/wiki/Deploy-System#for-exygy-engineers-how-to-add-a-new-user)
 ## Setting up roles and resources needed for [AWS Resource Check](https://github.com/civiform/civiform-staging-deploy/blob/main/.github/workflows/aws_resource_check.yaml)
@@ -164,3 +165,22 @@ How does this work? Under `Access -> Policies` you'll find a policy called `civi
 In `Settings` -> `Authentication, you can see the `Google` login method. If you edit this, you'll see the App ID and a hidden secret.
 
 In the Exygy GCP org, there is a project called `civiform-demo-idp`.  If you go to https://console.cloud.google.com/apis/credentials?project=civiform-demo-idp&supportedpurview=project which is `APIs & Services` -> `Credentials`, you'll see the OAuth 2.0 client ID.
+
+## Add WAF to AWS instance
+A Web Application Firewall can cut down on the malicious traffic reaching our demo/staging instances. This should be used carefully, though, as it can cause problems during probers.
+
+1. While logged in under the AWS account you want to set up the WAF for, go to https://us-east-1.console.aws.amazon.com/wafv2/homev2/start?region=us-east-1.
+2. Click `Create web ACL`.
+3. Give it any name. Leave `Regional resources` selected. Click `Add AWS Resources`, choose `Application Load Balancer`, then choose the LB for your instance and click `Add`.
+4. Click `Next`.
+5. Click `Add Rules` -> `Add managed rule groups`.
+6. Expand `AWS managed rule groups`, scroll down to `Free rule groups`, and turn them all on except for `Admin protection` (don't really need this). We maybe don't need some of the others (e.g. Windows, PHP), but since we get malicious traffic probing for those things, this keeps that noise down.
+7. Click `Edit` under `Core rule set`, then change the `SizeRestrictions_BODY` to `Override to Allow`. This is needed in order not to block program exports.
+8. Click `Save rule` and then `Proceed`.
+9. Scroll back down to the `Windows operating system` rule set and `Edit` it. Change `WindowsShellCommands_BODY` to `Override to Allow`. For some reason, exporting the default seeded minimal program triggers this rule.
+10. Click `Save rule` and then `Proceed`.
+11. Click `Add rules`.
+12. Ignore the warning that says `Total WCUs exceed 1500 and are subject to additional costs.`. It does cost a little, but not much.
+13. Click `Next` 3 times, leaving all the other defaults, then `Create web ACL`.
+
+If you ever need to disable the WAF, go to the `AWS WAF` -> `Web ACLs` -> your ACL. Go to the `Associated AWS Resources` tab, choose the load balancer, and click `Disassociate`. You can then re-enable it similarly.
