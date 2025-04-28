@@ -1,7 +1,8 @@
 # Glossary of CiviForm Terms
 
 ## Table of Contents
-- [Page names](#page-names)  
+- [Page names](#page-names) 
+- [Other business terms](#other-business-terms) 
 - [Terms in Code](#terms-in-code)  
   - [Question related terms and classes](#question-related-terms-and-classes)   
 
@@ -13,7 +14,11 @@
 | Program Overview  | Program Details<br> Program Preview | ![image](https://github.com/user-attachments/assets/0c119f3a-281c-44a2-b516-a03e9d47a57f) |
 | Confirmation | Upsell | ![image](https://github.com/user-attachments/assets/2b0c7689-fd86-4f16-bf7e-b286e8027c5b) |
 
+## Other business terms
 
+| Preferred term | Previous names |
+| ------------- | ------------- |
+| Pre-screener | Common intake form |
 
 ## Terms in Code
 
