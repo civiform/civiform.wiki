@@ -4,7 +4,9 @@
 - [Community contributors (not part of Exygy, Google, or a Civic Entity)](#community-contributors-not-part-of-exygy-google-or-a-civic-entity)
 - [Issue tracking](#issue-tracking)
 - [Git workflows](#git-workflows)
-- [Creating a pull request](#creating-a-pull-request)
+- [Pull requests](#pull-requests)
+	- [Creating a pull request](#creating-a-pull-request)
+	- [Reviewing a pull request](#reviewing-a-pull-request)
 - [Workflow tips](#workflow-tips)
 - [Getting up to speed](#getting-up-to-speed)
 - [Technical Design Reviews](#technical-design-reviews)
@@ -182,54 +184,70 @@ Update your branch from your main
 
 If you're editing files that others have merged changes to you may need to resolve the merge conflicts.  The tool will let you select each file and manually resolve the conflict.  Look for the <<<< and >>> sections indicating your changes and the main repos and decide what your PR should have.
 
-### Creating a pull request
+## Pull Requests
 
+### Creating a pull request
 When you're ready to have your code reviewed, open a pull request. After pushing a new branch there should be a "Compare & pull request" button on the github repository. Alternatively, go to the [new pull request](https://github.com/civiform/civiform/compare) page in github. If you are an community contributor, you will need to use the `new pull request` button on your fork, with the `civiform/civiform` repository as the base.
 
-### Guidelines for pull requests
+1. Open a draft PR
+3. Ensure your PR follows the [code quality](#code-quality) and [pull request description](#pull-request-description) guidelines
+4. Add the [relevant labels](#adding-appropriate-labels)
+5. Mark PR as [ready for review](#Marking-a-pull-request-as-ready-for-review)
+6. [Add reviewer(s)](#adding-reviewers).
+7. (civiform staff) Tag the reviewer(s) in a message in the #eng-pull-request-discuss Slack channel.
 
-- We want to generally follow the best practices in [these code author recommendation pages](https://google.github.io/eng-practices/review/developer/). We don't require strict adherence to them, but use these practices as inspiration when writing PRs.
+We want to generally follow the best practices in [these code author recommendation pages](https://google.github.io/eng-practices/review/developer/). We don't require strict adherence to them, but use these practices as inspiration when writing PRs.
+#### Code Quality
 - When possible, create [small PRs](https://google.github.io/eng-practices/review/developer/small-cls.html) that are focused on one self-contained change. This speeds up the review process and submission process.
+- Create unit and browser tests to ensure code coverage
+- `bin/fmt` is a local command that keeps code formatting standardized. The pipeline will fail if the code in a PR is not formatted corrected
+- Manual testing should ideally be performed with both Chrome and Firefox if your PR includes a front-end change. Note that some accessibility functionality, such as tabbing through buttons, may not work on Firefox.
+- Disclose in the PR is any of the code was written by AI
+
+#### Pull Request Description
 - Ensure the PR references the relevant issue it relates to in the PR comment. At the bottom of the PR template is a place to add "Fixes #X" which will link your PR to the issue and close it once the PR is merged.
-- Remove Checkbox sections from the PR template that don't apply (EG The Database section if there's no Database change). For the remaining relevant sections check all boxes that you actually do and leave those you do not. Reviewers will double check what is unchecked makes sense given the PR.
+- Remove checkboxes from the PR template that don't apply. Ensure all checkboxes are checked before a PR is merged.
+- If appropriate, add instructions in PR comments for reviewers on how to manually test it.
+- You can also add screenshots (mac keyboard shortcut: `cmd+shift+4`) or a screen recording (mac keyboard shortcut: `cmd+shift+5`) to demo the expected behavior.
+
+#### Adding appropriate labels
 - If a PR is inconsequential for deployments, like changes to github templates or actions, code changes without user-visible effects, etc., add the `ignore-for-release` label, so it is not included in the release notes. If they are deployment tool-specific or infrastructure-specific (read: dev tooling) changes, add `deploy` or `infrastructure` labels, as these will also get removed from the release notes.
 - If your PR includes a database evolution, include the `database` label.
 - If your PR is a change that is hidden behind a feature flag and not yet ready for testing in staging or production, include the `under-development` label. In this case do NOT tag your pr with the `feature` label because that will override the `under-development` label and make it look like it's ready for use in the release notes.
-- A PR should be opened as Draft until it is ready for review.
-- A PR is ready for review when it is code complete, unit and browser tests are created (where appropriate), `bin/fmt` has been run, all checkboxes listed in the PR template that are relevant are checked and completed, all PR checks are passing, and manual testing has been performed.
-- Manual testing should ideally be performed with both Chrome and Firefox if your PR includes a front-end change. Note that some accessibility functionality, such as tabbing through buttons, may not work on Firefox.
-- If appropriate, add instructions in PR comments for reviewers on how to manually test it.
-- You can also add screenshots (mac keyboard shortcut: `cmd+shift+4`) or a screen recording (mac keyboard shortcut: `cmd+shift+5`) to demo the expected behavior.
-- GitHub will notify reviewers you add even when the PR is in Draft, so you may prefer to add reviewers only after you've completed the above steps and marked it ready for review.
-- Once you've marked it ready for review and added reviewers, tag the reviewer(s) in a message in the #eng-pull-request-discuss Slack channel.
-- Press the "re-request review" button (the "arrows pointing in a circle" icon next to the reviewer's name in the Reviewers section on the Conversation tab) when you've fixed all the things mentioned in the comments and are ready for the reviewer to re-review.
-- Resolve any minor, non-blocking comments. Blocking comments should only be resolved by the reviewer.
+#### Marking a pull request as ready for review
+- Before requesting review, all PR checks should be passing
+- If you have received comments and need a re-review, press the "re-request review" button (the "arrows pointing in a circle" icon next to the reviewer's name in the Reviewers section on the Conversation tab) when you've fixed all the things mentioned in the comments and are ready for the reviewer to re-review. You can also tag them in slack.
+- After receiving a review, resolve any minor, non-blocking comments. Blocking comments should only be resolved by the reviewer.
 
-### Review guidelines
-- We want to generally follow the best practices in [these code reviewer recommendation pages](https://google.github.io/eng-practices/review/reviewer/). We don't require strict adherence to them, but use these practices as inspiration when reviewing PRs.
-- If you are tagged as a reviewer, aim to turnaround the PR [as soon as you've reached a natural stopping point](https://google.github.io/eng-practices/review/reviewer/speed.html#fast). If that's not possible, aim for a turnaround time of at most 24 hours. Responding to any subsequent changes to your comments should be a priority and addressed ASAP.
-- Use [conventional comments](https://conventionalcomments.org) and note `(blocking)` vs. `(non-blocking)` comments. There are browser extensions to make using conventional comments easier, like [this one](https://chromewebstore.google.com/detail/conventional-comments/pagggmojbbphjnpcjeeniigdkglamffk?hl=en)
-- Resolve blocking comments after re-reviewing. Minor, non-blocking comments should be resolved by the implementer.
+#### Adding Reviewers
 
-### Getting reviews on a pull request
-
-It's easy for the intention of code review comments to be unclear or get misinterpreted. To help with communication, reviewers are encouraged to use [conventional comments](https://conventionalcomments.org) and explicitly indicate that comments are `(blocking)`, where the discussion must be resolved for PR to be merged, or `(non-blocking)` where resolving the discussion is optional for the implementer.
-
-### Adding Reviewers
-
-#### CiviForm staff
+##### CiviForm staff
 
 You can select the reviewer you feel most has context on your PR. If you want a round robin review, add `civiform/developers` as a reviewer and a team member will be chosen. More details on [how to add roundrobin reviews here](https://docs.github.com/en/organizations/organizing-members-into-teams/managing-code-review-settings-for-your-team). Once that is done you can add the name of the team (`civiform/developers`) in the reviewer box and it will auto assign someone. Alternatively, you may use one of the subsystem groups to get a domain expert to review. Currently, these are:
-- `civiform/auth-system`
-- `civiform/core-application`
 - `civiform/deployment-system`
-- `civiform/developer-tools`
-- `civiform/export-api`
 
 The teams can be viewed by expanding the `Teams` dropdown under `Developers` at [https://github.com/orgs/civiform/teams](https://github.com/orgs/civiform/teams). If you are a member of the `civiform` GitHub organization, feel free to add yourself to any focus areas you would like to conduct reviews for.
 
-#### Community Contributors
-In a comment on your PR, ping `@civiform/community-contributor-stewards` to review your PR.
+##### Community Contributors
+In a comment on your PR, ping [`@civiform/community-contributor-stewards`](#community-contributor-stewards) to review your PR.
+
+### Reviewing a pull request
+If you are tagged as a reviewer, aim to turnaround the PR [as soon as you've reached a natural stopping point](https://google.github.io/eng-practices/review/reviewer/speed.html#fast). If that's not possible, aim for a turnaround time of at most 24 hours. Responding to any subsequent changes to your comments should be a priority and addressed ASAP.
+
+1. React to the slack message in #eng-pull-request-discuss with :eyes: to acknowledge the PR
+2. Review the PR following the [review guidelines](#Review-Guidlines) and using [conventional comments](#code-comments)
+4. Once the PR is approved, react to the same slack message with :white_check_mark:
+
+We want to generally follow the best practices in [these code reviewer recommendation pages](https://google.github.io/eng-practices/review/reviewer/). We don't require strict adherence to them, but use these practices as inspiration when reviewing PRs.
+
+#### Review Guidelines
+- When reviewing, always come with curiosity and aim to understand what the PR is trying to do
+- As the reviewer, try to confirm the PR achieves what it's trying to do, has sufficient testing, and is an improvement to the code base
+- Manually testing the PR is up to your discretion as the reviewer
+- Resolve blocking comments after re-reviewing. Minor, non-blocking comments should be resolved by the implementer
+#### Code Comments
+- It's easy for the intention of code review comments to be unclear or get misinterpreted. To help with communication, reviewers are encouraged to use [conventional comments](https://conventionalcomments.org) and explicitly indicate that comments are `(blocking)`, where the discussion must be resolved for PR to be merged, or `(non-blocking)` where resolving the discussion is optional for the implementer. There are browser extensions to make using conventional comments easier, like [this one](https://chromewebstore.google.com/detail/conventional-comments/pagggmojbbphjnpcjeeniigdkglamffk?hl=en)
+- Commenting on code style, such as when leaving a `(nitpick)` conventional comment, is up to the discretion of the reviewer, and can be helpful when reviewing a PR for someone that is new to the code base
 
 ## Workflow tips
 
