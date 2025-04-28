@@ -206,7 +206,7 @@ We want to generally follow the best practices in [these code author recommendat
 
 #### Pull Request Description
 - Ensure the PR references the relevant issue it relates to in the PR comment. At the bottom of the PR template is a place to add "Fixes #X" which will link your PR to the issue and close it once the PR is merged.
-- Remove checkboxes from the PR template that don't apply. Ensure all checkboxes are checked before a PR is merged.
+- Remove Checkbox sections from the PR template that don't apply (EG The Database section if there's no Database change). For the remaining relevant sections check all boxes that you actually do and leave those you do not. Reviewers will double check what is unchecked makes sense given the PR."
 - If appropriate, add instructions in PR comments for reviewers on how to manually test it.
 - You can also add screenshots (mac keyboard shortcut: `cmd+shift+4`) or a screen recording (mac keyboard shortcut: `cmd+shift+5`) to demo the expected behavior.
 
