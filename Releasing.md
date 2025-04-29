@@ -70,7 +70,11 @@ The release script will then:
 1. Prints the GH URL to the draft release
 
 
-### 3. Edit the generated draft release
+### 3. Check tags 
+
+Ensure both the civiform and cloud-deploy-infra repos are tagged appropriately after running the Create Release action.
+
+### 4. Edit the generated draft release
 
 Follow the GitHub URL to the draft release printed at the end of the `bin/create-release` script step from the previous step, or navigate to [the repo's releases page](https://github.com/civiform/civiform/releases) and find the new draft release.
 
@@ -92,7 +96,7 @@ Additionally, add a sentence or two to the top of the release notes summarizing 
 > **_NOTE:_**
 > When drafting the summary blurb, you can run [`bin/summarize-release-messages`](https://github.com/civiform/civiform/blob/main/bin/summarize-release-messages) locally to output PR titles, authors, and descriptions for all changes that have gone in since the latest release. This saves you the time and effort of clicking through each PR in the release to read their summaries. This script accepts an optional release version tag if you want a summary of commits since an older release.
 
-### 4. Notify QA of the new release candidate
+### 5. Notify QA of the new release candidate
 
 Message Matthew Sprenke (City of Seattle) in the `#eng-release-discussion` channel on Slack, notifying QA that a new release candidate is ready for review. Make sure to do this AFTER Seattle has deployed the release candidate to staging if it is not the most recent snapshot.
 
@@ -113,9 +117,13 @@ Wait until Matthew provides feedback on the release to proceed to step 5, do not
 
 If Matthew is not available, recruit engineers, PMs, and other contributors to evaluate the release candidate. Direct them to specific areas of interest based on the release notes. You can also use Seattle's [QA test plan](https://docs.google.com/document/d/1vErerwCfEHydV74GrTz56xu6K0yXKYdL_a2Lq-zZj3w/edit?tab=t.0) as a guide for baseline functionality to test.
 
-### 5. Publish the release notes and email all stakeholders
+### 6. Publish the release notes and email all stakeholders
 
 Once the release notes are looking good, publish the draft notes (click the edit button and then "Publish" at the bottom of the screen) and then email the release notes to civiform-announce@googlegroups.com and civiform-technical@googlegroups.com. Ensure the sentence or two summary you added to the release notes is also present in the emails, in addition to the link pointing to the release notes on GitHub.
+
+### 7. Upgrade the demo sites
+
+Upgrade the demo sites' config files to the latest version by running [this action](https://github.com/civiform/civiform-staging-deploy/actions/workflows/update_demo_versions.yaml).
 
 ## Out-of-schedule releases
 
