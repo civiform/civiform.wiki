@@ -121,10 +121,6 @@ If Matthew is not available, recruit engineers, PMs, and other contributors to e
 
 Once the release notes are looking good, publish the draft notes (click the edit button and then "Publish" at the bottom of the screen) and then email the release notes to civiform-announce@googlegroups.com and civiform-technical@googlegroups.com. Ensure the sentence or two summary you added to the release notes is also present in the emails, in addition to the link pointing to the release notes on GitHub.
 
-### 7. Upgrade the demo sites
-
-Upgrade the demo sites' config files to the latest version by running [this action](https://github.com/civiform/civiform-staging-deploy/actions/workflows/update_demo_versions.yaml).
-
 ## Out-of-schedule releases
 
 ### Releasing a fix for specific Governments
