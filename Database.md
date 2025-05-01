@@ -712,8 +712,8 @@ For information on versioning `questions` and `programs` see the [data versionin
 
 | Column                 | Type      | Nullable | Properties  | Description                                         |
 | ---------------------- | --------- | -------- | ----------- | --------------------------------------------------- |
-| programs_id            | bigint    | not null |             | Foreign key to the programs table.                  |
-| categories_id          | bigint    | not null |             | Foreign key to the categories table.                |
+| programs_id            | bigint    | not null |             | !!! No actual foreign key reference in db. Foreign key to the programs table.                  |
+| categories_id          | bigint    | not null |             | !!! No actual foreign key reference in db. Foreign key to the categories table.                |
 
 <details><summary>Indexes</summary>
 
