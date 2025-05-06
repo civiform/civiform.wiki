@@ -4,6 +4,7 @@
 - [Community contributors (not part of Exygy, Google, or a Civic Entity)](#community-contributors-not-part-of-exygy-google-or-a-civic-entity)
 - [Issue tracking](#issue-tracking)
 - [Git workflows](#git-workflows)
+- [Commit signing](#commit-signing)
 - [Pull requests](#pull-requests)
 	- [Creating a pull request](#creating-a-pull-request)
 	- [Reviewing a pull request](#reviewing-a-pull-request)
@@ -183,6 +184,52 @@ Update your branch from your main
 2. From the menu do Branch -> Update from Main
 
 If you're editing files that others have merged changes to you may need to resolve the merge conflicts.  The tool will let you select each file and manually resolve the conflict.  Look for the <<<< and >>> sections indicating your changes and the main repos and decide what your PR should have.
+
+## Commit Signing
+
+Setting up your Git client and GitHub account to sign each of your commits is strongly recommended. It is not enforced for now, but it may be in the future, and is generally a best practice. This signs each of your commits with a key that belongs to you. GitHub verifies this signature to ensure that the commit really did come from you. If, for example, your account was compromised, or a GitHub Personal Access Token tied to your account was used to push commits under your name, they would not be signed with your personal key. This allows us to detect and potentially block account compromises.
+
+For more details, see the [GitHub docs about signing commits](https://docs.github.com/en/authentication/managing-commit-signature-verification/signing-commits).
+
+### Setting it up in GitHub
+
+The easiest way to implement this is to use the SSH key you already use to access GitHub, and have it do double duty to sign your commits as well. To do this:
+
+1. In your GitHub account settings, go to the `SSH and GPG keys` item in the left nav. You should see your existing SSH authentication key.
+
+![signing1](https://github.com/user-attachments/assets/80df2a56-9a8d-44c0-9921-ad79bfee7528)
+
+If you recall when you set this up, you paste in the public key that was created when you created the key originally. For example, in my `~/.ssh` directory, I have `id_rsa-github` which is my private key, and `id_rsa-github.pub`, which is the public key.
+
+Click `New SSH key`, then paste in the contents of your public key. For `Key type`, select `Signing Key`. Then click `Add SSH key`.
+
+![image](https://github.com/user-attachments/assets/29dc6fc3-a095-4f2b-86ec-80cd11a5a5b2)
+
+You should now see the key with the same `SHA256` hash as both an authentication key as well as a signing key.
+
+![signing2](https://github.com/user-attachments/assets/1dee1478-57bb-4573-9b15-b56cd9df3555)
+
+#### Optional
+
+* You may use a separate key if you wish. If you do so, follow the instructions below, but replace the key file with your other key.
+* If you like, you can turn on `Vigilant mode`. For any commits of yours that are not signed, it will show and `Unverified` flag. This makes it visually easier to recognize if there are any unexpected commits from your account. However, every commit you made before setting this up will be shown as `Unverified`, so you may or may not be interested in doing this.
+
+### Setting it up with your git client
+
+Run the following commands:
+```
+git config --global user.signingKey <path/to/key.pub>
+git config --global gpg.format ssh
+git config --global commit.gpgsign true
+```
+
+This will allow git to sign every commit for you without having to provide the `-S` flag to `git commit`.
+
+Once this is complete, every signed commit you generate should have a `Verified` tag on it.
+
+![image](https://github.com/user-attachments/assets/ae9f4e25-7e0f-47a8-9166-404f87c39958)
+
+
 
 ## Pull Requests
 
