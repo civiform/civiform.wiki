@@ -47,6 +47,10 @@ You should not change an existing string, because Transifex will overwrite the e
 2. Wait for translations to be completed.
 3. Update all usages from the old MessageKey to the new one, then follow the instructions below to remove the old string. You may also want to rename the new MessageKey to the old MessageKey to avoid unnecessary diffs.
 
+### Changing existing keys
+
+You should not change an existing key, because Transifex will overwrite the existing translations with the English version.
+
 ### Removing localized strings
 
 To remove a localized string
