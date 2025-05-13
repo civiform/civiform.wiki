@@ -199,7 +199,7 @@ The easiest way to implement this is to use the SSH key you already use to acces
 
 ![signing1](https://github.com/user-attachments/assets/80df2a56-9a8d-44c0-9921-ad79bfee7528)
 
-If you recall when you set this up, you paste in the public key that was created when you created the key originally. For example, in my `~/.ssh` directory, I have `id_rsa-github` which is my private key, and `id_rsa-github.pub`, which is the public key.
+If you recall when you set this up, you paste in the public key that was created when you created the key originally. For example, in my `~/.ssh` directory, I have `id_rsa-github` which is my private key, and `id_rsa-github.pub`, which is the public key. These might also be called `id_ecdsa` and `id_ecdsa.pub` or `id_ed25519` and `id_ed25519.pub` respectively.
 
 Click `New SSH key`, then paste in the contents of your public key. For `Key type`, select `Signing Key`. Then click `Add SSH key`.
 
