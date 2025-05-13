@@ -569,7 +569,7 @@ Note: You will need to run this script as the first step for any working session
    - Checks for service health.
    - If everything is successful, the script will print out `Server is available on url:....` and give you a url to add to your domain registrar.
 2. Navigate to the url output by the script. You will receive an `SSL_ERROR_BAD_CERT_DOMAIN` error because the certificate is only valid for the domain you defined when you created it, but if you click "Advanced" on the error page it should give you an option to proceed anyway. Proceed through the warning and you should see your live site!!
-3. Create a new record in the [domain registrar](https://domains.google.com/registrar/civiform.dev/dns) that points your dev url (eg. `jdoe-dev.civiform.dev`) to the server URL. Enter the following values into the new record and click "Save":
+3. Create a new record (or edit your existing record if you've done this before) in the [domain registrar](https://dash.cloudflare.com/68220b9d8cff1abfc09573211e46d21d/civiform.dev/dns/records) that points your dev url (eg. `jdoe-dev.civiform.dev`) to the server URL. Enter the following values into the new record and click "Save":
 
    - Host name: The domain name you set when requesting your certificate (step 5 in [Configure new AWS Account](#configure-new-aws-account) above)
    - Type: CNAME
