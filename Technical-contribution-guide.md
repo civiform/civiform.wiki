@@ -261,9 +261,17 @@ We want to generally follow the best practices in [these code author recommendat
 - You can also add screenshots (mac keyboard shortcut: `cmd+shift+4`) or a screen recording (mac keyboard shortcut: `cmd+shift+5`) to demo the expected behavior.
 
 #### Adding appropriate labels
-- If a PR is inconsequential for deployments, like changes to github templates or actions, code changes without user-visible effects, etc., add the `ignore-for-release` label, so it is not included in the release notes. If they are deployment tool-specific or infrastructure-specific (read: dev tooling) changes, add `deploy` or `infrastructure` labels, as these will also get removed from the release notes.
-- If your PR includes a database evolution, include the `database` label.
-- If your PR is a change that is hidden behind a feature flag and not yet ready for testing in staging or production, include the `under-development` label. In this case do NOT tag your pr with the `feature` label because that will override the `under-development` label and make it look like it's ready for use in the release notes.
+Labels determine where information about changes shows up in our release notes. It's very important to label your PRs correctly to ensure we are sharing accurate information with stakeholders. Each PR should only be tagged with one label. See below for a description of available labels and when to apply them.
+
+- `feature`: This label should only be used for PRs that enable a feature for use in production environments. This label should not be used for features that are behind a feature flag.
+- `enhancement`: This label should be used for minor improvements to existing features that are available for use in production.
+- `bug`: This label should be used for bug fixes that affect productions features.
+- `under-development`: This label should be used for PRs related to any work that is behind a feature flag and not yet available for use in production.
+- `dependencies`: This label should only be used for dependency updates.
+- `infrastructure`: This label should be used for deployment tool-specific or infrastructure-specific (read: dev tooling) changes. PRs labeled with `infrastructure` are removed from the release notes.
+- `ignore-for-release`: This label removes any mention of the PR from the release notes and should only be used for minor changes that have no impact on app functionality (for example adding tests, changes to github templates or actions, etc.).
+- `database`: This label should be used for PRs that include database evolutions.
+
 #### Marking a pull request as ready for review
 - Before requesting review, all PR checks should be passing
 - If you have received comments and need a re-review, press the "re-request review" button (the "arrows pointing in a circle" icon next to the reviewer's name in the Reviewers section on the Conversation tab) when you've fixed all the things mentioned in the comments and are ready for the reviewer to re-review. You can also tag them in slack.
