@@ -25,6 +25,7 @@ Ask for access to the following resources:
 * [Getting Started Guide](https://github.com/civiform/civiform/wiki/Getting-started)
 * [Sprint Planning Process](https://github.com/civiform/civiform/wiki/Sprint-planning-process)
 * [Good First Issues](https://github.com/civiform/civiform/issues?q=is%3Aopen+is%3Aissue+label%3A%22good+first+issue%22)
+* [Technical Contribution Guide](https://github.com/civiform/civiform/wiki/Technical-contribution-guide)
 
 ## Recommended Tutorials
 
