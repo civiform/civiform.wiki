@@ -26,7 +26,7 @@ Ask for access to the following resources:
 * [Sprint Planning Process](https://github.com/civiform/civiform/wiki/Sprint-planning-process)
 * [Good First Issues](https://github.com/civiform/civiform/issues?q=is%3Aopen+is%3Aissue+label%3A%22good+first+issue%22)
 * [Technical Contribution Guide](https://github.com/civiform/civiform/wiki/Technical-contribution-guide)
-*[GenAI Engineering Tool Use Team Agreement](https://docs.google.com/document/d/1WytaadLigRinWHTr9zRRUVa_j8sLdEQ0e6W_CRHQIg0/edit?usp=sharing)
+* [GenAI Engineering Tool Use Team Agreement](https://docs.google.com/document/d/1WytaadLigRinWHTr9zRRUVa_j8sLdEQ0e6W_CRHQIg0/edit?usp=sharing)
 
 ## Recommended Tutorials
 
