@@ -118,4 +118,4 @@ These endpoints are used to simulate and test the API Bridge from within CiviFor
 - `curl http://localhost:8000/api-bridge/discovery`
 - `curl -X POST --header "Content-Type:application/json" --data "{\"payload\": {\"accountNumber\": 1111}}" http://localhost:8000/api-bridge/bridge/success`
 
-To force specific response types from these endpoints you can pass in a custom HTTP Header `Emulate-Status-Code` with the [HTTP Status Code](https://en.wikipedia.org/wiki/List_of_HTTP_status_codes) desired. For a list of supported HTTP Status Code for each endpoint see the API Bridge OpenAPI Specification. TODO: Add link to the OpenAPI Spec
+To force specific response types from these endpoints you can pass in a custom HTTP Header `Emulate-Response-Code` with the [HTTP Status Code](https://en.wikipedia.org/wiki/List_of_HTTP_status_codes) desired. For a list of supported HTTP Status Code for each endpoint see the API Bridge OpenAPI Specification. TODO: Add link to the OpenAPI Spec
