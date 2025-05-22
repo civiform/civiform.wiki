@@ -6,9 +6,9 @@
   - [Address Correction](#address-correction)  
   - [Service Area Validation](#service-area-validation)  
 - [API Bridge Endpoints](#api-bridge-endpoints)
- - [Healthcheck](#healthcheck)
- - [Discovery](#discovery)
- - [Bridge](#bridge)
+  - [Healthcheck](#healthcheck)
+  - [Discovery](#discovery)
+  - [Bridge](#bridge)
 
 # Summary
 
