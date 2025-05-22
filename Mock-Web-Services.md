@@ -114,7 +114,10 @@ These endpoints are used to simulate and test the API Bridge from within CiviFor
 
 #### Examples in curl
 
-- `curl http://localhost:8000/api-bridge/health-check`
+```bash
+curl http://localhost:8000/api-bridge/health-check
+```
+
 - `curl http://localhost:8000/api-bridge/discovery`
 - `curl -X POST --header "Content-Type:application/json" --data "{\"payload\": {\"accountNumber\": 1111}}" http://localhost:8000/api-bridge/bridge/success`
 
