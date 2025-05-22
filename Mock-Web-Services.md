@@ -112,13 +112,62 @@ Note that those `y` values correlate to address suggestions from
 
 These endpoints are used to simulate and test the API Bridge from within CiviForm either manually or via unit/browser tests.
 
+To force specific type of response from these endpoints you can pass in a custom HTTP Header `Emulate-Response-Code` with the [HTTP Status Code](https://en.wikipedia.org/wiki/List_of_HTTP_status_codes) desired. For a list of supported HTTP Status Code for each endpoint see the API Bridge OpenAPI Specification. TODO: Add link to the OpenAPI Spec
+
 #### Examples in curl
+
+## Healthcheck
+
+### Default
 
 ```bash
 curl http://localhost:8000/api-bridge/health-check
 ```
 
-- `curl http://localhost:8000/api-bridge/discovery`
-- `curl -X POST --header "Content-Type:application/json" --data "{\"payload\": {\"accountNumber\": 1111}}" http://localhost:8000/api-bridge/bridge/success`
+### Emulate HTTP 500
 
-To force specific response types from these endpoints you can pass in a custom HTTP Header `Emulate-Response-Code` with the [HTTP Status Code](https://en.wikipedia.org/wiki/List_of_HTTP_status_codes) desired. For a list of supported HTTP Status Code for each endpoint see the API Bridge OpenAPI Specification. TODO: Add link to the OpenAPI Spec
+```bash
+curl \
+  --header "Emulate-Response-Code: 500" \
+  --url http://localhost:8000/api-bridge/health-check
+```
+
+## Discovery
+
+### Default
+
+```bash
+curl http://localhost:8000/api-bridge/discovery
+```
+
+### Emulate HTTP 500
+
+```bash
+curl \
+  --header "Emulate-Response-Code: 500" \
+  --url http://localhost:8000/api-bridge/discovery
+```
+
+## Bridge
+
+### Default
+
+```bash
+curl \
+  --request POST \
+  --header "Content-Type: application/json" \
+  --data "{\"payload\": {\"accountNumber\": 1111}}" \
+  --url http://localhost:8000/api-bridge/bridge/success
+```
+
+### Emulate HTTP 500
+
+```bash
+curl \
+  --request POST \
+  --header "Content-Type: application/json" \
+  --header "Emulate-Response-Code: 500" \
+  --data "{\"payload\": {\"accountNumber\": 1111}}" \
+  --url http://localhost:8000/api-bridge/bridge/success
+```
+
