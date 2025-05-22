@@ -107,3 +107,8 @@ Note that those `y` values correlate to address suggestions from
 - `curl http://localhost:8000/esri/serviceAreaFeatures?geometry=%7B'x'%3A-100.0,'y'%3A100.0,'spatialReference'%3A4326%7D`
 - `curl http://localhost:8000/esri/serviceAreaFeatures?geometry=%7B'x'%3A-100.0,'y'%3A101.0,'spatialReference'%3A4326%7D`
 - `curl http://localhost:8000/esri/serviceAreaFeatures?geometry=%7B'x'%3A-100.0,'y'%3A102.0,'spatialReference'%3A4326%7D`
+
+# API Bridge Endpoints
+- `curl http://localhost:8000/api-bridge/health-check`
+- `curl http://localhost:8000/api-bridge/discovery`
+- `curl -X POST --header "Content-Type:application/json" --data "{\"payload\": {\"accountNumber\": 1111}}" http://localhost:8000/api-bridge/bridge/success`
