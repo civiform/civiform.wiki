@@ -79,9 +79,17 @@ See [find_address_candidates](https://github.com/civiform/civiform/blob/ad287486
 
 ### Examples in curl
 
-- `curl http://localhost:8000/esri/findAddressCandidates?address=Address%20In%20Area`
-- `curl http://localhost:8000/esri/findAddressCandidates?address=Legit%20Address`
-- `curl http://localhost:8000/esri/findAddressCandidates?address=Bogus%20Address`
+```bash
+curl http://localhost:8000/esri/findAddressCandidates?address=Address%20In%20Area
+```
+
+```bash
+curl http://localhost:8000/esri/findAddressCandidates?address=Legit%20Address
+```
+
+```bash
+curl http://localhost:8000/esri/findAddressCandidates?address=Bogus%20Address
+```
 
 ## Service Area Validation
 
@@ -104,17 +112,23 @@ Note that those `y` values correlate to address suggestions from
 
 #### Examples in curl
 
-- `curl http://localhost:8000/esri/serviceAreaFeatures?geometry=%7B'x'%3A-100.0,'y'%3A100.0,'spatialReference'%3A4326%7D`
-- `curl http://localhost:8000/esri/serviceAreaFeatures?geometry=%7B'x'%3A-100.0,'y'%3A101.0,'spatialReference'%3A4326%7D`
-- `curl http://localhost:8000/esri/serviceAreaFeatures?geometry=%7B'x'%3A-100.0,'y'%3A102.0,'spatialReference'%3A4326%7D`
+```bash
+curl http://localhost:8000/esri/serviceAreaFeatures?geometry=%7B'x'%3A-100.0,'y'%3A100.0,'spatialReference'%3A4326%7D
+```
+
+```bash
+curl http://localhost:8000/esri/serviceAreaFeatures?geometry=%7B'x'%3A-100.0,'y'%3A101.0,'spatialReference'%3A4326%7D
+```
+
+```bash
+curl http://localhost:8000/esri/serviceAreaFeatures?geometry=%7B'x'%3A-100.0,'y'%3A102.0,'spatialReference'%3A4326%7D
+```
 
 # API Bridge Endpoints
 
 These endpoints are used to simulate and test the API Bridge from within CiviForm either manually or via unit/browser tests.
 
 To force specific type of response from these endpoints you can pass in a custom HTTP Header `Emulate-Response-Code` with the [HTTP Status Code](https://en.wikipedia.org/wiki/List_of_HTTP_status_codes) desired. For a list of supported HTTP Status Code for each endpoint see the API Bridge OpenAPI Specification. TODO: Add link to the OpenAPI Spec
-
-#### Examples in curl
 
 ## Healthcheck
 
