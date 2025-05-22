@@ -166,6 +166,20 @@ curl \
 
 ### Default
 
+The default call to the bridge endpoint returns an example payload in this shape:
+
+```json
+{
+  "compatibility_level": "v1",
+  "payload": {
+    "accountNumber": 1111,
+    "isValid": false
+  }
+}
+```
+
+The `isValid` field defaults to `false`, but when sending in `accountNumber=1234` on the POST request `isValid` will be `true`. 
+
 ```bash
 curl \
   --request POST \
