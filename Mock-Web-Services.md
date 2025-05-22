@@ -93,7 +93,7 @@ Valid options are:
 - 101.0
 - 102.0
 
-See [#service_area_features](https://github.com/civiform/civiform/blob/ad287486d941812ecbcd6d51926b35f14b1c531c/mock-web-services/esri/__init__.py#L32) in `esri/__init__.py`.
+See [service_area_features](https://github.com/civiform/civiform/blob/ad287486d941812ecbcd6d51926b35f14b1c531c/mock-web-services/esri/__init__.py#L32) in `esri/__init__.py`.
 
 Note that those `y` values correlate to address suggestions from
 `server/test/resources/esri/findAddressCandidates.json`:
@@ -109,6 +109,13 @@ Note that those `y` values correlate to address suggestions from
 - `curl http://localhost:8000/esri/serviceAreaFeatures?geometry=%7B'x'%3A-100.0,'y'%3A102.0,'spatialReference'%3A4326%7D`
 
 # API Bridge Endpoints
+
+These endpoints are used to simulate and test the API Bridge from within CiviForm either manually or via unit/browser tests.
+
+#### Examples in curl
+
 - `curl http://localhost:8000/api-bridge/health-check`
 - `curl http://localhost:8000/api-bridge/discovery`
 - `curl -X POST --header "Content-Type:application/json" --data "{\"payload\": {\"accountNumber\": 1111}}" http://localhost:8000/api-bridge/bridge/success`
+
+To force specific response types from these endpoints you can pass in a custom HTTP Header `Emulate-Status-Code` with the [HTTP Status Code](https://en.wikipedia.org/wiki/List_of_HTTP_status_codes) desired. For a list of supported HTTP Status Code for each endpoint see the API Bridge OpenAPI Specification. TODO: Add link to the OpenAPI Spec
