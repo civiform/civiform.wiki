@@ -505,7 +505,7 @@ The [civiform-staging-deploy](https://github.com/civiform/civiform-staging-deplo
 - tar -xzf aws-nuke-v3.17.3-linux-amd64.tar.gz
 - sudo mv aws-nuke /aws-nuke
 - sudo chmod u+x /aws-nuke
-- run `/aws-nuke -h` to validate correct install
+- run `aws-nuke -h` or `/aws-nuke -h` to validate correct install
 
 There is a [nuke.yaml](https://github.com/civiform/civiform-staging-deploy/blob/main/nuke.yaml) file in the civiform-staging-deploy repository already, so all you need to do to nuke your dev resources is add your account number from AWS [within the file](https://github.com/civiform/civiform-staging-deploy/blob/main/nuke.yaml#L65).
 
