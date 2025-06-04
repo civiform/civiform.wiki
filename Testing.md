@@ -28,6 +28,7 @@
       - [View trace files on Playwright's Trace Website](#view-trace-files-on-playwrights-trace-website)
       - [View traces on local playwright server](#view-traces-on-local-playwright-server)
 - [Screen reader testing](#screen-reader-testing) 
+- [Test naming conventions](#test-naming-conventions)
 
 This guide offers best practices for writing unit and browser tests for
 CiviForm, as well as debugging tips and practices.
@@ -588,3 +589,14 @@ destination of a link.
 instructive.
 - All interactions have success and failure feedback available with the screen reader
 - The screen reader announces the role of interactive elements (e.g. a text field, a tab panel widget, a tree view, a button, a link, a graphic, a dialog, etc.). 
+
+# Test naming conventions
+Please attempt to follow this naming convention for tests:
+
+`methodName_inputs_result`
+
+Examples:
+
+- `saveJsonProgram_goodJson_succeeds`
+- `saveJsonProgram_malformedJson_throwsBadInput`
+- `saveJsonProgram_newFeaturesEnabled_hasSideEffect`
