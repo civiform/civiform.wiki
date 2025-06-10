@@ -244,7 +244,8 @@ When you're ready to have your code reviewed, open a pull request. After pushing
 4. Add the [relevant labels](#adding-appropriate-labels)
 5. Mark PR as [ready for review](#Marking-a-pull-request-as-ready-for-review)
 6. [Add reviewer(s)](#adding-reviewers).
-7. (civiform staff) Tag the reviewer(s) in a message in the #eng-pull-request-discuss Slack channel.
+7. (civiform staff) Tag the reviewer(s) in a message in the #eng-pull-request-discuss Slack channel. When you post your PR in #eng-pull-request-discuss make sure to indicate who is the primary and who is the FYI reviewer. For example:
+`@reviewer (fyi: @fyi-reviewer) here is my pr: <link to pr>`
 
 We want to generally follow the best practices in [these code author recommendation pages](https://google.github.io/eng-practices/review/developer/). We don't require strict adherence to them, but use these practices as inspiration when writing PRs.
 #### Code Quality
@@ -279,22 +280,38 @@ Labels determine where information about changes shows up in our release notes. 
 
 #### Adding Reviewers
 
+##### Community Contributors
+In a comment on your PR, ping [`@civiform/community-contributor-stewards`](#community-contributor-stewards) to review your PR.
+
 ##### CiviForm staff
 
-You can select the reviewer you feel most has context on your PR. If you want a round robin review, add `civiform/developers` as a reviewer and a team member will be chosen. More details on [how to add roundrobin reviews here](https://docs.github.com/en/organizations/organizing-members-into-teams/managing-code-review-settings-for-your-team). Once that is done you can add the name of the team (`civiform/developers`) in the reviewer box and it will auto assign someone. Alternatively, you may use one of the subsystem groups to get a domain expert to review. Currently, these are:
+You can select the reviewer you feel most has context on your PR. If you want a round robin review, add `civiform/developers` as a reviewer and a team member will be chosen. To select a random admin reviewer, add `civiform/eng-admin` as a reviewer on your PR. More details on [how to add roundrobin reviews here](https://docs.github.com/en/organizations/organizing-members-into-teams/managing-code-review-settings-for-your-team). Alternatively, you may use one of the subsystem groups to get a domain expert to review. Currently, these are:
 - `civiform/deployment-system`
 
 The teams can be viewed by expanding the `Teams` dropdown under `Developers` at [https://github.com/orgs/civiform/teams](https://github.com/orgs/civiform/teams). If you are a member of the `civiform` GitHub organization, feel free to add yourself to any focus areas you would like to conduct reviews for.
 
-##### Community Contributors
-In a comment on your PR, ping [`@civiform/community-contributor-stewards`](#community-contributor-stewards) to review your PR.
+_How many reviewers should I tag?_
+
+Tag two primary reviewers (at least one admin) if any of the following apply:
+- Your PR includes a database change
+- Your PR includes a durable job change
+
+Tag one primary reviewer and one FYI reviewer if any of the following apply:
+- Your PR includes functionality changes
+- Note: If your primary reviewer is an admin, FYI reviewer is not necessary.
+- Note: Unless your FYI reviewer lets you know otherwise, you do not need to wait for their approval before merging your PR.
+
+Tag one reviewer if:
+- Your PR is a trivial change and doesn't fall into one of the categories above
 
 ### Reviewing a pull request
-If you are tagged as a reviewer, aim to turnaround the PR [as soon as you've reached a natural stopping point](https://google.github.io/eng-practices/review/reviewer/speed.html#fast). If that's not possible, aim for a turnaround time of at most 24 hours. Responding to any subsequent changes to your comments should be a priority and addressed ASAP.
+If you are tagged as a primary reviewer, aim to turnaround the PR [as soon as you've reached a natural stopping point](https://google.github.io/eng-practices/review/reviewer/speed.html#fast). If that's not possible, aim for a turnaround time of at most 24 hours. Responding to any subsequent changes to your comments should be a priority and addressed ASAP.
 
 1. React to the slack message in #eng-pull-request-discuss with :eyes: to acknowledge the PR
 2. Review the PR following the [review guidelines](#Review-Guidlines) and using [conventional comments](#code-comments)
 4. Once the PR is approved, react to the same slack message with :white_check_mark:
+
+If you are tagged as an FYI reviewer, it is up to your discretion how much you review the PR. You should at least read the description so you are aware of what the change is. If you want to do a more in depth review, make sure to let the PR author know that they should hold off on merging until you have fully reviewed. Do not approve a PR unless you do an in-depth review.
 
 We want to generally follow the best practices in [these code reviewer recommendation pages](https://google.github.io/eng-practices/review/reviewer/). We don't require strict adherence to them, but use these practices as inspiration when reviewing PRs.
 
