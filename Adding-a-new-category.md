@@ -1,4 +1,4 @@
-## Adding a new category
+## Context
 
 Categories for programs are chosen from a pre-determined list of categories.
 
@@ -9,6 +9,8 @@ Then, based on the selections, appear on the home page:
 <img width="867" alt="Screenshot 2025-06-13 at 3 42 34 PM" src="https://github.com/user-attachments/assets/d69867d3-b5c6-455c-83d6-e526cd63d273" />
 
 In the future, we plan to make these admin configurable, but for now, we have a separate [categories](https://github.com/civiform/civiform/wiki/Database#publiccategories) table with the various categories we have pre-translated.
+
+## Adding a new category
 
 In order to add a new category:
 1. Add the new category to the [categories section](https://github.com/civiform/civiform/blob/57b22157e4be52ea29ffe170e45d3101210e95ad/server/conf/i18n/messages#L975-L977) of the messages file. This will ensure the category gets sent out for translation.
