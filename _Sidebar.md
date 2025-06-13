@@ -16,6 +16,7 @@
 
 #### Special topics
 
+- [[Adding a new category]]
 - [[Adding a new question type]]
 - [[Adding secrets]]
 - [[API Design Principles and Best Practices]]
