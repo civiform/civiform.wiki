@@ -1,6 +1,6 @@
 ## Context
 
-Categories for programs are chosen from a pre-determined list of categories.
+Categories for programs are chosen from a pre-determined list of categories. Adding a category is a no-op on the applicant side. It will just allow that category to be selected when editing the program details and only if its selected will it show on the applicant side.
 
 <img width="1375" alt="Screenshot 2025-06-13 at 3 44 45 PM" src="https://github.com/user-attachments/assets/96792f5f-3b64-4d63-8bc8-ad589b6c7bef" />
 
