@@ -38,7 +38,7 @@ CiviForm uses [Typescript](https://www.typescriptlang.org/) client-side code to 
 
 For more information:
 
-- [TypeScript best practices](development-standards.md#typescript-code)
+- [TypeScript best practices](development-standards#typescript-code)
 - [TypeScript unit testing](testing.md#typescript-unit-tests)
 
 ### HTMX
