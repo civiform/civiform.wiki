@@ -6,8 +6,10 @@ Writing Java asynchronous code is rather complex, and understanding how it works
 
 ## Additional Resources
 * [Asynchronous programming with Akka and Actors, in Play Framework](https://medium.com/beyond/asynchronous-programming-with-akka-and-actors-in-play-framework-98d779e94b22)
+* [Baeldung Guide to CompletableFuture](https://www.baeldung.com/java-completablefuture)
 * [Play docs - Java Async](https://www.playframework.com/documentation/3.0.x/JavaAsync)
 * [Play docs - Pekko](https://www.playframework.com/documentation/3.0.x/JavaPekko)
+* [Java docs - CompletableFuture](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/concurrent/CompletableFuture.html)
 
 ## Setting the Stage
 
@@ -21,3 +23,85 @@ Play has a `ClassLoaderExecutionContext` by default. But you can also create you
 * `DurableJobExecutionContext` - Used by [Durable Jobs](#Durable-Jobs) for executing in the background
 * `ApiBridgeExecutionContext` - For executing API Bridge functions (coming soon)
 
+## Asynchronous stages
+
+At a very base level, to run something asynchronously, you can pass a function (an existing one or a lambda) into [runAsync](#runAsync) or [supplyAsync](#supplyAsync). Once that completes, you can then chain additional "stages" off of that original action by using a handful of different functions, depending on if you need to handle the output of the previous stage or not, or possibly the output of multiple stages.
+
+`CompletableFuture` is an implementation of the `CompletionStage` interface. In fact, it is the only implementing class. `CompletionStage` could be used for implementing your own asynchronous library if you enjoy pain for some reason. Within CiviForm code, we have some functions that return a `CompletionStage` rather than a `CompletableFuture` (TODO: Why do we do this?). As such, you may need to use `.toCompletableFuture()` if you need to return or operate on a `CompletableFuture`.
+
+## runAsync - run something and don't return a value
+
+When you just need to run a chunk of code, and you don't need to get any results back, use `runAsync`. [CiviForm Example](https://github.com/civiform/civiform/blob/495f571bbcfdb294992d0da327ff89d3eef03ddb/server/app/services/applicant/ApplicantService.java#L639-L649)
+
+```
+CompletableFuture<Void> future = CompletableFuture.runAsync(
+  () -> {
+    // Do some things here
+  }, classLoaderExecutionContext);
+```
+
+## supplyAsync - run something and return a value
+
+When you need to run a chunk of code and return its value, use `supplyAsync`. [CiviForm Example](https://github.com/civiform/civiform/blob/495f571bbcfdb294992d0da327ff89d3eef03ddb/server/app/repository/QuestionRepository.java#L68-L78)
+
+```
+CompletableFuture<String> future = CompletableFuture.supplyAsync(
+  () -> {
+    return "hello!";
+  }, classLoaderExecutionContext);
+```
+
+### thenRunAsync
+
+When you need to run a chunk of code after a previous stage completes, you don't need the use return values from the previous stage, and you don't want to return anything from this one, use `thenRunAsync`. [CiviForm Example](https://github.com/civiform/civiform/blob/fa4b8ce484cb0367c27f218cf35c8156f519b45d/server/app/services/applicant/ApplicantService.java#L655) (Note, no longer in the codebase)
+
+```
+CompletableFuture<Void> future1 = CompletableFuture.supplyAsync(
+  () -> {
+    // Do some stuff
+  }, classLoaderExecutionContext);
+
+CompletableFuture<Void> future2 = future1.thenRunAsync(
+  () -> {
+    // Do some more stuff
+  }, classLoaderExecutionContext);
+```
+
+### thenAcceptAsync
+
+When you need to run a chunk of code after the previous stage completes, you want to use the output of the previous stage, and not return anything from this stage, use `thenAcceptAsync`. [CiviForm Example](https://github.com/civiform/civiform/blob/eb3c18096c7a54e96ae4f1805634a422cb52ace0/server/app/services/applicant/ApplicantService.java#L853)
+
+```
+CompletableFuture<String> future1 = CompletableFuture.supplyAsync(
+  () -> {
+    return "hi!";
+  }, classLoaderExecutionContext);
+
+CompletableFuture<Void> future2 = future1.thenAcceptAsync(
+  (s) -> {
+    if(s.equals("hi!")) {
+      // Yay!
+    } else {
+      // Boo!
+    }
+  }, classLoaderExecutionContext);
+```
+
+## thenApplyAsync
+
+When you need to run a chunk of code after the previous stage completes, you want to use the output of the previous stage, and you want to return a value from this stage, use `thenApplyAsync`. [CiviForm Example](https://github.com/civiform/civiform/blob/25321efd730e9c8f2fec7bb450353a2b1c823323/server/app/controllers/admin/AdminProgramPreviewController.java#L64)
+
+```
+CompletableFuture<String> future1 = CompletableFuture.supplyAsync(
+  () -> {
+    return "hi";
+  }, classLoaderExecutionContext);
+
+CompletableFuture<String> future2 = future1.thenApplyAsync(
+  (s) -> {
+    return s + "there!";
+  }, classLoaderExecutionContext);
+
+// Another example
+CompletableFuture<String> future2 = future1.thenApplyAsync(String::toLowerCase, classLoaderExecutionContext).toCompletableFuture();
+```
