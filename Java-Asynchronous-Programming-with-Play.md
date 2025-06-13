@@ -1,15 +1,21 @@
-# (In Progress)
-
 In CiviForm, controllers and functions handling requests from applicants or trusted intermediaries are [implemented asynchronously](#async-request-handling). Because we build CiviForm to scale to high [QPS](https://en.wikipedia.org/wiki/Queries_per_second) on the applicant side, we need to run this code asynchronously to handle that scale, or else the main application threads would get blocked waiting for slow functions like database queries to return and result in poor performance.
 
-Writing Java asynchronous code is rather complex, and understanding how it works within the Play Framework adds a level of complexity on top of that. This aims to be a reference guide on how we use Java's `CompletionStage`/`CompletableFuture` mechanism with the Play Framework, but is not exhaustive of everything you can do with this.
+Writing Java asynchronous code is rather complex, and understanding how it works within the Play Framework adds a level of complexity on top of that. This aims to be a reference guide on how we use Java's `CompletionStage`/`CompletableFuture` mechanism with the Play Framework, but is not exhaustive of everything you can do with this and all of the functions available.
 
-## Additional Resources
-* [Asynchronous programming with Akka and Actors, in Play Framework](https://medium.com/beyond/asynchronous-programming-with-akka-and-actors-in-play-framework-98d779e94b22)
-* [Baeldung Guide to CompletableFuture](https://www.baeldung.com/java-completablefuture)
-* [Play docs - Java Async](https://www.playframework.com/documentation/3.0.x/JavaAsync)
-* [Play docs - Pekko](https://www.playframework.com/documentation/3.0.x/JavaPekko)
-* [Java docs - CompletableFuture](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/concurrent/CompletableFuture.html)
+- [Setting the stage](#setting-the-stage)
+- [Asynchronous stages](#asynchronous-stages)
+  * [runAsync](#runAsync)
+  * [supplyAsync](#supplyAsync)
+- [Chaining functions](#chaining-functions)
+  * [thenRunAsync](#thenRunAsync)
+  * [thenAcceptAsync](#thenAcceptAsync)
+  * [thenApplyAsync](#thenApplyAsync)
+  * [thenComposeAsync](#thenComposeAsync)
+  * [thenCombineAsync](#thenCombineAsync)
+- [Additional functions](#additional-functions)
+  * [completedFuture](#completedFuture)
+  * [allOf](#allOf)
+- [Error handling](#error-handling)
 
 ## Setting the Stage
 
@@ -32,7 +38,7 @@ At a very base level, to run something asynchronously, you can pass a function (
 
 `CompletableFuture` is an implementation of the `CompletionStage` interface. In fact, it is the only implementing class. `CompletionStage` could be used for implementing your own asynchronous library if you enjoy pain for some reason. Within CiviForm code, we have some functions that return a `CompletionStage` rather than a `CompletableFuture` (TODO: Why do we do this?). As such, you may need to use `.toCompletableFuture()` if you need to return or operate on a `CompletableFuture`.
 
-## runAsync - run something and don't return a value
+### runAsync
 
 When you just need to run a chunk of code, and you don't need to get any results back, use `runAsync`. [CiviForm Example](https://github.com/civiform/civiform/blob/495f571bbcfdb294992d0da327ff89d3eef03ddb/server/app/services/applicant/ApplicantService.java#L639-L649)
 
@@ -43,7 +49,7 @@ CompletableFuture<Void> future = CompletableFuture.runAsync(
   }, classLoaderExecutionContext.current());
 ```
 
-## supplyAsync - run something and return a value
+### supplyAsync
 
 When you need to run a chunk of code and return its value, use `supplyAsync`. [CiviForm Example](https://github.com/civiform/civiform/blob/495f571bbcfdb294992d0da327ff89d3eef03ddb/server/app/repository/QuestionRepository.java#L68-L78)
 
@@ -56,6 +62,7 @@ CompletableFuture<String> future = CompletableFuture.supplyAsync(
 // This is equivalent
 CompletableFuture<String> future = CompletableFuture.supplyAsync(() -> "hello!", classLoaderExecutionContext.current());
 ```
+
 ## Chaining functions
 
 The below functions can be chained off of a `CompletableFuture` to do further actions. The ones listed here are all implementing a new asynchronous stage.  There are also synchronous versions of these functions (e.g. `thenRun`), but there isn't usually a good reason to use them since we're attempting to do things asynchronously in the first place.
@@ -141,16 +148,7 @@ CompletableFuture<String> future3 = future1
       }, classLoaderExecutionContext.current());
 ```
 
-### allOf
-
-If you have multiple `CompletableFuture`s that do not depend on each other, and then you want to do something after all of them complete, use `allOf`. Because `allOf` does not supply any of the return values of the futures into later stages, in order to get the values from those stages, you can do `.join()` from a previous stage *inside of a staged chained off of `allOf`*. You almost never should do `.join()` normally, but this is a case where it is safe to do so, as by the time this stage executes, you know the previous stages have completed and `.join()` will not block. [CiviForm Example](https://github.com/civiform/civiform/blob/25321efd730e9c8f2fec7bb450353a2b1c823323/server/app/controllers/applicant/ApplicantProgramReviewController.java#L341-L356)
-
-```
-CompletableFuture<String> future1 = CompletableFuture.supplyAsync(() -> "foo", classLoaderExecutionContext.current());
-CompletableFuture<String> future2 = CompletableFuture.supplyAsync(() -> "bar", classLoaderExecutionContext.current());
-CompletableFuture<String> future3 = CompletableFuture.allOf(future1, future2).thenApplyAsync(
-  v -> future1.join() + future2.join(), classLoaderExecutionContext.current());
-```
+## Additional Functions
 
 ### completedFuture
 
@@ -165,8 +163,26 @@ private CompletableFuture<Optional<String>> getFirstName(Optional<String> lastNa
 }
 ```
 
+### allOf
+
+If you have multiple `CompletableFuture`s that do not depend on each other, and then you want to do something after all of them complete, use `allOf`. Because `allOf` does not supply any of the return values of the futures into later stages, in order to get the values from those stages, you can do `.join()` from a previous stage *inside of a staged chained off of `allOf`*. You almost never should do `.join()` normally, but this is a case where it is safe to do so, as by the time this stage executes, you know the previous stages have completed and `.join()` will not block. [CiviForm Example](https://github.com/civiform/civiform/blob/25321efd730e9c8f2fec7bb450353a2b1c823323/server/app/controllers/applicant/ApplicantProgramReviewController.java#L341-L356)
+
+```
+CompletableFuture<String> future1 = CompletableFuture.supplyAsync(() -> "foo", classLoaderExecutionContext.current());
+CompletableFuture<String> future2 = CompletableFuture.supplyAsync(() -> "bar", classLoaderExecutionContext.current());
+CompletableFuture<String> future3 = CompletableFuture.allOf(future1, future2).thenApplyAsync(
+  v -> future1.join() + future2.join(), classLoaderExecutionContext.current());
+```
+
 ## Error Handling
 
 If an exception is thrown inside an asynchronous stage, a `CompletionException` will be thrown. This exception is unchecked, meaning you can compile without handling this potential exception. While our best practice is to always handle exceptions that can happen in async code, in practice, we have not been consistent with this.
 
 To catch the exception and handle it gracefully, use `CompletableFuture.exceptionally(ex -> { ... })`. [CiviForm Example](https://github.com/civiform/civiform/blob/25321efd730e9c8f2fec7bb450353a2b1c823323/server/app/auth/ProfileUtils.java#L99-L106
+
+## Additional Resources
+* [Asynchronous programming with Akka and Actors, in Play Framework](https://medium.com/beyond/asynchronous-programming-with-akka-and-actors-in-play-framework-98d779e94b22)
+* [Baeldung Guide to CompletableFuture](https://www.baeldung.com/java-completablefuture)
+* [Play docs - Java Async](https://www.playframework.com/documentation/3.0.x/JavaAsync)
+* [Play docs - Pekko](https://www.playframework.com/documentation/3.0.x/JavaPekko)
+* [Java docs - CompletableFuture](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/concurrent/CompletableFuture.html)
