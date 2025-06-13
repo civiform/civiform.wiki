@@ -178,7 +178,7 @@ CompletableFuture<String> future3 = CompletableFuture.allOf(future1, future2).th
 
 If an exception is thrown inside an asynchronous stage, a `CompletionException` will be thrown. This exception is unchecked, meaning you can compile without handling this potential exception. While our best practice is to always handle exceptions that can happen in async code, in practice, we have not been consistent with this.
 
-To catch the exception and handle it gracefully, use `CompletableFuture.exceptionally(ex -> { ... })`. [CiviForm Example](https://github.com/civiform/civiform/blob/25321efd730e9c8f2fec7bb450353a2b1c823323/server/app/auth/ProfileUtils.java#L99-L106
+To catch the exception and handle it gracefully, use `CompletableFuture.exceptionally(ex -> { ... })`. [CiviForm Example](https://github.com/civiform/civiform/blob/25321efd730e9c8f2fec7bb450353a2b1c823323/server/app/auth/ProfileUtils.java#L99-L106)
 
 ## Additional Resources
 * [Asynchronous programming with Akka and Actors, in Play Framework](https://medium.com/beyond/asynchronous-programming-with-akka-and-actors-in-play-framework-98d779e94b22)
