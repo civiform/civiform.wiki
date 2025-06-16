@@ -20,9 +20,9 @@ For example, when an admin user is updating the options to a multi-option questi
 
 This issue is prevented by having a `concurrency_token` field on the entity in the database, which is just a UUID field that is updated every time the entity is updated.
 
-We pass this token to the frontend form and persist it as hidden data. Then the form is submitted the token is passed back to the server along with the other data.  In the process of saving the new form data we check that the `concurrency_token` has not changed first. If it _hasn't_ changed we set it to a new UIUD and persist our changes. If it _has_ changed it means another user edited the entity while we had the form open; the update should fail and the user should be notified to refresh and try again.
+We pass this token to the frontend form and persist it as hidden data. When the form is submitted the token is passed back to the server along with the other data.  In the process of saving the new form data we check that the `concurrency_token` has not changed before saving any data. If it _hasn't_ changed we set it to a new UIUD and persist the changes. If it _has_ changed it means another user edited the entity while we had the form open; the update should fail and the user should be notified to refresh and try again.
 
-Note: It's important that the `concurrency_token` be checked and updated in the same form transaction that saves the data in case there are simultaneous update operations.
+Note: It's important that the `concurrency_token` be checked and updated in the same transaction that saves the data in case there are simultaneous update operations.
 
 #### Example update flow
 In practice, this looks like:
