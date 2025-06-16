@@ -1,8 +1,7 @@
-- [Stale tab race conditions](#stale-tab-race-conditions)
-   * [Preventing stale tab race conditions](#preventing-stale-tab-race-conditions)
-      + [Example update flow](#example-update-flow)
-      + [In CiviForm](#in-civiform)
-      + [Potential issues when using concurrency tokens](#potential-issues-when-using-concurrency-tokens)
+* Data integrity ‐ Stale browser data
+    + [Example update flow](#example-update-flow)
+    + [In CiviForm](#in-civiform)
+    + [Potential issues when using concurrency tokens](#potential-issues-when-using-concurrency-tokens)
 
 In a "stale tab" or "lost update" integrity issue, if an entity is being updated at the same time in multiple browser tabs, the second update can overwrite the first's changes without ever seeing the first's changes. 
 
