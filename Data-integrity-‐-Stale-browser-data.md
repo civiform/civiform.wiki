@@ -5,7 +5,7 @@
 
 In a "stale tab" or "lost update" integrity issue, if an entity is being updated at the same time in multiple browser tabs, the second update can overwrite the first's changes without ever seeing the first's changes. 
 
-This can happen when two users are editing the same Question or Program at the same time or when a single user has the same edit page open in two tabs, and submits one after the other; even days later. In both cases, the state stored in the second tab is "stale" with respect to the database but the application may apply it's old data as if they are intended new changes. This is further exacerbated if a publish action has occurred in the mean time and the system allows published data to be changed.
+This can happen when two users are editing the same Question or Program at the same time or when a single user has the same edit page open in two tabs, and submits one after the other; even days later. In both cases, the state stored in the second tab is "stale" with respect to the database but the application may apply its old data as if they are intended new changes. This is further exacerbated if a publish action has occurred in the mean time and the system allows published data to be changed.
 
 This data integrity issue occurs when state is stored on the client, such as on the question edit page: It stores the question text, question help text, question options, and other pieces of the `QuestionDefinition` in form fields on the client and builds a new `QuestionDefinition` with those fields when the form is submitted. If the contents of the database changed since the page was loaded, the tab isn't updated so the user never knows. 
 
