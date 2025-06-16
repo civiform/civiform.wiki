@@ -1,10 +1,10 @@
 ## Context
 
-Categories for programs are chosen from a pre-determined list of categories. Adding a category is a no-op on the applicant side. It will just allow that category to be selected when editing the program details and only if its selected will it show on the applicant side.
+CiviForm admins can add categories to programs from a pre-determined list of available categories. This is done when the admin is editing program details.  A category will only appear on the applicant home page in the list of program filters if an admin has tagged at least one program with that category.   
 
 <img width="1375" alt="Screenshot 2025-06-13 at 3 44 45 PM" src="https://github.com/user-attachments/assets/96792f5f-3b64-4d63-8bc8-ad589b6c7bef" />
 
-Then, based on the selections, appear on the home page:
+For example, when an admin selects "Healthcare" and "Education", these appear, along with categories from other programs, on the applicant home page as filter options:
 
 <img width="867" alt="Screenshot 2025-06-13 at 3 42 34 PM" src="https://github.com/user-attachments/assets/d69867d3-b5c6-455c-83d6-e526cd63d273" />
 
