@@ -18,7 +18,9 @@
 
 Working with the database has its own set of data integrity concerns.
 
-## Race conditions
+## Problems
+
+### Race conditions
 
 Race conditions occur because two or more threads tries to update the same data at the same time. Often, this involves multi-step updates that require multiple queries, so one thread is working with partially out-of-date data as it makes its changes.
 
@@ -42,7 +44,7 @@ This could also occur for a single user if for some reason their request is issu
 > [!IMPORTANT]
 > Making a database query is an especially likely place for a thread to be interrupted or pre-empted by another thread. There are fewer threads in the database thread pool than the regular thread pool, so a method may have to wait for a database thread to become available before proceeding and another thread may get to make its queries first.
 
-## Terminated Execution Flows
+### Terminated Execution Flows
 
 Another error can happen when an update requires changes to multiple tables, but the server or database fails to persist all the changes because they die, are interrupted, etc.
 
