@@ -1,6 +1,7 @@
 * Data Integrity
-   * [Race conditions](#race-conditions)
-   * [Terminated execution flows](#terminated-execution-flows)
+   * Problems
+      + [Race conditions](#race-conditions)
+      + [Terminated execution flows](#terminated-execution-flows)
    * [Solving data integrity race conditions and issues](#solving-data-integrity-race-conditions-and-issues)
       + [Transactions](#transactions)
          - [Rules of thumb for picking isolation levels](#rules-of-thumb-for-picking-isolation-levels) 
