@@ -76,7 +76,7 @@ The release script will then:
 
 ### 3. Check tags 
 
-Ensure both the civiform and cloud-deploy-infra repos are tagged appropriately after running the Create Release action.
+Ensure both the [civiform](https://github.com/civiform/civiform/tags) and [cloud-deploy-infra](https://github.com/civiform/cloud-deploy-infra/tags) repos are tagged appropriately after running the Create Release action.
 
 ### 4. Edit the generated draft release
 
