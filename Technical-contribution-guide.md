@@ -187,7 +187,7 @@ If you're editing files that others have merged changes to you may need to resol
 
 ## Commit Signing
 
-Setting up your Git client and GitHub account to sign each of your commits is strongly recommended. It is not enforced for now, but it may be in the future, and is generally a best practice. This signs each of your commits with a key that belongs to you. GitHub verifies this signature to ensure that the commit really did come from you. If, for example, your account was compromised, or a GitHub Personal Access Token tied to your account was used to push commits under your name, they would not be signed with your personal key. This allows us to detect and potentially block account compromises.
+Setting up your Git client and GitHub account to sign each of your commits is required to contribute to the project. Your PR will be unable to be merged if it contains any unsigned commits. This feature signs each of your commits with a key that belongs to you. GitHub verifies this signature to ensure that the commit really did come from you. If, for example, your account was compromised, or a GitHub Personal Access Token tied to your account was used to push commits under your name, they would not be signed with your personal key. This allows us to detect and potentially block account compromises.
 
 For more details, see the [GitHub docs about signing commits](https://docs.github.com/en/authentication/managing-commit-signature-verification/signing-commits).
 
