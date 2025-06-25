@@ -30,6 +30,8 @@ This guide helps you get started running and interacting with a local developmen
 
 If you are a full-time SWE, first visit [New Full Time SWE Onboarding Material](https://github.com/civiform/civiform/wiki/New-Full-Time-SWE-Onboarding-Material).
 
+If you haven't already, please read our [code of conduct](https://github.com/civiform/civiform/blob/main/code_of_conduct.md)
+
 # Quickstart
 
 In this section, you'll set up a GitHub Codespace with VSCode and Intellij. VSCode is preferred over a web-based Codespace for to ease of port forwarding and because it's what most CiviForm contributors are using.
