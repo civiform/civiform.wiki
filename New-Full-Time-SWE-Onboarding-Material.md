@@ -53,3 +53,4 @@ Ask for access to the following resources:
 * Seattle Staging: [https://civiformstage.seattle.gov](https://civiformstage.seattle.gov)
 * AWS Staging: [https://staging-aws.civiform.dev](https://staging-aws.civiform.dev)
 * [Project Tracker and Product Roadmap](https://github.com/orgs/civiform/projects/1)
+* [Code of Conduct](https://github.com/civiform/civiform/blob/main/code_of_conduct.md)
