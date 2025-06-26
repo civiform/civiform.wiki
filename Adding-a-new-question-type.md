@@ -8,13 +8,11 @@
 1. Add error messages to display to [`ValidationErrorMessages`](https://github.com/civiform/civiform/blob/main/server/app/services/applicant/ValidationErrorMessage.java)
 
 ## 3. Add rendering logic for applicant views
-1. Add a new `MyTypeQuestion` class - use [`TextQuestion`](https://github.com/civiform/civiform/blob/main/server/app/services/applicant/question/TextQuestion.java) as an example
-1. Update [`ApplicantQuestion`](https://github.com/civiform/civiform/blob/main/server/app/services/applicant/question/ApplicantQuestion.java) to handle the new type
-1. Add a new `MyTypeQuestionRenderer` that uses [j2Html](https://j2html.com/) to render the question. See [`TextQuestionRenderer`](https://github.com/civiform/civiform/blob/main/server/app/views/questiontypes/TextQuestionRenderer.java) for an example
-1. Update [`ApplicantQuestionRendererFactory`](https://github.com/civiform/civiform/blob/main/server/app/views/questiontypes/ApplicantQuestionRendererFactory.java) to handle the new type and delegate to the new renderer
-1. Check for validation errors and display them
-    1. Update `MyTypeQuestion` to check for errors
-    1. Add field errors to `MyTypeQuestionRenderer`
+1. Add a new `MyTypeQuestion` class (if applicable) - use TextQuestion as an example.
+1. Update [ApplicantQuestion](https://github.com/civiform/civiform/blob/a98924696dc0da5a0c5ed7920aa32272e303d407/server/app/services/applicant/question/ApplicantQuestion.java) to handle the new type.
+1. Add a new Thymeleaf template to render the question. See [TextQuestionFragment](https://github.com/civiform/civiform/blob/d0123b8df03b85b2dec316ea769d53c465b066a0/server/app/views/questiontypes/TextQuestionFragment.html) as an example.
+1. Update [QuestionFragment.html](https://github.com/civiform/civiform/blob/d0123b8df03b85b2dec316ea769d53c465b066a0/server/app/views/questiontypes/QuestionFragment.html) to handle the new type.
+1. Check for validation errors and display them.
 
 ## 4. Add question form for applicant submission
 
