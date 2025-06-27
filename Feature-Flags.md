@@ -91,7 +91,7 @@ The feature flag can be overridden at the config level for specific environments
 * In `application.dev.conf` for local/dev environments (e.g. `bin/run-dev`).
 * In `application.dev-browser-tests.conf` for browser tests (prefer to override per test)
 * In `application.test.conf` for unit tests (prefer to override per test)
-* In `aws_staging_civiform_config.sh` and similar scripts within [civiform-staging-deploy](https://github.com/civiform/civiform-staging-deploy/tree/main) for CiviForm staging and demo environments
+* In `aws_staging_civiform_config.sh` and similar scripts within [civiform-staging-deploy](https://github.com/civiform/civiform-staging-deploy/tree/main) for CiviForm staging and demo environments that have `export ALLOW_ADMIN_WRITEABLE=true` set, which allows feature flags to be overridden.
 
 ## Releasing your feature
 
