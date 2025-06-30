@@ -322,3 +322,11 @@ To fix this, you need to prune all unused Docker resources by doing the followin
 ### BugPattern: NullArgumentForNonNullParameter
 
 If you get an exception while running browser tests locally that mentions ErrorProne and `BugPattern: NullArgumentForNonNullParameter`, then it's likely something in the SBT setup got incorrectly mangled. Try checking out `main` and re-running `bin/run-browser-test-env` to see if that fixes it. See https://github.com/google/error-prone/issues/4225 for more details.
+
+
+### On Windows
+Error: Maven 3.9.9 fails the checksum/integrity check and gets deleted during installation
+- Switch to 'false' for 'installMaven' in the devcontainer.json file
+
+Error: system Python on Ubuntu doesn't allow pip to write packages into its protected site-packages:
+- Use 'apt install pre-commit' rather than 'pip install pre-commit' in the onCreateCommand.sh file
