@@ -183,7 +183,7 @@ A Web Application Firewall can cut down on the malicious traffic reaching our de
 12. Ignore the warning that says `Total WCUs exceed 1500 and are subject to additional costs.`. It does cost a little, but not much.
 13. Click `Next` 3 times, leaving all the other defaults, then `Create web ACL`.
 
-### WAF Rules
+### Customization to WAF Rules
 
 On some sites the WAF may intermittently block calls that we want to allow. AWS is currently changing UI so just providing a high level overview of the change. The following rules built-in rules were modified:
 
