@@ -21,7 +21,7 @@
 - [[Adding secrets]]
 - [[API Design Principles and Best Practices]]
 - [[Authentication Providers]]
-- [[Concurrency and Transactions]]
+- [[Concurrency and Data Integrity]]
 - [[Data versioning model]]
 - [[Database]]
 - [[Dependencies]]
