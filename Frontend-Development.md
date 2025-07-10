@@ -9,12 +9,15 @@
   - [Implementation](#implementation)
     - [Sample implementation](#sample-implementation)
     - [Becomes this Java code](#becomes-this-java-code)
+  - [How to import a new stylesheet](#how-to-import-a-new-stylesheet)
 - [U.S. Web Design System (USWDS)](#us-web-design-system-uswds)
   - [Why We Include It](#why-we-include-it)
   - [Where We Use It](#where-we-use-it)
   - [How to Bring In a USWDS Component](#how-to-bring-in-a-uswds-component)
   - [Modifying USWDS](#modifying-uswds)
   - [More details](#more-details)
+
+
 
 ## Frontend Code
 
@@ -156,6 +159,13 @@ Once we've got Tailwind prototypes in place, it all comes down to the implementa
             Styles.HIDDEN);
   }
 ```
+### How to import a new stylesheet
+On rare occasion, we may need to import a stylesheet from a node module.  Here is [an example of a PR in which we did this](https://github.com/civiform/civiform/pull/10967).  Here are the steps:
+1. Add the new dependency to package.json and run `npm install`.  This will install the node modules in your local environment so that you can find the path to the new CSS file. 
+2. In `webpack.config.js`, add a new entry point with the path to the new CSS file.  We've already set up a rule which will pick up the CSS from that entry point (css-loader) and put it in a file (MiniCssExtractPlugin).  The file will automatically be minified by Webpack since we're in "production" mode.
+2. In [ApplicantBaseFragment.html](https://github.com/civiform/civiform/blob/0a7f3238c9f11f0f114e873ca02a77871f7fc4f5/server/app/views/applicant/ApplicantBaseFragment.html#L53), add a stylesheet link.
+3. In [NorthStarBaseView.java](https://github.com/civiform/civiform/blob/0a7f3238c9f11f0f114e873ca02a77871f7fc4f5/server/app/views/NorthStarBaseView.java#L71), create the context variable for that link with the path to the asset in the `dist` folder.
+
 
 ## U.S. Web Design System (USWDS)
 
