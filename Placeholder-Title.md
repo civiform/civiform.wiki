@@ -1,4 +1,24 @@
-heading
+
+
+
+## Adding Pages
+
+Pages come as triplet of files.
+
+### ViewModel
+
+The ViewModel contains data related to the page to be rendered and optionally helper methods that can help simplify templates. TODO add method examples.
+
+The View enforces structure and general rendering. TODO add rendering method examples.
+
+The Template which is a Thymeleaf HTMl template.
+
+
+
+
+## Adding Layouts
+
+
 
 
 
