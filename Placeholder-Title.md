@@ -9,16 +9,53 @@ Pages come as triplet of files.
 
 The ViewModel contains data related to the page to be rendered and optionally helper methods that can help simplify templates. TODO add method examples.
 
+<div>PageViewModel.java</div>
+
+```java
+public record PageViewModel(/* Add arguments here */) implements BaseViewModel { }
+```
+
 ### View
 
 The View enforces structure and general rendering. TODO add rendering method examples.
+
+<div>PageView.java</div>
+
+```java
+public class PageView extends AdminBaseView<PageViewModel> {
+  @Inject
+  public PageView(
+      TemplateEngine templateEngine,
+      ThymeleafModule.PlayThymeleafContextFactory playThymeleafContextFactory,
+      AssetsFinder assetsFinder,
+      ProfileUtils profileUtils,
+      SettingsManifest settingsManifest) {
+    super(templateEngine, playThymeleafContextFactory, settingsManifest, assetsFinder, profileUtils);
+  }
+
+  @Override
+  protected String pageTitle() {
+    return "Page Title Here";
+  }
+
+  @Override
+  protected AdminLayout.NavPage activeNavigationPage() {
+    return AdminLayout.NavPage.PAGE_NAME;
+  }
+
+  @Override
+  protected String pageTemplate() {
+    return "admin/path/to/Page.html";
+  }
+}
+```
 
 ### Template
 
 The Template which is a Thymeleaf HTML template containing a `content` fragment and an optional `scripts` fragment. Templates primarily get their data from the ViewModel which is accessed in the ThymeleafContext by the name model.
 
 
-<div>page.html</div>
+<div>Page.html</div>
 
 ```html
 <th:block th:fragment="content">
