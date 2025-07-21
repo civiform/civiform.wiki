@@ -20,7 +20,7 @@ public record PageViewModel(
 ) implements BaseViewModel { }
 ```
 
-or as an equivalent class
+or as an equivalent POJO class
 
 ```java
 import java.util.Objects;
@@ -53,6 +53,31 @@ public class PageViewModel implements BaseViewModel {
     public String toString() {
         return "PageViewModel[name=" + name + "]";
     }
+}
+```
+
+or equivalent AutoValue class
+
+```java
+import com.google.auto.value.AutoValue;
+
+@AutoValue
+public abstract class PageViewModel implements BaseViewModel {
+  
+  public abstract String name();
+  /* Additional abstract getters here for additional arguments */
+  
+  public static Builder builder() {
+    return new AutoValue_PageViewModel.Builder();
+  }
+  
+  @AutoValue.Builder
+  public abstract static class Builder {
+    public abstract Builder name(String name);
+    /* Additional setter methods here for additional arguments */
+    
+    public abstract PageViewModel build();
+  }
 }
 ```
 
