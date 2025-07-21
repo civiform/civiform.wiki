@@ -11,10 +11,49 @@ The ViewModel contains data related to the page to be rendered and optionally he
 
 <div>PageViewModel.java</div>
 
+As a record
+
 ```java
 public record PageViewModel(
-  /* Add arguments here */
+  String name
+  /* Additional arguments here */
 ) implements BaseViewModel { }
+```
+
+or as an equivalent class
+
+```java
+import java.util.Objects;
+
+public class PageViewModel implements BaseViewModel {
+    private final String name;
+    
+    public PageViewModel(String name) {
+        this.name = name;
+    }
+    
+    public String name() {
+        return name;
+    }
+    
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) return true;
+        if (obj == null || getClass() != obj.getClass()) return false;
+        PageViewModel that = (PageViewModel) obj;
+        return Objects.equals(name, that.name);
+    }
+    
+    @Override
+    public int hashCode() {
+        return Objects.hash(name);
+    }
+    
+    @Override
+    public String toString() {
+        return "PageViewModel[name=" + name + "]";
+    }
+}
 ```
 
 ### View
