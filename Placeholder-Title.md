@@ -18,6 +18,17 @@ The View enforces structure and general rendering. TODO add rendering method exa
 The Template which is a Thymeleaf HTML template containing a `content` fragment and an optional `scripts` fragment. Templates primarily get their data from the ViewModel which is accessed in the ThymeleafContext by the name model.
 
 
+<div>page.html</div>
+
+```html
+<th:block th:fragment="content">
+   <!--/* page specific content here. This block is required */-->
+</th:block>
+
+<th:block th:fragment="scripts">
+   <!--/* page specific javascript here. This block is optional, and can be omitted */-->
+</th:block>
+```
 
 
 
