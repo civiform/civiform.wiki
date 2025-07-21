@@ -9,9 +9,20 @@ Pages come as triplet of files.
 
 The ViewModel contains data related to the page to be rendered and optionally helper methods that can help simplify templates. TODO add method examples.
 
+### View
+
 The View enforces structure and general rendering. TODO add rendering method examples.
 
-The Template which is a Thymeleaf HTMl template.
+### Template
+
+The Template which is a Thymeleaf HTML template containing a `content` fragment and an optional `scripts` fragment. Templates primarily get their data from the ViewModel which is accessed in the ThymeleafContext by the name model.
+
+
+
+
+
+
+
 
 
 
