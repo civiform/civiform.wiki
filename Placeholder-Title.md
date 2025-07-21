@@ -12,7 +12,9 @@ The ViewModel contains data related to the page to be rendered and optionally he
 <div>PageViewModel.java</div>
 
 ```java
-public record PageViewModel(/* Add arguments here */) implements BaseViewModel { }
+public record PageViewModel(
+  /* Add arguments here */
+) implements BaseViewModel { }
 ```
 
 ### View
