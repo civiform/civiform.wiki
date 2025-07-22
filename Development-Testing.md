@@ -45,6 +45,6 @@ To build a prod image from your development branch:
 
 1. Push your changes to a branch on github
 1. Run [this workflow](https://github.com/civiform/civiform/actions/workflows/build-push-image-from-branch.yml) using your branch name for "The name of the branch to build from" (use the default `main` branch for "Use workflow from").
-1. When the workflow succeeds, there will be an image on [Docker hub](https://hub.docker.com/repository/docker/civiform/civiform/tags?page=1&ordering=last_updated) tagged with `:DEV-[your branch name]`.
+1. When the workflow succeeds, there will be an image on [Docker hub](https://hub.docker.com/r/civiform/civiform/tags) tagged with `:DEV-[some hash]-[your branch name]`.
 1. Push a branch to https://github.com/civiform/civiform-staging-deploy that updates the [`CIVIFORM_VERSION`](https://github.com/civiform/civiform-staging-deploy/blob/main/aws_staging_civiform_config.sh#L37) variable to the tag name (not including the `:` prefix).
 1. Run the [staging deploy workflow](https://github.com/civiform/civiform-staging-deploy/actions/workflows/aws_deploy.yaml) specifying the name of your branch with the updated `CIVIFORM_VERSION` value
