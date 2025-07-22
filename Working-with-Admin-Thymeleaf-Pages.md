@@ -235,7 +235,7 @@ classDiagram
     BaseView ..> BaseViewModel : uses
     AdminBaseView ..> BaseViewModel : uses
     BaseViewModel <|.. PageViewModel : implements
-    AdminBaseView <|-- PageView : implements
+    AdminBaseView <|-- PageView : extends
     PageView ..> PageViewModel : uses
     PageController ..> PageView : calls render()
 
