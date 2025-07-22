@@ -217,27 +217,27 @@ classDiagram
         +pageTemplate() String*
     }
 
-    class ConcreteController:::grey {
+    class PageController:::grey {
         +getView() Result
     }
 
-    class ConcreteAdminViewModel:::grey {
+    class PageViewModel:::grey {
         +value1() String
         +value2() Boolean
         +valueN() String
     }
     
-    class ConcreteAdminView:::grey {
+    class PageView:::grey {
         +pageTemplate() String
     }
 
     BaseView <|-- AdminBaseView : extends
     BaseView ..> BaseViewModel : uses
     AdminBaseView ..> BaseViewModel : uses
-    BaseViewModel <|.. ConcreteAdminViewModel : implements
-    AdminBaseView <|-- ConcreteAdminView : implements
-    ConcreteAdminView ..> ConcreteAdminViewModel : uses
-    ConcreteController ..> ConcreteAdminView : calls render()
+    BaseViewModel <|.. PageViewModel : implements
+    AdminBaseView <|-- PageView : implements
+    PageView ..> PageViewModel : uses
+    PageController ..> PageView : calls render()
 
     classDef grey fill:#666,stroke:#333,stroke-width:2px,color:#fff
 ```
