@@ -1,71 +1,85 @@
 
 
 
-## Adding Pages
+# Adding Pages
 
 Pages come as triplet of files.
 
-### ViewModel
+## ViewModel
 
-The ViewModel contains data related to the page to be rendered and optionally helper methods that can help simplify templates. TODO add method examples.
+The ViewModel contains data related to the page to be rendered and optionally helper methods that can help simplify templates.
 
 <div>PageViewModel.java</div>
-
-As a record
 
 ```java
 public record PageViewModel(
   String name
-  /* Additional arguments here */
 ) implements BaseViewModel { }
 ```
 
-or as an equivalent POJO class
+### Example with additional data helper methods
+
+```java
+public record PageViewModel(
+  String name
+) implements BaseViewModel {
+  // This method can be called from the Thymeleaf template. While this is a contrived example
+  // this can make complex calculations easier than being done in the Template itself.
+  public Boolean hasName() {
+    return !name.isBlank();
+  }
+}
+```
+
+If a Builder pattern is desired, decorate the record with the `@lombok.Builder` annotation.
+
+<details>
+<summary>Alternative options to `records` using `classes`</summary>
+
+### Equivalent POJO class
 
 ```java
 import java.util.Objects;
 
 public class PageViewModel implements BaseViewModel {
-    private final String name;
-    
-    public PageViewModel(String name) {
-        this.name = name;
-    }
-    
-    public String name() {
-        return name;
-    }
-    
-    @Override
-    public boolean equals(Object obj) {
-        if (this == obj) return true;
-        if (obj == null || getClass() != obj.getClass()) return false;
-        PageViewModel that = (PageViewModel) obj;
-        return Objects.equals(name, that.name);
-    }
-    
-    @Override
-    public int hashCode() {
-        return Objects.hash(name);
-    }
-    
-    @Override
-    public String toString() {
-        return "PageViewModel[name=" + name + "]";
-    }
+  private final String name;
+  
+  public PageViewModel(String name) {
+    this.name = name;
+  }
+  
+  public String name() {
+    return name;
+  }
+  
+  @Override
+  public boolean equals(Object obj) {
+    if (this == obj) return true;
+    if (obj == null || getClass() != obj.getClass()) return false;
+    PageViewModel that = (PageViewModel) obj;
+    return Objects.equals(name, that.name);
+  }
+  
+  @Override
+  public int hashCode() {
+    return Objects.hash(name);
+  }
+  
+  @Override
+  public String toString() {
+    return "PageViewModel[name=" + name + "]";
+  }
 }
 ```
 
-or equivalent AutoValue class
+### Equivalent AutoValue class
 
 ```java
 import com.google.auto.value.AutoValue;
 
 @AutoValue
 public abstract class PageViewModel implements BaseViewModel {
-  
   public abstract String name();
-  /* Additional abstract getters here for additional arguments */
   
   public static Builder builder() {
     return new AutoValue_PageViewModel.Builder();
@@ -74,16 +88,15 @@ public abstract class PageViewModel implements BaseViewModel {
   @AutoValue.Builder
   public abstract static class Builder {
     public abstract Builder name(String name);
-    /* Additional setter methods here for additional arguments */
-    
     public abstract PageViewModel build();
   }
 }
 ```
+</details>
 
-### View
+## View
 
-The View enforces structure and general rendering. TODO add rendering method examples.
+The View enforces structure and general rendering.
 
 <div>PageView.java</div>
 
@@ -116,36 +129,76 @@ public class PageView extends AdminBaseView<PageViewModel> {
 }
 ```
 
-### Template
+### Example with additional rendering helper methods
 
-The Template which is a Thymeleaf HTML template containing a `content` fragment and an optional `scripts` fragment. Templates primarily get their data from the ViewModel which is accessed in the ThymeleafContext by the name model.
+```java
+public class PageView extends AdminBaseView<PageViewModel> {
+  // ...
 
+  // If there needs to be some customized HTML that for some reason isn't feasible
+  // within Thymeleaf a method can be added to the View that can be called by the
+  // template.
+  public String renderCustomDiv() {
+    return j2html.TagCreator.div().withText("Text").render();
+  }
+}
+```
+
+## Template
+
+The Template which is a Thymeleaf HTML template containing a `content` fragment and an optional `scripts` fragment. Templates primarily get their data from the ViewModel which is accessed in the ThymeleafContext by the name `model`.
 
 <div>Page.html</div>
 
 ```html
 <th:block th:fragment="content">
-   <!--/* page specific content here. This block is required */-->
-</th:block>
-
-<th:block th:fragment="scripts">
-   <!--/* page specific javascript here. This block is optional, and can be omitted */-->
+   <!--/* Page specific content here. This block is required. */-->
 </th:block>
 ```
 
+### Alternate with optional scripts fragment
+
+```html
+<th:block th:fragment="content">
+   <!--/* Page specific content here. This block is required. */-->
+</th:block>
+
+<th:block th:fragment="scripts">
+   <!--/* Page specific javascript here. This block is optional, and can be omitted. */-->
+</th:block>
+```
+
+## Rendering in controller
+
+Controllers will get access to Views via Guice dependency injection by adding them to the constructor. The render method on the View can be called to process the template.
+
+<div>PageController.java</div>
+
+```java
+import javax.inject.Inject;
+import play.mvc.Controller;
+import play.mvc.Http;
+import play.mvc.Result;
+
+import static com.google.common.base.Preconditions.checkNotNull;
+
+public class PageController extends Controller {
+  private final PageView pageView;
+
+  @Inject
+  public PageController(PageView pageView) {
+    this.pageView = checkNotNull(pageView);
+  }
+
+  public Result getPage(Http.Request request) {
+    PageViewModel model = new PageViewModel("sample name");
+    return ok(pageView.render(request, model)).as(Http.MimeTypes.HTML);
+  }
+}
+```
 
 
-
-
-
-
-
-
-## Adding Layouts
-
-
-
-
+# Adding Layouts
 
 
 ```mermaid
