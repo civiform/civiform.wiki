@@ -241,3 +241,25 @@ classDiagram
 
     classDef grey fill:#666,stroke:#333,stroke-width:2px,color:#fff
 ```
+
+
+sequence
+
+```mermaid
+sequenceDiagram
+    participant PC as PageController
+    participant PVM as PageViewModel
+    participant PV as PageView
+    
+    PC->>PC: constructor injected view
+    
+    activate PVM
+        PC->>PVM: create view model
+        PVM-->>PC: return view model
+    deactivate PVM
+
+    activate PV
+        PC->>PV: render()
+        PV-->>PC: rendered content
+    deactivate PV 
+```
