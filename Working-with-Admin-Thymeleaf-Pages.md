@@ -263,3 +263,37 @@ sequenceDiagram
         PV-->>PC: rendered content
     deactivate PV 
 ```
+
+
+
+```mermaid
+sequenceDiagram
+    participant PC as PageController
+    participant PVM as PageViewModel
+
+    box rgba(200, 200, 200, 0.2) View
+        participant PV as PageView
+        participant ABV as AdminBaseView
+        participant BV as BaseView
+    end
+
+    participant T as Template
+
+    PC->>PC: constructor injects view
+
+    PC->>PVM: create view model
+    PVM-->>PC: return view model
+
+    PC->>PV: render()
+    PV->>ABV: super.render()
+    ABV->>BV: super.render()
+
+    BV->>T: process thymeleaf<br>template engine
+  
+    opt access model data
+        T->>PVM:
+        PVM-->>T:
+    end
+    
+    T-->>PC: rendered content
+```
