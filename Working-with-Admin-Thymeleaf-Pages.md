@@ -1,10 +1,50 @@
 # WIP
 ## Do not reference
+<br>
+<br>
+<br>
+<br>
 
-<br>
-<br>
-<br>
-<br>
+# Table of Contents
+
+- [Adding Views (Pages) with a Layout](#Adding-Views-Pages-with-a-Layout)
+  - [Naming Convention](#Naming-Convention)
+  - [Class Diagram](#Class-Diagram)
+  - [Lifecycle Sequence Diagram](#Lifecycle-Sequence-Diagram)
+  - [ViewModel](#ViewModel)
+    - [Example with additional data helper methods](#Example-with-additional-data-helper-methods)
+    - [Equivalent POJO class](#Equivalent-POJO-class)
+    - [Equivalent AutoValue class](#Equivalent-AutoValue-class)
+  - [View](#View)
+    - [Example with additional rendering helper methods](#Example-with-additional-rendering-helper-methods)
+    - [Adding variables to Thymeleaf context](#Adding-variables-to-Thymeleaf-context)
+    - [Adding page specific stylesheets or javascript libraries](#Adding-page-specific-stylesheets-or-javascript-libraries)
+      - [Adding a page specific stylesheet library to the `head` element](#Adding-a-page-specific-stylesheet-library-to-the-head-element)
+      - [Adding a page specific stylesheet library to the `body` element](#Adding-a-page-specific-stylesheet-library-to-the-body-element)
+      - [Adding a page specific javascript library to the `head` element](#Adding-a-page-specific-javascript-library-to-the-head-element)
+  - [Template](#Template)
+    - [Alternate with optional `scripts` fragment](#Alternate-with-optional-scripts-fragment)
+    - [Code Completion](#Code-Completion)
+  - [Rendering in controller](#Rendering-in-controller)
+- [Adding Layoutless Views](#Adding-Layoutless-Views)
+  - [Class Diagram](#Class-Diagram)
+  - [Lifecycle Sequence Diagram](#Lifecycle-Sequence-Diagram)
+  - [Naming Convention](#Naming-Convention)
+  - [ViewModel](#ViewModel)
+  - [View](#View)
+  - [Template](#Template)
+- [Adding Layouts](#Adding-Layouts)
+  - [Update the LayoutTemplate class with the new Layout](#Update-the-LayoutTemplate-class-with-the-new-Layout)
+  - [ViewModel](#ViewModel)
+  - [View](#View)
+    - [Adding variables to Thymeleaf context](#Adding-variables-to-Thymeleaf-context)
+    - [Adding shared layout stylesheets or javascript libraries](#Adding-shared-layout-stylesheets-or-javascript-libraries)
+      - [Adding a shared layout stylesheet library to the `head` element](#Adding-a-shared-layout-stylesheet-library-to-the-head-element)
+      - [Adding a shared layout stylesheet library to the `body` element](#Adding-a-shared-layout-stylesheet-library-to-the-body-element)
+      - [Adding a shared layout javascript library to the `head` element](#Adding-a-shared-layout-javascript-library-to-the-head-element)
+  - [Template](#Template)
+
+
 
 # Adding Views (Pages) with a Layout
 
