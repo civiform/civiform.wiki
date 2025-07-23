@@ -1,6 +1,3 @@
-# WIP
-## Do not reference
-
 # Table of Contents
 
 - [Adding Views (Pages) with a Layout](#Adding-Views-Pages-with-a-Layout)
