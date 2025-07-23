@@ -712,10 +712,73 @@ public abstract class CustomLayoutBaseView<TModel extends BaseViewModel> extends
 
 ## Template
 
+All templates should support inserting page content via the `content` fragment.
+
+`<th:block th:insert="~{${layoutParams.pageTemplate()} :: content}"></th:block>`
+
+It is recommended to also support the `scripts` fragment.
+
+`<th:block th:insert="~{${layoutParams.pageTemplate()} :: scripts} ?: ~{}"></th:block>`
+
+Below is what is recommended as the starting point for a new Layout.
+
 <div>CustomLayout.html</div>
 
 ```html
-<div>
-  Content
-</div>
+<!--/*@thymesVar id="templateGlobals" type="views.admin.shared.TemplateGlobals"*/-->
+<!--/*@thymesVar id="layoutParams" type="views.admin.shared.LayoutParams"*/-->
+<!doctype html>
+<html lang="en-US" xmlns:th="http://www.thymeleaf.org">
+  <head>
+    <title th:text="${#strings.isEmpty(templateGlobals.pageTitle()) ? 'CiviForm' : templateGlobals.pageTitle() + ' - CiviForm'}"></title>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="civiform-build-tag" th:content="${layoutParams.civiformImageTag()}" />
+    <meta th:if="${layoutParams.addNoIndexMetaTag()}" name="robots" content="noindex" />
+    <meta name="htmx-config" th:content='|{"inlineStyleNonce":"${templateGlobals.cspNonce()}"}|' />
+    <link rel="icon" th:href="${layoutParams.favicon()}" />
+
+    <!--/* Stylesheets to be added */-->
+    <link
+      th:each="stylesheet: ${layoutParams.stylesheets()}"
+      th:nonce="${templateGlobals.cspNonce()}"
+      th:href="${stylesheet}"
+      type="text/css"
+      rel="stylesheet"
+    />
+    <!--/* Scripts to be added before body content. Keep these to a minimum  */-->
+    <script
+      th:each="script: ${layoutParams.headScripts()}"
+      th:nonce="${templateGlobals.cspNonce()}"
+      th:src="${script}"
+      type="text/javascript"
+    ></script>
+  </head>
+  <body>
+    <!--/* Header navigation */-->
+    <header></header>
+
+    <!--/* Main */-->
+    <main>
+      <th:block th:insert="~{${layoutParams.pageTemplate()} :: content}"></th:block>
+    </main>
+
+    <footer></footer>
+
+    <!--/* Google Tag Manager */-->
+    <th:block th:insert="~{components/GoogleTagManagerFragment :: tagManager(${layoutParams.measurementId()}, ${templateGlobals.cspNonce()})}"></th:block>
+
+    <!--/* Scripts to be added at the end */-->
+    <script
+      th:each="script: ${layoutParams.bodyScripts()}"
+      th:nonce="${templateGlobals.cspNonce()}"
+      th:src="${script}"
+      type="text/javascript"
+      defer
+    ></script>
+
+    <!--/* Optional page specific scripts. These should be load last. */-->
+    <th:block th:insert="~{${layoutParams.pageTemplate()} :: scripts} ?: ~{}"></th:block>
+  </body>
+</html>
 ```
