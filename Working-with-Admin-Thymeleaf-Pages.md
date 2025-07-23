@@ -716,6 +716,6 @@ public abstract class CustomLayoutBaseView<TModel extends BaseViewModel> extends
 
 ```html
 <div>
-  Contenet
+  Content
 </div>
 ```
