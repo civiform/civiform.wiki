@@ -755,7 +755,7 @@ Below is what is recommended as the starting point for a new Layout.
     ></script>
   </head>
   <body>
-    <!--/* Header navigation */-->
+    <!--/* Header navigation, supplied as a fragment if desired */-->
     <header></header>
 
     <!--/* Main */-->
@@ -763,6 +763,7 @@ Below is what is recommended as the starting point for a new Layout.
       <th:block th:insert="~{${layoutParams.pageTemplate()} :: content}"></th:block>
     </main>
 
+    <!--/* Footer, supplied as a fragment if desired */-->
     <footer></footer>
 
     <!--/* Google Tag Manager */-->
