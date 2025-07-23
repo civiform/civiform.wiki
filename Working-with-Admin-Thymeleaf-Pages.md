@@ -593,6 +593,8 @@ For partial views the html file should not have a Thymeleaf fragment defined. Th
 
 The process of adding a new layout is similar to page views and layoutless views.
 
+## Naming Convention
+
 Recommended naming convention is:
 
 - [Prefix]LayoutBaseView.java
