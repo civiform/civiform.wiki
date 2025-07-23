@@ -5,19 +5,112 @@
 <br>
 <br>
 <br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
 
-# Adding Pages
+# Adding Views (Pages) with a Layout
 
 Pages come as triplet of files.
+
+## Naming Convention
+
+Recommended naming convention is:
+
+- [Prefix]View.java
+- [Prefix]ViewModel.java
+- [Prefix].html
+
+## Class Diagram
+
+```mermaid
+classDiagram
+    class BaseViewModel {
+        <<interface>>
+    }
+    
+    class BaseView~TModel extends BaseViewModel~ {
+        <<abstract>>
+        +render() void
+    }
+    
+    class AdminBaseView~TModel extends BaseViewModel~ {
+        <<abstract>>
+        +pageTemplate() String*
+    }
+
+    class PageController:::grey {
+        +getView() Result
+    }
+
+    class PageViewModel:::grey {
+        +value1() String
+        +value2() Boolean
+        +valueN() String
+    }
+    
+    class PageView:::grey {
+        +pageTemplate() String
+    }
+
+    BaseView <|-- AdminBaseView : extends
+    BaseView ..> BaseViewModel : uses
+    AdminBaseView ..> BaseViewModel : uses
+    BaseViewModel <|.. PageViewModel : implements
+    AdminBaseView <|-- PageView : extends
+    PageView ..> PageViewModel : uses
+    PageController ..> PageView : calls render()
+
+    classDef grey fill:#666,stroke:#333,stroke-width:2px,color:#fff
+```
+
+## Lifecycle Sequence Diagram
+
+```mermaid
+sequenceDiagram
+    participant PC as PageController
+    participant PVM as PageViewModel
+
+    box rgb(52, 35, 99) View
+        participant PV as PageView
+        participant ABV as AdminBaseView
+        participant BV as BaseView
+    end
+
+    participant T as Template
+
+    activate PC
+        PC->>PC: constructor injected view
+    deactivate PC
+
+    activate PVM
+        PC->>PVM: create view model
+        PVM-->>PC: return view model
+    deactivate PVM
+
+    activate PV
+        PC->>PV: render()
+
+        activate ABV  
+            PV->>ABV: super.render()
+
+            activate BV
+                ABV->>BV: super.render()
+
+                activate T
+                    BV->>T: process thymeleaf<br>template engine
+                  
+                    opt access model data
+                        activate PVM
+                            T->>PVM: 
+                            PVM-->>T: 
+                        deactivate PVM
+                    end
+
+                    T-->>PC: rendered content
+                deactivate T
+            deactivate BV
+        deactivate ABV
+    deactivate PV
+```
+
 
 ## ViewModel
 
@@ -47,7 +140,7 @@ public record PageViewModel(
 
 If a Builder pattern is desired, decorate the record with the `@lombok.Builder` annotation.
 
-<details1>
+<details>
 <summary>Alternative options to `records` using `classes`</summary>
 
 ### Equivalent POJO class
@@ -106,7 +199,7 @@ public abstract class PageViewModel implements BaseViewModel {
   }
 }
 ```
-</details1>
+</details>
 
 ## View
 
@@ -158,9 +251,30 @@ public class PageView extends AdminBaseView<PageViewModel> {
 }
 ```
 
+### Adding variables to Thymeleaf context
+
+You _can_ override `customizeContext` to add variables to the Thymeleaf context. At the page level
+this should be kept to a minimum. Prefer adding data via the ViewModel.
+
+> [!CAUTION]
+> When overriding `customizeContext` you must call `super.customizeContext(request, context)`
+> prior to adding new variables.
+
+```java
+public abstract class CustomLayoutBaseView<TModel extends BaseViewModel> extends BaseView<TModel> {
+  // ...
+
+  @Override
+  protected void customizeContext(Http.Request request, ThymeleafModule.PlayThymeleafContext context) {
+    super.customizeContext(request, context);
+    // context.setVariable("variableName", someObject);
+  }
+}
+```
+
 ### Adding page specific stylesheets or javascript libraries
 
-> [!NOTE]
+> [!WARNING]
 > It is uncommon that this needs to be done.
 
 #### Adding a page specific stylesheet library to the `head` element
@@ -208,16 +322,6 @@ public class PageView extends AdminBaseView<PageViewModel> {
 }
 ```
 
-### ddddd
-
-dd
-
-
-
-
-
-
-
 ## Template
 
 The Template which is a Thymeleaf HTML template containing a `content` fragment and an optional `scripts` fragment. Templates primarily get their data from the ViewModel which is accessed in the ThymeleafContext by the name `model`.
@@ -243,7 +347,7 @@ model           | [current viewmodel]                | Current viewmodel type re
 
 ### Alternate with optional `scripts` fragment
 
-> [!NOTE]
+> [!WARNING]
 > It is uncommon that this needs to be done.
 
 The optional `scripts` fragment can be added to a page template in order to include inline javascript.
@@ -267,7 +371,7 @@ The optional `scripts` fragment can be added to a page template in order to incl
 
 ### Code Completion
 
-> [!NOTE]
+> [!TIP]
 > This only pertains to IntelliJ
 
 Because Thymeleaf is not native to the Play Framework, IntelliJ does not have the ability to 
@@ -317,19 +421,14 @@ public class PageController extends Controller {
 }
 ```
 
+# Adding Layoutless Views
 
-# Adding Layouts
+Not all views have a need for a layout. For example HTMX calls that deal solely with partial html
+do not need a layout.
 
+The process of adding a layoutless view is basically the same for one with a layout.
 
-
-
-
-
-
-
-
-
-# Diagrams
+## Class Diagram
 
 ```mermaid
 classDiagram
@@ -341,69 +440,39 @@ classDiagram
         <<abstract>>
         +render() void
     }
-    
-    class AdminBaseView~TModel extends BaseViewModel~ {
-        <<abstract>>
-        +pageTemplate() String*
-    }
 
     class PageController:::grey {
         +getView() Result
     }
 
-    class PageViewModel:::grey {
+    class PagePartialViewModel:::grey {
         +value1() String
         +value2() Boolean
         +valueN() String
     }
     
-    class PageView:::grey {
+    class PagePartialView:::grey {
         +pageTemplate() String
     }
 
-    BaseView <|-- AdminBaseView : extends
     BaseView ..> BaseViewModel : uses
-    AdminBaseView ..> BaseViewModel : uses
-    BaseViewModel <|.. PageViewModel : implements
-    AdminBaseView <|-- PageView : extends
-    PageView ..> PageViewModel : uses
-    PageController ..> PageView : calls render()
+    BaseViewModel <|.. PagePartialViewModel : implements
+    BaseView <|-- PagePartialView : extends
+    PagePartialView ..> PagePartialViewModel : uses
+    PageController ..> PagePartialView : calls render()
 
     classDef grey fill:#666,stroke:#333,stroke-width:2px,color:#fff
 ```
 
-
-sequence
-
-```mermaid
-sequenceDiagram
-    participant PC as PageController
-    participant PVM as PageViewModel
-    participant PV as PageView
-    
-    activate PC
-        PC->>PC: constructor injected view
-    deactivate PC
-
-    PC->>+PVM: create view model
-    PVM-->>-PC: return view model
-
-    activate PV
-        PC->>PV: render()
-        PV-->>PC: rendered content
-    deactivate PV
-```
-
-sequence 2
+## Lifecycle Sequence Diagram
 
 ```mermaid
 sequenceDiagram
     participant PC as PageController
-    participant PVM as PageViewModel
+    participant PVM as PartialViewModel
 
-    box rgba(200, 200, 200, 0.1) View
-        participant PV as PageView
-        participant ABV as AdminBaseView
+    box rgb(52, 35, 99) View
+        participant PV as PartialView
         participant BV as BaseView
     end
 
@@ -420,26 +489,200 @@ sequenceDiagram
 
     activate PV
         PC->>PV: render()
-
-        activate ABV  
-            PV->>ABV: super.render()
-
             activate BV
-                ABV->>BV: super.render()
+                PV->>BV: super.render()
 
                 activate T
                     BV->>T: process thymeleaf<br>template engine
                   
                     opt access model data
                         activate PVM
-                            T->>PVM: call property
-                            PVM-->>T: returns value
+                            T->>PVM: 
+                            PVM-->>T: 
                         deactivate PVM
                     end
 
                     T-->>PC: rendered content
                 deactivate T
             deactivate BV
-        deactivate ABV
     deactivate PV
+```
+## Naming Convention
+
+Recommended naming convention is:
+
+- [Prefix]PartialView.java
+- [Prefix]PartialViewModel.java
+- [Prefix]Partial.html
+
+## ViewModel
+
+The ViewModel contains data related to the page to be rendered and optionally helper methods that can help simplify templates.
+
+<div>SearchResultsPartialViewModel.java</div>
+
+```java
+public record SearchResultsPartialViewModel(
+  String name
+) implements BaseViewModel { }
+```
+
+## View
+
+<div>SearchResultsPartialView.java</div>
+
+```java
+public class SearchResultsPartialView extends BaseView<SearchResultsPartialViewModel> {
+  @Inject
+  public PageView(
+      TemplateEngine templateEngine,
+      ThymeleafModule.PlayThymeleafContextFactory playThymeleafContextFactory,
+      AssetsFinder assetsFinder,
+      ProfileUtils profileUtils,
+      SettingsManifest settingsManifest) {
+    super(templateEngine, playThymeleafContextFactory, settingsManifest, assetsFinder, profileUtils);
+  }
+
+  @Override
+  protected String pageTemplate() {
+    return "admin/path/to/SearchResultsPartial.html";
+  }
+}
+```
+
+## Template
+
+For partial views the html file should not have a Thymeleaf fragment defined. The `content` and `scripts` fragments do not exist and the entire file should be considered as a single fragment.
+
+<div>SearchResultsPartial.html</div>
+
+```html
+<div>
+  Content here
+</div>
+```
+
+# Adding Layouts
+
+The process of adding a new layout is similar to page views and layoutless views.
+
+Recommended naming convention is:
+
+- [Prefix]LayoutBaseView.java
+- [Prefix]Layout.html
+
+
+## Update the LayoutTemplate class with the new Layout
+
+```java
+public final class LayoutTemplate {
+  // ...
+  public static final String CUSTOM_LAYOUT = "admin/CustomLayout.html";
+}
+```
+
+## ViewModel
+
+Layouts do not have a separate ViewModel.
+
+## View
+
+<div>CustomLayoutBaseView.java</div>
+
+```java
+public abstract class CustomLayoutBaseView<TModel extends BaseViewModel> extends BaseView<TModel> {
+  public AdminBaseView(
+      TemplateEngine templateEngine,
+      ThymeleafModule.PlayThymeleafContextFactory playThymeleafContextFactory,
+      SettingsManifest settingsManifest,
+      AssetsFinder assetsFinder,
+      ProfileUtils profileUtils) {
+    super(templateEngine, playThymeleafContextFactory, settingsManifest, assetsFinder, profileUtils);
+  }
+
+  @Override
+  protected String layoutTemplate() {
+    return LayoutTemplate.CUSTOM_LAYOUT;
+  }
+}
+```
+
+### Adding variables to Thymeleaf context
+
+You can override `customizeContext` to add variables to the Thymeleaf context.
+
+> [!WARNING]
+> Avoid bloating the context with a lot of flat primitives. Prefer creating a class or record to 
+> logically group data.
+
+```java
+public abstract class CustomLayoutBaseView<TModel extends BaseViewModel> extends BaseView<TModel> {
+  // ...
+
+  @Override
+  protected void customizeContext(Http.Request request, ThymeleafModule.PlayThymeleafContext context) {
+    // context.setVariable("variableName", someObject);
+  }
+}
+```
+
+### Adding shared layout stylesheets or javascript libraries
+
+> [!IMPORTANT]
+> When overriding `getSiteStylesheets`, `getSiteBodyScripts`, or `getSiteHeadScripts` the method
+> should be marked as final to prevent being changed in subclasses.
+
+#### Adding a shared layout stylesheet library to the `head` element
+
+```java
+public abstract class CustomLayoutBaseView<TModel extends BaseViewModel> extends BaseView<TModel> {
+  // ...
+
+  @Override
+  protected final ImmutableList<String> getSiteStylesheets() {
+    return ImmutableList.of(
+      assetsFinder.path("path-to-webpack-asset/stylesheet.css"));
+  }
+}
+```
+
+#### Adding a shared layout stylesheet library to the `body` element
+
+```java
+public abstract class CustomLayoutBaseView<TModel extends BaseViewModel> extends BaseView<TModel> {
+  // ...
+
+  @Override
+  protected ImmutableList<String> getSiteBodyScripts() {
+    return ImmutableList.of(
+      assetsFinder.path("path-to-webpack-asset/script-body.js"));
+  }
+}
+```
+
+#### Adding a shared layout javascript library to the `head` element
+
+> [!WARNING]
+> Prefer adding scripts to the end of the body with `getSiteBodyScripts`.
+
+```java
+public abstract class CustomLayoutBaseView<TModel extends BaseViewModel> extends BaseView<TModel> {
+  // ...
+
+  @Override
+  protected ImmutableList<String> getSiteHeadScripts() {
+    return ImmutableList.of(
+      assetsFinder.path("path-to-webpack-asset/script-head.js"));
+  }
+}
+```
+
+## Template
+
+<div>CustomLayout.html</div>
+
+```html
+<div>
+  Contenet
+</div>
 ```
