@@ -47,7 +47,7 @@ public record PageViewModel(
 
 If a Builder pattern is desired, decorate the record with the `@lombok.Builder` annotation.
 
-<details>
+<details1>
 <summary>Alternative options to `records` using `classes`</summary>
 
 ### Equivalent POJO class
@@ -106,7 +106,7 @@ public abstract class PageViewModel implements BaseViewModel {
   }
 }
 ```
-</details>
+</details1>
 
 ## View
 
@@ -158,9 +158,80 @@ public class PageView extends AdminBaseView<PageViewModel> {
 }
 ```
 
+### Adding page specific stylesheets or javascript libraries
+
+> [!NOTE]
+> It is uncommon that this needs to be done.
+
+#### Adding a page specific stylesheet library to the `head` element
+
+```java
+public class PageView extends AdminBaseView<PageViewModel> {
+  // ...
+
+  @Override
+  protected ImmutableList<String> getPageStylesheets() {
+    return ImmutableList.of(
+      assetsFinder.path("path-to-webpack-asset/stylesheet.css"));
+  }
+}
+```
+
+#### Adding a page specific stylesheet library to the `body` element
+
+```java
+public class PageView extends AdminBaseView<PageViewModel> {
+  // ...
+
+  @Override
+  protected ImmutableList<String> getPageBodyScripts() {
+    return ImmutableList.of(
+      assetsFinder.path("path-to-webpack-asset/script-body.js"));
+  }
+}
+```
+
+#### Adding a page specific javascript library to the `head` element
+
+> [!WARNING]
+> Prefer adding scripts to the end of the body with `getPageBodyScripts`.
+
+```java
+public class PageView extends AdminBaseView<PageViewModel> {
+  // ...
+
+  @Override
+  protected ImmutableList<String> getPageHeadScripts() {
+    return ImmutableList.of(
+      assetsFinder.path("path-to-webpack-asset/script-head.js"));
+  }
+}
+```
+
+### ddddd
+
+dd
+
+
+
+
+
+
+
 ## Template
 
 The Template which is a Thymeleaf HTML template containing a `content` fragment and an optional `scripts` fragment. Templates primarily get their data from the ViewModel which is accessed in the ThymeleafContext by the name `model`.
+
+By default templates inheriting from `BaseView<TModel>` have access to the following variables via the ThymeleafContext:
+
+Variable Name   | Type                               | Description
+----------------|------------------------------------|------------
+layoutParams    | views.admin.shared.LayoutParams    | Settings that should only be used by layout templates
+templateGlobals | views.admin.shared.TemplateGlobals | Settings that are globally useful to any template (e.g. csp nonce or csrf token). 
+view            | [current view]                     | Current view type
+model           | [current viewmodel]                | Current viewmodel type related to the view
+
+
 
 <div>Page.html</div>
 
@@ -170,16 +241,51 @@ The Template which is a Thymeleaf HTML template containing a `content` fragment 
 </th:block>
 ```
 
-### Alternate with optional scripts fragment
+### Alternate with optional `scripts` fragment
+
+> [!NOTE]
+> It is uncommon that this needs to be done.
+
+The optional `scripts` fragment can be added to a page template in order to include inline javascript.
+
+<div>Page.html</div>
 
 ```html
 <th:block th:fragment="content">
-   <!--/* Page specific content here. This block is required. */-->
+  <!--/* Page specific content here. This block is required. */-->
 </th:block>
 
 <th:block th:fragment="scripts">
-   <!--/* Page specific javascript here. This block is optional, and can be omitted. */-->
+  <!--/* Page specific javascript here. This block is optional, and can be omitted. */-->
+  <script type="text/javascript" th:nonce="${templateGlobals.cspNonce()}" th:inline="javascript">
+    document.addEventListener('DOMContentLoaded', () => {
+      // ...
+    });
+  </script>   
 </th:block>
+```
+
+### Code Completion
+
+> [!NOTE]
+> This only pertains to IntelliJ
+
+Because Thymeleaf is not native to the Play Framework, IntelliJ does not have the ability to 
+provide code completion for Thymeleaf variables like it would with Spring application.
+
+To enable code completion a specially formatted comment can be added that will provide IntelliJ
+a way to know the type. Multiple lines can be added for each variable.
+
+Format
+
+```
+<!--/*@thymesVar id="name-of-variable-in-the-thymeleaf-context" type="fully.qualified.path.to.class"*/-->
+```
+
+Example
+
+```
+<!--/*@thymesVar id="templateGlobals" type="views.admin.shared.TemplateGlobals"*/-->
 ```
 
 ## Rendering in controller
@@ -214,6 +320,16 @@ public class PageController extends Controller {
 
 # Adding Layouts
 
+
+
+
+
+
+
+
+
+
+# Diagrams
 
 ```mermaid
 classDiagram
@@ -265,27 +381,27 @@ sequenceDiagram
     participant PVM as PageViewModel
     participant PV as PageView
     
-    PC->>PC: constructor injected view
-    
-    activate PVM
-        PC->>PVM: create view model
-        PVM-->>PC: return view model
-    deactivate PVM
+    activate PC
+        PC->>PC: constructor injected view
+    deactivate PC
+
+    PC->>+PVM: create view model
+    PVM-->>-PC: return view model
 
     activate PV
         PC->>PV: render()
         PV-->>PC: rendered content
-    deactivate PV 
+    deactivate PV
 ```
 
-
+sequence 2
 
 ```mermaid
 sequenceDiagram
     participant PC as PageController
     participant PVM as PageViewModel
 
-    box rgba(200, 200, 200, 0.2) View
+    box rgba(200, 200, 200, 0.1) View
         participant PV as PageView
         participant ABV as AdminBaseView
         participant BV as BaseView
@@ -293,21 +409,37 @@ sequenceDiagram
 
     participant T as Template
 
-    PC->>PC: constructor injects view
+    activate PC
+        PC->>PC: constructor injected view
+    deactivate PC
 
-    PC->>PVM: create view model
-    PVM-->>PC: return view model
+    activate PVM
+        PC->>PVM: create view model
+        PVM-->>PC: return view model
+    deactivate PVM
 
-    PC->>PV: render()
-    PV->>ABV: super.render()
-    ABV->>BV: super.render()
+    activate PV
+        PC->>PV: render()
 
-    BV->>T: process thymeleaf<br>template engine
-  
-    opt access model data
-        T->>PVM:
-        PVM-->>T:
-    end
-    
-    T-->>PC: rendered content
+        activate ABV  
+            PV->>ABV: super.render()
+
+            activate BV
+                ABV->>BV: super.render()
+
+                activate T
+                    BV->>T: process thymeleaf<br>template engine
+                  
+                    opt access model data
+                        activate PVM
+                            T->>PVM: call property
+                            PVM-->>T: returns value
+                        deactivate PVM
+                    end
+
+                    T-->>PC: rendered content
+                deactivate T
+            deactivate BV
+        deactivate ABV
+    deactivate PV
 ```
