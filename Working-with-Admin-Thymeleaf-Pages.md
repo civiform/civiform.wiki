@@ -19,9 +19,6 @@
     - [Example with additional rendering helper methods](#Example-with-additional-rendering-helper-methods)
     - [Adding variables to Thymeleaf context](#Adding-variables-to-Thymeleaf-context)
     - [Adding page specific stylesheets or javascript libraries](#Adding-page-specific-stylesheets-or-javascript-libraries)
-      - [Adding a page specific stylesheet library to the `head` element](#Adding-a-page-specific-stylesheet-library-to-the-head-element)
-      - [Adding a page specific stylesheet library to the `body` element](#Adding-a-page-specific-stylesheet-library-to-the-body-element)
-      - [Adding a page specific javascript library to the `head` element](#Adding-a-page-specific-javascript-library-to-the-head-element)
   - [Template](#Template)
     - [Alternate with optional `scripts` fragment](#Alternate-with-optional-scripts-fragment)
     - [Code Completion](#Code-Completion)
@@ -39,9 +36,6 @@
   - [View](#View)
     - [Adding variables to Thymeleaf context](#Adding-variables-to-Thymeleaf-context)
     - [Adding shared layout stylesheets or javascript libraries](#Adding-shared-layout-stylesheets-or-javascript-libraries)
-      - [Adding a shared layout stylesheet library to the `head` element](#Adding-a-shared-layout-stylesheet-library-to-the-head-element)
-      - [Adding a shared layout stylesheet library to the `body` element](#Adding-a-shared-layout-stylesheet-library-to-the-body-element)
-      - [Adding a shared layout javascript library to the `head` element](#Adding-a-shared-layout-javascript-library-to-the-head-element)
   - [Template](#Template)
 
 
