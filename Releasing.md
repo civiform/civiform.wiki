@@ -150,3 +150,12 @@ Once you have the correct image tag, share it with the Government and instruct t
 Cutting an official release mid-cycle is generally discouraged and should only be done if it is a significant issue that affects all Governments using CiviForm (eg. if there is risk of data loss or exposure). If this is the case, the preference is to cut a release from the tip of main the way we normally do. If there are already changes in main that you do not want to go out in this release, talk with the rest of the engineering team to figure out the best approach. It is possible to cut a release from a branch, but we have not had to do this yet 🤜 🪵 and would need to ensure it wouldn't affect subsequent releases.
 
 ## Undoing a release
+
+Sometimes, we find problems with a release after we've run the automation to create a release draft. If we decide we can't do a release this week, we need to undo some of the artifacts created by the release automation so that they don't collide with the release next week.
+
+1. Go to https://github.com/civiform/civiform/releases and delete the draft release.
+2. Go to https://github.com/civiform/civiform/tags and delete the release tag.
+3. Go to https://github.com/civiform/cloud-deploy-infra/tags and delete the release tag.
+4. Go to https://hub.docker.com/repository/docker/civiform/civiform/tags and delete the release tag. An Exygy engineer will need to do this with the `civiformexygy` account.
+5. Revert the docs commit created by `civiform-github-automation` for the release at https://github.com/civiform/docs/commits/main/.
+
