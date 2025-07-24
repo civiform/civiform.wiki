@@ -165,10 +165,13 @@ The ViewModel contains data related to the page to be rendered and optionally he
 <div>EditViewModel.java</div>
 
 ```java
+@Builder
 public record EditViewModel(
   String name
 ) implements BaseViewModel { }
 ```
+
+Use Lombok to generate the Builder pattern code by annotating the record with `@Builder`.
 
 ### Example with additional data helper methods
 
