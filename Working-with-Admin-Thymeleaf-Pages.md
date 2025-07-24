@@ -620,6 +620,9 @@ Layouts do not have a separate ViewModel.
 
 ## View
 
+> [!NOTE]
+> Make sure to make `layoutTemplate` final to prevent being overriden by subclasses.
+
 <div>CustomLayoutBaseView.java</div>
 
 ```java
@@ -634,7 +637,7 @@ public abstract class CustomLayoutBaseView<TModel extends BaseViewModel> extends
   }
 
   @Override
-  protected String layoutTemplate() {
+  protected final String layoutTemplate() {
     return LayoutTemplate.CUSTOM_LAYOUT;
   }
 }
