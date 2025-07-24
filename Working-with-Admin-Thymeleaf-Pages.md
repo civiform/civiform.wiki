@@ -429,21 +429,21 @@ classDiagram
         +getView() Result
     }
 
-    class PagePartialViewModel:::grey {
+    class SearchResultsPartialViewModel:::grey {
         +value1() String
         +value2() Boolean
         +valueN() String
     }
     
-    class PagePartialView:::grey {
+    class SearchResultsPartialView:::grey {
         +pageTemplate() String
     }
 
     BaseView ..> BaseViewModel : uses
-    BaseViewModel <|.. PagePartialViewModel : implements
-    BaseView <|-- PagePartialView : extends
-    PagePartialView ..> PagePartialViewModel : uses
-    AdminController ..> PagePartialView : calls render()
+    BaseViewModel <|.. SearchResultsPartialViewModel : implements
+    BaseView <|-- SearchResultsPartialView : extends
+    SearchResultsPartialView ..> SearchResultsPartialViewModel : uses
+    AdminController ..> SearchResultsPartialView : calls render()
 
     classDef grey fill:#666,stroke:#333,stroke-width:2px,color:#fff
 ```
