@@ -46,7 +46,7 @@ Name      | Description
 ----------|---------------------
 View      | Manages the structure and rendering lifecycle of a Template.
 ViewModel | An object that contains the data needed by the Template.
-Template  | General term for any Page, Partial, or Layout Thymeleaf template.
+Template  | General term for any Page or Partial Thymeleaf template. Layout templates do not use them directly.
 Page      | A Thymeleaf template that is the primary entry point for page content. This is injected into the Layout.
 Partial   | A Thymeleaf template that is the primary entry point for partial content. It does **not** have a Layout.
 Layout    | A Thymeleaf template that is the shell for the page and provides structure. It will have the `html` element.
