@@ -36,6 +36,18 @@
   - [Template](#Template-2)
 
 
+# Terminology
+
+Name      | Description
+----------|---------------------
+View      | Manages the structure and rendering lifecycle of a Template.
+ViewModel | An object that contains the data needed by the Template.
+Template  | General term for any Page, Partial, or Layout Thymeleaf template.
+Page      | A Thymeleaf template that is the primary entry point for page content. This is injected into the Layout.
+Partial   | A Thymeleaf template that is the primary entry point for partial content. It does **not** have a Layout.
+Layout    | A Thymeleaf template that is the shell for the page and provides structure. It will have the `html` element.
+Fragment  | A Thymeleaf fragment that is added in Templates for reusability and encapsulating more complex parts of a template. It is not standalone, nor rendered directly by the View. 
+
 
 # Adding Views (Pages) with a Layout
 
@@ -47,7 +59,7 @@ Recommended naming convention is:
 
 - [Prefix]View.java
 - [Prefix]ViewModel.java
-- [Prefix].html
+- [Prefix]Page.html
 
 ## Class Diagram
 
@@ -62,7 +74,7 @@ classDiagram
         +render() void
     }
     
-    class AdminBaseView~TModel extends BaseViewModel~ {
+    class AdminLayoutBaseView~TModel extends BaseViewModel~ {
         <<abstract>>
         +pageTemplate() String*
     }
@@ -81,11 +93,11 @@ classDiagram
         +pageTemplate() String
     }
 
-    BaseView <|-- AdminBaseView : extends
+    BaseView <|-- AdminLayoutBaseView : extends
     BaseView ..> BaseViewModel : uses
-    AdminBaseView ..> BaseViewModel : uses
+    AdminLayoutBaseView ..> BaseViewModel : uses
     BaseViewModel <|.. PageViewModel : implements
-    AdminBaseView <|-- PageView : extends
+    AdminLayoutBaseView <|-- PageView : extends
     PageView ..> PageViewModel : uses
     PageController ..> PageView : calls render()
 
@@ -101,7 +113,7 @@ sequenceDiagram
 
     box rgb(52, 35, 99) View
         participant PV as PageView
-        participant ABV as AdminBaseView
+        participant ABV as AdminLayoutBaseView
         participant BV as BaseView
     end
 
@@ -239,7 +251,7 @@ The View enforces structure and general rendering.
 <div>PageView.java</div>
 
 ```java
-public class PageView extends AdminBaseView<PageViewModel> {
+public final class PageView extends AdminLayoutBaseView<PageViewModel> {
   @Inject
   public PageView(
       TemplateEngine templateEngine,
@@ -270,7 +282,7 @@ public class PageView extends AdminBaseView<PageViewModel> {
 ### Example with additional rendering helper methods
 
 ```java
-public class PageView extends AdminBaseView<PageViewModel> {
+public final class PageView extends AdminLayoutBaseView<PageViewModel> {
   // ...
 
   // If there needs to be some customized HTML that for some reason isn't feasible
@@ -292,7 +304,7 @@ this should be kept to a minimum. Prefer adding data via the ViewModel.
 > prior to adding new variables.
 
 ```java
-public abstract class CustomLayoutBaseView<TModel extends BaseViewModel> extends BaseView<TModel> {
+public final class PageView extends AdminLayoutBaseView<PageViewModel> {
   // ...
 
   @Override
@@ -311,7 +323,7 @@ public abstract class CustomLayoutBaseView<TModel extends BaseViewModel> extends
 #### Adding a page specific stylesheet library to the `head` element
 
 ```java
-public class PageView extends AdminBaseView<PageViewModel> {
+public final class PageView extends AdminLayoutBaseView<PageViewModel> {
   // ...
 
   @Override
@@ -325,7 +337,7 @@ public class PageView extends AdminBaseView<PageViewModel> {
 #### Adding a page specific stylesheet library to the `body` element
 
 ```java
-public class PageView extends AdminBaseView<PageViewModel> {
+public final class PageView extends AdminLayoutBaseView<PageViewModel> {
   // ...
 
   @Override
@@ -342,7 +354,7 @@ public class PageView extends AdminBaseView<PageViewModel> {
 > Prefer adding scripts to the end of the body with `getPageBodyScripts`.
 
 ```java
-public class PageView extends AdminBaseView<PageViewModel> {
+public final class PageView extends AdminLayoutBaseView<PageViewModel> {
   // ...
 
   @Override
@@ -430,14 +442,7 @@ Controllers will get access to Views via Guice dependency injection by adding th
 <div>PageController.java</div>
 
 ```java
-import javax.inject.Inject;
-import play.mvc.Controller;
-import play.mvc.Http;
-import play.mvc.Result;
-
-import static com.google.common.base.Preconditions.checkNotNull;
-
-public class PageController extends Controller {
+public final class PageController extends Controller {
   private final PageView pageView;
 
   @Inject
@@ -452,10 +457,12 @@ public class PageController extends Controller {
 }
 ```
 
-# Adding Layoutless Views
+# Adding Partial Views
 
 Not all views have a need for a layout. For example HTMX calls that deal solely with partial html
 do not need a layout.
+
+These views are `Partial Views`.
 
 The process of adding a layoutless view is basically the same for one with a layout.
 
@@ -563,15 +570,13 @@ public record SearchResultsPartialViewModel(
 <div>SearchResultsPartialView.java</div>
 
 ```java
-public class SearchResultsPartialView extends BaseView<SearchResultsPartialViewModel> {
+public final class SearchResultsPartialView extends BaseView<SearchResultsPartialViewModel> {
   @Inject
   public PageView(
       TemplateEngine templateEngine,
       ThymeleafModule.PlayThymeleafContextFactory playThymeleafContextFactory,
-      AssetsFinder assetsFinder,
-      ProfileUtils profileUtils,
       SettingsManifest settingsManifest) {
-    super(templateEngine, playThymeleafContextFactory, settingsManifest, assetsFinder, profileUtils);
+    super(templateEngine, playThymeleafContextFactory, settingsManifest);
   }
 
   @Override
@@ -627,13 +632,18 @@ Layouts do not have a separate ViewModel.
 
 ```java
 public abstract class CustomLayoutBaseView<TModel extends BaseViewModel> extends BaseView<TModel> {
-  public AdminBaseView(
+    protected final AssetsFinder assetsFinder;
+    protected final ProfileUtils profileUtils;
+
+  public CustomLayoutBaseView(
       TemplateEngine templateEngine,
       ThymeleafModule.PlayThymeleafContextFactory playThymeleafContextFactory,
       SettingsManifest settingsManifest,
       AssetsFinder assetsFinder,
       ProfileUtils profileUtils) {
-    super(templateEngine, playThymeleafContextFactory, settingsManifest, assetsFinder, profileUtils);
+    super(templateEngine, playThymeleafContextFactory, settingsManifest);
+    this.assetsFinder = checkNotNull(assetsFinder);
+    this.profileUtils = checkNotNull(profileUtils);
   }
 
   @Override
@@ -785,4 +795,48 @@ Below is what is recommended as the starting point for a new Layout.
     <th:block th:insert="~{${layoutParams.pageTemplate()} :: scripts} ?: ~{}"></th:block>
   </body>
 </html>
+```
+
+# Thymeleaf Fragments
+
+> [!WARNING]
+> This section is still in flux.
+
+A Thymeleaf fragment that is added in Templates for reusability and encapsulating more complex parts of a template. It is not standalone, nor rendered directly by the View. 
+
+## Naming Convention
+
+Recommended naming convention is:
+
+- [Prefix].java
+- [Prefix].html
+
+## Fragment Model
+
+```java
+@Builder
+public record UrlList(String url1, String url2) {
+  public Boolean showUrl1() {
+    return true;
+  }
+
+  public Boolean showUrl2() {
+    return true;
+  }
+}
+```
+
+## Fragment Template
+
+```html
+<th:block>
+  <ul>
+    <li th:if="${urlList.showUrl1()}">
+      <a th:href="${urlList.url1()}">URL 1</a>
+    </li>
+    <li th:if="${urlList.showUrl2()}">
+      <a th:href="${urlList.url2()}">URL 2</a>
+    </li>
+  </ul>
+</th:block>
 ```
