@@ -83,27 +83,27 @@ classDiagram
         +pageTemplate() String*
     }
 
-    class PageController:::grey {
+    class AdminController:::grey {
         +getView() Result
     }
 
-    class PageViewModel:::grey {
+    class EditViewModel:::grey {
         +value1() String
         +value2() Boolean
         +valueN() String
     }
     
-    class PageView:::grey {
+    class EditView:::grey {
         +pageTemplate() String
     }
 
     BaseView <|-- AdminLayoutBaseView : extends
     BaseView ..> BaseViewModel : uses
     AdminLayoutBaseView ..> BaseViewModel : uses
-    BaseViewModel <|.. PageViewModel : implements
-    AdminLayoutBaseView <|-- PageView : extends
-    PageView ..> PageViewModel : uses
-    PageController ..> PageView : calls render()
+    BaseViewModel <|.. EditViewModel : implements
+    AdminLayoutBaseView <|-- EditView : extends
+    EditView ..> EditViewModel : uses
+    AdminController ..> EditView : calls render()
 
     classDef grey fill:#666,stroke:#333,stroke-width:2px,color:#fff
 ```
@@ -112,16 +112,16 @@ classDiagram
 
 ```mermaid
 sequenceDiagram
-    participant PC as PageController
-    participant PVM as PageViewModel
+    participant PC as AdminController
+    participant PVM as EditViewModel
 
     box rgb(52, 35, 99) View
-        participant PV as PageView
+        participant PV as EditView
         participant ABV as AdminLayoutBaseView
         participant BV as BaseView
     end
 
-    participant T as Template
+    participant T as EditPage<br>Template
 
     activate PC
         PC->>PC: constructor injected view
@@ -158,15 +158,14 @@ sequenceDiagram
     deactivate PV
 ```
 
-
 ## ViewModel
 
 The ViewModel contains data related to the page to be rendered and optionally helper methods that can help simplify templates.
 
-<div>PageViewModel.java</div>
+<div>EditViewModel.java</div>
 
 ```java
-public record PageViewModel(
+public record EditViewModel(
   String name
 ) implements BaseViewModel { }
 ```
@@ -174,7 +173,8 @@ public record PageViewModel(
 ### Example with additional data helper methods
 
 ```java
-public record PageViewModel(
+@Builder
+public record EditViewModel(
   String name
 ) implements BaseViewModel {
   // This method can be called from the Thymeleaf template. While this is a contrived example
@@ -185,18 +185,18 @@ public record PageViewModel(
 }
 ```
 
-If a Builder pattern is desired, decorate the record with the `@lombok.Builder` annotation.
+Use Lombok to generate the Builder pattern code by annotating the record with `@Builder`.
 
 ## View
 
 The View enforces structure and general rendering.
 
-<div>PageView.java</div>
+<div>EditView.java</div>
 
 ```java
-public final class PageView extends AdminLayoutBaseView<PageViewModel> {
+public final class EditView extends AdminLayoutBaseView<EditViewModel> {
   @Inject
-  public PageView(
+  public EditView(
       TemplateEngine templateEngine,
       ThymeleafModule.PlayThymeleafContextFactory playThymeleafContextFactory,
       AssetsFinder assetsFinder,
@@ -217,7 +217,7 @@ public final class PageView extends AdminLayoutBaseView<PageViewModel> {
 
   @Override
   protected String pageTemplate() {
-    return "admin/path/to/Page.html";
+    return "admin/path/to/EditPage.html";
   }
 }
 ```
@@ -225,7 +225,7 @@ public final class PageView extends AdminLayoutBaseView<PageViewModel> {
 ### Example with additional rendering helper methods
 
 ```java
-public final class PageView extends AdminLayoutBaseView<PageViewModel> {
+public final class EditView extends AdminLayoutBaseView<EditViewModel> {
   // ...
 
   // If there needs to be some customized HTML that for some reason isn't feasible
@@ -247,7 +247,7 @@ this should be kept to a minimum. Prefer adding data via the ViewModel.
 > prior to adding new variables.
 
 ```java
-public final class PageView extends AdminLayoutBaseView<PageViewModel> {
+public final class EditView extends AdminLayoutBaseView<EditViewModel> {
   // ...
 
   @Override
@@ -266,7 +266,7 @@ public final class PageView extends AdminLayoutBaseView<PageViewModel> {
 #### Adding a page specific stylesheet library to the `head` element
 
 ```java
-public final class PageView extends AdminLayoutBaseView<PageViewModel> {
+public final class EditView extends AdminLayoutBaseView<EditViewModel> {
   // ...
 
   @Override
@@ -280,7 +280,7 @@ public final class PageView extends AdminLayoutBaseView<PageViewModel> {
 #### Adding a page specific stylesheet library to the `body` element
 
 ```java
-public final class PageView extends AdminLayoutBaseView<PageViewModel> {
+public final class EditView extends AdminLayoutBaseView<EditViewModel> {
   // ...
 
   @Override
@@ -297,7 +297,7 @@ public final class PageView extends AdminLayoutBaseView<PageViewModel> {
 > Prefer adding scripts to the end of the body with `getPageBodyScripts`.
 
 ```java
-public final class PageView extends AdminLayoutBaseView<PageViewModel> {
+public final class EditView extends AdminLayoutBaseView<EditViewModel> {
   // ...
 
   @Override
@@ -323,7 +323,7 @@ model           | [current viewmodel]                | Current viewmodel type re
 
 
 
-<div>Page.html</div>
+<div>EditPage.html</div>
 
 ```html
 <th:block th:fragment="content">
@@ -382,20 +382,20 @@ Example
 
 Controllers will get access to Views via Guice dependency injection by adding them to the constructor. The render method on the View can be called to process the template.
 
-<div>PageController.java</div>
+<div>AdminController.java</div>
 
 ```java
-public final class PageController extends Controller {
-  private final PageView pageView;
+public final class AdminController extends Controller {
+  private final EditView editView;
 
   @Inject
-  public PageController(PageView pageView) {
-    this.pageView = checkNotNull(pageView);
+  public AdminController(EditView editView) {
+    this.editView = checkNotNull(editView);
   }
 
   public Result getPage(Http.Request request) {
-    PageViewModel model = new PageViewModel("sample name");
-    return ok(pageView.render(request, model)).as(Http.MimeTypes.HTML);
+    EditViewModel model = new EditViewModel("sample name");
+    return ok(editView.render(request, model)).as(Http.MimeTypes.HTML);
   }
 }
 ```
@@ -422,7 +422,7 @@ classDiagram
         +render() void
     }
 
-    class PageController:::grey {
+    class AdminController:::grey {
         +getView() Result
     }
 
@@ -440,7 +440,7 @@ classDiagram
     BaseViewModel <|.. PagePartialViewModel : implements
     BaseView <|-- PagePartialView : extends
     PagePartialView ..> PagePartialViewModel : uses
-    PageController ..> PagePartialView : calls render()
+    AdminController ..> PagePartialView : calls render()
 
     classDef grey fill:#666,stroke:#333,stroke-width:2px,color:#fff
 ```
@@ -449,7 +449,7 @@ classDiagram
 
 ```mermaid
 sequenceDiagram
-    participant PC as PageController
+    participant PC as AdminController
     participant PVM as PartialViewModel
 
     box rgb(52, 35, 99) View
@@ -457,7 +457,7 @@ sequenceDiagram
         participant BV as BaseView
     end
 
-    participant T as Template
+    participant T as SearchResultsPartial<br>Template
 
     activate PC
         PC->>PC: constructor injected view
@@ -503,10 +503,13 @@ The ViewModel contains data related to the page to be rendered and optionally he
 <div>SearchResultsPartialViewModel.java</div>
 
 ```java
+@Builder
 public record SearchResultsPartialViewModel(
   String name
 ) implements BaseViewModel { }
 ```
+
+Use Lombok to generate the Builder pattern code by annotating the record with `@Builder`.
 
 ## View
 
@@ -515,7 +518,7 @@ public record SearchResultsPartialViewModel(
 ```java
 public final class SearchResultsPartialView extends BaseView<SearchResultsPartialViewModel> {
   @Inject
-  public PageView(
+  public SearchResultsPartialView(
       TemplateEngine templateEngine,
       ThymeleafModule.PlayThymeleafContextFactory playThymeleafContextFactory,
       SettingsManifest settingsManifest) {
