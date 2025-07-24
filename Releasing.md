@@ -1,4 +1,5 @@
 * [Creating a new release](#creating-a-new-release)
+* [Out of schedule releases](#out-of-schedule-releases)
 * [Undoing a release](#undoing-a-release)
 
 See [Upgrading to a New Release](https://docs.civiform.us/it-manual/sre-playbook/upgrading-to-a-new-release) for an overview of CiviForm release practices.
