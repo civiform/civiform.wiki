@@ -49,7 +49,7 @@ Layout    | A Thymeleaf template that is the shell for the page and provides str
 Fragment  | A Thymeleaf fragment that is added in Templates for reusability and encapsulating more complex parts of a template. It is not standalone, nor rendered directly by the View. 
 
 
-# Adding Views (Pages) with a Layout
+# Adding Page Views
 
 Pages come as triplet of files.
 
@@ -598,7 +598,7 @@ For partial views the html file should not have a Thymeleaf fragment defined. Th
 </div>
 ```
 
-# Adding Layouts
+# Adding Layout Views
 
 The process of adding a new layout is similar to page views and layoutless views.
 
