@@ -61,8 +61,8 @@ Pages come as triplet of files.
 
 Recommended naming convention is:
 
-- [Prefix]View.java
-- [Prefix]ViewModel.java
+- [Prefix]PageView.java
+- [Prefix]PageViewModel.java
 - [Prefix]Page.html
 
 ## Class Diagram
@@ -87,23 +87,23 @@ classDiagram
         +getView() Result
     }
 
-    class EditViewModel:::grey {
+    class EditPageViewModel:::grey {
         +value1() String
         +value2() Boolean
         +valueN() String
     }
     
-    class EditView:::grey {
+    class EditPageView:::grey {
         +pageTemplate() String
     }
 
     BaseView <|-- AdminLayoutBaseView : extends
     BaseView ..> BaseViewModel : uses
     AdminLayoutBaseView ..> BaseViewModel : uses
-    BaseViewModel <|.. EditViewModel : implements
-    AdminLayoutBaseView <|-- EditView : extends
-    EditView ..> EditViewModel : uses
-    AdminController ..> EditView : calls render()
+    BaseViewModel <|.. EditPageViewModel : implements
+    AdminLayoutBaseView <|-- EditPageView : extends
+    EditPageView ..> EditPageViewModel : uses
+    AdminController ..> EditPageView : calls render()
 
     classDef grey fill:#666,stroke:#333,stroke-width:2px,color:#fff
 ```
@@ -113,10 +113,10 @@ classDiagram
 ```mermaid
 sequenceDiagram
     participant PC as AdminController
-    participant PVM as EditViewModel
+    participant PVM as EditPageViewModel
 
     box rgb(52, 35, 99) View
-        participant PV as EditView
+        participant PV as EditPageView
         participant ABV as AdminLayoutBaseView
         participant BV as BaseView
     end
@@ -162,11 +162,11 @@ sequenceDiagram
 
 The ViewModel contains data related to the page to be rendered and optionally helper methods that can help simplify templates.
 
-<div>EditViewModel.java</div>
+<div>EditPageViewModel.java</div>
 
 ```java
 @Builder
-public record EditViewModel(
+public record EditPageViewModel(
   String name
 ) implements BaseViewModel { }
 ```
@@ -177,7 +177,7 @@ Use Lombok to generate the Builder pattern code by annotating the record with `@
 
 ```java
 @Builder
-public record EditViewModel(
+public record EditPageViewModel(
   String name
 ) implements BaseViewModel {
   // This method can be called from the Thymeleaf template. While this is a contrived example
@@ -194,12 +194,12 @@ Use Lombok to generate the Builder pattern code by annotating the record with `@
 
 The View enforces structure and general rendering.
 
-<div>EditView.java</div>
+<div>EditPageView.java</div>
 
 ```java
-public final class EditView extends AdminLayoutBaseView<EditViewModel> {
+public final class EditPageView extends AdminLayoutBaseView<EditPageViewModel> {
   @Inject
-  public EditView(
+  public EditPageView(
       TemplateEngine templateEngine,
       ThymeleafModule.PlayThymeleafContextFactory playThymeleafContextFactory,
       AssetsFinder assetsFinder,
@@ -228,7 +228,7 @@ public final class EditView extends AdminLayoutBaseView<EditViewModel> {
 ### Example with additional rendering helper methods
 
 ```java
-public final class EditView extends AdminLayoutBaseView<EditViewModel> {
+public final class EditPageView extends AdminLayoutBaseView<EditPageViewModel> {
   // ...
 
   // If there needs to be some customized HTML that for some reason isn't feasible
@@ -250,7 +250,7 @@ this should be kept to a minimum. Prefer adding data via the ViewModel.
 > prior to adding new variables.
 
 ```java
-public final class EditView extends AdminLayoutBaseView<EditViewModel> {
+public final class EditPageView extends AdminLayoutBaseView<EditPageViewModel> {
   // ...
 
   @Override
@@ -269,7 +269,7 @@ public final class EditView extends AdminLayoutBaseView<EditViewModel> {
 #### Adding a page specific stylesheet library to the `head` element
 
 ```java
-public final class EditView extends AdminLayoutBaseView<EditViewModel> {
+public final class EditPageView extends AdminLayoutBaseView<EditPageViewModel> {
   // ...
 
   @Override
@@ -283,7 +283,7 @@ public final class EditView extends AdminLayoutBaseView<EditViewModel> {
 #### Adding a page specific stylesheet library to the `body` element
 
 ```java
-public final class EditView extends AdminLayoutBaseView<EditViewModel> {
+public final class EditPageView extends AdminLayoutBaseView<EditPageViewModel> {
   // ...
 
   @Override
@@ -300,7 +300,7 @@ public final class EditView extends AdminLayoutBaseView<EditViewModel> {
 > Prefer adding scripts to the end of the body with `getPageBodyScripts`.
 
 ```java
-public final class EditView extends AdminLayoutBaseView<EditViewModel> {
+public final class EditPageView extends AdminLayoutBaseView<EditPageViewModel> {
   // ...
 
   @Override
@@ -389,16 +389,16 @@ Controllers will get access to Views via Guice dependency injection by adding th
 
 ```java
 public final class AdminController extends Controller {
-  private final EditView editView;
+  private final EditPageView editPageView;
 
   @Inject
-  public AdminController(EditView editView) {
-    this.editView = checkNotNull(editView);
+  public AdminController(EditPageView editPageView) {
+    this.editPageView = checkNotNull(editPageView);
   }
 
   public Result getPage(Http.Request request) {
-    EditViewModel model = new EditViewModel("sample name");
-    return ok(editView.render(request, model)).as(Http.MimeTypes.HTML);
+    EditPageViewModel model = new EditPageViewModel("sample name");
+    return ok(editPageView.render(request, model)).as(Http.MimeTypes.HTML);
   }
 }
 ```
