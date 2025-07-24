@@ -121,7 +121,7 @@ sequenceDiagram
         participant BV as BaseView
     end
 
-    participant T as EditPage<br>Template
+    participant T as EditPage
 
     activate PC
         PC->>PC: constructor injected view
@@ -457,7 +457,7 @@ sequenceDiagram
         participant BV as BaseView
     end
 
-    participant T as SearchResultsPartial<br>Template
+    participant T as SearchResultsPartial
 
     activate PC
         PC->>PC: constructor injected view
