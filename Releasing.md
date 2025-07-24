@@ -1,3 +1,5 @@
+* [Creating a new release](#creating-a-new-release)
+* [Undoing a release](#undoing-a-release)
 
 See [Upgrading to a New Release](https://docs.civiform.us/it-manual/sre-playbook/upgrading-to-a-new-release) for an overview of CiviForm release practices.
 
@@ -145,3 +147,5 @@ Once you have the correct image tag, share it with the Government and instruct t
 ### Releasing a fix for everyone
  
 Cutting an official release mid-cycle is generally discouraged and should only be done if it is a significant issue that affects all Governments using CiviForm (eg. if there is risk of data loss or exposure). If this is the case, the preference is to cut a release from the tip of main the way we normally do. If there are already changes in main that you do not want to go out in this release, talk with the rest of the engineering team to figure out the best approach. It is possible to cut a release from a branch, but we have not had to do this yet 🤜 🪵 and would need to ensure it wouldn't affect subsequent releases.
+
+## Undoing a release
