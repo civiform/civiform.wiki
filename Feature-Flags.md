@@ -99,10 +99,9 @@ Once your feature is ready to release:
 
 1. (Optional) coordinate with Shreya Chatterjee to organize a bug bash.
 2. Add the feature flag to the [tracking sheet](https://docs.google.com/spreadsheets/d/149xPiY0WMLAE5be51pvznyytfGVRTzu4QqrBs427DaA/edit#gid=0).
-3. Enable the feature flag in [dev](https://github.com/civiform/civiform/blob/main/server/conf/application.dev.conf). (Note: browser tests inherit settings from `application.dev.conf` so there is no need to also enabled the feature flag in `application.dev-browser-tests.conf`. You will likely need to add explicit calls to disable the feature flag to legacy tests.)
-4. Enable the feature flag in [staging](https://github.com/civiform/civiform-staging-deploy/blob/main/aws_staging_civiform_config.sh).
-5. Coordinate with Shreya Chatterjee to announce the new feature to CEs so that they can enable it in their staging and then prod environments.
-6. When production ready, move the flag setting in the `env-var-docs.json` file from the `"Experimental"` section to the `"Feature Flags"` section.
+3. Enable the feature flag in [dev](https://github.com/civiform/civiform/blob/main/server/conf/application.dev.conf), our [AWS Staging instance](https://github.com/civiform/civiform-staging-deploy/blob/main/aws_staging_civiform_config.sh), and our [CiviForm eng testing instance](https://github.com/civiform/civiform-staging-deploy/blob/main/civiform_eng_civiform_config.sh) so that prober tests will pass. (Note: browser tests inherit settings from `application.dev.conf` so there is no need to also enabled the feature flag in `application.dev-browser-tests.conf`. You will likely need to add explicit calls to disable the feature flag to legacy tests.)
+4. Coordinate with Shreya Chatterjee to announce the new feature to CEs so that they can enable it in their staging and then prod environments.
+5. When production ready, move the flag setting in the `env-var-docs.json` file from the `"Experimental"` section to the `"Feature Flags"` section.
 
 ## Deprecating a feature flag
 
