@@ -151,6 +151,9 @@ Cutting an official release mid-cycle is generally discouraged and should only b
 
 ## Undoing a release
 
+> [!WARNING]
+> Do not do this if a release has already been communicated and published! This should only be done when a release is still in the draft state.
+
 Sometimes, we find problems with a release after we've run the automation to create a release draft. If we decide we can't do a release this week, we need to undo some of the artifacts created by the release automation so that they don't collide with the release next week.
 
 1. Go to https://github.com/civiform/civiform/releases and delete the draft release.
