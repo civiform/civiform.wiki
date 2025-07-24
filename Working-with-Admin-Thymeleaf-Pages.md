@@ -10,8 +10,6 @@
   - [Lifecycle Sequence Diagram](#lifecycle-sequence-diagram)
   - [ViewModel](#viewmodel)
     - [Example with additional data helper methods](#example-with-additional-data-helper-methods)
-    - [Equivalent POJO class](#equivalent-pojo-class)
-    - [Equivalent AutoValue class](#equivalent-autovalue-class)
   - [View](#view)
     - [Example with additional rendering helper methods](#example-with-additional-rendering-helper-methods)
     - [Adding variables to Thymeleaf context](#adding-variables-to-thymeleaf-context)
@@ -188,67 +186,6 @@ public record PageViewModel(
 ```
 
 If a Builder pattern is desired, decorate the record with the `@lombok.Builder` annotation.
-
-<details>
-<summary>Alternative options to `records` using `classes`</summary>
-
-### Equivalent POJO class
-
-```java
-import java.util.Objects;
-
-public class PageViewModel implements BaseViewModel {
-  private final String name;
-  
-  public PageViewModel(String name) {
-    this.name = name;
-  }
-  
-  public String name() {
-    return name;
-  }
-  
-  @Override
-  public boolean equals(Object obj) {
-    if (this == obj) return true;
-    if (obj == null || getClass() != obj.getClass()) return false;
-    PageViewModel that = (PageViewModel) obj;
-    return Objects.equals(name, that.name);
-  }
-  
-  @Override
-  public int hashCode() {
-    return Objects.hash(name);
-  }
-  
-  @Override
-  public String toString() {
-    return "PageViewModel[name=" + name + "]";
-  }
-}
-```
-
-### Equivalent AutoValue class
-
-```java
-import com.google.auto.value.AutoValue;
-
-@AutoValue
-public abstract class PageViewModel implements BaseViewModel {
-  public abstract String name();
-  
-  public static Builder builder() {
-    return new AutoValue_PageViewModel.Builder();
-  }
-  
-  @AutoValue.Builder
-  public abstract static class Builder {
-    public abstract Builder name(String name);
-    public abstract PageViewModel build();
-  }
-}
-```
-</details>
 
 ## View
 
