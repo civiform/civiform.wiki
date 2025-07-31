@@ -42,16 +42,18 @@
 
 # Terminology
 
-Name      | Description
-----------|---------------------
-View      | Manages the structure and rendering lifecycle of a Template.
-ViewModel | An object that contains the data needed by the Template.
-Template  | General term for any Page or Partial Thymeleaf template. Layout templates do not use them directly.
-Page      | A Thymeleaf template that is the primary entry point for page content. This is injected into the Layout.
-Partial   | A Thymeleaf template that is the primary entry point for partial content. It does **not** have a Layout.
-Layout    | A Thymeleaf template that is the shell for the page and provides structure. It will have the `html` element.
-Fragment  | A Thymeleaf fragment that is added in Templates for reusability and encapsulating more complex parts of a template. It is not standalone, nor rendered directly by the View. 
+Name      | File Type | Description
+----------|-----------|------------------
+View      | java      | Manages the structure and rendering lifecycle of a Template.
+ViewModel | java      | An object that contains the data needed by the Template. Layout templates do not use them directly.
+Template  | html      | General term for any Page or Partial Thymeleaf template.
+Fragment  | html      | A Thymeleaf fragment that is added in Templates for reusability and encapsulating more complex parts of a template. It is not standalone, nor rendered directly by the View. 
 
+Nam       |           |
+----------|-----------|----------
+Page      | html      | A Thymeleaf template that is the primary entry point for page content. This is injected into the Layout.
+Partial   | html      | A Thymeleaf template that is the primary entry point for partial content. It does **not** have a Layout.
+Layout    | html      | A Thymeleaf template that is the shell for the page and provides structure. It will have the `html` element.
 
 # Adding Page Views
 
@@ -160,20 +162,42 @@ sequenceDiagram
 
 ## ViewModel
 
-The ViewModel contains data related to the page to be rendered and optionally helper methods that can help simplify templates.
+The ViewModel contains data related to the page being rendered and optionally contains helper methods that can 
+help simplify data access within templates.
 
-<div>EditPageViewModel.java</div>
+All ViewModel objects inherit from `BaseViewModel`.
+
+The ViewModel can be either a record or a class.
+
+It is recommended that [`Lombok`](https://projectlombok.org) be used with the ViewModel to simplify boilerplate code.
+
+- For records and classes the [`@Builder` annotation](https://projectlombok.org/features/Builder) will automatically generate a builder pattern.
+- For classes the [`@Data` annotation](https://projectlombok.org/features/Data) will automatically generate the getters/setters. Records do not use this because they have the functionality builtin to them.
+
+<div>EditPageViewModel.java (Using a record)</div>
 
 ```java
 @Builder
 public record EditPageViewModel(
-  String name
+  String name,
+  Long value1,
+  Boolean value2
 ) implements BaseViewModel { }
 ```
 
-Use Lombok to generate the Builder pattern code by annotating the record with `@Builder`.
+or
 
-### Example with additional data helper methods
+<div>EditPageViewModel.java (Using a class)</div>
+
+```java
+@Data
+@Builder
+public class EditPageViewModel implements BaseViewModel {
+    private final String name;
+}
+```
+
+### Example with a helper method
 
 ```java
 @Builder
@@ -188,11 +212,9 @@ public record EditPageViewModel(
 }
 ```
 
-Use Lombok to generate the Builder pattern code by annotating the record with `@Builder`.
-
 ## View
 
-The View enforces structure and general rendering.
+The view manages the structure and rendering lifecycle of a Template.
 
 <div>EditPageView.java</div>
 
@@ -256,7 +278,7 @@ public final class EditPageView extends AdminLayoutBaseView<EditPageViewModel> {
   @Override
   protected void customizeContext(Http.Request request, ThymeleafModule.PlayThymeleafContext context) {
     super.customizeContext(request, context);
-    // context.setVariable("variableName", someObject);
+    context.setVariable("variableName", "value1);
   }
 }
 ```
@@ -311,7 +333,7 @@ public final class EditPageView extends AdminLayoutBaseView<EditPageViewModel> {
 }
 ```
 
-## Template
+## Page Template
 
 The Template which is a Thymeleaf HTML template containing a `content` fragment and an optional `scripts` fragment. Templates primarily get their data from the ViewModel which is accessed in the ThymeleafContext by the name `model`.
 
@@ -323,8 +345,6 @@ layoutParams    | views.admin.shared.LayoutParams    | Settings that should only
 templateGlobals | views.admin.shared.TemplateGlobals | Settings that are globally useful to any template (e.g. csp nonce or csrf token). 
 view            | [current view]                     | Current view type
 model           | [current viewmodel]                | Current viewmodel type related to the view
-
-
 
 <div>EditPage.html</div>
 
@@ -616,7 +636,7 @@ public abstract class CustomLayoutBaseView<TModel extends BaseViewModel> extends
 
   @Override
   protected void customizeContext(Http.Request request, ThymeleafModule.PlayThymeleafContext context) {
-    // context.setVariable("variableName", someObject);
+    context.setVariable("variableName", "value1");
   }
 }
 ```
