@@ -306,6 +306,12 @@ For more information view the [backend data model page](../system-design/backend
 
 </details>
 
+<details><summary>Triggers</summary>
+
+* Sends a notification on the `settings_update` channel any time the table is written to (including `DELETE` and `TRUNCATE` statements)
+
+</details>
+
 ## public.files
 [StoredFileModel](https://github.com/civiform/civiform/blob/main/server/app/models/StoredFileModel.java)
 
