@@ -1,4 +1,37 @@
 
+- [Database Tables](#database-tables)
+  - [public.accounts](#publicaccounts)
+  - [public.api_keys](#publicapi_keys)
+  - [public.applicants](#publicapplicants)
+  - [public.application_events](#publicapplication_events)
+  - [public.application_statuses](#publicapplication_statuses)
+  - [public.applications](#publicapplications)
+  - [public.civiform_setttings](#publicciviform_setttings)
+  - [public.files](#publicfiles)
+  - [public.persisted_durable_jobs](#publicpersisted_durable_jobs)
+  - [public.play_evolutions and public.play_evolutions_lock](#publicplay_evolutions-and-publicplay_evolutions_lock)
+  - [public.programs](#publicprograms)
+  - [public.questions](#publicquestions)
+  - [public.ti_organizations](#publicti_organizations)
+  - [public.versions](#publicversions)
+  - [public.versions_programs](#publicversions_programs)
+  - [public.versions_questions](#publicversions_questions)
+  - [public.categories](#publiccategories)
+  - [public.programs_categories](#publicprograms_categories)
+- [Writing database evolutions](#writing-database-evolutions)
+- [Durable jobs for data updates](#durable-jobs-for-data-updates)
+- [SQL Cookbook](#sql-cookbook)
+  - [Question revision lifecycle stages](#question-revision-lifecycle-stages)
+  - [Program revision lifecycle stages](#program-revision-lifecycle-stages)
+  - [Full text for question translation](#full-text-for-question-translation)
+  - [Full text for program translation](#full-text-for-program-translation)
+- [Editing a previously deployed Evolution](#editing-a-previously-deployed-evolution)
+- [Database GUI](#database-gui)
+
+
+
+# Database Tables
+
 ```mermaid
 erDiagram
     ACCOUNTS }|--o{ APPLICANTS : ""
