@@ -522,6 +522,7 @@ Internal tables used by the Play Framework for applying and recording database e
 | question\_tags               | varchar\[] |          |             | An array of [QuestionTags](https://github.com/civiform/civiform/blob/main/server/app/models/QuestionTag.java), denoting things such as whether the question answer should be marked as demographic information, or if the question is a Primary Applicant Info question. |
 | create\_time                 | timestamp |          |             | Date this revision of the question was created 
 | concurrency_token            | UUID.     | not null | DEFAULT gen_random_uuid() | A unique concurrency_token that should be changed with every revision of a draft, to prevent concurrent updates.
+| display_mode                 | varchar(32) | not null |           | Denotes the display mode of the question (e.g. visible or hidden)
 
 For information on versioning questions and programs see the [data versioning model page.](../system-design/data-versioning-model.md)
 
