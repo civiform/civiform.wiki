@@ -43,14 +43,14 @@
 # Terminology
 
 Name      | File Type | Description
-----------|-----------|------------------
+----------|-----------|------------
 View      | java      | Manages the structure and rendering lifecycle of a Template.
 ViewModel | java      | An object that contains the data needed by the Template. Layout templates do not use them directly.
 Template  | html      | General term for any Page or Partial Thymeleaf template.
 Fragment  | html      | A Thymeleaf fragment that is added in Templates for reusability and encapsulating more complex parts of a template. It is not standalone, nor rendered directly by the View. 
 
-Nam       |           |
-----------|-----------|----------
+Name      | File Type | Description
+----------|-----------|------------
 Page      | html      | A Thymeleaf template that is the primary entry point for page content. This is injected into the Layout.
 Partial   | html      | A Thymeleaf template that is the primary entry point for partial content. It does **not** have a Layout.
 Layout    | html      | A Thymeleaf template that is the shell for the page and provides structure. It will have the `html` element.
