@@ -65,7 +65,7 @@ See [PostgreSQL documentation](https://www.postgresql.org/docs/16/datatype.html#
 | authority\_id          | varchar   |          | UNIQUE      | ID that uniquely identifies the user of the Account, from login provider |
 | id\_tokens             | jsonb     |          |             | A map of session ids to digitally-signed tokens that convey a profile in an authentication response. |
 | ti\_note               | varchar   |          |             | A note about a client added by a Trusted Intermediary |
-| last\_activity\_time   | timestamp |          |             | Tracts the last time the account was active. |
+| last\_activity\_time   | timestamp |          |             | Tracts the last time the account was active.  This includes create/update/submit an application, update statuses  or notes  on an application and add ti notes on account. |
 
 <details><summary>Indexes</summary>
 
