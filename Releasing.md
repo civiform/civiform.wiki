@@ -83,7 +83,9 @@ Ensure both the [civiform](https://github.com/civiform/civiform/tags) and [cloud
 
 ### 4. Edit the generated draft release
 
-Follow the GitHub URL to the draft release printed at the end of the `bin/create-release` script step from the previous step, or navigate to [the repo's releases page](https://github.com/civiform/civiform/releases) and find the new draft release.
+If you used the GitHub action in Step 1: Navigate to [the repo's releases page](https://github.com/civiform/civiform/releases) and find the new draft release.
+
+If you did the manual option: Follow the GitHub URL to the draft release printed at the end of the `bin/create-release` script step.
 
 Next, edit the release notes to include the following:
 
