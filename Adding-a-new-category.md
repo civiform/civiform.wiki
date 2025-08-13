@@ -12,8 +12,15 @@ In the future, we plan to make these admin configurable, but for now, we have a 
 
 ## Adding a new category
 
-In order to add a new category:
+Adding a new category will happen in two parts, ~1 week apart (depending on translation timeline).
+
+### Step 1: Submit new category for Translation
 1. Add the new category to the [categories section](https://github.com/civiform/civiform/blob/57b22157e4be52ea29ffe170e45d3101210e95ad/server/conf/i18n/messages#L975-L977) of the messages file. This will ensure the category gets sent out for translation.
-2. Add a new "case" in the [CategoryTranslationFileParser](https://github.com/civiform/civiform/blob/57b22157e4be52ea29ffe170e45d3101210e95ad/server/app/controllers/dev/seeding/CategoryTranslationFileParser.java#L125) for the key you added in step 1. This ensures the category gets picked up by the category seeder.
-3. Ensure the [AddCategoryAndTranslationsJob DurableJob](https://github.com/civiform/civiform/blob/772516429249e0aaef21e08929626c8be24e020c/server/app/modules/DurableJobModule.java#L187) is enabled, which will ensure any existing servers will add the new category on startup (runs [this job](https://github.com/civiform/civiform/blob/main/server/app/durablejobs/jobs/AddCategoryAndTranslationsJob.java#L24))
-4. Once all translations are complete, the category is ready for use by governments and we can optionally choose to disable the startup job.
+2. Wait for translations to come back (~1 week). 
+     * You can check the status by following [transifex-integration[bot]](https://github.com/civiform/civiform/commits?author=transifex-integration%5Bbot%5D)'s commits
+     * Tests, like those in [DatabaseSeedTaskTest](https://github.com/civiform/civiform/blob/ec557668409192f2afd751b711ca7e7c4eaf5ea3/server/test/services/seeding/DatabaseSeedTaskTest.java#L76), will fail if the translations are not complete. 
+### Step 2: Update CategoryTranslationFileParser
+1. Add a new "case" in the [CategoryTranslationFileParser](https://github.com/civiform/civiform/blob/57b22157e4be52ea29ffe170e45d3101210e95ad/server/app/controllers/dev/seeding/CategoryTranslationFileParser.java#L125) for the key you added in Step 1. This ensures the category gets picked up by the category seeder.
+2. Ensure the [AddCategoryAndTranslationsJob DurableJob](https://github.com/civiform/civiform/blob/772516429249e0aaef21e08929626c8be24e020c/server/app/modules/DurableJobModule.java#L187) is enabled, which will ensure any existing servers will add the new category on startup (runs [this job](https://github.com/civiform/civiform/blob/main/server/app/durablejobs/jobs/AddCategoryAndTranslationsJob.java#L24))
+
+Once the above steps are complete, the categories should be ready to use by the governments.
