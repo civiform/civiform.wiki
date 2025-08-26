@@ -411,6 +411,7 @@ Internal tables used by the Play Framework for applying and recording database e
 | summary\_image\_file\_key              | varchar   |          |             | A key used to fetch the program's summary image from cloud storage |
 | localized\_short\_description          | jsonb     | not null |             | Translated versions of a short program description (< 100 characters) |
 | application\_steps                     | jsonb     | not null |             | Overall steps an applicant should be aware of when applying to a program |
+| bridge\_definitions                    | jsonb     | not null |             | Program specific API Bridge settings  |
 
 <details><summary>Indexes</summary>
 
