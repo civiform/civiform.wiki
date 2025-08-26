@@ -17,11 +17,13 @@ Releases are ideally published on Tuesdays, but may be pushed to Wednesdays if Q
 
 ### 1. Find the most recent commit that is passing CI for all staging environments:
 
-Check the #eng-ci Slack channel for the latest successful SNAPSHOT id that was deployed for AWS and Seattle and extract the commit SHA from it. The SHA is the middle item in the SNAPSHOT-sha-hash ID. For example for `SNAPSHOT-fa971bb-1666156765` ID the commit SHA is `fa971bb`.
+Check the #eng-ci Slack channel for the latest successful SNAPSHOT id that was deployed in:
 
-Also
-* Check that that automated `run-e2e-aws-oidc` test passed for that SNAPSHOT. Go to https://github.com/civiform/cloud-deploy-infra/actions/workflows/e2e-test.yaml and select the most recent run. Click on the `run-e2e-aws-oidc` job and expand the `Run bin/setup` step. Search for "Resolved 'latest' to snapshot tag" and verify the SNAPSHOT id is the same.
-* Ensure the QA environment has the matching SNAPSHOT deployed. Go to https://github.com/civiform/civiform-staging-deploy/actions/workflows/qa_deploy.yaml and select the most recent run. Click on the `deploy` job and expand the `Run deployment with latest` step. Search for "Resolved 'latest' to snapshot tag" and verify the SNAPSHOT id is the same.
+- Seattle Deploy with Env: staging
+- AWS Staging Deploy
+- AWS QA Deploy
+
+Extract the commit SHA from it. The SHA is the middle item in the SNAPSHOT-sha-hash ID. For example for `SNAPSHOT-fa971bb-1666156765` ID the commit SHA is `fa971bb`.
 
 NOTE: If the last successful snapshot for ALL environments is not the most recent one, contact a Seattle software engineer to request that they deploy the release candidate to their staging environment. If changes are introduced after Monday night that should be included in the release, we'll want to [re-deploy QA](https://github.com/civiform/civiform-staging-deploy/actions/workflows/qa_deploy.yaml).
 
