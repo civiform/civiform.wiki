@@ -22,6 +22,7 @@ Check the #eng-ci Slack channel for the latest successful SNAPSHOT id that was d
 - Seattle Deploy with Env: staging
 - AWS Staging Deploy
 - AWS QA Deploy
+- AWS e2e test
 
 Extract the commit SHA from it. The SHA is the middle item in the SNAPSHOT-sha-hash ID. For example for `SNAPSHOT-fa971bb-1666156765` ID the commit SHA is `fa971bb`.
 
