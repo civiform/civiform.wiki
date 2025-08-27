@@ -12,7 +12,54 @@
 - [Adding CloudFlare authentication to a dev site](#adding-cloudflare-authentication-to-a-dev-site)
 - [Add WAF to AWS instance](#add-waf-to-aws-instance)
 
-## [Add user to CloudFlare](https://github.com/civiform/civiform/wiki/Deploy-System#for-exygy-engineers-how-to-add-a-new-user)
+## Add user to CloudFlare
+
+1. Log into your [CloudFlare](https://dash.cloudflare.com) account, and click the "Dev-services@exygy.com's Account" button.
+<details>
+  <summary>Screenshots</summary>
+
+![image](https://github.com/civiform/civiform/assets/122842472/3c0cd3d8-b83f-4564-a8ac-94752d4e8ccc)
+
+</details>
+2. Go to Manage Account -> Members.
+<details>
+  <summary>Screenshots</summary>
+
+![image](https://github.com/civiform/civiform/assets/122842472/7ee7fdae-9c5f-491c-b864-669e513136dd)
+
+</details>
+3. Click "Invite Members to join Dev-services@exygy.com's account" 
+<details>
+  <summary>Screenshots</summary>
+
+![image](https://github.com/civiform/civiform/assets/122842472/d17c0617-6b10-45bb-9782-e267877cfd35)
+
+</details>
+4. Enter the email address. For scope, choose Include - A specific domain - civiform.dev. Choose "Domain DNS" and "Domain Administrator Read Only" options.
+<details>
+  <summary>Screenshots</summary>
+
+![image](https://github.com/civiform/civiform/assets/122842472/d0898c55-60ba-43f6-ac78-7678863aa133)
+
+</details>
+
+### How to accept an invite
+
+After the above steps are performed, an email will be sent to the user. If they do not currently have an account, they can create one with the "Sign Up" link after following the link in the email.
+<details>
+  <summary>Screenshots</summary>
+
+![image](https://github.com/civiform/civiform/assets/122842472/a807707e-e573-4e56-a11d-c31998071e4b)
+
+</details>
+
+After creating the account, they may need to click the invite link in the email again. Once they do and are logged in with their new account, they'll see a prompt to accept the invite.
+<details>
+  <summary>Screenshots</summary>
+
+![image](https://github.com/civiform/civiform/assets/122842472/3de8150b-a8aa-4f61-bfd7-e1bbba99ace3)
+
+</details>
 
 ## Add user to AWS account
 Part 1: Add the User
