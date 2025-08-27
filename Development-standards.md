@@ -41,6 +41,10 @@ Java code should conform to the [Google Java style guide](https://google.github.
 
 ### Code best practices
 
+#### Functionality specific guides
+
+* [Transactions](https://github.com/civiform/civiform/wiki/Data-integrity-%E2%80%90-database-transactions#best-practices)
+
 #### Prefer using immutable collection types
 
 Prefer immutable collection types provided by [Guava](https://github.com/google/guava) ([API docs](https://guava.dev/releases/snapshot/api/docs/)) over the Java standard library's mutable collections unless impractical. Include a comment justifying the use of a mutable collection if you use one.
@@ -53,13 +57,21 @@ If a 3rd party library returns nulls they likely should be quickly wrapped using
 
 #### Naming of Optional variables and functions that return Optional
 
-Historically, we've sometimes used the prefix `maybe` for optional values (e.g. `maybeFirstName`) to make it clear the variable may or may not hold the actual value. As of 2/26/24, we've decided to move to using the `optional` prefix instead (e.g. `optionalFirstName`).
+When necessary prefix:
+  * variables with `optional`
+  * functions with `optionally`
 
 Use of this prefix is up to your discretion. It may be useful if you have a version of the data that is not optional (e.g. `String firstName = optionalFirstName.get()`) to differentiate the two.
 
 For function names, prefix with `optionally` (e.g. `optionallyUpdateDatabase`), but before you do, evaluate if it makes sense to check the optional before calling the function (i.e. only call `updateDatabase` if the optional is present).
 
+Historically, we've sometimes used the prefix `maybe` for optional values (e.g. `maybeFirstName`) to make it clear the variable may or may not hold the actual value. As of 2/26/24, we've decided to move to using the `optional` prefix instead (e.g. `optionalFirstName`).
+
+
+
 #### Comment Magic Arguments using = syntax
+
+Magic arguments are those that don't convey their use or intention; their effect is in effect magic to the reader.
 
 Method arguments should be "readable" either from the argument name or the method name.  When neither is true, in-line comment the argument with the parameter name and an '=' sign.
 
