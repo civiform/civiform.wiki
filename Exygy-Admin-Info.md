@@ -13,27 +13,6 @@
 - [Add WAF to AWS instance](#add-waf-to-aws-instance)
 
 ## [Add user to CloudFlare](https://github.com/civiform/civiform/wiki/Deploy-System#for-exygy-engineers-how-to-add-a-new-user)
-## Setting up roles and resources needed for [AWS Resource Check](https://github.com/civiform/civiform-staging-deploy/blob/main/.github/workflows/aws_resource_check.yaml)
-
-1. Log in to the given account you want to be able to check.
-2. IAM -> Identity providers
-  * Add provider
-  * Choose `OpenID Connect`.  For provider URL, enter `https://token.actions.githubusercontent.com`. For Audience, enter `sts.amazonaws.com`.
-  * Click `Add provider`
-3. IAM -> Policies
-  * `Create policy`
-  * Select `RDS` for the service.
-  * Under `Actions allowed`, expand `List` and choose `DescribeDBInstances`.
-  * Under `Resources`, select `All`.
-  * Click `Next`
-  * Under `Policy name` enter `civiform-resource-check-action`
-  * click `Create policy`
-4. IAM -> Roles
-  * `Create role`
-  * Choose `Web identity` and then pick the `token.actions.githubusercontent.com` identity provider with `sts.amazonaws.com` for the audience. Enter `civiform` for the GitHub organization.
-  * Click `Next`
-  * Choose the `civiform-resource-check-action` permission. Click `Next`.
-  * Enter `civiform-resource-check-action` for the role name. Click `Create role`.
 
 ## Add user to AWS account
 Part 1: Add the User
@@ -92,6 +71,28 @@ After creating the account, they may need to click the invite link in the email 
 ![image](https://github.com/civiform/civiform/assets/122842472/3de8150b-a8aa-4f61-bfd7-e1bbba99ace3)
 
 </details>
+
+## Setting up roles and resources needed for [AWS Resource Check](https://github.com/civiform/civiform-staging-deploy/blob/main/.github/workflows/aws_resource_check.yaml)
+
+1. Log in to the given account you want to be able to check.
+2. IAM -> Identity providers
+  * Add provider
+  * Choose `OpenID Connect`.  For provider URL, enter `https://token.actions.githubusercontent.com`. For Audience, enter `sts.amazonaws.com`.
+  * Click `Add provider`
+3. IAM -> Policies
+  * `Create policy`
+  * Select `RDS` for the service.
+  * Under `Actions allowed`, expand `List` and choose `DescribeDBInstances`.
+  * Under `Resources`, select `All`.
+  * Click `Next`
+  * Under `Policy name` enter `civiform-resource-check-action`
+  * click `Create policy`
+4. IAM -> Roles
+  * `Create role`
+  * Choose `Web identity` and then pick the `token.actions.githubusercontent.com` identity provider with `sts.amazonaws.com` for the audience. Enter `civiform` for the GitHub organization.
+  * Click `Next`
+  * Choose the `civiform-resource-check-action` permission. Click `Next`.
+  * Enter `civiform-resource-check-action` for the role name. Click `Create role`.
 
 ## Setting up role for civiform-staging-deploy automatic deployment
 Same as above, but skip step 3 and in step 4, select `AdministratorAccess` for the policy and `civiform-staging-deploy-action` as the role name. The environment secret `ROLE_ARN` in `civiform-staging-deploy` will be the ARN for this particular role you create.
