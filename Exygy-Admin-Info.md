@@ -75,6 +75,24 @@ Note: You only need to do this step to force the permissions to refresh if the u
 <img width="1869" height="288" alt="image" src="https://github.com/user-attachments/assets/8596aa59-eaf5-43b7-86be-620c8201de3a" />
 </details>
 
+Part 3: Let the user know how to accept the invitation
+
+After you've performed the steps above, an email will be sent to the user. If they do not currently have an account, they can create one with the "Sign Up" link after following the link in the email.
+<details>
+  <summary>Screenshots</summary>
+
+![image](https://github.com/civiform/civiform/assets/122842472/a807707e-e573-4e56-a11d-c31998071e4b)
+
+</details>
+
+After creating the account, they may need to click the invite link in the email again. Once they do and they are logged in with their new account, they'll see a prompt to accept the invite.
+<details>
+  <summary>Screenshots</summary>
+
+![image](https://github.com/civiform/civiform/assets/122842472/3de8150b-a8aa-4f61-bfd7-e1bbba99ace3)
+
+</details>
+
 ## Setting up role for civiform-staging-deploy automatic deployment
 Same as above, but skip step 3 and in step 4, select `AdministratorAccess` for the policy and `civiform-staging-deploy-action` as the role name. The environment secret `ROLE_ARN` in `civiform-staging-deploy` will be the ARN for this particular role you create.
 
