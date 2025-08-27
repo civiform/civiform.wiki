@@ -1,3 +1,21 @@
+## Table of Contents
+
+- [Client-server concerns](#client-server-concerns)
+- [Server code organization](#server-code-organization)
+- [Scripts and development tasks](#scripts-and-development-tasks)
+- [Java code](#java-code)
+  - [Code best practices](#code-best-practices)
+- [TypeScript code](#typescript-code)
+  - [Code best practices](#code-best-practices-1)
+- [Bash scripts](#bash-scripts)
+  - [Style Guide](#style-guide)
+  - [Calling programs with flags](#calling-programs-with-flags)
+- [Python](#python)
+  - [Style Guide](#style-guide-1)
+- [Routing and controller methods](#routing-and-controller-methods)
+  - [HTML routing convention](#html-routing-convention)
+  - [API design](#api-design)
+  - [API routing convention](#api-routing-convention)
 
 ## Client-server concerns
 
