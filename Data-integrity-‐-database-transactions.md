@@ -79,8 +79,6 @@ The [Postgres docs](https://www.postgresql.org/docs/current/transaction-iso.html
 
 When possible wrap code doing more than 1 read or write in a transaction.
 
-When using a transaction prefer the following forms in preference order
-
 **Best**: Transaction Manager
 
 [TransactionManager](#wrapping-logic-in-transactions) will create and manage the transaction for you.
@@ -101,9 +99,9 @@ try (Transaction transaction =
 }
 ```
 
-**If necessary**
+**If necessary:**
 
-If you can't use the above you have to fully manage the transaction including rollbacks, always use the following scope and isolation: `TxScope.required().setIsolation(TxIsolation.SERIALIZABLE)`
+If you can't use the above because you need to manage committing and rolling back, always use the following scope and isolation: `TxScope.required().setIsolation(TxIsolation.SERIALIZABLE)`
 
 ## Wrap every code block that needs a transaction in one.
 
