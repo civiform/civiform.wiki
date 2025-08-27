@@ -13,7 +13,7 @@
 - [Adding CloudFlare authentication to a dev site](#adding-cloudflare-authentication-to-a-dev-site)
 - [Add WAF to AWS instance](#add-waf-to-aws-instance)
 
-### Create AWS Account
+### Create AWS dev account
 
 1. Log in to the root AWS account and navigate to the [AWS Organizations page](https://us-east-1.console.aws.amazon.com/organizations/v2/home/accounts).
 
