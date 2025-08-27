@@ -64,20 +64,6 @@ Note: These steps are AWS specific as there are not any current production deplo
 - For Azure:
   - [Azure CLI](https://learn.microsoft.com/en-us/cli/azure/install-azure-cli)
 
-## AWS User/Account
-
-In AWS, a "user" and "account" are two different things.  
-- Account: A container for AWS resources, and represents the top-level entity that owns and manages resources like EC2 instances, S3 buckets, and RDS databases. An AWS account is associated with a single identity, typically an email address, which serves at the root user of the account.
-- User: An entity created within an AWS account under the Identity and Access Management (IAM) services. Users represent individual people or applications that need access to AWS resources. Users are identified by their unique user names within the AWS account (or within the IAM Identity Center in the root account, which is what we use).
-
-To access the Exygy CiviForm instances, ask an Exygy engineer in the #eng-general channel to make you a user, and optionally, a development account to deploy your own test CiviForm instance into.
-
-If you get a development account, please also add your account to be tracked through the resource checker, so you can be alerted if you accidentally forget not to tear down resources. The steps to do that will be:
-* Create an [environment variable](https://github.com/civiform/civiform-staging-deploy/settings/environments) for the dev account that was created. Within that environment add the following environment secrets:
-  * ACCOUNT_ID - set to the AWS account ID, which can be found below the account name in [AWS](https://d-9067ac8222.awsapps.com/start/#/)
-  * SLACK_USER_ID - this ID can be found in slack by clicking on the user's full profile (by clicking on their name), navigating to the three dot menu, and clicking "Copy Member ID"
-* Add the new account to the resource check [inputs](https://github.com/civiform/civiform-staging-deploy/blob/main/.github/workflows/aws_multiple_account_resource_check.yaml#L9) and [jobs](https://github.com/civiform/civiform-staging-deploy/blob/main/.github/workflows/aws_multiple_account_resource_check.yaml#L45) sections
-
 ## Get access to CloudFlare for DNS
 We currently use [CloudFlare](https://dash.cloudflare.com) to manage DNS for our civiform.dev account where our staging and test instances live. Ask an Exygy engineer to invite you to the "dev-services@exygy.com" account in CloudFlare to gain access.
 
@@ -99,6 +85,20 @@ We currently use [CloudFlare](https://dash.cloudflare.com) to manage DNS for our
 
 </details>
 4. Follow instructions in other sections for adding CNAME entries as appropriate.
+
+## AWS User/Account
+
+In AWS, a "user" and "account" are two different things.  
+- Account: A container for AWS resources, and represents the top-level entity that owns and manages resources like EC2 instances, S3 buckets, and RDS databases. An AWS account is associated with a single identity, typically an email address, which serves at the root user of the account.
+- User: An entity created within an AWS account under the Identity and Access Management (IAM) services. Users represent individual people or applications that need access to AWS resources. Users are identified by their unique user names within the AWS account (or within the IAM Identity Center in the root account, which is what we use).
+
+To access the Exygy CiviForm instances, ask an Exygy engineer in the #eng-general channel to make you a user, and optionally, a development account to deploy your own test CiviForm instance into.
+
+If you get a development account, please also add your account to be tracked through the resource checker, so you can be alerted if you accidentally forget not to tear down resources. The steps to do that will be:
+* Create an [environment variable](https://github.com/civiform/civiform-staging-deploy/settings/environments) for the dev account that was created. Within that environment add the following environment secrets:
+  * ACCOUNT_ID - set to the AWS account ID, which can be found below the account name in [AWS](https://d-9067ac8222.awsapps.com/start/#/)
+  * SLACK_USER_ID - this ID can be found in slack by clicking on the user's full profile (by clicking on their name), navigating to the three dot menu, and clicking "Copy Member ID"
+* Add the new account to the resource check [inputs](https://github.com/civiform/civiform-staging-deploy/blob/main/.github/workflows/aws_multiple_account_resource_check.yaml#L9) and [jobs](https://github.com/civiform/civiform-staging-deploy/blob/main/.github/workflows/aws_multiple_account_resource_check.yaml#L45) sections
 
 ## Setup AWS Account
 
