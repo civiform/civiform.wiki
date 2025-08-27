@@ -1,10 +1,12 @@
 # Table of Contents
-[Technical Overview](#technical-overview)  
-[Prerequisites and developer setup](#prerequisites-and-developer-setup)  
-[Ongoing Development](#ongoing-development)  
-[Troubleshooting](#troubleshooting)  
-[Docker Deploys (On pause)](#docker-deploys-on-pause)  
-[Azure Deploys (On pause)](#azure-deploys-on-pause)
+- [Technical Overview](#technical-overview)  
+- [Prerequisites and developer setup](#prerequisites-and-developer-setup)  
+  - [AWS](#aws)
+  - [Azure](#azure)
+- [Ongoing Development](#ongoing-development)  
+- [Troubleshooting](#troubleshooting)  
+- [Docker Deploys (On pause)](#docker-deploys-on-pause)  
+- [Azure Deploys (On pause)](#azure-deploys-on-pause)
 
 
 # Technical Overview
@@ -65,6 +67,7 @@ Note: These steps are AWS specific as there are not any current production deplo
   - [Azure CLI](https://learn.microsoft.com/en-us/cli/azure/install-azure-cli)
 
 ## Get access to CloudFlare for DNS
+
 We currently use [CloudFlare](https://dash.cloudflare.com) to manage DNS for our civiform.dev account where our staging and test instances live. Ask an Exygy engineer to invite you to the "dev-services@exygy.com" account in CloudFlare to gain access.
 
 ### How to manage DNS settings
@@ -86,7 +89,9 @@ We currently use [CloudFlare](https://dash.cloudflare.com) to manage DNS for our
 </details>
 4. Follow instructions in other sections for adding CNAME entries as appropriate.
 
-## AWS User/Account
+## AWS
+
+### Get AWS User and Account
 
 In AWS, a "user" and "account" are two different things.  
 - Account: A container for AWS resources, and represents the top-level entity that owns and manages resources like EC2 instances, S3 buckets, and RDS databases. An AWS account is associated with a single identity, typically an email address, which serves at the root user of the account.
@@ -99,8 +104,6 @@ If you get a development account, please also add your account to be tracked thr
   * ACCOUNT_ID - set to the AWS account ID, which can be found below the account name in [AWS](https://d-9067ac8222.awsapps.com/start/#/)
   * SLACK_USER_ID - this ID can be found in slack by clicking on the user's full profile (by clicking on their name), navigating to the three dot menu, and clicking "Copy Member ID"
 * Add the new account to the resource check [inputs](https://github.com/civiform/civiform-staging-deploy/blob/main/.github/workflows/aws_multiple_account_resource_check.yaml#L9) and [jobs](https://github.com/civiform/civiform-staging-deploy/blob/main/.github/workflows/aws_multiple_account_resource_check.yaml#L45) sections
-
-## Setup AWS Account
 
 ### Configure new AWS Account
 
@@ -188,11 +191,11 @@ If you get a development account, please also add your account to be tracked thr
 
 </details>
 
-## Setup AWS CLI
+### Setup AWS CLI
 
 Using codespaces or running locally are the easiest ways to set up an environment to run deployment commands. Cloudshell can also be used (see docs [here](https://docs.civiform.us/it-manual/sre-playbook/initial-deployment/terraform-deploy-system#aws-notes-on-using-cloudshell-for-deployment)), but requires re-installing terraform and java each time the cloudshell is opened. If you plan to deploy more frequently, codespaces or running locally is recommended.
 
-### Using codespaces
+#### Using codespaces
 
 1.  Open a codespace in the [staging deploy repository](https://github.com/civiform/civiform-staging-deploy)
 2.  Run `aws configure sso`
@@ -217,7 +220,7 @@ Note: if you'd like to change any of the settings or add profiles, you can run t
 
 More aws cli commands can be found [here](https://docs.aws.amazon.com/cli/latest/userguide/cli-chap-welcome.html).
 
-### Locally
+#### Locally
 
 1.  Create the credentials file
 
@@ -264,7 +267,7 @@ More aws cli commands can be found [here](https://docs.aws.amazon.com/cli/latest
 
 </details>
 
-## Test AWS Authentication From Your Local Machine
+### Test AWS Authentication From Your Local Machine
 
 1. Test that your local machine can authenticate to the root user account
 
@@ -289,14 +292,14 @@ More aws cli commands can be found [here](https://docs.aws.amazon.com/cli/latest
         }
         ```
 
-## Setup AWS Nuke
+### Setup AWS Nuke
 
 > [!CAUTION]
 > AWS Nuke is a destructive command. Improper use may cause data loss.
 
 [AWS Nuke](https://github.com/ekristen/aws-nuke) is a package that makes it easy to remove all resources from an AWS account. You will want to run this at the end of each working session (at least at the end of each day so we don't leave resources running overnight) and anytime you need to cleanup your AWS account to test new changes. It is destructive, so it's very important to set up your config file correctly to only clear out resources from your dev account. Note that the original aws-nuke is now deprecated, and we use the fork by ekristen that is being actively maintained. Check out the [docs](https://ekristen.github.io/aws-nuke/) for more information about the inner workings of `aws-nuke`.
 
-### Codespaces
+#### Codespaces
 
 The [civiform-staging-deploy](https://github.com/civiform/civiform-staging-deploy/) codespace should have aws-nuke pre-installed, but if you're using a different codespace, you can check if aws-nuke is installed by running either install AWS nuke by running `/aws-nuke -h` or `aws-nuke -h`. If AWS nuke isn't installed, you can run the following commands to install it:
 
@@ -310,7 +313,7 @@ There is a [nuke.yaml](https://github.com/civiform/civiform-staging-deploy/blob/
 
 To test your configuration setup, you can run `/aws-nuke nuke -c nuke.yaml` or `aws-nuke nuke -c nuke.yaml` to list all nukeable resources. You need to add the flag `--no-dry-run` to actually delete resources. When you want to clean your account, run `aws-nuke nuke -c nuke.yaml --no-dry-run`. You will be asked for confirmation twice and need to enter the account alias you chose when you created the account (eg. `jdoe-dev`). You may see error messages and `failed` messages as the script runs. These are generally safe to ignore as the error messages are related to `aws-nuke` attempting to delete resources for services we don't have set up, though you may consider updating the your (and the e2e) nuke.yaml file to filter out these resources to make the output cleaner. `failed` messages mean the script was unable to delete the resource, but it automatically retries until all specified resources are successfully deleted or retries too many times.
 
-### Locally
+#### Locally
 
 1. Download the correct binary for your machine's architecture/OS from the [aws-nuke repo](https://github.com/ekristen/aws-nuke/releases). Or on Mac run `brew install ekristen/tap/aws-nuke@3` (go [here](https://brew.sh/) to install Homebrew if you don't already have it).
 2. If you downloaded the binary, unpack the tarball and move the `aws-nuke` binary somewhere in your shell's path.
@@ -323,9 +326,9 @@ To test your configuration setup, you can run `/aws-nuke nuke -c nuke.yaml` or `
 
 Note: most civic entities don't use aws-nuke, so if there is part of the deployment workflow that fails and is only fixable by running aws-nuke, that part of the workflow should be updated
 
-## Setup Repositories
+### Setup Repositories for AWS deploy
 
-### [civiform-deploy](https://github.com/civiform/civiform-deploy)
+#### [civiform-deploy](https://github.com/civiform/civiform-deploy)
 
 1. Fork [civiform-deploy](https://github.com/civiform/civiform-deploy) (name it something unique like `<your_first_name>-civiform-deploy`) and clone your forked copy to your local machine (if you aren't using codspaces).
 2. `cd` into the repo and run `cp civiform_config.example.sh civiform_config.sh` in your terminal to copy the example config file into the config file you will be editing.
@@ -340,7 +343,7 @@ Note: most civic entities don't use aws-nuke, so if there is part of the deploym
    - `APP_PREFIX="<your_dev_account_name>"` (Note: App prefix allows you to have more than one deployment in the same account. It can be set to whatever you want.)
    - `SSL_CERTIFICATE_ARN="<arn_of_the_SSL_cert>"` (Find the ARN by clicking into the Certificate ID on the [Certificates page](https://us-east-1.console.aws.amazon.com/acm/home?region=us-east-1#/certificates/list) in AWS.)
 
-### [cloud-deploy-infra](https://github.com/civiform/cloud-deploy-infra)
+#### [cloud-deploy-infra](https://github.com/civiform/cloud-deploy-infra)
 
 1. Create a codespace for [cloud-deploy-infra](https://github.com/civiform/cloud-deploy-infra) or clone the repository onto your local machine.
 2. Set your local copy of `civiform-deploy` to track your your changes in `cloud-deploy-infra`. There are two options for how to do this:
@@ -351,7 +354,7 @@ Note: most civic entities don't use aws-nuke, so if there is part of the deploym
        - Add and commit all changes to the main branch locally.
        - Set the `CLOUD_DEPLOY_INFRA_REMOTE` environment variable to override the location of the `cloud-deploy-infra` repo to your local clone by running `CLOUD_DEPLOY_INFRA_REMOTE=/path/to/cloud-deploy-infra bin/deploy` or `export CLOUD_DEPLOY_INFRA_REMOTE=/path/to/cloud-deploy-infra` if you would like for it to always apply.
 
-## Try running `bin/setup`
+### Try running `bin/setup` for AWS deploy
 
 Before you run bin/setup, you can ensure that all the [correct dependencies](#install-required-tooling) are installed by running bin/doctor.
 
@@ -378,6 +381,9 @@ Note: You will need to run this script as the first step for any working session
    It can take up to 20 minutes for the DNS to propagate, so don't worry if you don't see it load right away.
 
 Note: The admin interface will **only** work when using the `<your-dev-account-name>.civiform.dev` URL and will **not** work when using the `<your-dev-account-name>-civiform-lb-<some_numbers>.us-east-1.elb.amazonaws.com` URL. This is because the `FakeAdminClient` that we create for dev sites [only allows certain hosts](https://github.com/civiform/civiform/blob/46ab582a4c84b4ed43f53cb4636bd45f05cd3606/server/app/auth/FakeAdminClient.java#L52-L55) to have fake admins. The [allowed hosts include the official staging hostname](https://github.com/civiform/civiform/blob/46ab582a4c84b4ed43f53cb4636bd45f05cd3606/server/app/auth/FakeAdminClient.java#L34) but not the auto-generated URL from AWS. Be sure to update the domain registrar each time you deploy with the new `amazonaws.com` URL.
+
+## Azure
+[To come]
 
 # Ongoing Development
 
