@@ -4,16 +4,18 @@
       + [Terminated execution flows](#terminated-execution-flows)
    * [Solving data integrity race conditions and issues](#solving-data-integrity-race-conditions-and-issues)
       + [Transactions](#transactions)
-         - [Rules of thumb for picking isolation levels](#rules-of-thumb-for-picking-isolation-levels) 
-         - [`READ_COMMITTED`](#read_committed)
-         - [`REPEATABLE_READ`](#repeatable_read)
-         - [`SERIALIZABLE`](#serializable)
-      + [Wrapping logic in transactions](#wrapping-logic-in-transactions)
-      + ["Nested" transactions](#nested-transactions)
-      + [Handling retries](#handling_retries)
-      + [Troubleshooting](#troubleshooting)
-   * [Patterns that should be wrapped in transactions](#patterns-that-should-be-wrapped-in-transactions)
-      + [Strategies for wrapping code in transactions](#strategies-for-wrapping-code-in-transactions)
+* [Best Practices](#best-practices)
+* Detailed Background Info
+   * [Rules of thumb for picking isolation levels](#rules-of-thumb-for-picking-isolation-levels) 
+      * [`READ_COMMITTED`](#read_committed)
+      * [`REPEATABLE_READ`](#repeatable_read)
+      * [`SERIALIZABLE`](#serializable)
+   * [Wrapping logic in transactions](#wrapping-logic-in-transactions)
+   * ["Nested" transactions](#nested-transactions)
+   * [Handling retries](#handling_retries)
+   * [Troubleshooting](#troubleshooting)
+      * [Patterns that should be wrapped in transactions](#patterns-that-should-be-wrapped-in-transactions)
+         + [Strategies for wrapping code in transactions](#strategies-for-wrapping-code-in-transactions)
 
 # Database data integrity 
 
@@ -79,22 +81,87 @@ When possible wrap code doing more than 1 read or write in a transaction.
 
 When using a transaction prefer the following forms in preference order
 
-1. Transaction Manager
+**Best**: Transaction Manager
+
+[TransactionManager](#wrapping-logic-in-transactions) will create and manage the transaction for you.
 
 `transactionManager.execute( () -> { reads/writes; });`
 
 `return transactionManager.execute( () -> { reads/writes; return someData });`
 
-2. Try with resources
+**OK**: [Try-with-resources](https://ebean.io/docs/transactions/#end)
+
+You create the transaction and commit, but error cases are handled for you. 
 
 ```
 try (Transaction transaction =
         database.beginTransaction(TxScope.required().setIsolation(TxIsolation.SERIALIZABLE))) {
-   reads/writes
+  reads/saves
+  transaction.commit()
 }
 ```
 
-If you can't use the above, always use the following scope and isolation: TxScope.required().setIsolation(TxIsolation.SERIALIZABLE)
+**If necessary**
+
+If you can't use the above you have to fully manage the transaction including rollbacks, always use the following scope and isolation: `TxScope.required().setIsolation(TxIsolation.SERIALIZABLE)`
+
+## Wrap every code block that needs a transaction in one.
+
+Don't make readers wonder if code is in a transaction by wrapping its caller in a transaction. Additionally without this you can't guarantee it will be in one.  [Transactions can be nested](#nested-transactions).
+
+**Don't**
+
+```
+public void doThings() {
+  transactionManager.execute(() -> {
+    // Clearly in a transaction.
+    doThing();
+    var obj = readFromDataBase2()
+    obj.setValue("bar");
+    obj.save();
+}
+
+public void doOtherThing() {
+  doThing();
+}
+
+private void doThing() {
+  // Is this in a transaction?? Hard to say, depends on the caller
+  var obj = readFromDataBase()
+  obj.setValue("foo");
+  obj.save()
+}
+
+```
+
+**Do**
+
+
+```
+public void doThings() {
+  transactionManager.execute(() -> {
+    // Clearly in a transaction.
+    doThing();
+    var obj = readFromDataBase2()
+    obj.setValue("bar");
+    obj.save();
+}
+
+public void doOtherThing() {
+  doThing();
+}
+
+private void doThing() {
+  // Clearly in a transaction.
+  transactionManager.execute(() -> {
+    var obj = readFromDataBase()
+    obj.setValue("foo");
+    obj.save()
+  }
+}
+
+```
+
 
 ## Don't hold on to database objects expecting that they won't change with the database.
 
