@@ -1,9 +1,10 @@
 # Table of Contents
 
-- [Add user to CloudFlare](#add-user-to-cloudflare)
+- [Create AWS dev account](#create-aws-dev-account)
 - [Add user to AWS account](#add-user-to-aws-account)
 - [Setting up roles and resources needed for AWS Resource Check](#setting-up-roles-and-resources-needed-for-aws-resource-check)
 - [Setting up role for civiform-staging-deploy automatic deployment](#setting-up-role-for-civiform-staging-deploy-automatic-deployment)
+- [Add user to CloudFlare](#add-user-to-cloudflare)
 - [Setting up new demo site](#setting-up-new-demo-site)
 - [Redirect one domain to another](#redirect-one-domain-to-another)
 - [Add Auth0 to demo site](#add-auth0-to-demo-site)
@@ -11,6 +12,109 @@
 - [Prevent new-contributor auto-replies from Github](#prevent-new-contributor-auto-replies-from-github)
 - [Adding CloudFlare authentication to a dev site](#adding-cloudflare-authentication-to-a-dev-site)
 - [Add WAF to AWS instance](#add-waf-to-aws-instance)
+
+### Create AWS Account
+
+1. Log in to the root AWS account and navigate to the [AWS Organizations page](https://us-east-1.console.aws.amazon.com/organizations/v2/home/accounts).
+
+2. Click the 'Add an AWS account' button.
+<details>
+  <summary>Screenshots</summary>
+
+![Add AWS account from AWS Organizations page](https://github.com/civiform/civiform/assets/195162/670be88c-4c80-4577-a5ef-8fa62872d0fa)
+
+</details>
+
+3. Input the new account details and click "Create AWS account" 
+    - AWS account name: input the dev account name (for example `jdoe-dev`) 
+    - Email address of the account's owner: input the users email address 
+    - IAM role name: leave the default of 'OrganizationAccountAccessRole'.
+<details>
+  <summary>Screenshots</summary>
+
+![Add AWS account details](https://github.com/civiform/civiform/assets/195162/8276d1de-4740-4f1e-9e35-20c43adb98ce)
+
+</details>
+
+4. Account creation will take a minute or two. Once it is created, you will see it listed on the [AWS Organizations page](https://us-east-1.console.aws.amazon.com/organizations/v2/home/root).
+
+5. Move the newly created dev account so that it is nested inside the `civiform-dev` folder via the following steps:  
+    * Select the checkbox for the new account. 
+    * Click the "Actions" dropdown. 
+    * Select "Move" under the "AWS account" section in the dropdown. 
+    * On the following screen, select the `civiform-dev` folder and then click the "Move AWS account" button.
+<details>
+  <summary>Screenshots</summary>
+
+![Move newly created AWS account - part 1](https://github.com/civiform/civiform/assets/195162/4117cfce-47bb-437f-b002-5993e40a5350)
+![Move newly created AWS account - part 2](https://github.com/civiform/civiform/assets/195162/ed949360-cf94-446b-90a3-287ea32b6deb)
+
+</details>
+
+## Add user to AWS account
+Part 1: Add the User
+1. Login to our AWS root account (ping an Exygy engineer if you need the account ID)
+2. Navigate to IAM Identity Center -> Users and click on "Add user"
+3. Fill out the form to add a new user and click "Next"
+  * Under "Username" put their email  
+  * Select “Send an email to this user with password setup instructions.”
+  * Ignore optional sections 
+4. Select the "Power Users" group to add them to and click "Next"
+   * Note: If they are an Exygy engineer, also select the "System Admins" group
+5. Click "Add user"
+
+<details>
+  <summary>Screenshots</summary>
+  <img width="1532" height="151" alt="image" src="https://github.com/user-attachments/assets/dbaa5b41-faec-4eab-aabf-03ebba296901" />
+  <img width="901" height="833" alt="image" src="https://github.com/user-attachments/assets/a58f2818-0dc8-4a96-ad6e-8088c3452382" />
+  <img width="902" height="509" alt="image" src="https://github.com/user-attachments/assets/41aeeae9-3a2e-4e47-97fa-d887c8408614" />
+  <img width="899" height="792" alt="image" src="https://github.com/user-attachments/assets/4639643d-01b5-4b4c-bd1e-a79fda1e6789" />
+</details>
+
+Part 2: Re-assign Role for it to take effect
+
+Note: You only need to do this step to force the permissions to refresh if the user needs immediate access. Otherwise, permissions will refresh the next time the instance deploys (nightly for AWS Staging, weekly for other demo sites).
+1. Navigate to IAM Identity Center -> AWS Organizations: AWS accounts
+2. Select the accounts they need access to and click “Assign users or groups”
+3. Select “Power Users” (also select “System Admins” if they are an Exygy employee) and click “Next”
+4. Select “PowerUserAccess” (also select “SystemAdministrator” if they are an Exygy employee) and click “Next”
+   * Note: AWS doesn’t allow you to attach specific permission sets to specific groups, so we have to set both manually every time. Be careful that you are assigning the correct permission set for the correct user group so you don’t accidentally mix and match.
+5. Check that everything looks correct and click “Submit”
+6. If everything was set up correctly you should see a success message
+
+<details>
+  <summary>Screenshots</summary>
+<img width="1849" height="889" alt="image" src="https://github.com/user-attachments/assets/3b42a3d4-ae85-46ea-ba4f-d12a4e1ba01f" />
+<img width="1846" height="900" alt="image" src="https://github.com/user-attachments/assets/a59a9c84-133c-4de3-afba-73910ff6c84e" />
+<img width="1848" height="886" alt="image" src="https://github.com/user-attachments/assets/a45c6641-f38c-49bf-ad31-986fb3f29e22" />
+<img width="1827" height="756" alt="image" src="https://github.com/user-attachments/assets/10fb8f20-457f-4cb7-b2c0-67b840fac5e4" />
+<img width="1869" height="288" alt="image" src="https://github.com/user-attachments/assets/8596aa59-eaf5-43b7-86be-620c8201de3a" />
+</details>
+
+## Setting up roles and resources needed for [AWS Resource Check](https://github.com/civiform/civiform-staging-deploy/blob/main/.github/workflows/aws_resource_check.yaml)
+
+1. Log in to the given account you want to be able to check.
+2. IAM -> Identity providers
+  * Add provider
+  * Choose `OpenID Connect`.  For provider URL, enter `https://token.actions.githubusercontent.com`. For Audience, enter `sts.amazonaws.com`.
+  * Click `Add provider`
+3. IAM -> Policies
+  * `Create policy`
+  * Select `RDS` for the service.
+  * Under `Actions allowed`, expand `List` and choose `DescribeDBInstances`.
+  * Under `Resources`, select `All`.
+  * Click `Next`
+  * Under `Policy name` enter `civiform-resource-check-action`
+  * click `Create policy`
+4. IAM -> Roles
+  * `Create role`
+  * Choose `Web identity` and then pick the `token.actions.githubusercontent.com` identity provider with `sts.amazonaws.com` for the audience. Enter `civiform` for the GitHub organization.
+  * Click `Next`
+  * Choose the `civiform-resource-check-action` permission. Click `Next`.
+  * Enter `civiform-resource-check-action` for the role name. Click `Create role`.
+
+## Setting up role for civiform-staging-deploy automatic deployment
+Same as above, but skip step 3 and in step 4, select `AdministratorAccess` for the policy and `civiform-staging-deploy-action` as the role name. The environment secret `ROLE_ARN` in `civiform-staging-deploy` will be the ARN for this particular role you create.
 
 ## Add user to CloudFlare
 
@@ -60,89 +164,6 @@ After creating the account, they may need to click the invite link in the email 
 ![image](https://github.com/civiform/civiform/assets/122842472/3de8150b-a8aa-4f61-bfd7-e1bbba99ace3)
 
 </details>
-
-## Add user to AWS account
-Part 1: Add the User
-1. Login to our AWS root account (ping an Exygy engineer if you need the account ID)
-2. Navigate to IAM Identity Center -> Users and click on "Add user"
-3. Fill out the form to add a new user and click "Next"
-  * Under "Username" put their email  
-  * Select “Send an email to this user with password setup instructions.”
-  * Ignore optional sections 
-4. Select the "Power Users" group to add them to and click "Next"
-   * Note: If they are an Exygy engineer, also select the "System Admins" group
-5. Click "Add user"
-
-<details>
-  <summary>Screenshots</summary>
-  <img width="1532" height="151" alt="image" src="https://github.com/user-attachments/assets/dbaa5b41-faec-4eab-aabf-03ebba296901" />
-  <img width="901" height="833" alt="image" src="https://github.com/user-attachments/assets/a58f2818-0dc8-4a96-ad6e-8088c3452382" />
-  <img width="902" height="509" alt="image" src="https://github.com/user-attachments/assets/41aeeae9-3a2e-4e47-97fa-d887c8408614" />
-  <img width="899" height="792" alt="image" src="https://github.com/user-attachments/assets/4639643d-01b5-4b4c-bd1e-a79fda1e6789" />
-</details>
-
-Part 2: Re-assign Role for it to take effect
-
-Note: You only need to do this step to force the permissions to refresh if the user needs immediate access. Otherwise, permissions will refresh the next time the instance deploys (nightly for AWS Staging, weekly for other demo sites).
-1. Navigate to IAM Identity Center -> AWS Organizations: AWS accounts
-2. Select the accounts they need access to and click “Assign users or groups”
-3. Select “Power Users” (also select “System Admins” if they are an Exygy employee) and click “Next”
-4. Select “PowerUserAccess” (also select “SystemAdministrator” if they are an Exygy employee) and click “Next”
-   * Note: AWS doesn’t allow you to attach specific permission sets to specific groups, so we have to set both manually every time. Be careful that you are assigning the correct permission set for the correct user group so you don’t accidentally mix and match.
-5. Check that everything looks correct and click “Submit”
-6. If everything was set up correctly you should see a success message
-
-<details>
-  <summary>Screenshots</summary>
-<img width="1849" height="889" alt="image" src="https://github.com/user-attachments/assets/3b42a3d4-ae85-46ea-ba4f-d12a4e1ba01f" />
-<img width="1846" height="900" alt="image" src="https://github.com/user-attachments/assets/a59a9c84-133c-4de3-afba-73910ff6c84e" />
-<img width="1848" height="886" alt="image" src="https://github.com/user-attachments/assets/a45c6641-f38c-49bf-ad31-986fb3f29e22" />
-<img width="1827" height="756" alt="image" src="https://github.com/user-attachments/assets/10fb8f20-457f-4cb7-b2c0-67b840fac5e4" />
-<img width="1869" height="288" alt="image" src="https://github.com/user-attachments/assets/8596aa59-eaf5-43b7-86be-620c8201de3a" />
-</details>
-
-Part 3: Let the user know how to accept the invitation
-
-After you've performed the steps above, an email will be sent to the user. If they do not currently have an account, they can create one with the "Sign Up" link after following the link in the email.
-<details>
-  <summary>Screenshots</summary>
-
-![image](https://github.com/civiform/civiform/assets/122842472/a807707e-e573-4e56-a11d-c31998071e4b)
-
-</details>
-
-After creating the account, they may need to click the invite link in the email again. Once they do and they are logged in with their new account, they'll see a prompt to accept the invite.
-<details>
-  <summary>Screenshots</summary>
-
-![image](https://github.com/civiform/civiform/assets/122842472/3de8150b-a8aa-4f61-bfd7-e1bbba99ace3)
-
-</details>
-
-## Setting up roles and resources needed for [AWS Resource Check](https://github.com/civiform/civiform-staging-deploy/blob/main/.github/workflows/aws_resource_check.yaml)
-
-1. Log in to the given account you want to be able to check.
-2. IAM -> Identity providers
-  * Add provider
-  * Choose `OpenID Connect`.  For provider URL, enter `https://token.actions.githubusercontent.com`. For Audience, enter `sts.amazonaws.com`.
-  * Click `Add provider`
-3. IAM -> Policies
-  * `Create policy`
-  * Select `RDS` for the service.
-  * Under `Actions allowed`, expand `List` and choose `DescribeDBInstances`.
-  * Under `Resources`, select `All`.
-  * Click `Next`
-  * Under `Policy name` enter `civiform-resource-check-action`
-  * click `Create policy`
-4. IAM -> Roles
-  * `Create role`
-  * Choose `Web identity` and then pick the `token.actions.githubusercontent.com` identity provider with `sts.amazonaws.com` for the audience. Enter `civiform` for the GitHub organization.
-  * Click `Next`
-  * Choose the `civiform-resource-check-action` permission. Click `Next`.
-  * Enter `civiform-resource-check-action` for the role name. Click `Create role`.
-
-## Setting up role for civiform-staging-deploy automatic deployment
-Same as above, but skip step 3 and in step 4, select `AdministratorAccess` for the policy and `civiform-staging-deploy-action` as the role name. The environment secret `ROLE_ARN` in `civiform-staging-deploy` will be the ARN for this particular role you create.
 
 ## Setting up new demo site
 1. Create new account in [AWS Organizations](https://us-east-1.console.aws.amazon.com/organizations/v2/home?region=us-east-1). Set the email address to `civiform-instances+<instance-name>@googlegroups.com`.
