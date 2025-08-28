@@ -105,6 +105,44 @@ If you get a development account, please also add your account to be tracked thr
   * SLACK_USER_ID - this ID can be found in slack by clicking on the user's full profile (by clicking on their name), navigating to the three dot menu, and clicking "Copy Member ID"
 * Add the new account to the resource check [inputs](https://github.com/civiform/civiform-staging-deploy/blob/main/.github/workflows/aws_multiple_account_resource_check.yaml#L9) and [jobs](https://github.com/civiform/civiform-staging-deploy/blob/main/.github/workflows/aws_multiple_account_resource_check.yaml#L45) sections
 
+### Log in to your new dev AWS Account
+
+1. From any screen in the AWS Console, click the drop down in the upper right hand corner and click "Switch role".
+<details>
+  <summary>Screenshots</summary>
+
+![Switch role dropdown](https://github.com/civiform/civiform/assets/195162/cb346e8e-a726-4043-8c76-2146a8fd353d)
+
+</details>
+
+2. Click "Switch Role" on the next screen.
+<details>
+  <summary>Screenshots</summary>
+
+![Switch role screen](https://github.com/civiform/civiform/assets/195162/ae882e75-814d-47d4-8ebc-7de2239e6561)
+
+</details>
+
+3. Input the following details and click "Switch Role":  
+    * Account: Input the account number for your new dev account (copied in step 5 above).
+    * Role: Input "OrganizationAccountAccessRole"
+    * Display Name: Input the dev account name you created when making the account (e.g `jdoe-dev`)
+<details>
+  <summary>Screenshots</summary>
+
+![Switch role details](https://github.com/civiform/civiform/assets/195162/94431872-0c13-4c14-9f53-218c4cb69114)
+
+
+</details>
+
+4. Verify that you are now viewing the newly created account by navigating to the [IAM dashboard](https://us-east-1.console.aws.amazon.com/iamv2/home?region=us-east-1#/home) and making sure that the Account ID listed in the sidebar on the right matches the account ID for your newly created dev account.
+<details>
+  <summary>Screenshots</summary>
+
+![Check new dev account number](https://github.com/civiform/civiform/assets/195162/cf758873-4444-49a4-a95e-21c0c7cf8464)
+
+</details>
+
 ### Configure new AWS Account
 
 1. Navigate to your newly created dev account's [IAM page](https://us-east-1.console.aws.amazon.com/iamv2/home?region=us-east-1#/home).
