@@ -19,8 +19,9 @@ Adding a new category will happen in two parts, ~1 week apart (depending on tran
 2. Wait for translations to come back (~1 week). 
      * You can check the status by following [transifex-integration[bot]](https://github.com/civiform/civiform/commits?author=transifex-integration%5Bbot%5D)'s commits
      * Tests, like those in [DatabaseSeedTaskTest](https://github.com/civiform/civiform/blob/ec557668409192f2afd751b711ca7e7c4eaf5ea3/server/test/services/seeding/DatabaseSeedTaskTest.java#L76), will fail if the translations are not complete. 
-### Step 2: Update CategoryTranslationFileParser
-1. Add a new "case" in the [CategoryTranslationFileParser](https://github.com/civiform/civiform/blob/57b22157e4be52ea29ffe170e45d3101210e95ad/server/app/controllers/dev/seeding/CategoryTranslationFileParser.java#L125) for the key you added in Step 1. This ensures the category gets picked up by the category seeder.
-2. Ensure the [AddCategoryAndTranslationsJob DurableJob](https://github.com/civiform/civiform/blob/772516429249e0aaef21e08929626c8be24e020c/server/app/modules/DurableJobModule.java#L187) is enabled, which will ensure any existing servers will add the new category on startup (runs [this job](https://github.com/civiform/civiform/blob/main/server/app/durablejobs/jobs/AddCategoryAndTranslationsJob.java#L24))
+     * There should be an INFO message on server startup noting that the category is not being seeded since it is missing translations.
+### Step 2: Ensure new category is added after translations are added
+1. Ensure the [AddCategoryAndTranslationsJob DurableJob](https://github.com/civiform/civiform/blob/772516429249e0aaef21e08929626c8be24e020c/server/app/modules/DurableJobModule.java#L187) is enabled, which will ensure any existing servers will add the new category on startup (runs [this job](https://github.com/civiform/civiform/blob/main/server/app/durablejobs/jobs/AddCategoryAndTranslationsJob.java#L24))
+2. Ensure the INFO message does not show for the category on server start and that the category is available in the UI.
 
 Once the above steps are complete, the categories should be ready to use by the governments.
