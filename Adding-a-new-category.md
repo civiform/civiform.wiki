@@ -16,7 +16,7 @@ Adding a new category will happen in two parts, ~1 week apart (depending on tran
 
 ### Step 1: Submit new category for Translation
 1. Add the new category to the [categories section](https://github.com/civiform/civiform/blob/57b22157e4be52ea29ffe170e45d3101210e95ad/server/conf/i18n/messages#L975-L977) of the messages file. This will ensure the category gets sent out for translation.
-2. Wait for translations to come back (~1 week). 
+2. Wait for translations to come back (~1 week), patch PR and update tests (Example [PR](https://github.com/civiform/civiform/pull/11265/files))
      * You can check the status by following [transifex-integration[bot]](https://github.com/civiform/civiform/commits?author=transifex-integration%5Bbot%5D)'s commits
      * Tests, like those in [DatabaseSeedTaskTest](https://github.com/civiform/civiform/blob/ec557668409192f2afd751b711ca7e7c4eaf5ea3/server/test/services/seeding/DatabaseSeedTaskTest.java#L76), will fail if the translations are not complete. 
      * There should be an INFO message on server startup noting that the category is not being seeded since it is missing translations.
