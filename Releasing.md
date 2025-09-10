@@ -4,7 +4,7 @@
 
 See [Upgrading to a New Release](https://docs.civiform.us/it-manual/sre-playbook/upgrading-to-a-new-release) for an overview of CiviForm release practices.
 
-Releases are drafted by the on-call engineer during the first week of their shift on Tuesday before 12pm Pacific Time and released on Tuesday or Wednesday during the second week of their shift. See [Out-of-schedule releases](#out-of-schedule-releases) for information about cutting a release at other times and other ways to release hotfixes.
+Releases are drafted by the on-call engineer during the first week of their shift on Tuesday before 12pm Pacific Time and released on Tuesday (or Wednesday if delayed) during the second week of their shift. See [Out-of-schedule releases](#out-of-schedule-releases) for information about cutting a release at other times and other ways to release hotfixes.
 
 New releases go through a QA process that takes them from a draft state to fully published. The QA process is best-effort for official release images, and may be skipped if resources are not available.
 
