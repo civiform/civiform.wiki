@@ -4,7 +4,7 @@
 
 See [Upgrading to a New Release](https://docs.civiform.us/it-manual/sre-playbook/upgrading-to-a-new-release) for an overview of CiviForm release practices.
 
-Releases are created weekly by the on-call engineer on Tuesday before 12pm Pacific Time. See [Out-of-schedule releases](#out-of-schedule-releases) for information about cutting a release at other times and other ways to release hotfixes.
+Releases are drafted by the on-call engineer during the first week of their shift on Tuesday before 12pm Pacific Time and released on Tuesday or Wednesday during the second week of their shift. See [Out-of-schedule releases](#out-of-schedule-releases) for information about cutting a release at other times and other ways to release hotfixes.
 
 New releases go through a QA process that takes them from a draft state to fully published. The QA process is best-effort for official release images, and may be skipped if resources are not available.
 
@@ -13,7 +13,7 @@ Releases are ideally published on Tuesdays, but may be pushed to Wednesdays if Q
 > [!IMPORTANT]
 > If the release is going to be later than Wednesday EOD, email civiform-announce@googlegroups.com and civiform-technical@googlegroups.com to let admins know when to expect the next release.
 
-## Creating a new release
+## Creating a new release 
 
 ### 1. Find the most recent commit that is passing CI for all staging environments:
 
@@ -132,7 +132,7 @@ If Matthew is not available, recruit engineers, PMs, and other contributors to e
 
 ### 6. Publish the release notes and email all stakeholders
 
-Once the release notes are looking good, publish the draft notes (click the edit button and then "Publish" at the bottom of the screen) and then email the release notes to civiform-announce@googlegroups.com and civiform-technical@googlegroups.com. Ensure the sentence or two summary you added to the release notes is also present in the emails, in addition to the link pointing to the release notes on GitHub.
+On Tuesday (or Wednesday if delayed) of your second week on call, you will publish the draft release. Make sure QA has been completed and release notes look good before publishing. Publish the draft release (click the edit button and then "Publish" at the bottom of the screen) and then email the release notes to civiform-announce@googlegroups.com and civiform-technical@googlegroups.com. Ensure the sentence or two summary you added to the release notes is also present in the emails, in addition to the link pointing to the release notes on GitHub.
 
 ## Out-of-schedule releases
 
