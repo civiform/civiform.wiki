@@ -36,7 +36,7 @@ Icons are supported by a [custom processor](https://github.com/civiform/civiform
 
 1. Find a new USDWS standard icon at https://designsystem.digital.gov/components/icon/
     * If the icon is not a USWDS standard icon, ask UX to provide an SVG.
-1. Download the SVG file
+1. Copy the SVG file from the uswds package at `node_modules/@uswds/uswds/dist/img/usa-icons/*` into `server/app/assets/Images/uswds/icon-foo.svg`
 1. Add the SVG to [server/app/assets/Images/uswds/](https://github.com/civiform/civiform/blob/main/server/app/assets/Images/uswds/)
 
 #### Existing Icons
