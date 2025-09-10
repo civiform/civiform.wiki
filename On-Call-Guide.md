@@ -1,7 +1,5 @@
-# On Call Guide
-
 ### Onboarding
-Exygy engineers are responsible for on-call shifts, and Google.org and Civic Entity engineers can opt-in to the rotation. To get added to the rotation, contact Nick Burgan on Slack.
+Exygy engineers are responsible for on-call shifts, and Google.org and Civic Entity engineers can opt-in to the rotation. To get added to the rotation, contact Rocky Fine on Slack.
 
 Do these things when you initially onboard to the CiviForm on-call rotation.
 
@@ -11,7 +9,7 @@ Join the CiviForm GitHub repo ([https://github.com/civiform/civiform](https://gi
 
 Also join the CiviForm GitHub org ([https://github.com/civiform](https://github.com/civiform)).
 
-Add the CiviForm Shared Google Calendar. Contact Nick Burgan or Rocky Fine on Slack to get added to the permissions list.
+Add the CiviForm Shared Google Calendar. Contact Rocky Fine on Slack to get added to the permissions list.
 
 #### Ensure you have visibility into comms
 
@@ -38,8 +36,9 @@ Check if there are any current urgent bugs. If there are, make sure you know wha
 
 ### On-call responsibilities
 
-1. [Generate a release](https://github.com/civiform/civiform/wiki/Releasing) on Tuesday by 12pm Pacific Time
-2. Upgrade the version in the demo sites config files by running [this action](https://github.com/civiform/civiform-staging-deploy/actions/workflows/update_demo_versions.yaml) then merging the [generated PR](https://github.com/civiform/civiform-staging-deploy/pulls)
+1. [Draft a release](https://github.com/civiform/civiform/wiki/Releasing) on the first Tuesday of your shift by 12pm Pacific Time
+2. Publish the release on the second Tuesday of your shift.
+2. Once the release is published, pgrade the version in the demo sites config files by running [this action](https://github.com/civiform/civiform-staging-deploy/actions/workflows/update_demo_versions.yaml) then merging the [generated PR](https://github.com/civiform/civiform-staging-deploy/pulls)
 3. Check security lists daily
    * [Play Framework security announcement group](https://groups.google.com/g/play-framework-security)
    * [Codecov](https://about.codecov.io/security-update)
