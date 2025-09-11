@@ -37,8 +37,8 @@ Check if there are any current urgent bugs. If there are, make sure you know wha
 ### On-call responsibilities
 
 1. [Draft a release](https://github.com/civiform/civiform/wiki/Releasing) on the first Tuesday of your shift by 12pm Pacific Time
-2. Once the release is drafted, upgrade the version in the demo sites config files by running [this action](https://github.com/civiform/civiform-staging-deploy/actions/workflows/update_demo_versions.yaml) then merging the [generated PR](https://github.com/civiform/civiform-staging-deploy/pulls)
 2. Publish the release on the second Tuesday of your shift.
+2. Once the release is published, upgrade the version in the demo sites config files by running [this action](https://github.com/civiform/civiform-staging-deploy/actions/workflows/update_demo_versions.yaml) then merging the [generated PR](https://github.com/civiform/civiform-staging-deploy/pulls)
 3. Check security lists daily
    * [Play Framework security announcement group](https://groups.google.com/g/play-framework-security)
    * [Codecov](https://about.codecov.io/security-update)
