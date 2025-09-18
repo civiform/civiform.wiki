@@ -317,7 +317,7 @@ The `beforeAll` and `afterAll` functions inherently cause tests to become less i
 > other fixtures. If a page is truly needed you have to manually create one via the browser
 > fixture. Aim to not do this.
 
-## Steps
+### Steps
 
 Use the `test.step` function to wrap multiple lines together into a logical group. This is preferred to using comments as the steps will show up in Playwrights reporters (i.e. such as the trace file). You'll probably see older tests using comments to group blocks of code, please update them to use steps if you happen to modify them.
 
@@ -363,7 +363,12 @@ GitHub action run. You can pull them from GitHub to your working copy with `bin/
 > [!IMPORTANT]
 > Use screenshots judiciously. They should be used as a second layer of verification, rather than the primary method, which should be using assertions and checking for elements on the page. Not every test needs a screenshot, and we should generally have one per page. We may want additional screenshots if content is significantly changing on the page during a particular test, and consider taking a screenshot of the particular element you are looking at. Don't take a screenshot that looks basically the same as another.
 
+#### How to remove unused screenshots
 
+Sometimes a screenshot validation statement is removed from a test or a test is deleted completely, but we forget to delete the screenshot from the `image_snapshots` directory.  The easiest way to delete these unused screenshots is to use this script:  
+```
+python3 bin/remove_unused_snapshots.py
+```
 ### De-randomizing
 
 Timestamp/Dates and applicant IDs will change each time a test is run, to
