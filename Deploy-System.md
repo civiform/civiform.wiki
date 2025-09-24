@@ -776,6 +776,18 @@ setup in login radius, so look back at the staging one to fill yours out.
 
 ## Troubleshooting
 
+### Azure secret expired
+
+#### Error
+
+GitHub deploy action fails with the following message:
+
+The provided client secret keys for app '***' are expired. Visit the Azure portal to create new keys for your app: https://aka.ms/NewClientSecret, or consider using certificate credentials for added security: https://aka.ms/certCreds.
+
+#### Resolution
+
+Create a new secret by logging into azure and going to: app registrations -> gh-actions-staging-deploy -> Certificates & secrets. On the secrets page, create a new secret and copy the value. Go to the [GitHub staging deploy secrets](https://github.com/civiform/civiform-staging-deploy/settings/secrets/actions) and update the `AZURE_SERVICE_PRINCIPAL_PASSWORD` with the value that was copied.
+
 ### Azure "SkuNotAvailable" Error
 
 #### Error
