@@ -602,6 +602,7 @@ For any UI changes on the applicant side or for new features on the admin side, 
 4. For complex images, there should be a long description either on the same page, near the image or available through a link. 
 
 ## Semantics and Document Structure
+_Note:  It is easier to test semantics with the screen reader.  That will allow you to get a list of headings, landmarks and links._
 1. Make sure there is a method to skip over repetitive content.  This can be a "Skip to main content" link, semantic headings or landmarks.  Landmarks can be added to a web page either by using the HTML 5 elements `<header>`, `<footer>`, `<main>`, and `<nav>`; or by using the corresponding ARIA attributes role="banner", role="contentinfo", role="main", and role="navigation".
 2. Make sure that there is only one instance of `<header>/role="banner"`, `<footer>/role="contentinfo"`, and `<main>/role="main"` on the web page.
 3. Real headings:  Make sure headings use heading markup (h1, h2, h3, etc)
