@@ -603,14 +603,36 @@ For any UI changes on the applicant side or for new features on the admin side, 
 
 ## Semantics and Document Structure
 1. Make sure there is a method to skip over repetitive content.  This can be a "Skip to main content" link, semantic headings or landmarks.  Landmarks can be added to a web page either by using the HTML 5 elements <header>, <footer>, <main>, and <nav>; or by using the corresponding ARIA attributes role="banner", role="contentinfo", role="main", and role="navigation".
-2. Make sure that there is only one instance of <header>/role="banner", <footer>/role="contentinfo", and <main>/role="main" on the web page.
+2. Make sure that there is only one instance of `<header>/role="banner"`, `<footer>/role="contentinfo"`, and `<main>/role="main"` on the web page.
 3. Real headings:  Make sure headings use heading markup (h1, h2, h3, etc)
 4. No misuse of headings:  If the text isn't really serving the purpose of a heading, it shouldn't be marked as a heading.
 5. Check that heading hierarchy doesn't skip levels.
-6. Link text should clearly describes the purpose or destination of a link.
+6. Link text should clearly describe the purpose or destination of a link.
 7. Each link should have unique text.
 
+## Forms
+### Form labels
+1. The label for the form element should be visible and near its form element.
+2. Placeholders should not be used as labels.
+3. All form labels should be descriptive and instructive. When an icon is used as a label, check for the text alternative.
+4. For form elements that are related to each other, they not only need individual labels, but they also need a group label.
+### Form Instructions
+1. Any instructions for the form should be visible and appear **before** users interact with form elements.
+2. Instructions should be programmatically associated with form elements (check this in the screen reader tests below).
+### Form Validation
+1. Check that feedback regarding errors is provided immediately after submission.
+2. Make sure that error messages are informative and actionable (users should know what to do to fix the error).
+3. Any success messages should be provided immediately after form submission.
 
+## Dynamic Content
+- When an element receives focus, no major change of context should be automatically triggered.
+- When a user interacts with a component, no major change of context should be triggered unless they have been notified beforehand.
+
+## Custom Widgets
+1. Custom widgets should have a name or label.
+2. They should have an aria role.  For example, if using a custom modal, it should be conveyed to users through their assistive technology that they are interacting with a dialog.
+3. If the state of the component changes due to user interaction, assistive technologies need to convey that change. For example, if the user expands a region, the state would be "expanded".
+4. If the widget has properties associated with it, the properties and their values must be conveyed.  For example, for a slider, there is a minimum value and a maximum value that must be conveyed to users.  
 
 ## Screen reader behavior
 Please test with at least one screen reader.  The easiest is the built-in screen reader (see below for shortcuts). We recognize that not all screen readers behave alike, so this is not thorough testing.  The goal is to find any obvious screen reader issues.
@@ -631,15 +653,17 @@ reader is on).
 - Users must receive immediate feedback after all 
 actions (Examples of feedback: Expanded/collapsed region, 
 value changed on a control (e.g., on a slider, 
-successful/unsuccessful form submission, etc.). 
+successful/unsuccessful form submission, etc.), page content changes. 
+- When there are errors in the form, navigating to the error input field triggers an error message for that particular field.
 - Users must be able to navigate by landmarks and headings.
 - When a screen reader user is on a mobile 
 device, swipe actions are used by the screen reading 
 software. All features (controls, widgets) on a mobile 
 web page require a click action to work.
 - Links are unique within each page.
-- All form labels are adequately descriptive and 
-instructive.
+- All form inputs have a label.
+- Any related form inputs have group labels. Place the focus on the first form element in the group. Both the group label and the individual label for the form element should be rendered by the screen reader. 
+- Any form instructions are announced by the screen reader either when you tab into the form group or when you tab to the first form input.
 - All interactions have success and failure feedback available with the screen reader
 - The screen reader announces the role of interactive elements (e.g. a text field, a tab panel widget, a tree view, a button, a link, a graphic, a dialog, etc.). 
 
