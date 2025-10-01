@@ -658,15 +658,8 @@ value changed on a control (e.g., on a slider,
 successful/unsuccessful form submission, etc.), page content changes. 
 - When there are errors in the form, navigating to the error input field triggers an error message for that particular field.
 - Users must be able to navigate by landmarks and headings.
-- When a screen reader user is on a mobile 
-device, swipe actions are used by the screen reading 
-software. All features (controls, widgets) on a mobile 
-web page require a click action to work.
-- Links are unique within each page.
-- All form inputs have a label.
 - Any related form inputs have group labels. Place the focus on the first form element in the group. Both the group label and the individual label for the form element should be rendered by the screen reader. 
 - Any form instructions are announced by the screen reader either when you tab into the form group or when you tab to the first form input.
-- All interactions have success and failure feedback available with the screen reader
 - The screen reader announces the role of interactive elements (e.g. a text field, a tab panel widget, a tree view, a button, a link, a graphic, a dialog, etc.). 
 
 # Test naming conventions
