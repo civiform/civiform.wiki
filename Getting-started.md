@@ -153,10 +153,6 @@ The following steps indicate how to run CiviForm locally on your computer (which
 
          `podman machine start`
 
-      * Configure the VM to use docker.io for unqualified container names:
-
-         `podman machine ssh "echo 'unqualified-search-registries = [\"docker.io\"]' > ~/.config/containers/registries.conf"`
-
       * Create a `docker` symbolic link in a directory in your shell's PATH (for example, `~/.local/bin`) that points to the podman executable:
 
          `ln -s $(which podman) ~/.local/bin/docker`
