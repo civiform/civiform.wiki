@@ -613,6 +613,7 @@ _Note:  It is easier to test semantics with the screen reader.  That will allow 
 
 ## Forms
 ### Form labels
+_Note: The screen reader can be helpful in testing forms_
 1. The label for the form element should be visible and near its form element.
 2. Placeholders should not be used as labels.
 3. All form labels should be descriptive and instructive. When an icon is used as a label, check for the text alternative.
