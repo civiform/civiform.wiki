@@ -123,7 +123,7 @@ Below are the steps to setup gitpod dev enviromment for CiviForm.
 > Find the cheat sheet [here](https://github.com/civiform/civiform/wiki/Common-CLI-Commands).
 
 # Setting up your environment locally
-The following steps indicate how to run CiviForm locally on your computer (which shouldn’t be needed for most developers). Note that to run CiviForm, you will need to install docker on your computer.
+The following steps indicate how to run CiviForm locally on your computer (which shouldn’t be needed for most developers). Note that to run CiviForm, you will need to install docker or podman on your computer.
 
 > [!TIP]
 > These steps won't be needed if you're using [GitHub codespaces](https://github.com/civiform/civiform/wiki/github-codespaces)
@@ -134,14 +134,42 @@ The following steps indicate how to run CiviForm locally on your computer (which
 1. [Join GitHub](https://github.com/join).
 2. [Install git](https://github.com/git-guides/install-git) on your machine.
 3. [Configure an SSH key with your GitHub account](https://docs.github.com/en/authentication/connecting-to-github-with-ssh). We recommend not including the "UseKeychain yes" line or setting a password.
-4. Install Docker
-   * On Mac
-     * Download [Docker Desktop](https://www.docker.com/get-started). 
-     * Run Docker Desktop and go to Preferences > Resources to increase max RAM for containers to at least 4GB (ideally 6GB), otherwise sbt compiles can get killed before completing and produce strange runtime behavior.
-   * On Linux
-     * Install [Docker Engine](https://docs.docker.com/engine/install/#server) for your Linux distribution.
-     * Configure Docker to run in [Rootless Mode](https://docs.docker.com/engine/security/rootless). This will create generated files as the correct user, otherwise file permission issues occur.
-     * Install Docker compose v2 by following [these instructions](https://docs.docker.com/compose/cli-command/#install-on-linux).
+4. Install Docker or Podman:
+   * Docker
+     * On Mac
+       * Download [Docker Desktop](https://www.docker.com/get-started). 
+       * Run Docker Desktop and go to Preferences > Resources to increase max RAM for containers to at least 4GB (ideally 6GB), otherwise sbt compiles can get killed before completing and produce strange runtime behavior.
+     * On Linux
+       * Install [Docker Engine](https://docs.docker.com/engine/install/#server) for your Linux distribution.
+       * Configure Docker to run in [Rootless Mode](https://docs.docker.com/engine/security/rootless). This will create generated files as the correct user, otherwise file permission issues occur.
+       * Install Docker compose v2 by following [these instructions](https://docs.docker.com/compose/cli-command/#install-on-linux).
+    * Podman
+      * Follow the [Podman installation instructions](https://podman.io/docs/installation).
+      * Create a new Podman VM with a memory limit large enough to build CiviForm (at least 4GB, ideally 6GB):
+
+         `podman machine init --memory 6144`
+
+      * Start the machine:
+
+         `podman machine start`
+
+      * Configure the VM to use docker.io for unqualified container names:
+
+         `podman machine ssh "echo 'unqualified-search-registries = [\"docker.io\"]' > ~/.config/containers/registries.conf"`
+
+      * Create a `docker` symbolic link in a directory in your shell's PATH (for example, `~/.local/bin`) that points to the podman executable:
+
+         `ln -s $(which podman) ~/.local/bin/docker`
+
+      * Ensure podman and docker are executable:
+
+         ```
+         # Should have the same output:
+
+         podman -v
+         docker -v
+         ```
+
 5. Clone the CiviForm repo. This will create a copy of the codebase on your machine:
    1. Open a terminal and navigate to the directory you'd like the copy of the CiviForm codebase to live.
    2. In that directory, run the following (and/or refer to [this guide](https://docs.github.com/en/github/creating-cloning-and-archiving-repositories/cloning-a-repository)):
