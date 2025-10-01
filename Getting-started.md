@@ -147,34 +147,35 @@ The following steps indicate how to run CiviForm locally on your computer (which
       * Follow the [Podman installation instructions](https://podman.io/docs/installation).
       * Create a new Podman VM with a memory limit large enough to build CiviForm (at least 4GB, ideally 6GB):
 
-         `podman machine init --memory 6144`
+         ```
+         podman machine init --memory 6144
+         ```
 
       * Start the machine:
 
-         `podman machine start`
+         ```
+         podman machine start
+         ```
 
-      * Create a `docker` symbolic link in a directory in your shell's PATH (for example, `~/.local/bin`) that points to the podman executable:
-
-         `ln -s $(which podman) ~/.local/bin/docker`
-
-      * Ensure podman and docker are executable:
+      * Tell CiviForm scripts to use podman instead of docker:
 
          ```
-         # Should have the same output:
-
-         podman -v
-         docker -v
+         echo 'export USE_PODMAN_FOR_CIVIFORM=1' >> ~/.bashrc
          ```
 
       * Install [Docker Compose v2](https://github.com/docker/compose)
         * Download the latest binary from the [releases](https://github.com/docker/compose/releases) for your OS and architecture.
         * Move the binary to a directory in your shell's PATH (for example, moving the MacOS apple silicon binary to `~/.local/bin`) and rename it to `docker-compose`:
 
-           `mv ~/Downloads/docker-compose-darwin-aarch64 ~/.local/bin/docker-compose`
+           ```
+           mv ~/Downloads/docker-compose-darwin-aarch64 ~/.local/bin/docker-compose
+           ```
 
-       * Make the binary executable:
+        * Make the binary executable:
 
-          `chmod u+x ~/.local/bin/docker-compose`
+           ```
+           chmod u+x ~/.local/bin/docker-compose
+           ```
 
 5. Clone the CiviForm repo. This will create a copy of the codebase on your machine:
    1. Open a terminal and navigate to the directory you'd like the copy of the CiviForm codebase to live.
