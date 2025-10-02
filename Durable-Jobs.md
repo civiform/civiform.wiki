@@ -29,10 +29,12 @@ When creating your new Durable Job and adding it to `DurableJobModule`, use the 
 
 Recurring background jobs are **preferred** in nearly all cases. However, sometimes a specific change needs to be done during the startup phase of the application. One example is if a jsonb column needs to have properties renamed or replaced with a new type, but is also too complex to change in an evolution. Changes like this can't easily be done as a background job because the java data model may be incompatible at startup with the stored data.
 
+Startup Jobs will only be run on a single node/task if a deployment has multiple. If a Startup job requires that no nodes/tasks are running when it executes, then each deployment needs to be worked with directly to manage this before the job is released.  This is not protected against or provided for by the Durable Jobs system.   
+
 > [!CAUTION]
 > Great care should be taken with Startup Jobs. 
 > - Ensure they are well tested and as fault tolerant as possible.
-> - Try to only operate only on records that need changing.
+> - Try to only operate on records that need changing.
 > - Be very mindful of the run time with a large amount of data. This will block the application from starting.
 
 ### Startup Job Types
