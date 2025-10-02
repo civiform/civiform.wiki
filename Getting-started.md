@@ -119,16 +119,16 @@ Below are the steps to setup gitpod dev enviromment for CiviForm.
 
 None of the IDEs above are available natively on ChromeOS. The easiest option is to use [the webapp version of VSCode](https://code.visualstudio.com/docs/setup/vscode-web), which supports GitHub Codespaces. However, this version doesn't support the full set of VSCode extensions, and there's no support for local development. You can install an IDE onto your machine, but you'll need to set up a Linux environment in ChromeOS first:
 
-1. Follow [these steps](https://support.google.com/chromebook/answer/9145439?hl=en) to enable Linux on your Chromebook. Note that Google-managed Chromebooks aren't going to support the standard "Linux development environment" option, so corp users should select "Managed Development Environment (gLinux)" instead.
+1. Follow [these steps](https://support.google.com/chromebook/answer/9145439?hl=en) to enable Linux on your Chromebook. Google-managed Chromebooks aren't going to support the standard "Linux development environment" option, so corp users should select "Managed Development Environment (gLinux)" instead.
 2. In your shiny new Linux environment, follow the [standard VSCode installation guide](https://code.visualstudio.com/docs/setup/linux#_debian-and-ubuntu-based-distributions) for Debian or Ubuntu-based distributions, or the equivalent guide for your IDE of choice.
 
 The rest of these steps are VSCode-specific.
 
-3. It's likely that you won't be able to open VSCode right after installing it, because VSCode defaults to using X11 as its display protocol rather than Wayland. This issue should be fixed by running the following from within your Linux terminal: 
+3. It's likely that you won't be able to open VSCode after installing it, because VSCode defaults to using X11 as its display protocol rather than Wayland. This issue should be fixed by running the following from your Linux terminal: 
       ```
     code --enable-features=UseOzonePlatform --ozone-platform=wayland
       ``` 
-4. Clicking on the VSCode app shortcut from within ChromeOS now won't work unless you also update the shortcut to use the new Wayland flags. Open up the file `/usr/share/applications/code.desktop` with a text editor and add the new flags there as well. It should look like this when you're done:
+4. Clicking on the VSCode app shortcut in ChromeOS won't work now unless you update the shortcut to use the new Wayland flags. Open up the file `/usr/share/applications/code.desktop` with a text editor and add the new flags there. It should look like this when you're done:
 
     ```
     [Desktop Entry]
@@ -136,7 +136,7 @@ The rest of these steps are VSCode-specific.
     Exec=/usr/share/code/code --enable-features=UseOzonePlatform --ozone-platform=wayland %F
     ```
 
-By now you should be all set up with your IDE of choice running locally on your Chromebook. For other packages, follow standard installation instructions for any Debian or Ubuntu version of Linux.
+By now you should be all set up with your IDE of choice running locally on your Chromebook! For other packages, follow standard installation instructions for any Debian or Ubuntu version of Linux.
 
 # Commonly Used CLI Commands
 
