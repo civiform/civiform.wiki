@@ -114,7 +114,7 @@ Once the feature is fully baked (typically a few weeks), change the default valu
 5. In `feature-flags.conf`, change the default value of the flag from `false` to `true`. This determines the default value if a CE has not overridden it in their deployment config.
 6. In browser tests, remove any calls to `enableFeatureFlag` or `disableFeatureFlag`, because the flag can no longer be overridden. Remove any browser tests that were only testing the disabled case.
 7. Submit a pull request with the above changes, and include release notes that explain what feature is being enabled by default. Link the pull request to the feature flag's lifecycle tracking GitHub issue.
-8. Remove the feature flag from any deploy instance config files in https://github.com/civiform/civiform-staging-deploy ([example PR](https://github.com/civiform/civiform-staging-deploy/pull/300))
+8. Remove the feature flag from any deploy instance config files in [`civiform-staging-deploy`](https://github.com/civiform/civiform-staging-deploy) ([example PR](https://github.com/civiform/civiform-staging-deploy/pull/300))
 9. Update the [tracking sheet](https://docs.google.com/spreadsheets/d/149xPiY0WMLAE5be51pvznyytfGVRTzu4QqrBs427DaA/edit#gid=0).
 
 ## Removing a feature flag
