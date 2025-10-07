@@ -167,14 +167,14 @@ The following steps indicate how to run CiviForm locally on your computer (which
        * Configure Docker to run in [Rootless Mode](https://docs.docker.com/engine/security/rootless). This will create generated files as the correct user, otherwise file permission issues occur.
        * Install Docker compose v2 by following [these instructions](https://docs.docker.com/compose/install/linux/).
     * Podman
-      * Follow the [Podman installation instructions](https://podman.io/docs/installation).
+      * Follow the [Podman installation instructions](https://podman.io/docs/installation). You can stop following the instructions when they say to run `podman machine init`.
       * Create a new Podman VM with a memory limit large enough to build CiviForm (at least 4GB, ideally 6GB):
 
          ```
          podman machine init --memory 6144
          ```
 
-      * Start the machine:
+      * Start the machine.  If you restart your computer, you will need to re-run this for podman to be available again:
 
          ```
          podman machine start
@@ -182,8 +182,22 @@ The following steps indicate how to run CiviForm locally on your computer (which
 
       * Tell CiviForm scripts to use podman instead of docker:
 
+         Use podman for just one run:
+
+         ```
+         USE_PODMAN_FOR_CIVIFORM=1 bin/run-dev
+         ```
+
+         Use podman by default (for bash):
+
          ```
          echo 'export USE_PODMAN_FOR_CIVIFORM=1' >> ~/.bashrc
+         ```
+
+         Use podman by default (for zsh):
+
+         ```
+         echo 'export USE_PODMAN_FOR_CIVIFORM=1' >> ~/.zprofile
          ```
 
       * Install [Docker Compose v2](https://github.com/docker/compose)
