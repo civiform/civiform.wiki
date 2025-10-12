@@ -160,61 +160,86 @@ The following steps indicate how to run CiviForm locally on your computer (which
 4. Install Docker or Podman:
    * Docker
      * On Mac
-       * Download [Docker Desktop](https://www.docker.com/get-started). 
-       * Run Docker Desktop and go to Preferences > Resources to increase max RAM for containers to at least 4GB (ideally 6GB), otherwise sbt compiles can get killed before completing and produce strange runtime behavior.
+       1. Download [Docker Desktop](https://www.docker.com/get-started). 
+       2. Run Docker Desktop and go to Preferences > Resources to increase max RAM for containers to at least 4GB (ideally 6GB), otherwise sbt compiles can get killed before completing and produce strange runtime behavior.
      * On Linux
-       * Install [Docker Engine](https://docs.docker.com/engine/install/#server) for your Linux distribution.
-       * Configure Docker to run in [Rootless Mode](https://docs.docker.com/engine/security/rootless). This will create generated files as the correct user, otherwise file permission issues occur.
-       * Install Docker compose v2 by following [these instructions](https://docs.docker.com/compose/install/linux/).
+       1. Install [Docker Engine](https://docs.docker.com/engine/install/#server) for your Linux distribution.
+       2. Configure Docker to run in [Rootless Mode](https://docs.docker.com/engine/security/rootless). This will create generated files as the correct user, otherwise file permission issues occur.
     * Podman
-      * Follow the [Podman installation instructions](https://podman.io/docs/installation). You can stop following the instructions when they say to run `podman machine init`.
-      * Create a new Podman VM with a memory limit large enough to build CiviForm (at least 4GB, ideally 6GB):
+      1. Follow the [Podman installation instructions](https://podman.io/docs/installation). You can stop following the instructions when they say to run `podman machine init`.
+      2. Configure podman:
+
+         **On Linux**:
+
+         1. Enable the podman socket service for docker-compose to work:
+
+         ```
+         systemctl --user enable --now podman.socket
+         ```
+
+         Ensure that "docker.io" is the first entry in the `unqualified-search-registries` field of the `registries.conf` file. The system default is stored at `/etc/containers/registries.conf`.  On some distros like Fedora, the default is `unqualified-search-registries = ["registry.fedoraproject.org", "registry.access.redhat.com", "docker.io"]`.  This will not work because we do not publish the CiviForm containers to the fedora nor redhat repositories.  If the system default does not have "docker.io" as the first entry:
+
+         1. Create the file in your home directory (could be somewhere else too):
+
+         ```
+         echo 'unqualified-search-registries = ["docker.io"]' > "${HOME}"/registries.conf
+         ```
+
+         2. Export the [CONTAINERS_REGISTRIES_CONF](https://docs.podman.io/en/stable/markdown/podman.1.html#containers-registries-conf) environment variable in your shell:
+
+         ```
+         echo "export CONTAINERS_REGISTRIES_CONF=${HOME}/registries.conf" >> ~/.bashrc
+         ```
+
+         **On MacOS**:
+
+         1. Create a new Podman VM with a memory limit large enough to build CiviForm (at least 4GB, ideally 6GB):
 
          ```
          podman machine init --memory 6144
          ```
 
-      * Start the machine.  If you restart your computer, you will need to re-run this for podman to be available again:
+         2. Start the machine.  If you restart your computer, you will need to re-run this for podman to be available again:
 
          ```
          podman machine start
          ```
 
-      * Tell CiviForm scripts to use podman instead of docker:
+         3. Tell CiviForm scripts to use podman instead of docker:
 
-         Use podman for just one run:
+            Use podman for just one run:
 
-         ```
-         USE_PODMAN_FOR_CIVIFORM=1 bin/run-dev
-         ```
+            ```
+            USE_PODMAN_FOR_CIVIFORM=1 bin/run-dev
+            ```
 
-         Use podman by default (for bash):
+            Use podman by default (for bash):
 
-         ```
-         echo 'export USE_PODMAN_FOR_CIVIFORM=1' >> ~/.bashrc
-         ```
+            ```
+            echo 'export USE_PODMAN_FOR_CIVIFORM=1' >> ~/.bashrc
+            ```
 
-         Use podman by default (for zsh):
+            Use podman by default (for zsh):
 
-         ```
-         echo 'export USE_PODMAN_FOR_CIVIFORM=1' >> ~/.zprofile
-         ```
+            ```
+            echo 'export USE_PODMAN_FOR_CIVIFORM=1' >> ~/.zprofile
+            ```
 
-      * Install [Docker Compose v2](https://github.com/docker/compose)
-        * Download the latest binary from the [releases](https://github.com/docker/compose/releases) for your OS and architecture.
-        * Move the binary to a directory in your shell's PATH (for example, moving the MacOS apple silicon binary to `~/.local/bin`) and rename it to `docker-compose`:
+5. Install [Docker Compose v2](https://github.com/docker/compose)
+   1. Download the latest binary from the [releases](https://github.com/docker/compose/releases) for your OS and architecture.
+   2. Move the binary to a directory in your shell's PATH (for example, moving the MacOS apple silicon binary to `~/.local/bin`) and rename it to `docker-compose`:
 
-           ```
-           mv ~/Downloads/docker-compose-darwin-aarch64 ~/.local/bin/docker-compose
-           ```
+      ```
+      mv ~/Downloads/docker-compose-darwin-aarch64 ~/.local/bin/docker-compose
+      ```
 
-        * Make the binary executable:
+   3. Make the binary executable:
 
-           ```
-           chmod u+x ~/.local/bin/docker-compose
-           ```
+      ```
+      chmod u+x ~/.local/bin/docker-compose
+      ```
 
-5. Clone the CiviForm repo. This will create a copy of the codebase on your machine:
+6. Clone the CiviForm repo. This will create a copy of the codebase on your machine:
    1. Open a terminal and navigate to the directory you'd like the copy of the CiviForm codebase to live.
    2. In that directory, run the following (and/or refer to [this guide](https://docs.github.com/en/github/creating-cloning-and-archiving-repositories/cloning-a-repository)):
 
