@@ -47,7 +47,7 @@ Note: These steps are AWS specific as there are not any current production deplo
 ## Quickstart Guide
 
 1. Ensure you have all [required tooling](#install-required-tooling) installed.
-2. [Create](#create-aws-account) and [configure](#configure-new-aws-account) an AWS account for your deployment.
+2. [Create](#get-aws-user-and-account) and [configure](#configure-new-aws-account) an AWS account for your deployment.
 3. Ensure you can connect to your AWS account via the [command line](#setup-aws-cli).
 4. Fork [civiform-deploy](https://github.com/civiform/civiform-deploy), copy the `civiform_config.example.sh` file and rename it `civiform_config.sh`, and add [required values](#civiform-deploy) to `civiform_config.sh`.
 5. Clone or set up a codespace for [cloud-deploy-infra](https://github.com/civiform/cloud-deploy-infra) and setup your local forked copy of `civiform-deploy` to [track your changes](#cloud-deploy-infra) to `cloud-deploy-infra`.
