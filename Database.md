@@ -8,6 +8,7 @@
   - [public.applications](#publicapplications)
   - [public.civiform_setttings](#publicciviform_setttings)
   - [public.files](#publicfiles)
+  - [public.geo_json_data](#geo_json_data)
   - [public.persisted_durable_jobs](#publicpersisted_durable_jobs)
   - [public.play_evolutions and public.play_evolutions_lock](#publicplay_evolutions-and-publicplay_evolutions_lock)
   - [public.programs](#publicprograms)
@@ -362,6 +363,15 @@ For more information view the [backend data model page](../system-design/backend
 
 </details>
 
+## public.geo_json_data
+| Column                 | Type      | Nullable | Properties  | Description                                         |
+| ---------------------- | --------- | -------- | ----------- | --------------------------------------------------- |
+| id                     | bigint    | not null | PRIMARY KEY |                                                     |
+| endpoint               | varchar   |          |             | URL to the external dataset API (e.g. Mapbox API endpoint) |
+| geo_json               | jsonb     |          |             | GeoJSON FeatureCollection containing features array and possibleKeys for location data mapping |
+| create_time            | timestamp |          |             | Date the GeoJSON data was first created/uploaded |
+| confirm_time           | timestamp |          |             | Date the GeoJSON data was last confirmed/updated |
+
 ## public.persisted_durable_jobs
 [PersistedDurableJobModel](https://github.com/civiform/civiform/blob/main/server/app/models/PersistedDurableJobModel.java)
 
@@ -557,6 +567,7 @@ Internal tables used by the Play Framework for applying and recording database e
 | create\_time                 | timestamp |          |             | Date this revision of the question was created 
 | concurrency_token            | UUID.     | not null | DEFAULT gen_random_uuid() | A unique concurrency_token that should be changed with every revision of a draft, to prevent concurrent updates.
 | display_mode                 | varchar(32) | not null |           | Denotes the display mode of the question (e.g. visible or hidden)
+| question_settings                 | jsonb |     |           | Additional configuration settings specific to the question type
 
 For information on versioning questions and programs see the [data versioning model page.](../system-design/data-versioning-model.md)
 
