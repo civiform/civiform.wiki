@@ -8,7 +8,7 @@
   - [public.applications](#publicapplications)
   - [public.civiform_setttings](#publicciviform_setttings)
   - [public.files](#publicfiles)
-  - [public.geo_json_data](#geo_json_data)
+  - [public.geo_json_data](#publicgeo_json_data)
   - [public.persisted_durable_jobs](#publicpersisted_durable_jobs)
   - [public.play_evolutions and public.play_evolutions_lock](#publicplay_evolutions-and-publicplay_evolutions_lock)
   - [public.programs](#publicprograms)
