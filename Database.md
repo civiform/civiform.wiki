@@ -364,6 +364,8 @@ For more information view the [backend data model page](../system-design/backend
 </details>
 
 ## public.geo_json_data
+[GeoJsonDataModel](https://github.com/civiform/civiform/blob/main/server/app/models/GeoJsonDataModel.java)
+
 | Column                 | Type      | Nullable | Properties  | Description                                         |
 | ---------------------- | --------- | -------- | ----------- | --------------------------------------------------- |
 | id                     | bigint    | not null | PRIMARY KEY |                                                     |
