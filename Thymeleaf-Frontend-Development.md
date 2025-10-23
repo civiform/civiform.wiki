@@ -69,7 +69,7 @@ Icons can be used with the following snippet. Replace `foo` with the name of the
          homepageHtml='<a class=\'usa-link\' href=\'' + ${homeUrl} + '\'>' + ${homepageText} + '</a>',
          contactUsHTML='<a class=\'usa-link\' href=\'' + 'mailto:' + ${supportEmailAddress} + '\'>' + ${contactUsText} + '</a>'"
     th:utext="#{map.geoJsonErrorText(${homepageHTML}, ${contactUsHTML})}"
-></p
+></p>
 ```
 
 ## USWDS
