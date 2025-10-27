@@ -75,7 +75,7 @@ CiviForm's [Transifex project](https://app.transifex.com/civiform/) monitors the
 1. Once translations are submitted and marked as "Reviewed" (we do not currently have extra review steps), Transifex [automatically opens a pull request](https://github.com/civiform/civiform/issues?q=is%3Apr%20author%3Aapp%2Ftransifex-integration) and assigns it to civiform/developers to update CiviForm source code with the new translations. Once this pull request is merged, translation is complete.
 
 Related notes:
-* To get access to Transifex, ask an Organization Administrator (Nick Burgan is one) to add you to the project with a [role that makes sense for you](https://help.transifex.com/en/articles/6223416-understanding-user-roles).
+* To get access to Transifex, ask an Organization Administrator (Rocky Fine is one) to add you to the project with a [role that makes sense for you](https://help.transifex.com/en/articles/6223416-understanding-user-roles).
 * You can [watch the project in Transifex](https://help.transifex.com/en/articles/6304539-notifications#h_eace884dbe) to get notified when there are new untranslated strings.
 * If Transifex is not opening pull requests as expected, you can debug by initiating a manual sync on the [GitHub integration](https://github.apps.transifex.com/projects/o:civiform:p:civiform/civiform/civiform) page (navigate to Settings > Integrations > GitHub > Manage). You will need to connect your GitHub account the first time you access this page. Set the threshold percentage to 1% for a manual sync.
 
