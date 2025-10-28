@@ -21,25 +21,25 @@ Before adding any new dependency to CiviForm, contributors must create a Depende
 
 ## Adding an npm dependency
 
-### Examples
-- [MapLibre](https://github.com/civiform/civiform/pull/10967/)
-- [HTMX Response Targets](https://github.com/civiform/civiform/pull/11644/)
-
 1. Add the dependency to `server/package.json` and then run npm install <package-name>. 
 * Ensure to install this at the server package level and not in the root of the project.
 * Package-lock.json will update automatically.
 2. Update `webpack.config.js` with this dependency. The specific configuration depends on the dependency and will take some fiddling.
 
+### Examples
+- [MapLibre](https://github.com/civiform/civiform/pull/10967/)
+- [HTMX Response Targets](https://github.com/civiform/civiform/pull/11644/)
 
 ## Adding a java dependency
 
 1. Add dependency to `build.sbt`
+
 ### Examples
 - [JSON Schema Validator](https://github.com/civiform/civiform/pull/10940/)
 
 ## Troubleshooting?
 
-### Npm install access denied
+### npm install access denied
 If you are using a Github Codespace, you will not have the correct permissions for all the folders npm install needs. This error can be safely ignored. Simply grant yourself access to whichever directories are failing with `chmod`.
 
 ### Webpack
