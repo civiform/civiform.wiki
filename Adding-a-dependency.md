@@ -27,7 +27,7 @@ Before adding any new dependency to CiviForm, contributors must create a Depende
 
 1. Add the dependency to `server/package.json` and then run npm install <package-name>. 
 * Ensure to install this at the server package level and not in the root of the project.
-* Package-lock.json will update automatically
+* Package-lock.json will update automatically.
 2. Update `webpack.config.js` with this dependency. The specific configuration depends on the dependency and will take some fiddling.
 
 
