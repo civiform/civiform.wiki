@@ -17,6 +17,7 @@
 #### Special topics
 
 - [[Accessibility]]
+- [[Adding a dependency]]
 - [[Adding a new category]]
 - [[Adding a new question type]]
 - [[Adding secrets]]
