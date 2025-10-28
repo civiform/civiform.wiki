@@ -9,6 +9,7 @@
   - [Healthcheck](#healthcheck)
   - [Discovery](#discovery)
   - [Bridge](#bridge)
+- [GeoJSON Endpoints](#geojson-endpoints)
 
 # Summary
 
@@ -203,3 +204,12 @@ curl \
   --url http://localhost:8000/api-bridge/bridge/success
 ```
 
+# GeoJSON Endpoint
+
+Endpoint to serve sample GeoJSON data for testing map questions. This endpoint returns a GeoJSON FeatureCollection from `server/test/resources/geojson/sample_locations.json`.
+
+See [get_geojson_data](https://github.com/civiform/civiform/blob/main/mock-web-services/geojson/__init__.py#L24) in `geojson/__init__.py`.
+
+```bash
+curl http://localhost:8000/geojson/data
+```
