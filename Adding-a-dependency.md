@@ -12,7 +12,7 @@ Before adding any new dependency to CiviForm, contributors must create a Depende
 
 ### Process
 
-1. **Make a copy** of the [Dependency Doc Template](https://docs.google.com/document/d/1IEtUVsdGdbEBx_GhbrkSupt1KBhf0RKi4DLcbK3evhE/edit?usp=sharing) - contributors without access to make a copy can ask a full time CiviForm admin to make a copy for them.
+1. **Make a copy** of the [Dependency Doc Template](https://docs.google.com/document/d/1IEtUVsdGdbEBx_GhbrkSupt1KBhf0RKi4DLcbK3evhE/edit?usp=sharing) - contributors without access to make a copy can ask a full time CiviForm admin to make a copy for them or use one of the existing copies.
 2. **Fill out the document** thoroughly. Sections can vary depending on what is relevant to that specific dependency. Be sure to address security, maintainability, and possible alternatives.
 2. **Share with required approvers** and tag them in the document. Required approvers can be anyone you choose or people that are interested. Post the document in **#eng-general** on Slack for larger team awareness.
 3. **Address feedback** - respond to comments and update the doc as needed
@@ -25,14 +25,25 @@ Before adding any new dependency to CiviForm, contributors must create a Depende
 - [MapLibre](https://github.com/civiform/civiform/pull/10967/)
 - [HTMX Response Targets](https://github.com/civiform/civiform/pull/11644/)
 
-1. Add the dependency to `server/package.json` or cd into server and run npm install <package-name>. Ensure to install this at the server package level and not in the root of the project.
+1. Add the dependency to `server/package.json` and then run npm install <package-name>. 
+* Ensure to install this at the server package level and not in the root of the project.
+* Package-lock.json will update automatically
 2. Update `webpack.config.js` with this dependency. The specific configuration depends on the dependency and will take some fiddling.
+
 
 ## Adding a java dependency
 
 1. Add dependency to `build.sbt`
 ### Examples
 - [JSON Schema Validator](https://github.com/civiform/civiform/pull/10940/)
+
+## Troubleshooting?
+
+### Npm install access denied
+If you are using a Github Codespace, you will not have the correct permissions for all the folders npm install needs. This error can be safely ignored. Simply grant yourself access to whichever directories are failing with `chmod`.
+
+### Webpack
+We use webpack to bundle our Javascript and dependencies. Sometimes it takes a bit of extra work to make webpack play nicely with dependencies. See [HTMX](https://github.com/civiform/civiform/blob/57299813079ca410f9fe425381524465052898e6/server/app/assets/javascripts/htmx.ts#L5) for an example.
 
 ## Questions?
 
