@@ -13,8 +13,8 @@ Before adding any new dependency to CiviForm, contributors must create a Depende
 ### Process
 
 1. **Make a copy** of the [Dependency Doc Template](https://docs.google.com/document/d/1IEtUVsdGdbEBx_GhbrkSupt1KBhf0RKi4DLcbK3evhE/edit?usp=sharing) - contributors without access to make a copy can ask a full time CiviForm admin to make a copy for them.
-2. **Fill out the document** thoroughly. Sections can vary depending on what is relevant to that specific dependency. Be sure to address security and maintainability and possible alternatives.
-2. **Share with required approvers** and tag them in the document. Required approvers can be anyone you choose or people that are interested. Post the document in #eng-general for larger team awareness.
+2. **Fill out the document** thoroughly. Sections can vary depending on what is relevant to that specific dependency. Be sure to address security, maintainability, and possible alternatives.
+2. **Share with required approvers** and tag them in the document. Required approvers can be anyone you choose or people that are interested. Post the document in **#eng-general** on Slack for larger team awareness.
 3. **Address feedback** - respond to comments and update the doc as needed
 4. **Wait for two required approvals** before adding the dependency
 5. **Add the dependency**
