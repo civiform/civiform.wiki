@@ -21,7 +21,10 @@ Before adding any new dependency to CiviForm, contributors must create a Depende
 
 ## Adding an npm dependency
 
-1. Add the dependency to `server/package.json` and then run npm install <package-name>. 
+1. Add the dependency to `server/package.json`. There are two ways to do this:
+> 1. Add package-name> to `server/package.json` and then run `npm install`
+> **OR**
+> 2. Run `npm install <package-name>`
 * Ensure to install this at the server package level and not in the root of the project.
 * Package-lock.json will update automatically.
 2. Update `webpack.config.js` with this dependency. The specific configuration depends on the dependency and will take some fiddling.
