@@ -1,3 +1,5 @@
+Note: As of Q4 2025 we are piloting a new delivery process as described in [this doc](https://docs.google.com/document/d/19wh0IaqxsPUlp5PsMLaOjKkuWPHn0fn1VWQatAOH_IA/edit?tab=t.0#heading=h.l4uhro7zuooj). Once we've finalized our process, this page will be updated. Until then, some of the information described below may be out of date. 
+
 # Feature Delivery
 
 This outlines the ideal process for implementing something on CiviForm from start to finish. Not all issues go through this entire process, but at a high level, this is how it should work.
