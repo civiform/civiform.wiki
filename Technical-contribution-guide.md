@@ -298,16 +298,18 @@ Tag two primary reviewers (at least one admin) if any of the following apply:
 
 Tag one primary reviewer and one FYI reviewer if any of the following apply:
 - Your PR includes functionality changes
-- Note: If your primary reviewer is an admin, FYI reviewer is not necessary.
+- Note: If the PR author or primary reviewer is an admin, FYI reviewer is not necessary.
 - Note: Unless your FYI reviewer lets you know otherwise, you do not need to wait for their approval before merging your PR.
 
 Tag one reviewer if:
 - Your PR is a trivial change and doesn't fall into one of the categories above
 
 _Who is an Admin reviewer?_
+
 Admin reviewers are any full time engineers working for Exygy or Google.org.
 
 _Why do we care about tagging an Admin reviewer?_
+
 CiviForm regularly has people rolling on and off the project. Tagging Admin reviewers ensures people with the most context can scan for potential problems that might not be obvious to newer people. Additionally, it provides important continuity of knowledge and makes work handoff easier.
 
 ### Reviewing a pull request
