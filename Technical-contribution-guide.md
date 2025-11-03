@@ -304,6 +304,12 @@ Tag one primary reviewer and one FYI reviewer if any of the following apply:
 Tag one reviewer if:
 - Your PR is a trivial change and doesn't fall into one of the categories above
 
+_Who is an Admin reviewer?_
+Admin reviewers are any full time engineers working for Exygy or Google.org.
+
+_Why do we care about tagging an Admin reviewer?_
+CiviForm regularly has people rolling on and off the project. Tagging Admin reviewers ensures people with the most context can scan for potential problems that might not be obvious to newer people. Additionally, it provides important continuity of knowledge and makes work handoff easier.
+
 ### Reviewing a pull request
 If you are tagged as a primary reviewer, aim to turnaround the PR [as soon as you've reached a natural stopping point](https://google.github.io/eng-practices/review/reviewer/speed.html#fast). If that's not possible, aim for a turnaround time of at most 24 hours. Responding to any subsequent changes to your comments should be a priority and addressed ASAP.
 
