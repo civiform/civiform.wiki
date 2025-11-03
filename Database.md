@@ -554,6 +554,7 @@ Internal tables used by the Play Framework for applying and recording database e
 | localized\_short\_description          | jsonb     | not null |             | Translated versions of a short program description (< 100 characters) |
 | application\_steps                     | jsonb     | not null |             | Overall steps an applicant should be aware of when applying to a program |
 | bridge\_definitions                    | jsonb     | not null |             | Program specific API Bridge settings  |
+| login\_only                            | boolean   | not null |             | If true, this program is avaliable only to logged in applicants. If false, it will be available to both guest and logged in applicants. |
 
 <details><summary>Indexes</summary>
 
