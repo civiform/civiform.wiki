@@ -21,13 +21,20 @@ Before adding any new dependency to CiviForm, contributors must create a Depende
 
 ## Adding an npm dependency
 
-1. Add the dependency to `server/package.json`. There are two ways to do this:
-> 1. Manually add the package-name to `server/package.json` and then run `npm install`
+1. Add the dependency to the appropriate `package.json`.
+- `server/package.json` will affect the app build
+- `formatter/package.json` will affect the formatter
+- `browser-test/package.json` will affect the browser tests
+- `test-support/package.json` will affect the test support module
+
+Two options for adding a dependecy:
+> 1. Manually add the package-name to the `package.json` you would like to add the dependency to and then run `npm install` from that module
 > **OR**
-> 2. Run `npm install <package-name>`
-* Ensure this is installed at the server package level and not in the root of the project.
-* 'server/package-lock.json' will update automatically.
+> 2. Run `npm install <package-name>` from the module that you would like to add the dependency to
+* Ensure the dependency is installed at the package level and not in the root of the project.
+* The associated 'package-lock.json' will update automatically.
 2. Update `webpack.config.js` with this dependency. The specific configuration depends on the dependency and will take some fiddling.
+3. If the dependency requires a stylesheet, [follow these instructions](https://github.com/civiform/civiform/wiki/Frontend-Development#how-to-import-a-new-stylesheet) to import the stylesheet
 
 ### Examples
 - [MapLibre](https://github.com/civiform/civiform/pull/10967/)
