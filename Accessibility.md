@@ -18,7 +18,7 @@ For any UI changes on the applicant side or for new features on the admin side, 
 1. Check that you can tab forward and backward (Shift-tab) to all the focusable elements, including links, form fields and buttons. Make sure there are no actions or options that you cannot get to because they are only available with the mouse.
 2. Check that the tab order is intuitive.  It should usually follow the reading order (left to right, top to bottom).
 3. For elements such as select boxes, sliders, or menu bars, check that you can move within the elements using the up and down arrows. (Make sure that you can navigate within the elements without causing a change in context, such as highlighting the first item in a drop down menu automatically selects that item.)
-4. Be sure you can use the **Enter** key or **Space bar** to select a specific item within an element.
+4. Be sure you can select a specific item within an element.  This is generally through the **Enter** key or **Space bar**.  See [this WebAIM table](https://webaim.org/techniques/keyboard/#testing) for element-specific controls.
 5. Check that you can tab away from all the elements that you can tab into. A common problem is keyboard focus getting caught in controls and custom widgets and you cannot get out; it's called the "keyboard trap."
 6. Check to see that focusable elements have a clear, visible indicator that identifies visual focus.
 7. If images are used as links or if there are other types of active images, make sure they also have a visual focus indicator.
