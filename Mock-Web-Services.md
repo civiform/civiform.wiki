@@ -9,7 +9,7 @@
   - [Healthcheck](#healthcheck)
   - [Discovery](#discovery)
   - [Bridge](#bridge)
-- [GeoJSON Endpoints](#geojson-endpoints)
+- [GeoJSON Endpoints](#geojson-endpoint)
 
 # Summary
 
