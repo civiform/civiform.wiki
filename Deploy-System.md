@@ -6,14 +6,13 @@
 - [Ongoing Development](#ongoing-development)  
 - [Troubleshooting](#troubleshooting)  
 - [Docker Deploys (On pause)](#docker-deploys-on-pause)  
-- [Azure Deploys (On pause)](#azure-deploys-on-pause)
 
 
 # Technical Overview
 
 ## Main technologies
 
-Our deployment code is written using a combination of python and bash scripts. We use [Terraform](https://developer.hashicorp.com/terraform?ajs_aid=898c5f2a-e6b8-4392-905f-38550d114fdb&product_intent=terraform), an infrastructure as code tool, to define the infrastructure that a deployment requires. Deployment involves pulling an image from [DockerHub](https://hub.docker.com/r/civiform/civiform) and deploying it to a cloud provider. We currently only fully support [AWS](https://aws.amazon.com/) as a cloud provider. [Azure](https://azure.microsoft.com/en-us) deployments are on pause.
+Our deployment code is written using a combination of python and bash scripts. We use [Terraform](https://developer.hashicorp.com/terraform?ajs_aid=898c5f2a-e6b8-4392-905f-38550d114fdb&product_intent=terraform), an infrastructure as code tool, to define the infrastructure that a deployment requires. Deployment involves pulling an image from [DockerHub](https://hub.docker.com/r/civiform/civiform) and deploying it to a cloud provider. We currently only fully support [AWS](https://aws.amazon.com/) as a cloud provider. [Azure](https://azure.microsoft.com/en-us) deployments are mostly supported, but may need some additional work to be fully functional.
 
 ## Code locations
 
@@ -42,17 +41,15 @@ We recommend also having a look at the [initial deployment instructions](https:/
 This section contains instructions for the setup you should go through before you start development work on the deploy system.
 It is intended as a step by step guide and you are encouraged to improve the documentation if any step is not straight forward in its current state.
 
-Note: These steps are AWS specific as there are not any current production deployments using another cloud provider. Azure deployments are currently paused and Azure instructions here may not work. Please update the documentation accordingly as this changes.
-
 ## Quickstart Guide
 
 1. Ensure you have all [required tooling](#install-required-tooling) installed.
-2. [Create](#get-aws-user-and-account) and [configure](#configure-new-aws-account) an AWS account for your deployment.
-3. Ensure you can connect to your AWS account via the [command line](#setup-aws-cli).
+2. (AWS only) [Create](https://github.com/civiform/civiform/wiki/Deploy-System#get-aws-user-and-account) and [configure](https://github.com/civiform/civiform/wiki/Deploy-System#configure-new-aws-account) an AWS account for your deployment.
+3. Ensure you can connect to your cloud provider via the command line. [AWS instructions](https://github.com/civiform/civiform/wiki/Deploy-System#setup-aws-cli). Run `az login` for Azure.
 4. Fork [civiform-deploy](https://github.com/civiform/civiform-deploy), copy the `civiform_config.example.sh` file and rename it `civiform_config.sh`, and add [required values](#civiform-deploy) to `civiform_config.sh`.
 5. Clone or set up a codespace for [cloud-deploy-infra](https://github.com/civiform/cloud-deploy-infra) and setup your local forked copy of `civiform-deploy` to [track your changes](#cloud-deploy-infra) to `cloud-deploy-infra`.
 6. Run `bin/setup` from the root of `civiform-deploy`.
-7. To teardown/cleanup your instance, setup and run [AWS Nuke](#setup-aws-nuke).
+7. (AWS only) To teardown/cleanup your instance, setup and run [AWS Nuke](#setup-aws-nuke).
 
 ## Install Required Tooling
 
@@ -403,12 +400,12 @@ Resources in Azure are organized into “resource” groups which makes it prett
     * KEY_VAULT_NAME: This can be anything you want as long as it’s only letters and numbers, but it must be globally unique. See config file for example.
     * APPLICATION_NAME: This can be anything you want as long as it’s only letters and numbers and between 3-24 characters long. See config file for example.
     * CUSTOM_HOSTNAME: This should be the same as the value you set for BASE_URL without the protocol>” (eg. jdoe.civiform.dev)
-2. Run az login in your command line to trigger the Azure login (install Azure cli tools if you need to using the guide [here](https://learn.microsoft.com/en-us/cli/azure/install-azure-cli-macos?view=azure-cli-latest))
+2. Run `az login` in your command line to trigger the Azure login (install Azure cli tools, if you need to, using the guide [here](https://learn.microsoft.com/en-us/cli/azure/install-azure-cli-macos?view=azure-cli-latest))
     * Use [civiform-dev@exygy.com](mailto:civiform-dev@exygy.com) to log in (ping an Exygy employee if you need the credentials)
     * If prompted to confirm the email address with a verification code, send an email to [civiform-dev@exygy.com](mailto:civiform-dev@exygy.com) and look for the email to come in in the [civiform-dev Google group](https://groups.google.com/a/exygy.com/g/civiform-dev).
-    * If you are getting subscription errors when logging in, run az logout in your terminal and login to Azure in your browser first. Then re-run az login in your terminal.
+    * If you are getting subscription errors when logging in, run `az logout` in your terminal and login to Azure in your browser first. Then re-run `az login` in your terminal.
     * If prompted, select the default azure subscription - Azure subscription 1 (4ef4ae1b-c966-4ac4-9b7c-a837ea410821)
-3. Run bin/setup (with --config=__file_name__ if the config file is named something other than civiform_config.sh)
+3. Run `bin/setup` (with --config=__file_name__ if the config file is named something other than civiform_config.sh)
 4. Let the deploy run and enter “yes” when prompted
 5. When prompted to generate the saml keystore file, follow the steps below:
     * You can leave the questions blank (eg. “What is your first and last name?”). Hit “enter” to get through them.
@@ -427,7 +424,7 @@ Resources in Azure are organized into “resource” groups which makes it prett
 
 <img width="1257" height="156" alt="image" src="https://github.com/user-attachments/assets/17d0d6ec-01c6-4e98-8308-18ab719fb653" />
 
-9. Run bin/setup again
+9. Run `bin/setup` again
 10. Follow the instructions in the terminal to set the adfs client id, adfs discovery uri, and adfs secret value
     * Alternatively, you can skip auth setup for now and enter whatever you want for these values (eg. the string “test”), then go back later and update the correct values
 11. Let the deploy run and enter “yes” when prompted
@@ -437,7 +434,7 @@ Resources in Azure are organized into “resource” groups which makes it prett
 
 ### Deploy
 
-1. If you are not already logged in to Azure, run az login in your command line
+1. If you are not already logged in to Azure, run `az login` in your command line
 2. Run `bin/deploy` and let the deploy run. Enter “yes” when prompted
 
 ### Tear Down
@@ -825,11 +822,7 @@ Create a new secret by logging into azure and going to: app registrations -> gh-
 
 #### Resolution
 
-Make sure you've upgraded Azure to a paid subscription. If you cannot create any
-VMs (including in the Azure portal - no sizes are avalible, with error
-NotAvailableForSubscription), you'll need to file a support request. Follow
-[this help article](https://docs.microsoft.com/en-us/troubleshoot/azure/general/region-access-request-process)
-to request access.
+Make sure you're using our paid subscription account. 
 
 ### Terraform already exists Error
 
@@ -842,33 +835,6 @@ to request access.
 You may have already deployed to this project. Delete the resources in the azure
 portal and try again.
 
-### AWS CreateAccessKey limit
 
-#### Error
 
-`An error occurred (LimitExceeded) when calling the CreateAccessKey operation: Cannot exceed quota for AccessKeysPerUser: 2`
-
-#### Resolution
-
-Each AWS user can only generate 2 access keys (including the one used for the
-CLI). Either delete an unused one, or create an additional user in the
-[AWS IAM Console](https://console.aws.amazon.com).
-
-### Azure access errors
-
-#### Error
-
-Various Azure permission errors.
-
-#### Resolution
-
-You must be added as both a contributor and owner in Azure. After a teammate
-adds you, you must re-login since this doesn't refresh automatically.
-Run `az logout` and `az login` to refresh your credentials.
-
-## Tearing down
-
-Use `terraform -chdir=cloud/azure/templates/azure_saml_ses destroy` to turn off
-any cloud resources created and managed by terraform. The keystore and saml
-storage buckets will need to be manually deleted in Azure.
 
