@@ -33,6 +33,31 @@ You can also get the emails from `bin/localstack/get-emails`, and clear them wit
 
 Make sure to add `localstack` and `azurite` to `/etc/hosts` prior to trying file upload within the dev stack. See [these docs](Getting-started#setting-up-routing-for-local-testing) for details.
 
+## Maps Questions
+
+Enable the maps question feature flag by including `MAP_QUESTION_ENABLED=true` in your `docker-compose.dev.yml` file:
+
+```
+  civiform:
+    build: .
+    volumes: *sbt-volumes
+    stdin_open: true # docker run -i
+    tty: true # docker run -t
+    restart: always
++    environment:
++      - MAP_QUESTION_ENABLED=true
+    ports:
+      - 9000:9000
+      - 8457:8457
+      - 50000:50000
+```
+
+Use the mock-web-services [GeoJSON Endpoint](https://github.com/civiform/civiform/wiki/Mock-Web-Services#geojson-endpoint) when creating a new map question:
+
+```
+http://mock-web-services:8000/geojson/data
+```
+
 ## Run locally with the production image
 
 Since we build the production image differently from the dev image, sometimes bugs only show up in staging/prod and not dev. In order to run the dev environment, but with the production image, run `bin/run-dev --prod`. Note that since we only build the prod image for linux/amd64, this will run in emulation on M1 Macs and you may see things run slowly.
