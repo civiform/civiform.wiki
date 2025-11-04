@@ -383,7 +383,74 @@ Note: You will need to run this script as the first step for any working session
 Note: The admin interface will **only** work when using the `<your-dev-account-name>.civiform.dev` URL and will **not** work when using the `<your-dev-account-name>-civiform-lb-<some_numbers>.us-east-1.elb.amazonaws.com` URL. This is because the `FakeAdminClient` that we create for dev sites [only allows certain hosts](https://github.com/civiform/civiform/blob/46ab582a4c84b4ed43f53cb4636bd45f05cd3606/server/app/auth/FakeAdminClient.java#L52-L55) to have fake admins. The [allowed hosts include the official staging hostname](https://github.com/civiform/civiform/blob/46ab582a4c84b4ed43f53cb4636bd45f05cd3606/server/app/auth/FakeAdminClient.java#L34) but not the auto-generated URL from AWS. Be sure to update the domain registrar each time you deploy with the new `amazonaws.com` URL.
 
 ## Azure
-[To come]
+### Setup
+
+Note: Sometimes the deploy will fail unexpectedly and it’s not clear why. In these cases, re-running the script often resolves it.
+
+1. Setup your [config.sh](https://github.com/civiform/civiform-deploy/blob/main/civiform_config.example.sh) file
+    * You will get an error with CIVIFORM_MODE set to “prod” and CIVIFORM_VERSION set to “latest”. Fix this by setting CIVIFORM_MODE to “staging” or changing the CIVIFORM_VERSION to an explicit version number (eg. v3.0.0).
+    * CIVIFORM_CLOUD_PROVIDER=”azure”
+    * TERRAFORM_TEMPLATE_DIR="cloud/azure/templates/azure_saml_ses"
+    * CIVIFORM_APPLICANT_AUTH_PROTOCOL="oidc"
+    * BASE_URL="<your base url>" (eg. https://jdoe.civiform.dev)
+    * STAGING_HOSTNAME=”<your base url without the protocol>” (eg. jdoe.civiform.dev)
+    * AZURE_LOCATION must be eastus2 or you will get a subscription error. This is because our azure subscription is set up in that location, but if deploying in a different subscription, set this to the location for that subscription.
+    * AZURE_LOG_STORAGE_ACCOUNT_NAME: This can be anything you want as long as it’s only letters and numbers. See config file for example.
+    * AZURE_SUBSCRIPTION="4ef4ae1b-c966-4ac4-9b7c-a837ea410821"
+    * AZURE_RESOURCE_GROUP: This can be anything you want but should be easy to find and remember.
+Resources in Azure are organized into “resource” groups which makes it pretty easy to spin up and tear down individual deployments. Give your resource group an identifying name (eg. jane_doe). 
+    * SAML_KEYSTORE_ACCOUNT_NAME: This can be anything you want as long as it’s only letters and numbers and between 3-24 characters long. See config file for example.
+    * KEY_VAULT_NAME: This can be anything you want as long as it’s only letters and numbers, but it must be globally unique. See config file for example.
+    * APPLICATION_NAME: This can be anything you want as long as it’s only letters and numbers and between 3-24 characters long. See config file for example.
+    * CUSTOM_HOSTNAME: This should be the same as the value you set for BASE_URL without the protocol>” (eg. jdoe.civiform.dev)
+2. Run az login in your command line to trigger the Azure login (install Azure cli tools if you need to using the guide [here](https://learn.microsoft.com/en-us/cli/azure/install-azure-cli-macos?view=azure-cli-latest))
+    * Use [civiform-dev@exygy.com](mailto:civiform-dev@exygy.com) to log in (ping an Exygy employee if you need the credentials)
+    * If prompted to confirm the email address with a verification code, send an email to [civiform-dev@exygy.com](mailto:civiform-dev@exygy.com) and look for the email to come in in the [civiform-dev Google group](https://groups.google.com/a/exygy.com/g/civiform-dev).
+    * If you are getting subscription errors when logging in, run az logout in your terminal and login to Azure in your browser first. Then re-run az login in your terminal.
+    * If prompted, select the default azure subscription - Azure subscription 1 (4ef4ae1b-c966-4ac4-9b7c-a837ea410821)
+3. Run bin/setup (with --config=__file_name__ if the config file is named something other than civiform_config.sh)
+4. Let the deploy run and enter “yes” when prompted
+5. When prompted to generate the saml keystore file, follow the steps below:
+    * You can leave the questions blank (eg. “What is your first and last name?”). Hit “enter” to get through them.
+    * `Is CN=Unknown, OU=Unknown, O=Unknown, L=Unknown, ST=Unknown, C=Unknown correct?` type “yes”
+6. You do not need to copy the certificate that is printed to the terminal. Press any key to continue
+7. Let the deploy run and enter “yes” when prompted
+8. If this is your first time setting up, the deploy will fail with “Error: creating/updating Custom Hostname Binding” because you need to add the DNS records in CloudFlare. Follow the steps below to resolve this error. (Note: For subsequent setups, you don’t need to add the TXT record — just need to update the DNS record with the correct app name for the CNAME record)
+    * Grab the Custom Domain Verification id in Settings -> Custom Domains under the app service that was created (it will be named something like “yourappname-adjective-noun”).
+    * Create a new DNS entry in [CloudFlare](https://dash.cloudflare.com/login):
+        * Type: TXT record
+        * Name: asuid.{CUSTOM_HOSTNAME} (Eg. asuid.jdoedev)
+        * Content: the Custom Domain Verification Id you copied from Azure
+<img width="1075" height="216" alt="image" src="https://github.com/user-attachments/assets/62ec8229-5616-404d-bb98-2ac6a7ed0bb8" />
+
+    * Create a CNAME entry with CUSTOM_HOSTNAME as the key and the app service name {randomly-generated-app-name}.[azurewebsites.net](http://azurewebsites.net/) as the value. 
+
+<img width="1257" height="156" alt="image" src="https://github.com/user-attachments/assets/17d0d6ec-01c6-4e98-8308-18ab719fb653" />
+
+9. Run bin/setup again
+10. Follow the instructions in the terminal to set the adfs client id, adfs discovery uri, and adfs secret value
+    * Alternatively, you can skip auth setup for now and enter whatever you want for these values (eg. the string “test”), then go back later and update the correct values
+11. Let the deploy run and enter “yes” when prompted
+12. The deploy will spit out your app_service_default_hostname
+    * app_service_default_hostname = "https://<jdoe-random-words>.[azurewebsites.net](http://azurewebsites.net/)"
+13. Go to this URL to see your site! Your custom hostname (eg. jdoe.civiform.dev) should also work.
+
+### Deploy
+
+1. If you are not already logged in to Azure, run az login in your command line
+2. Run `bin/deploy` and let the deploy run. Enter “yes” when prompted
+
+### Tear Down
+1. In Azure, click “Home” and then “Resource Groups” and click into your resource group
+2. From your resource group click into the backup vault
+3. In the side bar, under “Manage” click into the backup instance and delete it
+    * Under “name” put “storage-backup-instance”
+    * For “Reason” select “Other” 
+    * Under “Comments” you can type whatever you want
+4. In the side bar, under “Manage” click into the backup policy and delete it
+5. Navigate back to your resource group
+6. Delete everything in the resource group (this will take a little while)
+7. Delete the resource group
 
 # Ongoing Development
 
