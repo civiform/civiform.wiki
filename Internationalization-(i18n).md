@@ -33,6 +33,8 @@ To add a localized string:
 
 1. Add the English string to [`messages`](https://github.com/civiform/civiform/blob/main/server/conf/i18n/messages). Include a comment above each line with extra context for the translators ([example](https://github.com/civiform/civiform/blob/ee16d08c04ab0e8b0c5bbaf9432718d5be4b164c/server/conf/i18n/messages#L34)).
 2. Add the key from the messages file to [MessageKey.java](https://github.com/civiform/civiform/blob/main/server/app/services/MessageKey.java)
+3. After merging your change, go to the [Transifex project](https://app.transifex.com/civiform/) and add a [context string](https://user-images.githubusercontent.com/30369272/239957567-5ddd5c42-4194-488a-9b1e-61cb4ec33c8b.png) to your new key. Your source string should appear on the dashboard within a few minutes after merging your change.
+4. If your string is not yet ready to be translated, apply the "locked" tag to it.
 
 Notes:
 
@@ -71,11 +73,11 @@ You should not release un-translated content to users. You have two options to a
 CiviForm's [Transifex project](https://app.transifex.com/civiform/) monitors the `messages` file for new strings and reflects changes in its UI. When a new string is added:
 
 1. Transifex generates a pull request on the CiviForm source code to copy the default English string into all the other language files.  We don't actually want this (the localization framework already defaults to English when a translation is not available, and it's a big reason you can't edit an existing string) but we haven't found a way to disable it.
-1. Anybody with a Translator role or higher can add translations in Transifex. Currently the Google.org team processes translations manually every couple of weeks.
-1. Once translations are submitted and marked as "Reviewed" (we do not currently have extra review steps), Transifex [automatically opens a pull request](https://github.com/civiform/civiform/issues?q=is%3Apr%20author%3Aapp%2Ftransifex-integration) and assigns it to civiform/developers to update CiviForm source code with the new translations. Once this pull request is merged, translation is complete.
+1. Exygy periodically sends source strings for translations. If your translations are urgent, ping an Exygy engineer to let them know.
+1. Once translations come back, Transifex [automatically opens a pull request](https://github.com/civiform/civiform/issues?q=is%3Apr%20author%3Aapp%2Ftransifex-integration) and assigns it to civiform/developers to update CiviForm source code with the new translations. Once this pull request is merged, translation is complete.
 
 Related notes:
-* To get access to Transifex, ask an Organization Administrator (Rocky Fine is one) to add you to the project with a [role that makes sense for you](https://help.transifex.com/en/articles/6223416-understanding-user-roles).
+* To get access to Transifex, ask an Exygy engineer to add you to the project as a Project Maintainer.
 * You can [watch the project in Transifex](https://help.transifex.com/en/articles/6304539-notifications#h_eace884dbe) to get notified when there are new untranslated strings.
 * If Transifex is not opening pull requests as expected, you can debug by initiating a manual sync on the [GitHub integration](https://github.apps.transifex.com/projects/o:civiform:p:civiform/civiform/civiform) page (navigate to Settings > Integrations > GitHub > Manage). You will need to connect your GitHub account the first time you access this page. Set the threshold percentage to 1% for a manual sync.
 
