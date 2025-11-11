@@ -1,3 +1,44 @@
+## Accounts, Applicants, Applications
+
+The primary database model for non Admins is an `Account` that can have many `Applicant` which can have many `Application`.
+
+### Account
+
+An Account record represents the user as identified by the authority system, IDCS etc.  The data members are immutable once they're created. Accounts are ID'd using the [authority_id](https://github.com/civiform/civiform/wiki/Authentication-Providers#authority-id) value which is a combination of immutable values returned by the OIDC, SAML etc standard.
+
+Note: while the authority_id constituent values are supposed to be immutable, we have seen deployments who's authority systems violate this.
+
+### Applicant
+
+An applicant record represents the user in the CiviForm application.  Its main utility is holding the question answer data which is reused program to program. These are stored in the `object` field (see subsequent section) as well other first order fields in the case of Primary Applicant Info questions.
+
+Note: A peculiarity of our data model is that the application code really wants each Account to have only 1 Applicant, but that is not the reality and this has let to a variety of issues.  Many Accounts have multiple Applicants and this arises due to our Guest login mechanism.  When a Guest logs in we reassociate its Applicant to be associated with the Logged in Account for that user.  During November 2025 there is [work to address this issue](https://docs.google.com/document/d/1qq5lLXMgAxMvrsZzcyKEmZsQAtnCt6lcpkqQ836IWhE/edit?tab=t.0#heading=h.bknox3ib8wpb) going forward and address the problems that arise due to this mismatch in the data model and application code.
+
+
+### Applications
+
+An application record primarily represents the users question answers for a specific program at the time they submit that program.  The record is created when the user starts to interact with a program but it contains not actual data until it is submitted.
+
+
+
+```mermaid
+erDiagram
+    Account ||--|{ Applicant : "has"
+    Applicant ||--|{ Application : "has"
+Account {
+  string authority_id
+}
+
+Applicant {
+  jsonb object 
+}
+
+Application {
+  jsonb object 
+}
+
+```
+
 ## CiviForm backend applicant data model
 
 Applicant data, i.e. data provided by applicants for applying to programs, is structured according to question definitions and stored in JSON.
