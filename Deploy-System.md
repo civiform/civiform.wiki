@@ -457,6 +457,42 @@ Current actions need the following secrets:
  * ARM_CLIENT_ID: ${{ secrets.AZURE_SERVICE_PRINCIPAL_ID }} Can be found in https://portal.azure.com/ -> App registrations -> civiform-staging-deploy. Field: _Application (client) ID_
  * ARM_CLIENT_SECRET: ${{ secrets.AZURE_SERVICE_PRINCIPAL_PASSWORD }} Can be found in https://portal.azure.com/ -> App registrations -> civiform-staging-deploy -> Certificates and secrets -> New client secret.  
 
+### Troubleshooting
+
+#### Azure secret expired
+
+##### Error
+
+GitHub deploy action fails with the following message:
+
+The provided client secret keys for app '***' are expired. Visit the Azure portal to create new keys for your app: https://aka.ms/NewClientSecret, or consider using certificate credentials for added security: https://aka.ms/certCreds.
+
+##### Resolution
+
+Create a new secret by logging into azure and going to: app registrations -> gh-actions-staging-deploy -> Certificates & secrets. On the secrets page, create a new secret and copy the value. Go to the [GitHub staging deploy secrets](https://github.com/civiform/civiform-staging-deploy/settings/secrets/actions) and update the `AZURE_SERVICE_PRINCIPAL_PASSWORD` with the value that was copied.
+
+#### Azure "SkuNotAvailable" Error
+
+##### Error
+
+`The requested size for resource is currently not available in location 'eastus'`
+
+##### Resolution
+
+Make sure you're using our paid subscription account. 
+
+#### Terraform already exists Error
+
+##### Error
+
+`A resource with the ID "/subscriptions/....." already exists`
+
+##### Resolution
+
+You may have already deployed to this project. Delete the resources in the azure
+portal and try again.
+
+
 # Ongoing Development
 
 This section contains information for deploy system developers, which goes beyond the initial one-off setup. You should have worked through the [Prerequisites & dev setup](#prerequisites-and-developer-setup) already and know the difference between the repositories (`civiform-deploy`, `cloud-deploy-infra` and `civiform`) from the overview section.
@@ -757,44 +793,6 @@ In civiform-deploy:
 3. `CIVIFORM_CLOUD_DEPLOYMENT_VERSION` is used as a tag to get image from Dockerhub.
 4. Inside the image call [run.py](https://github.com/civiform/cloud-deploy-infra/blob/main/cloud/shared/bin/run.py).
 
-# Azure Deploys (On pause)
-
-Note: Azure deployments are currently paused and the information contained here may be out of date.
-
-## Troubleshooting
-
-### Azure secret expired
-
-#### Error
-
-GitHub deploy action fails with the following message:
-
-The provided client secret keys for app '***' are expired. Visit the Azure portal to create new keys for your app: https://aka.ms/NewClientSecret, or consider using certificate credentials for added security: https://aka.ms/certCreds.
-
-#### Resolution
-
-Create a new secret by logging into azure and going to: app registrations -> gh-actions-staging-deploy -> Certificates & secrets. On the secrets page, create a new secret and copy the value. Go to the [GitHub staging deploy secrets](https://github.com/civiform/civiform-staging-deploy/settings/secrets/actions) and update the `AZURE_SERVICE_PRINCIPAL_PASSWORD` with the value that was copied.
-
-### Azure "SkuNotAvailable" Error
-
-#### Error
-
-`The requested size for resource is currently not available in location 'eastus'`
-
-#### Resolution
-
-Make sure you're using our paid subscription account. 
-
-### Terraform already exists Error
-
-#### Error
-
-`A resource with the ID "/subscriptions/....." already exists`
-
-#### Resolution
-
-You may have already deployed to this project. Delete the resources in the azure
-portal and try again.
 
 
 
