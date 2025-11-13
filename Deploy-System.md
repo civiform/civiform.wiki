@@ -761,45 +761,6 @@ In civiform-deploy:
 
 Note: Azure deployments are currently paused and the information contained here may be out of date.
 
-## Setup Login Radius For Local Development
-
-Go to [Login Radius Dashboard](https://dashboard.loginradius.com/) and click the
-existing civiform-staging app. Click into the Integration tab, and add a new
-CiviForm integration. Choose the outbound SSO Saml.
-
-From there add an app with "Sp initiated login" and pick a name (this gets put
-into the config as `LOGIN_RADIUS_SAML_APP_NAME`).
-
-To generate the private key for the form, run the following commands. Paste the
-entire output into the dashboard under "Id Provider Certificate Key". This
-creates a file in your current directory with your own private key, so make sure
-you are not accidentally adding and pushing this to the GitHub repo.
-
-```
-openssl genrsa -out private.key 2048
-cat private.key
-```
-
-For generating the cert, run the following commands. Paste the output into the
-dashboard "Id Provider Certificate".
-
-```
-openssl req -new -x509 -key private.key -out certificate.cert -days 365 -subj /CN=civiform-staging.hub.loginradius.com
-cat certificate.cert
-```
-
-"Service Provider Certificate" will be generated later while running setup.
-Since this is a required field, you can use the following placeholder for now,
-and update it later with the string generated during setup:
-
-```
------BEGIN CERTIFICATE-----
------END CERTIFICATE-----
-```
-
-For the rest of the fields, you need to copy the details from a previous working
-setup in login radius, so look back at the staging one to fill yours out.
-
 ## Troubleshooting
 
 ### Azure secret expired
