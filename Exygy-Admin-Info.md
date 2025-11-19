@@ -21,7 +21,9 @@
 2. Navigate to Orders in [Transifex](https://app.transifex.com/civiform/orders/) and click "Order translations"
 3. Select "e2f" and click "Next"
 4. Select "Friendly" for Tone and "General" for Category. In the open text box paste:
-> Do not translate lines beginning with a pound sign "#". They are there to provide context for the strings below them. Also, if using an apostrophe ('), two should be used ('') to ensure it displays correctly in the application.
+> Context strings are provided within the "String Instructions". 
+
+> If using an apostrophe (') for a translation, two should be used ('') to ensure it displays correctly in the application.
 
 > CiviForm (https://civiform.us) is an open source web application supported by Exygy and Google.org that makes it easier for people to apply for benefits programs with their state and local governments. Users are either applicants or administrators. These translations are for UI text in the CiviForm web app. A sandbox CiviForm deployment is available at  https://staging-aws.civiform.dev for anyone wishing to see the UI.
 5. Click "Next"
