@@ -33,8 +33,8 @@ To add a localized string:
 
 1. Add the English string to [`messages`](https://github.com/civiform/civiform/blob/main/server/conf/i18n/messages). Include a comment above each line with extra context for the translators ([example](https://github.com/civiform/civiform/blob/ee16d08c04ab0e8b0c5bbaf9432718d5be4b164c/server/conf/i18n/messages#L34)).
 2. Add the key from the messages file to [MessageKey.java](https://github.com/civiform/civiform/blob/main/server/app/services/MessageKey.java)
-3. After merging your change, go to the [Transifex project](https://app.transifex.com/civiform/) and add a [context string](https://user-images.githubusercontent.com/30369272/239957567-5ddd5c42-4194-488a-9b1e-61cb4ec33c8b.png) to your new key. Your source string should appear on the dashboard within a few minutes after merging your change.
-4. If your string is not yet ready to be translated, apply the "locked" tag to it.
+3. After merging your change, go to the [Transifex project](https://app.transifex.com/civiform/). Your source string should appear on the dashboard within a few minutes after merging your change. Find your string and click "Edit Context" to open the [edit popup](https://github.com/user-attachments/assets/4fd49214-8adb-4a87-b736-24fad4e47d7c). Add the context string under "String Instructions". The context string should be the same text you added as a comment above the string in the `messages` file.
+4. If your string is not yet ready to be translated, type "locked" under "Tags" and hit enter to apply the locked tag.
 
 Notes:
 
