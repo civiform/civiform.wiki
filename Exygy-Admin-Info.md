@@ -49,7 +49,7 @@
 
 The translations process for our two vendors (gengo and e2f) is slightly different. When you submit an order to e2f, you will be placed on an email chain with the project manager who will update you about the status of the project. e2f translations generally take a couple of days to come through, but when they come in they are already marked as "Reviewed" in the system and PRs to `civiform` are generated automatically.
 
-Some gengo translations come in fast (a matter of hours) while others take longer. You will need to click "Reviewed" on all of these translations to generate a PR to `civiform` with these updates. You can bulk update translations with the "Reviewed" status by navigating to the Editor and clicking the ["Select All" checkbox](https://github.com/user-attachments/assets/80f0e9c2-b846-428d-a229-c6c42c2c3a03) at the top. You will need to do this for each language.
+Some gengo translations come in fast (a matter of hours) while others take longer. You will need to click "Reviewed" on all of these translations to generate a PR to `civiform` with these updates. You can bulk update translations with the "Reviewed" status by navigating to the Editor and clicking the ["Select All" checkbox](https://github.com/user-attachments/assets/80f0e9c2-b846-428d-a229-c6c42c2c3a03) at the top then [marking them as reviewed](https://github.com/user-attachments/assets/6fdce7ef-4a85-48f3-a20f-2324a2057521). You will need to do this for each language.
 
 ### Merging new translations
 
