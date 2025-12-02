@@ -62,6 +62,7 @@
 - [[Staging]]
 - [[Releasing]]
 - [[Existing Instances]]
+- [[Exygy admin info]]
 
 #### CiviForm Design System
 
