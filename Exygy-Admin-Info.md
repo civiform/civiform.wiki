@@ -17,8 +17,8 @@
 ## Managing Translations
 
 ### Submit the strings for translations
-1. Send strings for translations whenever the minimum is met for e2f ([$40 for Amharic](https://github.com/user-attachments/assets/8faf8097-c97c-42c7-95cf-01e39deb6334)). It is okay to send strings for translations sooner if the translations are more urgent.
-2. Navigate to Orders in [Transifex](https://app.transifex.com/civiform/orders/) and click "Order translations"
+Send strings for translations whenever the minimum is met for e2f ([$40 for Amharic](https://github.com/user-attachments/assets/8faf8097-c97c-42c7-95cf-01e39deb6334)). It is okay to send strings for translations sooner if the translations are more urgent.
+1. Navigate to Orders in [Transifex](https://app.transifex.com/civiform/orders/) and click "Order translations"
 3. Select "e2f" and click "Next"
 4. Select "Friendly" for Tone and "General" for Category. In the open text box paste:
 > Context strings are provided within the "String Instructions". 
