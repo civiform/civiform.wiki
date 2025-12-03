@@ -50,8 +50,8 @@ Two options for adding a dependency:
 ### npm install access denied
 If you are using a Github Codespace, you will not have the correct permissions for all the folders npm install needs. This error can be safely ignored. Simply grant yourself access to whichever directories are failing with `chmod`.
 
-### Webpack
-We use webpack to bundle our Javascript and dependencies. Sometimes it takes a bit of extra work to make webpack play nicely with dependencies. See [HTMX](https://github.com/civiform/civiform/blob/57299813079ca410f9fe425381524465052898e6/server/app/assets/javascripts/htmx.ts#L5) for an example.
+### Vite
+We use Vite to bundle our Javascript and Stylesheets dependencies.
 
 ## Questions?
 
