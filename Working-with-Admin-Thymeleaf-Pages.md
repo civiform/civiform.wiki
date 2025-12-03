@@ -297,7 +297,7 @@ public final class EditPageView extends AdminLayoutBaseView<EditPageViewModel> {
   @Override
   protected ImmutableList<String> getPageStylesheets() {
     return ImmutableList.of(
-      assetsFinder.path("path-to-webpack-asset/stylesheet.css"));
+      assetsFinder.path("path-to-bundler-asset/stylesheet.css"));
   }
 }
 ```
@@ -311,7 +311,7 @@ public final class EditPageView extends AdminLayoutBaseView<EditPageViewModel> {
   @Override
   protected ImmutableList<String> getPageBodyScripts() {
     return ImmutableList.of(
-      assetsFinder.path("path-to-webpack-asset/script-body.js"));
+      assetsFinder.path("path-to-bundler-asset/script-body.js"));
   }
 }
 ```
@@ -328,7 +328,7 @@ public final class EditPageView extends AdminLayoutBaseView<EditPageViewModel> {
   @Override
   protected ImmutableList<String> getPageHeadScripts() {
     return ImmutableList.of(
-      assetsFinder.path("path-to-webpack-asset/script-head.js"));
+      assetsFinder.path("path-to-bundler-asset/script-head.js"));
   }
 }
 ```
@@ -656,7 +656,7 @@ public abstract class CustomLayoutBaseView<TModel extends BaseViewModel> extends
   @Override
   protected final ImmutableList<String> getSiteStylesheets() {
     return ImmutableList.of(
-      assetsFinder.path("path-to-webpack-asset/stylesheet.css"));
+      assetsFinder.path("path-to-bundler-asset/stylesheet.css"));
   }
 }
 ```
@@ -670,7 +670,7 @@ public abstract class CustomLayoutBaseView<TModel extends BaseViewModel> extends
   @Override
   protected ImmutableList<String> getSiteBodyScripts() {
     return ImmutableList.of(
-      assetsFinder.path("path-to-webpack-asset/script-body.js"));
+      assetsFinder.path("path-to-bundler-asset/script-body.js"));
   }
 }
 ```
@@ -687,7 +687,7 @@ public abstract class CustomLayoutBaseView<TModel extends BaseViewModel> extends
   @Override
   protected ImmutableList<String> getSiteHeadScripts() {
     return ImmutableList.of(
-      assetsFinder.path("path-to-webpack-asset/script-head.js"));
+      assetsFinder.path("path-to-bundler-asset/script-head.js"));
   }
 }
 ```
