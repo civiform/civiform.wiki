@@ -27,18 +27,16 @@ Before adding any new dependency to CiviForm, contributors must create a Depende
 - `browser-test/package.json` will affect the browser tests
 - `test-support/package.json` will affect the test support module
 
-Two options for adding a dependecy:
-> 1. Manually add the package-name to the `package.json` you would like to add the dependency to and then run `npm install` from that module
+Two options for adding a dependency:
+> 1. Run `npm install <package-name>` for the module that you would like to add. Prefer this option. Use `--save-dev` for development dependencies.
 > **OR**
-> 2. Run `npm install <package-name>` from the module that you would like to add the dependency to
+> 2. Manually add the package-name to the `package.json` you would like to add the dependency to and then run `npm install` from that module.
+
 * Ensure the dependency is installed at the package level and not in the root of the project.
 * The associated 'package-lock.json' will update automatically.
-2. Update `webpack.config.js` with this dependency. The specific configuration depends on the dependency and will take some fiddling.
-3. If the dependency requires a stylesheet, [follow these instructions](https://github.com/civiform/civiform/wiki/Frontend-Development#how-to-import-a-new-stylesheet) to import the stylesheet
+2. If the dependency requires a stylesheet, [follow these instructions](https://github.com/civiform/civiform/wiki/Frontend-Development#how-to-import-a-new-stylesheet) to import the stylesheet.
 
-### Examples
-- [MapLibre](https://github.com/civiform/civiform/pull/10967/)
-- [HTMX Response Targets](https://github.com/civiform/civiform/pull/11644/)
+3. If importing the package from within a typescript file you are done. If there is a need to load a javascript file manually from an html page with a `script` tag, create a new entry in the `vite.config.js` rollupOptions->input.
 
 ## Adding a java dependency
 
