@@ -50,9 +50,6 @@ Two options for adding a dependency:
 ### npm install access denied
 If you are using a Github Codespace, you will not have the correct permissions for all the folders npm install needs. This error can be safely ignored. Simply grant yourself access to whichever directories are failing with `chmod`.
 
-### Vite
-We use Vite to bundle our Javascript and Stylesheets dependencies.
-
 ## Questions?
 
 If you have questions about the dependency process, ask in the **#eng-general** Slack channel.
