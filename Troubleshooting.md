@@ -35,36 +35,6 @@ docker system prune
 docker volume prune
 ```
 
-### "module not found" when running tests
-
-If you encounter an error like this:
-
-```
-[civiform-server] $ testOnly auth.CiviFormProfileTest
-
-Done in 1029ms.un tailwindCLI when packaging the application 1s
-[info] Typescript files changed. Recompiling...
-[info] compiling 17 Scala sources and 15 Java sources to /usr/src/server/target/scala-2.13/classes ...
-[info] compiling 1 Scala source and 55 Java sources to /usr/src/server/target/scala-2.13/classes ...
-[info] compiling 20 Scala sources and 529 Java sources to /usr/src/server/target/scala-2.13/classes ...
-[error] ERROR in ./app/assets/javascripts/preview.ts 6:17-39
-[error] Module not found: Error: Can't resolve 'markdown-it' in '/usr/src/server/app/assets/javascripts'
-[error]  @ ./app/assets/javascripts/admin_entry_point.ts 49:27-47
-[error] ERROR in /usr/src/server/app/assets/javascripts/preview.ts
-[error] ./app/assets/javascripts/preview.ts 3:28-41
-[error] [tsl] ERROR in /usr/src/server/app/assets/javascripts/preview.ts(3,29)
-[error]       TS2307: Cannot find module 'markdown-it' or its corresponding type declarations.
-[error]  @ ./app/assets/javascripts/admin_entry_point.ts 49:27-47
-[error] webpack compiled with 2 errors
-[info] To debug Webpack compilation run the following command from 'server' folder:
-[info]     npx webpack --config webpack.config.js --output-path /usr/src/server/target/web/dist
-[error] Webpack compilation failed. Check console to see compilation errors.
-[error] (Web-assets / mappings) Webpack compilation failed. Check console to see compilation errors.
-[error] Total time: 55 s, completed Nov 13, 2023, 9:29:11 PM
-```
-
-... it may be fixed by running `bin/build-dev`, and then quitting and restarting `bin/sbt-test`.
-
 ### IOError - could not create directory, `_global/inputStreams`
 
 I don't know why this happens.  I have a lot of info on the symptoms and a solution that seems to work.  Solution first - run this on your host machine (not in the container).  `rm -rf server/target/*`.  Seems scary but this is just output cache stuff.  Everything works fine once you do this.
