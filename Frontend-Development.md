@@ -74,7 +74,38 @@ Client-side code is bundled into a few bundle JS files and a CSS file. Our custo
 - uswds.bundle.js - loaded on all pages. Directly copied from `node_modules`. Entry point: `./node_modules/@uswds/uswds/dist/js/uswds.min.js`.
 - uswds.min.css - loaded on all pages. Consists of compiled CSS which Webpack builds from Sass. Entry point: [styles.scss](https://github.com/civiform/civiform/blob/main/server/app/assets/stylesheets/uswds/styles.scss).
 
-Bundling is done using [webpack](https://webpack.js.org/). Webpack config is [webpack.config.js](https://github.com/civiform/civiform/blob/main/server/webpack.config.js). Webpack bundling is part of the `bundleWebAssets` SBT task which is defined here: [WebAssetsBundler.scala](https://github.com/civiform/civiform/blob/main/server/project/WebAssetsBundler.scala).
+Bundling is done using [vite](https://vite.dev). Vite config is [vite.config.ts](https://github.com/civiform/civiform/blob/main/server/vite.config.ts).
+
+#### Serving Assets
+
+Assets are served from the main application or from the Vite Dev Server.
+
+#### When running with the Vite Dev Server
+
+When running in development mode (localhost) assets are served from the Vite Dev Server on port 5173. This is the default way when running `bin/run-dev`.
+
+- Vite will server assets on port 5173.
+- The first time you load a page you may see a `FOUC` (flash of unstyled content) while the Vite dev server finishes compiling files being requested. Subsequent page reloads will won't do this.
+- For best performance make sure you do `NOT` have caching disabled in your browser dev tools. Let Vite work for you.
+- Changes to scss and ts files in the application will automatically reload the browser on save. You can, but don't need to manually refresh the page.
+- The Play run hook in [server/project/BundlerDevServer](https://github.com/civiform/civiform/blob/main/server/project/BundlerDevServer.scala) is automatically called which starts the server with `npm run dev`.
+
+#### Running pre-compiled assets
+
+Production builds, browser tests, typescript tests, and unit tests are run against pre-bundled files from the main Civiform application on port 9000 with the rest of the files. You can run this mode locally by running `USE_BUNDLER_DEV_SERVER=false bin/run-dev`. This can be used in the event something isn't loading correctly, but should rarely be needed.
+
+- The Play run hook in [server/project/BundledAssetBuilder](https://github.com/civiform/civiform/blob/main/server/project/BundledAssetBuilder.scala) is automatically called which runs the `npm run build`.
+
+#### Manually Compiling Assets
+
+If you need to manually compile the assets, run:
+
+```bash
+cd ./server
+npm run build
+```
+
+
 
 ### Content Security Policy
 
