@@ -41,7 +41,7 @@ In this section, you'll set up a GitHub Codespace with VSCode and Intellij. VSCo
 
 ## VSCode (Recommended)
 
-1. [Install VSCode](https://code.visualstudio.com/)
+1. [Download and Install VSCode](https://code.visualstudio.com/Download)
 2. Open VSCode
 3. Click the "Extensions" tab on the left
 4. Install the "GitHub Codespaces" Extension ("GitHub.codespaces")
@@ -61,10 +61,15 @@ In this section, you'll set up a GitHub Codespace with VSCode and Intellij. VSCo
     ```
     source ~/.bashrc
     ```
-13. Start a local server
+13. If using a downloaded version of vscode, start a local server with
     ```
     bin/run-dev
     ```
+    If using the web version of vscode, start a local server with
+    ```
+    USE_BUNDLER_DEV_SERVER=false bin/run-dev
+    ```
+
 14. In a web browser, go to http://localhost:9000/ to view CiviForm
 
 15. To start a debugging session: 
