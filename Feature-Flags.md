@@ -8,11 +8,13 @@ Currently only boolean flags are supported.
 
 ## Use cases
 
-Feature flags can be used for:
+Feature flags should be used for:
 
 * Features that can't be completed in a single pull request
 * Features that need additional testing before being rolled out to production across all civic entities
 * Features that will be indefinitely config-controlled (for example `ALLOW_CIVIFORM_ADMIN_ACCESS_PROGRAMS` determines whether CiviForm admins are also program admins).
+
+Caveats: Feature flags are optional if you are creating a feature on a new page that is not accessible via the current UI. Engineers may also use their best judgement about if a feature flag should not be required in a given situation, but the TDD author and reviewer should come to a consensus in this case.
 
 ## Creating a feature flag
 
