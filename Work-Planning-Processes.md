@@ -13,7 +13,7 @@ This list is not meant to be comprehensive nor prescriptive, but serves as a sta
 
 ### Lead engineer
 * Do the initial technical investigation and write a TDD if one is needed.
-* Create a project for the epic in github using the [Epic Template](https://github.com/orgs/civiform/projects/15).
+* Create a project for the epic in github using the [Epic Template](https://github.com/orgs/civiform/projects/15) (ask Rocky if you'd like help creating the project).
 * Break down the engineering work into discreet issues that can be worked on in parallel.
 * Schedule biweekly sprint planning meetings with the other engineers in the group.
 * Invite product and/or design to biweekly meetings as needed for prioritization and other questions.
