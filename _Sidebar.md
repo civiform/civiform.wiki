@@ -5,7 +5,7 @@
 - [[New Full Time SWE Onboarding Material]]
 - [[Development Standards]]
 - [[Work Delivery Lifecycle]]
-- [[Sprint Planning Process]]
+- [[Work Planning Processes]]
 - [[Technical Design Doc Guidance]]
 - [[Technology Overview]]
 - [[Testing]]
