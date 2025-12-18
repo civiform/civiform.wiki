@@ -89,7 +89,7 @@ CiviForm relies on [renovate bot](https://github.com/renovatebot/renovate) to au
   - If dependency updates are still failing, pick at least one to look into during your oncall shift (feel free to look at more than one if you have time/interest).
   - Look at the logs for the job and/or run `bin/dev-show-trace-file` on the branch to see what is up.
   - If it's a small fix (will take you <1 day) or Playwright update where images changed for no actual reason, push a fix to the branch, and ask for an additional approval.
-  - For larger fixes, create a new GitHub issue for the dependency update and document your findings. Ping Nick so the issue gets added to our roadmap, mark the Renovate PR as "draft", and add a comment on the PR with the link to the new issue.
+  - For larger fixes, create a new GitHub issue for the dependency update and document your findings. Ping Rocky so the issue gets added to our roadmap, mark the Renovate PR as "draft", and add a comment on the PR with the link to the new issue.
 
 > [!NOTE]
 > **Do not merge terraform-related dependency updates without first manually exercising the code, we do not have automated tests for terraform/deployment configuration.** Feel free to close related PRs and file issues for performing the upgrade.
