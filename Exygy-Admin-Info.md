@@ -308,7 +308,7 @@ All of our demo sites (except staging currently) are hooked up to the same Auth0
 ## Add new community contributor
 In GitHub, go to the "civiform/civiform" project -> Settings -> Collaborators and teams -> Add people.  Give them the Triage role.  That'll send the person an invite.  Once they accept the invite, you can assign them to issues. 
 
-If you run into an issue where there are no more seats to add, ping Nick Burgan or another Exygy engineer to see if we can clear up a seat or need to add more.
+If you run into an issue where there are no more seats to add, ping Rocky or another Exygy engineer to see if we can clear up a seat or need to add more.
 
 ## Prevent new-contributor auto-replies from Github
 We have a [script](https://github.com/civiform/civiform/blob/main/.github/workflows/contributor_response.yml) that runs when a new contributor comments on a issue that comments on the same issue and directs them to our "How to get started" guide. This will respond to anyone who has never merged a commit, has not already commented on this issue, and is not on our "Ignore List". New full-time contributors should be added to the "Ignore List" to prevent these auto-replies. To add them to the Ignore List:
