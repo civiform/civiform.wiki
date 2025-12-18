@@ -26,6 +26,7 @@ CiviForm supports usage of Google Analytics through our `MEASUREMENT_ID` deploym
 10. Add `MEASUREMENT_ID=[GA tag id value]` to the deploy config for the demo site you're working on ([staging instance example](https://github.com/civiform/civiform-staging-deploy/blob/b739579ee0ae3c53d41df4c17dc1a05d5b3560fa/aws_staging_civiform_config.sh#L159)) and commit it to a branch
 11. Deploy the site from your branch using the [AWS Demo Deploy](https://github.com/civiform/civiform-staging-deploy/actions/workflows/aws_deploy_demo.yaml) action. Be sure to select the branch and the site you want to deploy to from the "Run workflow" dropdown.
 <img width="395" height="367" alt="image" src="https://github.com/user-attachments/assets/bf7a0da1-6035-47b0-b49c-025a0ed90da3" />
+
 12. After the site has successfully deployed, navigate back to your GA window and click "Test installation" which should still be in the upper right hand corner. If everything is hooked up correctly, you should receive a success message!
 13. Close the drawer and click "Next" on the main page
 14. Click "Continue to Home" to go to your GA dashboard!
