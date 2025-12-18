@@ -480,4 +480,4 @@ To learn more about how to make code contributions, head to [Technical contribut
 
 To learn about the CiviForm tech stack and standards, head to [Technology overview](https://github.com/civiform/civiform/wiki/Technology-overview) and [Development standards](https://github.com/civiform/civiform/wiki/Development-standards).
 
-Ready to start working on something? Go to our [Priority Backlog](https://github.com/orgs/civiform/projects/1/views/86) or the [Current Sprint](https://github.com/orgs/civiform/projects/1/views/68) and look for unassigned issues in the "Ready for development" column, or look for issues marked with the "Good first issue" label, and ping Nick Burgan and Shreya Chatterjee with what you're picking up!
+Ready to start working on something? Go to our [Priority Backlog](https://github.com/orgs/civiform/projects/1/views/86) or the [Current Sprint](https://github.com/orgs/civiform/projects/1/views/68) and look for unassigned issues in the "Ready for development" column, or look for issues marked with the "Good first issue" label, and ping Rocky and Shreya with what you're picking up!
