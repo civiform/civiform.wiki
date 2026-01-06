@@ -58,7 +58,8 @@ You should not change an existing key, because Transifex will overwrite the exis
 
 To remove a localized string
 1. Remove all usages.
-2. Remove the string from `MessageKey.java` and the `messages` files for all languages.
+2. Remove the string from `MessageKey.java` and the base `messages` file.
+3. After merging your PR, wait for Transifex to generate a new PR that deletes the string from all the language files. Carefully review this PR before merging as it might contain changes other than the ones you made (eg. updating language files with recently added english strings or translations that recently came through). Make sure all changes are okay before merging.
 
 ### Using localized strings
 
