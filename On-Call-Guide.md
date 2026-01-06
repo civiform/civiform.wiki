@@ -45,13 +45,14 @@ Check if there are any current urgent bugs. If there are, make sure you know wha
    * [pac4j security announcement mailing list](https://groups.google.com/g/pac4j-security)
 4. Check the [needs triage bugs](https://github.com/orgs/civiform/projects/1/views/50) that are created to make sure there aren't any P0s (daily)
    * If there is something that looks critical, post in #eng-prod-incidents or post in #eng-general if you aren't sure.
-5. Monitor staging deployments in the [#ci](https://app.slack.com/client/T01Q6PJQAES/C03UXPUEXU4) Slack channel. Investigate failed deployments and re-run if appropriate. (Note: our browser tests can be flakey and case deployments to fail. If this is the case, re-running the deployment will often fix the issue.)
-6. Check for dependency updates a few times per shift
+5. Once per shift, check Transifex to see if strings are ready to be sent for translation. See [Managing Translations](https://github.com/civiform/civiform/wiki/Exygy-Admin-Info#managing-translations) for detailed instructions.
+6. Monitor staging deployments in the [#ci](https://app.slack.com/client/T01Q6PJQAES/C03UXPUEXU4) Slack channel. Investigate failed deployments and re-run if appropriate. (Note: our browser tests can be flakey and case deployments to fail. If this is the case, re-running the deployment will often fix the issue.)
+7. Check for dependency updates a few times per shift
    Do your best to merge any passing dependency updates that come up during your shift. If there are broken updates, try to fix and merge at least one during your shift. See [Dependency updates](#dependency-updates) for more details and best practices.
    * Renovate PRs for [civiform/civiform](https://github.com/civiform/civiform/pulls/app%2Frenovate)
    * Renovate PRs for [civiform/civiform-staging-deploy](https://github.com/civiform/civiform-staging-deploy/pulls/app%2Frenovate)
    * Renovate PRs for [civiform/cloud-deploy-infra](https://github.com/civiform/cloud-deploy-infra/pulls/app%2Frenovate)
-7. Create an oncall issue for the next rotation using the [Oncall Issue Template](https://github.com/civiform/civiform/blob/main/.github/ISSUE_TEMPLATE/oncall-rotation.md) and close the oncall issue assigned to you.
+8. Create an oncall issue for the next rotation using the [Oncall Issue Template](https://github.com/civiform/civiform/blob/main/.github/ISSUE_TEMPLATE/oncall-rotation.md) and close the oncall issue assigned to you.
 
 #### Downstream production incident support
 
