@@ -2,11 +2,12 @@
 
 All existing durable jobs can be found in [`durablejobs/jobs`](https://github.com/civiform/civiform/tree/main/server/app/durablejobs/jobs)
 
-Durable jobs should generally be used for jobs that need to be recurring, although they can also be used for one time data updates that are too complex for evolutions (eg. updates to complex jsonb objects like `block_definitions` on the `programs` table). For simpler one time data updates, consider using an [evolution](https://github.com/civiform/civiform/wiki/Database#writing-database-evolutions).
+Durable jobs should generally be used for jobs that need to be recurring, although they can also be used for one time data updates that are too complex for evolutions (eg. updates to complex jsonb objects like `block_definitions` on the `programs` table). For simpler one time data updates, consider using an [evolution](https://github.com/civiform/civiform/wiki/Database#writing-database-evolutions).  If you need to use a one-time job, it will need to be a startup job.  There is no ability to create a job that only runs once after startup.
+The RUN_ONCE and RUN_ON_EACH_STARTUP types are only processed as the application starts.
 
 ## Adding a new Durable Job
 
-See https://github.com/civiform/civiform/pull/5956 as an example for how to create a new Durable Job. This PR shows all the different files that need to be modified/added for the job to work correctly.
+See https://github.com/civiform/civiform/pull/5956 as an example for how to create a new Durable Job. This PR shows all the different files that need to be modified/added for the job to work correctly.  See https://github.com/civiform/civiform/pull/12329 and https://github.com/civiform/civiform/pull/12365 for an example of how to create a one-time startup job.
 
 ### Naming new jobs
 
@@ -24,6 +25,14 @@ See https://github.com/civiform/civiform/pull/5956 as an example for how to crea
 We recommend scheduling jobs so that they won't run at the same time as other Durable Jobs. To do this, add a new `static final class` to [`RecurringJobExecutionTimeResolvers`](https://github.com/civiform/civiform/blob/256e6eccdd41ee48c2c4b5703a90d6753ac746f4/server/app/durablejobs/RecurringJobExecutionTimeResolvers.java#L4) that's different from other classes there. You can use those existing classes as examples for how to create a schedule that works for your job.
 
 When creating your new Durable Job and adding it to `DurableJobModule`, use the new class you've defined in `RecurringJobExecutionTimeResolvers` for the time resolver.
+
+### Tips
+
+- To build in rollback in the event of an error, make your job transactional.  
+- For easier troubleshooting, include logging.  
+- For better performance, consider batching.  
+
+See the one-time job example above for all of these. 
 
 ## Startup Jobs
 
