@@ -6,7 +6,7 @@
 # Epic Groups
 Engineers generally work on epics in groups of 2-3. One person in the group is the “lead”, meaning the person responsible for making sure progress is happening, answering general questions, etc. Leads can be any engineer working fulltime on the project including fellows.
 
-Generally, each epic has a lead and 1-2 support engineers working on it. Groups meet biweekly to plan out their goals and work for the sprint. Engineers can work on more than one epic at a time (eg. lead one epic and support another).
+Generally, each epic has a lead and 1-2 support engineers working on it. Groups meet every other week to plan out their goals and work for the sprint. Engineers can work on more than one epic at a time (eg. lead one epic and support another).
 
 ## Roles and responsibilities
 This list is not meant to be comprehensive nor prescriptive, but serves as a starting point for working in your groups. Roles can change throughout the course of the project. Feel free to adjust as you see fit!
@@ -15,8 +15,8 @@ This list is not meant to be comprehensive nor prescriptive, but serves as a sta
 * Do the initial technical investigation and write a TDD if one is needed.
 * Create a project for the epic in github using the [Epic Template](https://github.com/orgs/civiform/projects/15) (ask Rocky if you'd like help creating the project).
 * Break down the engineering work into discreet issues that can be worked on in parallel.
-* Schedule biweekly sprint planning meetings with the other engineers in the group.
-* Invite product and/or design to biweekly meetings as needed for prioritization and other questions.
+* Schedule sprint planning meetings every other week with the other engineers in the group.
+* Invite product and/or design to sprint planning meetings as needed for prioritization and other questions.
 * Serve as the primary point of contact for design and product questions.
 * Attend monthly full team meetings to update product and design on the progress of the epic.
 * Give updates on where you are with the epic, estimate on remaining work, and notify of any blockers.
@@ -26,7 +26,7 @@ This list is not meant to be comprehensive nor prescriptive, but serves as a sta
 * Track the feature flag process – make sure the flag is deprecated and removed when appropriate.
 
 ### Support engineer
-* Attend biweekly sprint planning meetings scheduled by the lead.
+* Attend sprint planning meetings scheduled by the lead.
 * Work with the lead to define sprint goals.
 * Pick up and make progress on issues within the sprint.
 * Keep the lead up to date on the status of your work.
