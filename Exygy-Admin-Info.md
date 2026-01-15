@@ -16,11 +16,26 @@
 
 ## Managing Translations
 
-### Submit the strings for translations
-Send strings for translations whenever the minimum is met for e2f ([$40 for Amharic](https://github.com/user-attachments/assets/8faf8097-c97c-42c7-95cf-01e39deb6334)). It is okay to send strings for translations sooner if the translations are more urgent.
+### Check if strings are ready to be sent for translations
+For translations provided by e2f, there is a minimum order price which varies per language. We generally only want to send strings for translations once this minimum is met. An exception to this is if there are strings that need to be translated more urgently. In that situation, we do not need to check if the minimum has been met and we can go ahead and [submit the strings for translations](#submit-the-strings-for-translations).
+
+To check if the minimum is met:
 1. Navigate to Orders in [Transifex](https://app.transifex.com/civiform/orders/) and click "Order translations"
-3. Select "e2f" and click "Next"
-4. Select "Friendly" for Tone and "General" for Category. In the open text box paste:
+2. Select "e2f" and click "Next"
+3. Select anything for Tone and Category and click "Next" (we are not actually ordering the translations so this doesn't matter).
+4. Select "All" under Resources and click "Next"
+5. Click the "Amharic" checkbox to see if the minimum ($40) is met. We use Amharic as the benchmark because it is tied for the highest minimum with Somali and it's at the top of the list so it's easy to click on.
+6. If the minimum has _not_ been met you will see a green $40 next to a crossed out price. Example:
+<img width="490" height="140" alt="image" src="https://github.com/user-attachments/assets/3c3d0c6a-7ec0-498d-9d09-fd73919140e0" />
+
+7. If the minimum has not been met, you're done! Exit out of the window.
+8. If the minimum has been met, follow the steps below to [submit the strings for translations](#submit-the-strings-for-translations)
+
+### Submit the strings for translations
+Send strings for translations whenever the minimum price is met for e2f. Follow the steps above to check if [the minimum price has been met](#check-if-strings-are-ready-to-be-sent-for-translations). It is okay to send strings for translations sooner if the translations are more urgent.
+1. Navigate to Orders in [Transifex](https://app.transifex.com/civiform/orders/) and click "Order translations"
+2. Select "e2f" and click "Next"
+3. Select "Friendly" for Tone and "General" for Category. In the open text box paste:
 > Context strings are provided within the "String Instructions". 
 
 > If using an apostrophe (') for a translation, two should be used ('') to ensure it displays correctly in the application.
