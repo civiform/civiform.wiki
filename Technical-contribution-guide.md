@@ -20,7 +20,9 @@ This is a guide for making technical contributions to CiviForm.
 
 If you haven't already, please **read our** [**code of conduct**](https://github.com/civiform/civiform/blob/main/code\_of\_conduct.md)**.**
 
-Join the conversation in the [CiviForm Slack workspace](https://app.slack.com/client/T01Q6PJQAES/C01R3BWAL1E).
+Join the conversation in the [CiviForm Slack workspace](https://app.slack.com/client/T01Q6PJQAES/C01R3BWAL1E). Channels relevant to engineering are prepended with `#eng-`.
+
+>To join the fun, search for channels prepended with `#fun-` :smile:
 
 To set up your environment and learn how to run a local CiviForm server and tests, see [Getting started.](https://github.com/civiform/civiform/wiki/Getting-started)
 
