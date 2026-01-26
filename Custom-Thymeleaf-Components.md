@@ -107,3 +107,11 @@ Typically when looping through events to process children you want to skip the f
 Thymeleaf's handles events via positional index. So when looping over children if something is removed or added the positioning is now different. You could handle calculating the position number, but that can get complicated. It's often recommended to process elements backwards to avoid needing to worry about the shifting index.
 
 An alternative is to do a forward pass to extract needed information into a custom data modal, and build up a new IModal instance. This works better when building replacements to complex element structures and is how most of the `views.tags.*ModelProcessor`'s do it. 
+
+### Why no Custom Attribute Processors
+
+Haven't need any yet.
+
+### Code Completion
+
+IntelliJ can use custom xsd's in order to provide code completion hints for custom elements. The plumbing is in place so new ones just need to be created under the [server/schemas](https://github.com/civiform/civiform/tree/main/server/schemas) folder and linked to in [cf-schema-root.xsd](https://github.com/civiform/civiform/blob/main/server/schemas/cf-schema-root.xsd)
