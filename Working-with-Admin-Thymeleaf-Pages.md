@@ -224,10 +224,10 @@ public final class EditPageView extends AdminLayoutBaseView<EditPageViewModel> {
   public EditPageView(
       TemplateEngine templateEngine,
       ThymeleafModule.PlayThymeleafContextFactory playThymeleafContextFactory,
-      AssetsFinder assetsFinder,
+      BundledAssetsFinder bundledAssetsFinder,
       ProfileUtils profileUtils,
       SettingsManifest settingsManifest) {
-    super(templateEngine, playThymeleafContextFactory, settingsManifest, assetsFinder, profileUtils);
+    super(templateEngine, playThymeleafContextFactory, settingsManifest, bundledAssetsFinder, profileUtils);
   }
 
   @Override
@@ -297,7 +297,7 @@ public final class EditPageView extends AdminLayoutBaseView<EditPageViewModel> {
   @Override
   protected ImmutableList<String> getPageStylesheets() {
     return ImmutableList.of(
-      assetsFinder.path("path-to-bundler-asset/stylesheet.css"));
+      bundledAssetsFinder.path("path-to-bundler-asset/stylesheet.css"));
   }
 }
 ```
@@ -311,7 +311,7 @@ public final class EditPageView extends AdminLayoutBaseView<EditPageViewModel> {
   @Override
   protected ImmutableList<String> getPageBodyScripts() {
     return ImmutableList.of(
-      assetsFinder.path("path-to-bundler-asset/script-body.js"));
+      bundledAssetsFinder.path("path-to-bundler-asset/script-body.js"));
   }
 }
 ```
@@ -328,7 +328,7 @@ public final class EditPageView extends AdminLayoutBaseView<EditPageViewModel> {
   @Override
   protected ImmutableList<String> getPageHeadScripts() {
     return ImmutableList.of(
-      assetsFinder.path("path-to-bundler-asset/script-head.js"));
+      bundledAssetsFinder.path("path-to-bundler-asset/script-head.js"));
   }
 }
 ```
@@ -601,17 +601,17 @@ Layouts do not have a separate ViewModel.
 
 ```java
 public abstract class CustomLayoutBaseView<TModel extends BaseViewModel> extends BaseView<TModel> {
-    protected final AssetsFinder assetsFinder;
+    protected final BundledAssetsFinder bundledAssetsFinder;
     protected final ProfileUtils profileUtils;
 
   public CustomLayoutBaseView(
       TemplateEngine templateEngine,
       ThymeleafModule.PlayThymeleafContextFactory playThymeleafContextFactory,
       SettingsManifest settingsManifest,
-      AssetsFinder assetsFinder,
+      BundledAssetsFinder bundledAssetsFinder,
       ProfileUtils profileUtils) {
     super(templateEngine, playThymeleafContextFactory, settingsManifest);
-    this.assetsFinder = checkNotNull(assetsFinder);
+    this.bundledAssetsFinder = checkNotNull(bundledAssetsFinder);
     this.profileUtils = checkNotNull(profileUtils);
   }
 
@@ -656,7 +656,7 @@ public abstract class CustomLayoutBaseView<TModel extends BaseViewModel> extends
   @Override
   protected final ImmutableList<String> getSiteStylesheets() {
     return ImmutableList.of(
-      assetsFinder.path("path-to-bundler-asset/stylesheet.css"));
+      bundledAssetsFinder.path("path-to-bundler-asset/stylesheet.css"));
   }
 }
 ```
@@ -670,7 +670,7 @@ public abstract class CustomLayoutBaseView<TModel extends BaseViewModel> extends
   @Override
   protected ImmutableList<String> getSiteBodyScripts() {
     return ImmutableList.of(
-      assetsFinder.path("path-to-bundler-asset/script-body.js"));
+      bundledAssetsFinder.path("path-to-bundler-asset/script-body.js"));
   }
 }
 ```
@@ -687,7 +687,7 @@ public abstract class CustomLayoutBaseView<TModel extends BaseViewModel> extends
   @Override
   protected ImmutableList<String> getSiteHeadScripts() {
     return ImmutableList.of(
-      assetsFinder.path("path-to-bundler-asset/script-head.js"));
+      bundledAssetsFinder.path("path-to-bundler-asset/script-head.js"));
   }
 }
 ```
