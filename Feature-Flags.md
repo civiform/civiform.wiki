@@ -117,7 +117,7 @@ Once the feature is fully baked (typically a few weeks), change the default valu
 6. In browser tests, remove any calls to `enableFeatureFlag` or `disableFeatureFlag`, because the flag can no longer be overridden. Remove any browser tests that were only testing the disabled case.
 7. Submit a pull request with the above changes, and include release notes that explain what feature is being enabled by default. Link the pull request to the feature flag's lifecycle tracking GitHub issue.
 8. Remove the feature flag from any deploy instance config files in [`civiform-staging-deploy`](https://github.com/civiform/civiform-staging-deploy) ([example PR](https://github.com/civiform/civiform-staging-deploy/pull/300))
-9. Update the [tracking sheet](https://docs.google.com/spreadsheets/d/149xPiY0WMLAE5be51pvznyytfGVRTzu4QqrBs427DaA/edit#gid=0).
+9. Update the [tracking sheet](https://docs.google.com/spreadsheets/d/108Eu308VwDxDRmnX2_nrVbMT0xCTDgvr7JZubx4k6e0/edit?gid=1467551878#gid=1467551878).
 
 ## Removing a feature flag
 
@@ -131,7 +131,7 @@ Once the feature flag has been deprecated in production for a month, remove the 
 6. Run `bin/generate-settings-manifest` or `bin/fmt` to regenerate `SettingsManifest`, which will remove the feature flag getter.
 7. Do a code search across all CiviForm repositories for the feature flag, with and without underscores (e.g. [org:civiform -path:/server-environment-variables/ my_feature_enabled OR myfeatureenabled](https://github.com/search?q=org%3Aciviform+-path%3A%2Fserver-environment-variables%2F+my_feature_enabled+OR+myfeatureenabled&type=code), to make sure you have cleaned up all mentions.
 8. Submit a pull request with the above changes, and include release notes that explain that the feature flag is being removed. Link the pull request to the feature flag's lifecycle tracking GitHub issue, and close it out when the pull request is submitted.
-9. Update the [tracking sheet](https://docs.google.com/spreadsheets/d/149xPiY0WMLAE5be51pvznyytfGVRTzu4QqrBs427DaA/edit#gid=0).
+9. Update the [tracking sheet](https://docs.google.com/spreadsheets/d/108Eu308VwDxDRmnX2_nrVbMT0xCTDgvr7JZubx4k6e0/edit?gid=1467551878#gid=1467551878).
 
 ## Probers
 
