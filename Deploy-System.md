@@ -772,6 +772,30 @@ To unlock, run:
  terraform -chdir=cloud/aws/templates/aws_oidc force-unlock LOCK_ID
 
 ```
+## Terraform state out-of-sync
+
+While working on a health check for our AWS Managed Prometheus (issue https://github.com/civiform/civiform/issues/6117), I accidentally deployed to staging using the config for personal account. I manually deleted all the extra 'melanie-dev' resources that had been created in AWS. However, I ended up deleting a secret that we need for our staging account. As a result, when the AWS staging deploy job ran this morning, we got the following Terraform error:
+
+"│ Error: creating Secrets Manager Secret (exygy-civiform_esri_arcgis_api_token): operation error Secrets Manager: CreateSecret, https response error StatusCode: 400, RequestID: 6c0aa74f-0e7a-4af7-98d2-1f02653f4125, InvalidRequestException: You can't create this secret because a secret with this name is already scheduled for deletion."
+
+See the full deploy job [logs here](https://github.com/civiform/civiform-staging-deploy/actions/runs/21472303412/job/61847626602).
+
+As a response, I manually restored the accidentally-deleted secret in AWS. However, on the next run of the deploy action, we got an error saying it couldn't create the secret because it already exists. Interestingly, when we inspected the terraform state file in the backend S3 bucket, we saw that the secret was completely missing. This is because when terraform attempts to create a resource and fails, it removes the resource from its state file.
+
+The solution was as follows:
+
+On my local machine, I pulled the latest from the civiform-staging-deploy repo.
+I made sure that my local credentials were set to the staging account.
+I ran bin/deploy --config=aws_staging_civiform_config.sh so that it would fill in the checkout directory with latest from cloud-deploy-infra.
+In bin/lib/checkout.sh, I made the checkout::initialize() function return 0 first thing so that it wouldn't replace the checkout directory when I next deployed. We didn't want it to replace the custom code that we needed to insert into the terraform script.
+Then, I added an import block in the checkout code (In checkout/cloud/aws/templates/aws_oidc/secrets.tf in this case). This would force Terraform to update the latest state for the missing secret. The code I added was:
+import {
+  to = aws_secretsmanager_secret.esri_arcgis_api_token_secret
+  identity = {
+  "arn" = "arn:aws:secretsmanager:us-east-1:305584670637:secret:exygy-civiform_esri_arcgis_api_token-RUqHnM"
+  }
+}
+I ran bin/deploy again and the secret was imported into the terraform state. This means that Terraform didn't try to create the secret anymore.
 
 # Docker Deploys (On pause)
 
