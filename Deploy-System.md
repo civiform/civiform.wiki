@@ -784,18 +784,20 @@ As a response, I manually restored the accidentally-deleted secret in AWS. Howev
 
 The solution was as follows:
 
-On my local machine, I pulled the latest from the civiform-staging-deploy repo.
-I made sure that my local credentials were set to the staging account.
-I ran bin/deploy --config=aws_staging_civiform_config.sh so that it would fill in the checkout directory with latest from cloud-deploy-infra.
-In bin/lib/checkout.sh, I made the checkout::initialize() function return 0 first thing so that it wouldn't replace the checkout directory when I next deployed. We didn't want it to replace the custom code that we needed to insert into the terraform script.
-Then, I added an import block in the checkout code (In checkout/cloud/aws/templates/aws_oidc/secrets.tf in this case). This would force Terraform to update the latest state for the missing secret. The code I added was:
+1. On my local machine, I pulled the latest from the civiform-staging-deploy repo.
+2. I made sure that my local credentials were set to the staging account.
+3. I ran bin/deploy --config=aws_staging_civiform_config.sh so that it would fill in the checkout directory with latest from cloud-deploy-infra.
+4. In bin/lib/checkout.sh, I made the checkout::initialize() function return 0 first thing so that it wouldn't replace the checkout directory when I next deployed. We didn't want it to replace the custom code that we needed to insert into the terraform script.
+5. Then, I added an import block in the checkout code (In checkout/cloud/aws/templates/aws_oidc/secrets.tf in this case). This would force Terraform to update the latest state for the missing secret. The code I added was:
+```
 import {
   to = aws_secretsmanager_secret.esri_arcgis_api_token_secret
   identity = {
   "arn" = "arn:aws:secretsmanager:us-east-1:305584670637:secret:exygy-civiform_esri_arcgis_api_token-RUqHnM"
   }
 }
-I ran bin/deploy again and the secret was imported into the terraform state. This means that Terraform didn't try to create the secret anymore.
+```
+6. I ran bin/deploy again and the secret was imported into the terraform state. This means that Terraform didn't try to create the secret anymore.
 
 # Docker Deploys (On pause)
 
