@@ -14,25 +14,10 @@ Add the CiviForm Shared Google Calendar. Contact Rocky Fine on Slack to get adde
 #### Ensure you have visibility into comms
 
 * Join the CiviForm public Slack org (https://civiform.slack.com), [join link](https://join.slack.com/t/civiform/shared\_invite/zt-niap7ys1-RAICICUpDJfjpizjyjBr7Q)
-* Subscribe to email alerts for new bugs filed in the [issue tracker](https://github.com/civiform/civiform/issues). Click on "Watch/Unwatch" button at the top of the [civiform repo page](https://github.com/civiform/civiform), select "Custom" and select "Issues".
 * Ensure that you are receiving emails to civiform-technical@googlegroups.com and are not catching them in email filters.
 * Subscribe to the [Play Framework security announcement group](https://groups.google.com/g/play-framework-security)
 * Subscribe to the [OpenJDK security announcement mailing list](https://mail.openjdk.java.net/mailman/listinfo/vuln-announce)
 * Subscribe to the [pac4j security announcement mailing list](https://groups.google.com/g/pac4j-security)
-
-### Preparing for your shift
-
-Things to do before each on-call shift starts.
-
-#### Setup dev environment
-
-Ensure your CiviForm development environment is set up and working. Pull in the latest changes to the `main` branch if yours is out of date. Follow instructions for [getting started](https://github.com/civiform/civiform/wiki/Getting-started) with a dev environment.
-
-#### Review current bug triage list
-
-We use GitHub issues for tracking work on CiviForm. [Issues tagged with the 'bug' label](https://github.com/civiform/civiform/issues?q=is%3Aissue+is%3Aopen+label%3Abug) track known bugs.
-
-Check if there are any current urgent bugs. If there are, make sure you know what the state of response is (check in with the previous on-caller).
 
 ### On-call responsibilities
 
@@ -43,8 +28,7 @@ Check if there are any current urgent bugs. If there are, make sure you know wha
    * [Play Framework security announcement group](https://groups.google.com/g/play-framework-security)
    * [Codecov](https://about.codecov.io/security-update)
    * [pac4j security announcement mailing list](https://groups.google.com/g/pac4j-security)
-4. Check the [needs triage bugs](https://github.com/orgs/civiform/projects/1/views/50) that are created to make sure there aren't any P0s (daily)
-   * If there is something that looks critical, post in #eng-prod-incidents or post in #eng-general if you aren't sure.
+4. Make a weeks worth of progress (4 days) on an issue from the [On Call board](https://github.com/orgs/civiform/projects/1/views/95), a broken dependency update, or a more urgent issue if one was assigned to you from the EM or PM.
 5. Once per shift, check Transifex to see if strings are ready to be sent for translation. See [Managing Translations](https://github.com/civiform/civiform/wiki/Exygy-Admin-Info#managing-translations) for detailed instructions.
 6. Monitor staging deployments in the [#ci](https://app.slack.com/client/T01Q6PJQAES/C03UXPUEXU4) Slack channel. Investigate failed deployments and re-run if appropriate. (Note: our browser tests can be flakey and case deployments to fail. If this is the case, re-running the deployment will often fix the issue.)
 7. Check for dependency updates a few times per shift
@@ -56,17 +40,11 @@ Check if there are any current urgent bugs. If there are, make sure you know wha
 
 #### Downstream production incident support
 
-The top priority for the on-caller is addressing urgent needs from downstream deployments of CiviForm. An urgent need is an outage, privacy, or security incident caused by bugs in the CiviForm application or deployment code. When an incident occurs it may not be clear what the root cause is and whether or not it is ultimately the responsibility of the upstream project to resolve it. Assume it is though until proven otherwise.
+The top priority for the on-caller is addressing urgent needs from downstream deployments of CiviForm. An urgent need is an outage, privacy, or security incident caused by bugs in the CiviForm application or deployment code. When an incident occurs it may not be clear what the root cause is and whether or not it is ultimately the responsibility of the upstream project to resolve it. Assume it is though until proven otherwise. 
 
-Incidents may be reported in a variety of ways. Since they're coming from civic entities and not Google or Exygy internal staff or tooling we have limited control over this. At a minimum you should monitor:
+The EM and PM will monitor incoming bugs and issues reported by governments and may ask you to look into something. Your primary responsibility with respect to incident response is to ensure resolution as is appropriate. That does **NOT** mean you are solely responsible for implementing fixes. Pull in other engineers and delegate fixes to whoever is most able to help as necessary.
 
-* Bugs filed in the GitHub issues tracker
-* Emails to civiform-technical@googlegroups.com
-* The CiviForm Slack channel, particularly #engineering and #general
-
-Whatever the mechanism of reporting the incident, ensure there is an issue tagged `bug` for it in GitHub issues. **Throughout your investigation into the issue, ensure public visibility in the resolution by updating the issue with your progress.**
-
-Tip: Your primary responsibility with respect to incident response is to triage and ensure resolution as is appropriate. That does **NOT** mean you are solely responsible for implementing fixes. Delegate fixes to whoever is most able to help as necessary.
+When you are assigned an issue, make sure there is an issue tagged `bug` for it in GitHub issues. **Throughout your investigation into the issue, ensure public visibility in the resolution by updating the issue with your progress.**
 
 #### Security vulnerability fixes
 
@@ -87,7 +65,7 @@ CiviForm relies on [renovate bot](https://github.com/renovatebot/renovate) to au
 - Try not to approve multiple things that are editing the same config (e.g. server/package.json) as it is likely to become not mergeable when other changes go in and will need renovate to refresh it.
 - Broken dependency updates:
   - Failures often happen because the docker/package manager limits are hit so try re-running the failed jobs first.
-  - If dependency updates are still failing, pick at least one to look into during your oncall shift (feel free to look at more than one if you have time/interest).
+  - If dependency updates are still failing, pick at least one to look into during your oncall shift if you are not working on another on-call issue(feel free to look at more than one if you have time/interest).
   - Look at the logs for the job and/or run `bin/dev-show-trace-file` on the branch to see what is up.
   - If it's a small fix (will take you <1 day) or Playwright update where images changed for no actual reason, push a fix to the branch, and ask for an additional approval.
   - For larger fixes, create a new GitHub issue for the dependency update and document your findings. Ping Rocky so the issue gets added to our roadmap, mark the Renovate PR as "draft", and add a comment on the PR with the link to the new issue.
