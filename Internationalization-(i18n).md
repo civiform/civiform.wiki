@@ -42,6 +42,11 @@ Notes:
 * Do not touch the other `messages.xx` files, such as `messages.tl`. Transifex will update these files automatically when translations are available. In the meantime, all languages will fall back to English strings.
 * Single quotes/apostrophes in strings [must be escaped](https://www.playframework.com/documentation/2.8.x/JavaI18N#Notes-on-apostrophes) with a second single quote. For example, to produce `can't`, write `can''t` in the messages file.
 
+### Transifex update reminder slack message
+There is a github workflow that can notify you if you merge a PR that includes a change to the messages file. If you'd like to be included in these notifications, make a PR to add your Github username and Slack member id to the [mapping in the workflow](https://github.com/civiform/civiform/blob/main/.github/workflows/translations_context_remider.yaml#L23). You can find your Slack member id in your profile here:
+
+<img width="370" height="641" alt="Screenshot 2026-02-10 at 12 13 44 PM" src="https://github.com/user-attachments/assets/7e920c70-f8d8-4e57-a153-f8595692d793" />
+
 ### Changing existing strings
 
 You should not change an existing string, because Transifex will overwrite the existing translations with the new English version. Instead:
