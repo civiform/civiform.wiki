@@ -35,23 +35,6 @@ Make sure to add `localstack` and `azurite` to `/etc/hosts` prior to trying file
 
 ## Maps Questions
 
-Enable the maps question feature flag by including `MAP_QUESTION_ENABLED=true` in your `docker-compose.dev.yml` file:
-
-```
-  civiform:
-    build: .
-    volumes: *sbt-volumes
-    stdin_open: true # docker run -i
-    tty: true # docker run -t
-    restart: always
-+    environment:
-+      - MAP_QUESTION_ENABLED=true
-    ports:
-      - 9000:9000
-      - 8457:8457
-      - 50000:50000
-```
-
 Use the mock-web-services [GeoJSON Endpoint](https://github.com/civiform/civiform/wiki/Mock-Web-Services#geojson-endpoint) when creating a new map question:
 
 ```
