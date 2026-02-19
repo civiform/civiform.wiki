@@ -352,9 +352,9 @@ For more information view the [backend data model page](../system-design/backend
 | Column                 | Type      | Nullable | Properties  | Description                                         |
 | ---------------------- | --------- | -------- | ----------- | --------------------------------------------------- |
 | id                     | bigint    | not null | PRIMARY KEY |                                                     |
-| name                   | varchar   |          |             | Name of the file as stored in the file bucket.  |
+| name                   | varchar   |          |             | [Name of the file](https://github.com/civiform/civiform/blob/main/server/app/services/cloud/ApplicantFileNameFormatter.java) as stored in the file bucket. The name contains info about the applicant which is used as an acl. |
 | original_file_name     | varchar   |          |             | Used primarily for Azure since files are stored as UUIDs. See [this](https://github.com/civiform/civiform/commit/e08dfcc97d9b0f630a21e8bdcced840426702f22) |
-| acls                   | jsonb     |          |             | Set which admins for a particular program have access to this file. See [this](https://github.com/civiform/civiform/blob/main/server/app/auth/StoredFileAcls.java) |
+| acls                   | jsonb     |          |             | Set which admins for a particular program, and applicants have access to this file. See [this](https://github.com/civiform/civiform/blob/main/server/app/auth/StoredFileAcls.java) |
 
 <details><summary>Indexes</summary>
 
