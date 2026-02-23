@@ -169,7 +169,7 @@ In a transaction be careful reading a data object, calling methods that are like
 
 * Our code doesn't fully use Transactions as they should be so don't expect to see them everywhere they should be.
 * When adding Transactions you may need to keep in mind the above for any code paths you're using.
-* There are lots of Transaction examples in [EbeanInvariantTest] (https://github.com/civiform/civiform/blob/main/server/test/repository/EbeanInvariantTest.java) if you want more examples, though they include a lot of atypical situations.
+* There are lots of Transaction examples in [EbeanInvariantTest](https://github.com/civiform/civiform/blob/main/server/test/repository/EbeanInvariantTest.java) if you want more examples, though they include a lot of atypical situations.
 
 
 # Detailed background info
