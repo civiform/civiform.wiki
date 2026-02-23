@@ -279,7 +279,7 @@ This table operates on database triggers for processing application status chang
 | status\_last\_modified\_time           | timestamp |          |             | The time when the status was last updated or set. This column is updated using database update statements at the ApplicationEventRepository. |
 | submission\_duration   | interval  |          |             | Calculated as (submit\_time - create\_time). See [this](https://github.com/civiform/civiform/blob/14d4399f1be2ce3b40cb8bb6f0f66cf3faf90610/server/conf/evolutions/default/50.sql#L5) |
 | is\_admin              | boolean   |          |             | Indicates if the application belongs to an admin, used as part of the program preview features. See [this](https://github.com/civiform/civiform/pull/5135) for more details. |
-
+| original_applicant_id  | bigint    |          |             | After an account merge, indicates the original applicant ID that submitted the applications.
 <details><summary>Indexes</summary>
 
 * `applications_pkey` PRIMARY KEY, btree (id)
