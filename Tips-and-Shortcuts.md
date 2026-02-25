@@ -1,7 +1,6 @@
 # Tips and Shortcuts
 
 ## Useful Tools
-* [Graphite.dev](http://graphite.dev) is a layer on top of git that lets you stack PRs
 * [Sourcegraph.com](http://sourcegraph.com) is a different UI for searching code on GitHub that some prefer to GitHub's search.
 
 ## Custom Search Engines
