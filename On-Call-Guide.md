@@ -1,3 +1,16 @@
+### Table of Contents
+
+- [Onboarding](#onboarding)
+  - [Join the GitHub repo](#join-the-github-repo)
+  - [Ensure you have visibility into comms](#ensure-you-have-visibility-into-comms)
+
+- [On-call responsibilities](#on-call-responsibilities)
+  - [Downstream production incident support](#downstream-production-incident-support)
+  - [Security vulnerability fixes](#security-vulnerability-fixes)
+  - [Dependency updates](#dependency-updates)
+    - [Best practices for dependency updates](#best-practices-for-dependency-updates)
+  - [Upgrading demo sites](#upgrading-demo-sites)
+
 ### Onboarding
 Exygy engineers are responsible for on-call shifts, and Google.org and Civic Entity engineers can opt-in to the rotation. To get added to the rotation, contact Rocky Fine on Slack.
 
