@@ -3,7 +3,6 @@
 - [Onboarding](#onboarding)
   - [Join the GitHub repo](#join-the-github-repo)
   - [Ensure you have visibility into comms](#ensure-you-have-visibility-into-comms)
-
 - [On-call responsibilities](#on-call-responsibilities)
   - [Downstream production incident support](#downstream-production-incident-support)
   - [Security vulnerability fixes](#security-vulnerability-fixes)
