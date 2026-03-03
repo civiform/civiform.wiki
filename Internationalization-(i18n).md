@@ -47,8 +47,6 @@ There is a github workflow that will notify you in the slack channel [#translati
 
 <img width="370" height="641" alt="Screenshot 2026-02-10 at 12 13 44 PM" src="https://github.com/user-attachments/assets/7e920c70-f8d8-4e57-a153-f8595692d793" />
 
-Once that is added, make sure to join the slack channel [#translations-notifs](https://civiform.slack.com/archives/C0ADUSNLBQ8). Notifications will be posted in that channel.
-
 ### Changing existing strings
 
 You should not change an existing string, because Transifex will overwrite the existing translations with the new English version. Instead:
