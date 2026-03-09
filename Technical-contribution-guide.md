@@ -33,17 +33,7 @@ If you update this header you need to update the link in .github/workflows/contr
 -->
 ## Community contributors (not part of Exygy, Google, or a Civic Entity)
 
-> [!WARNING]
-> We do not accept pull requests from bots or automated by AI. If we believe a pull request to fall into this category it will be closed.
-
-We welcome community contributions!
-
-If you are interested in contributing to CiviForm, join our Slack workspace via [this link](https://join.slack.com/t/civiform/shared_invite/zt-32ms7w4yv-Sj1b3jCAtzPcv~7WbiU7SA), then send a message to our [#community-contributors](https://civiform.slack.com/archives/C07S691HDU0) channel. Include the GitHub Issue you'd like to work on and a note about your interest in CiviForm and one of the Community Contributor Stewards will get back to you. 
-
-Issues with the [good first issue](https://github.com/civiform/civiform/issues?q=is%3Aopen+label%3A%22good+first+issue%22+no%3Aassignee) label are a good starting point for people new to the project.
-
-Once approved to work on the issue you will need to fork the repo and submit pull requests via the fork. 
-
+We are not currently accepting community contributors. If you've contributed in the past, and would like to again, please send a message in the #community-contributors Slack channel.
 
 ## Issue tracking
 
