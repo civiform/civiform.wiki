@@ -1,8 +1,8 @@
-Feature flags control a feature or behavior dynamically at runtime. They are built on top of the [configuration variable](https://github.com/civiform/civiform/wiki/Server-configuration-variables) system and add:
+Feature flags control a feature or behavior dynamically at runtime. They are ADMIN_WRITEABLE or ADMIN_READABLE configuration variables that are built on top of the [configuration variable](https://github.com/civiform/civiform/wiki/Server-configuration-variables) system and add:
 
 * The ability for admins to override at runtime
 * The ability to set the flag in unit tests
-* The ability to set the flag in browser tests
+* The ability to set the flag in browser tests (only ADMIN_WRITEABLE)
 
 Currently only boolean flags are supported.
 
@@ -21,7 +21,7 @@ Caveats: Feature flags are optional if you are creating a feature on a new page 
 1. Create a Github issue using the [Feature Flag template](https://github.com/civiform/civiform/issues/new?template=feature_flag.md) to track the lifecycle of your flag.
 2. Add the flag to the `"Experimental"` section of [env-var-docs.json](https://github.com/civiform/civiform/blob/main/server/conf/env-var-docs.json).
    * The name should end in `_ENABLED`, e.g. `MY_FEATURE_ENABLED`. If your flag is removing a feature, it should be named following the pattern `REMOVE_FEATURE_ENABLED`. Don't use `DISABLED` in the flag name as this can cause confusion with the various override mechanisms.
-   * Set `mode` to `ADMIN_WRITEABLE` or `ADMIN_READABLE` depending on whether you want admins to be able to change the value on the admin settings page within CiviForm.
+   * Set `mode` to `ADMIN_WRITEABLE` or `ADMIN_READABLE` depending on whether you want admins to be able to change the value on the admin settings page within CiviForm. `ADMIN_WRITEABLE` is more commonly used.
    * Set `description` to a short explanation of the feature. If the feature is not ready for production use, prefix the description with `(NOT FOR PRODUCTION USE)`.
    * Set `type` to `bool`.
 3. Run `bin/generate-settings-manifest` or `bin/fmt` to regenerate `SettingsManifest.java`, which will create a `getMyFeatureEnabled` method.
@@ -33,7 +33,7 @@ Caveats: Feature flags are optional if you are creating a feature on a new page 
    my_feature_enabled = ${?MY_FEATURE_ENABLED}
    ```
 
-5. Submit a pull request with the above changes, and include release notes that explain the purpose of the feature flag. Link the pull request to the lifecycle tracking GitHub issue.
+5. Submit a pull request with the above changes, and include release notes that explain the purpose of the feature flag. Link the pull request to the lifecycle tracking GitHub issue. The feature flag should be created in an individual PR, separate from any implementation.
 
 ## Using a feature flag in code
 
@@ -45,11 +45,11 @@ Wherever you want to use the flag to control your code:
 
 ## Overriding a feature flag
 
-Initially, the feature flag will take the `false` value you set in `feature-flags.conf` above across all environments. You'll want to override its value to exercise your new feature as you implement it.
+Initially, the feature flag will take the `false` value you set in `feature-flags.conf` above across all environments. You'll want to enable the feature flag to test your new feature as you implement it.
 
 ### Settings page
 
-In any CiviForm environment, you can set a feature flag from the settings page within the CiviForm admin site. Click on the gear icon in the top right to go to `/admin/settings` (e.g. <http://localhost:9000/admin/settings> when running locally) and find your feature flag to toggle its value.
+In any CiviForm environment, you can set an ADMIN_WRITEABLE feature flag from the settings page within the CiviForm admin site. Click on the gear icon in the top right to go to `/admin/settings` (e.g. <http://localhost:9000/admin/settings> when running locally) and find your feature flag to toggle its value.
 
 ### Overrides API
 
@@ -69,7 +69,7 @@ When writing unit tests, you should cover cases with the flag both on and off. T
   when(settingsManifest.getMyFeatureEnabled()).thenReturn(true);
   ```
 
-* If your code under tests uses a `Request`, add the flag and its value as a CiviForm setting:
+* If your code under test uses a `Request`, add the flag and its value as a CiviForm setting:
 
   ```java
   Request request = fakeRequestBuilder().addCiviFormSetting("MY_FEATURE_ENABLED", "true").build();
@@ -77,51 +77,52 @@ When writing unit tests, you should cover cases with the flag both on and off. T
 
 ### Browser tests
 
-To set the state of a flag in a browser test, call one of two utility functions in [support/index.js](https://github.com/civiform/civiform/blob/main/browser-test/src/support/index.ts):
+To set the state of an ADMIN_WRITEABLE flag in a browser test, call one of two utility functions in [support/index.ts](https://github.com/civiform/civiform/blob/main/browser-test/src/support/index.ts):
 
 * `disableFeatureFlag(page, flagName)`
 * `enableFeatureFlag(page, flagName)`
 
 These functions call the override API described above to set the feature flag state in the CiviForm instance.
 
-When writing browser tests, copy an existing test, keeping the same setup, screenshots, etc. Put that copy behind the feature flag and include the new functionality.  Once we remove the flag, we can replace the old test with the new.
+When writing browser tests, copy an existing test, keeping the same setup, screenshots, etc. Put that copy behind the feature flag and include the new functionality. Once we remove the flag, we can replace the old test with the new.
 
 ### Environments
 
 The feature flag can be overridden at the config level for specific environments.
 
-* In `application.dev.conf` for local/dev environments (e.g. `bin/run-dev`).
+* In `application.dev.conf` for local/dev environments (e.g. `bin/run-dev`)
 * In `application.dev-browser-tests.conf` for browser tests (prefer to override per test)
 * In `application.test.conf` for unit tests (prefer to override per test)
 * In `aws_staging_civiform_config.sh` and similar scripts within [civiform-staging-deploy](https://github.com/civiform/civiform-staging-deploy/tree/main) for CiviForm staging and demo environments that have `export ALLOW_ADMIN_WRITEABLE=true` set, which allows feature flags to be overridden.
 
 ## Releasing your feature
 
-Once your feature is ready to release:
+Releasing your feature takes 3 distinct steps with a month waiting period in between each: releasing your feature for testing, releasing your feature for production, and removing your feature flag.
+
+Keep the epic [tracking sheet](https://docs.google.com/spreadsheets/d/108Eu308VwDxDRmnX2_nrVbMT0xCTDgvr7JZubx4k6e0/edit?gid=1467551878#gid=1467551878) and the feature flag's lifecycle tracking GitHub issue updated with every step of releasing your feature.
+
+### Releasing your feature for testing
 
 1. Coordinate with Shreya Chatterjee to organize a bug bash.
-2. Update our epic [tracking sheet](https://docs.google.com/spreadsheets/d/108Eu308VwDxDRmnX2_nrVbMT0xCTDgvr7JZubx4k6e0/edit?gid=1467551878#gid=1467551878).
-3. Enable the feature flag in [dev](https://github.com/civiform/civiform/blob/main/server/conf/application.dev.conf), our [AWS Staging instance](https://github.com/civiform/civiform-staging-deploy/blob/main/aws_staging_civiform_config.sh), our [CiviForm eng testing instance](https://github.com/civiform/civiform-staging-deploy/blob/main/civiform_eng_civiform_config.sh) so that prober tests will pass, and our [CiviForm QA instance](https://github.com/civiform/civiform-staging-deploy/blob/main/qa_civiform_config.sh) for QA testing. (Note: browser tests inherit settings from `application.dev.conf` so there is no need to also enabled the feature flag in `application.dev-browser-tests.conf`. You will likely need to add explicit calls to disable the feature flag to legacy tests.)
-4. Coordinate with Shreya Chatterjee to announce the new feature to CEs so that they can enable it in their staging and then prod environments.
-5. Think through the rollback plan for this feature -- if a government enables the feature flag and uses the feature, then disables the feature flag, what will be the consequences? Call these out in the release notes when you release to production if it makes sense to do so.
+- Former bug bashes and templates for creating a bug bash can be found in our [google drive](https://drive.google.com/drive/folders/10hjzyLL36fXinp72lHkcLjXaie36F3uu?usp=drive_link)
+- Fix any P0 bugs discovered during the bug bash.
+2. Enable the feature flag in [dev](https://github.com/civiform/civiform/blob/main/server/conf/application.dev.conf), our [AWS Staging instance](https://github.com/civiform/civiform-staging-deploy/blob/main/aws_staging_civiform_config.sh), our [CiviForm eng testing instance](https://github.com/civiform/civiform-staging-deploy/blob/main/civiform_eng_civiform_config.sh) so that prober tests will pass, and our [CiviForm QA instance](https://github.com/civiform/civiform-staging-deploy/blob/main/qa_civiform_config.sh) for QA testing. (Note: browser tests inherit settings from `application.dev.conf` so there is no need to also enable the feature flag in `application.dev-browser-tests.conf`. You will likely need to add explicit calls to disable the feature flag to legacy tests.)
+3. Coordinate with Shreya Chatterjee to demo the feature in Product Design Committee and announce that the feature is ready for testing in CEs' testing environments.
+- Communicate the rollback plan for this feature - if a government enables the feature flag and uses the feature, then disables the feature flag, what will be the consequences? Call these out in PDC while demo-ing.
+4. After one month in the development environments and available for testing with CEs, you can move on to releasing the feature to production.
 
-## Deprecating a feature flag
-
-Once the feature is fully baked (typically a few weeks), change the default value of the flag to true. This launches the feature for all CEs unless they have explicitly disabled it in their environment config.
-
+### Releasing your feature to production
 1. Confirm with Shreya Chatterjee that CEs are ready for the flag to be turned on by default.
-2. Remove the `RequestHeader` parameter from `SettingsManifest#getYourFeatureFlag` method and all its usages. The easiest way to do this is to use your IDE's refactor method signature function, then remove the request parameter from the call to `getBool`. The `bin/fmt` command will do this automatically (via `bin/generate-settings-manifest`) after the next step, but it's easier to do the refactor first while the code compiles.
-3. In `env-var-docs.json`, change the `mode` for the feature flag from `ADMIN_WRITEABLE` to `ADMIN_READABLE` if needed. This removes the ability to change the value on the admin settings page within CiviForm. If the flag was in the "Experimental" section of `env-var-docs.json`, move it up into the "Feature Flags" section.
-4. Remove any now-unused `Request` objects from call sites to fix unused warnings that will cause compilation to fail. You may have to traverse up the call stack recursively.
-5. In `feature-flags.conf`, change the default value of the flag from `false` to `true`. This determines the default value if a CE has not overridden it in their deployment config.
-6. In browser tests, remove any calls to `enableFeatureFlag` or `disableFeatureFlag`, because the flag can no longer be overridden. Remove any browser tests that were only testing the disabled case.
-7. Submit a pull request with the above changes, and include release notes that explain what feature is being enabled by default. Link the pull request to the feature flag's lifecycle tracking GitHub issue.
-8. Remove the feature flag from any deploy instance config files in [`civiform-staging-deploy`](https://github.com/civiform/civiform-staging-deploy) ([example PR](https://github.com/civiform/civiform-staging-deploy/pull/300))
-9. Update the [tracking sheet](https://docs.google.com/spreadsheets/d/108Eu308VwDxDRmnX2_nrVbMT0xCTDgvr7JZubx4k6e0/edit?gid=1467551878#gid=1467551878).
+2. In `env-var-docs.json`, change the `mode` for the feature flag from `ADMIN_WRITEABLE` to `ADMIN_READABLE` if needed. This removes the ability to change the value on the admin settings page within CiviForm. 
+3. If the flag was in the "Experimental" section of `env-var-docs.json`, move it up into the "Feature Flags" section.
+4. Run the `bin/fmt` command to remove the `RequestHeader` parameter from `SettingsManifest#getYourFeatureFlag` method (via `bin/generate-settings-manifest`) and remove the `RequestHeader` parameter from all the usages of the `SettingsManifest#getYourFeatureFlag` method. 
+5. In browser tests, remove any calls to `enableFeatureFlag` or `disableFeatureFlag`, because the flag can no longer be overridden. Remove any browser tests that were only testing the disabled case.
+6. Change the default value of the flag to true in `feature-flags.conf`. This launches the feature for all CEs unless they have explicitly disabled it in their environment config. At this point, you can remove the code that enables the feature flag in individual development environments (step 2 above).
+7. Submit a pull request with the above changes, and include in the Release Notes that this feature is now enabled by default and the effects. Link the pull request to the feature flag's lifecycle tracking GitHub issue.
+8. Update the [tracking sheet](https://docs.google.com/spreadsheets/d/108Eu308VwDxDRmnX2_nrVbMT0xCTDgvr7JZubx4k6e0/edit?gid=1467551878#gid=1467551878).
+9. After one month with the feature enabled by default, you can move on to removing the feature flag.
 
-## Removing a feature flag
-
-Once the feature flag has been deprecated in production for a month, remove the flag fully:
+### Removing your feature flag
 
 1. Confirm with Shreya Chatterjee that CEs are ready for the flag to be removed.
 2. Remove all usages of the `SettingsManifest` feature flag getter from the codebase.
