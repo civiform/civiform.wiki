@@ -441,6 +441,14 @@ You can find more documentation on debugging Playwright in this [BrowserStack gu
 - During debugging, a separate window will open which allows you to play and pause the browser test.
 - `await page.pause()` is particularly useful. If you add it to the test you're debugging, then it acts as a breakpoint and always pauses the test at that line. You can then step over each call to manually move the browser test through the test. At any pause point, you can also manually inspect the DOM. 
 
+### Debugging flaky browser tests
+
+It is common for tests to fail in GitHub runs but not locally.  We believe this is often due to resource loading latency induced by real web environments as compared to a fast local system.
+
+Most flakes are usually due to not waiting for the page to load.
+
+To reproduce you can explicitly add throttling to simulate latency, and also automatically run the test several times.
+
 ### Debugging failed GitHub actions
 
 On failure, a test video of the browser test will be uploaded to the Artifacts
