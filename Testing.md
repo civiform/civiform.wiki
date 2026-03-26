@@ -449,9 +449,12 @@ Most flakes are usually due to not waiting for the page to load.
 
 To reproduce you can explicitly add throttling to simulate latency
 
-[src](https://github.com/civiform/civiform/tree/6fb1a0eb08eb98bc5614963716e6a91b89308d50/browser-test/src)/[support](https://github.com/civiform/civiform/tree/6fb1a0eb08eb98bc5614963716e6a91b89308d50/browser-test/src/support)
-/civiform_fixtures.ts
+[browser-test/src/support/civiform_fixtures.ts](https://github.com/civiform/civiform/blob/6fb1a0eb08eb98bc5614963716e6a91b89308d50/browser-test/src/support/civiform_fixtures.ts#L132)
 ```
+import {throttle} from './helpers'
+
+.......
+
 throttle(100) // Add this, param is ms.
 
 // Run the Test
