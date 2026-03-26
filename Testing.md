@@ -455,7 +455,7 @@ import {throttle} from './helpers'
 
 .......
 
-throttle(100) // Add this, param is ms.
+throttle(page, 100) // Add this, param is ms.
 
 // Run the Test
 await use(page)
