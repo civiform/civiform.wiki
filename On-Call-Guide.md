@@ -70,6 +70,8 @@ CiviForm's dependencies are mostly listed in the [`build.sbt` file](https://gith
 
 CiviForm relies on [renovate bot](https://github.com/renovatebot/renovate) to automatically detect new versions of dependencies and create pull requests to update them. It is the on-call engineer's responsibility to review and merge these pull requests.
 
+Unless an update is an urgent security patch, it has a minimum release age of 3 days.  This will show as a yellow dot in the dependency dashboard and means that we should wait 3 days before reviewing and merging that update.  Because of Renovate's rate limiting, it sometimes won't update the stability check, meaning that the update may seem to be in a waiting period long after 3 days.  In that case, we can ignore the check and proceed with merging the update.
+
 ##### Best practices for dependency updates
 - **Do not simply approve and merge every pull request renovate bot creates.** While in most cases passing CI checks indicates the change is acceptable, that is not always the case and more diligence is required ([here's an example](https://github.com/civiform/civiform/pull/2130#discussion\_r834714183)).
 - Be sure you understand what is being updated before approving. Scan the release notes and pay close attention to deprecated things or breaking changes. If need be, get in touch with the broader engineering team to help evaluate a given PR.
