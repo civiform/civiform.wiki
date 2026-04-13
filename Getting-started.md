@@ -427,7 +427,7 @@ The [Testing guide](https://github.com/civiform/civiform/wiki/Testing#functional
 
 # Creating fake data
 
-To create Questions and Programs that use them, you need to log in as a "Program and CiviForm Admin" through http://localhost:9000/loginForm .
+To create Questions and Programs that use them, you need to log in as a "Program and CiviForm Admin" through the "DevTools" button in the homepage http://localhost:9000/programs
 
 You can return to that screen to switch to a Guest user and back again to an Admin as needed.
 
