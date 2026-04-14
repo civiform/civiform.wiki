@@ -360,6 +360,7 @@ For more information view the [backend data model page](../system-design/backend
 
 * `files_pkey` PRIMARY KEY, btree (id)
 * `index_file_names` UNIQUE, btree (name)
+* `index_file_name_prefix_pattern` UNIQUE, btree (name varchar_pattern_ops)
 
 </details>
 
