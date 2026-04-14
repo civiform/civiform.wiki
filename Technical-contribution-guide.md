@@ -62,16 +62,6 @@ git fetch origin
 git checkout -b your_username/dev-branch-description origin/main
 ```
 
-For community contributors, fork the repo into your namespace, then:
-```sh
-git clone git@github.com:<username>/civiform
-git remote add upstream git@github.com:civiform/civiform
-git fetch upstream
-git checkout -b dev-branch-description upstream/main
-```
-
-Then start making your changes. In general, smaller commits that make "one" logical change are easier to manage and change as development progresses. The 'Commit Guidelines' section in [this guide](https://git-scm.com/book/en/v2/Distributed-Git-Contributing-to-a-Project) has more discussion on commit best practices. The repository is configured such that all commits in a pull request are squashed into one commit when the pull request is merged so having many commits poses no issues.
-
 When you make a change, the change initially is 'unstaged'. To package a change into a commit you need to instruct git to 'stage' the change. See [this guide](https://git-scm.com/book/en/v2/Git-Basics-Recording-Changes-to-the-Repository) for details on staged vs unstaged changes.
 
 ```sh
@@ -111,10 +101,6 @@ If you need to make any changes before merging into main, first get any new comm
 
 ```sh
 git pull
-```
-Or for community contributors on a fork:
-```sh
-git pull upstream
 ```
 
 Make the desired changes.  Then stage and package them into another commit:
@@ -380,6 +366,5 @@ This group will be volunteers from the group of CiviForm developers who will rev
 
 * All non-trivial PRs should have at least two reviewers from the CiviForm engineering team.
 * Take extra care in reviewing these PRs to ensure they do not introduce vulnerabilities, such as XSS and SQL injection.
-* You will need to add people who would like to tackle issues to the [Community Contributors](https://github.com/orgs/civiform/teams/community-contributors/members) team.
 * When someone pings @civiform/community-contributor-stewards to have their PR reviewed, assign two people from the civiform/developers team to review it.
 * Ensure the PR mentions the issue it addresses. When the PR is merged, close the issue and move the status to "Done".
