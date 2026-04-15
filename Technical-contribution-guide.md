@@ -354,7 +354,7 @@ While do not currently support a third party framework for stacking PRs, we have
 - Checkout the child branch again and run `git rebase --onto main branch-1` to make main the new base of your child branch.
 - Hooray you’re done! Your child branch should now only have the new relevant commits on top of main.
 
-Tip: To keep your child branches in sync with their parent branches (or to keep everything in sync with main), you can use `git rebase <base-branch> --update-refs`. Run this on your newest child branch and it will update all branches underneath it. You can set this to the default behavior by running `git config --global rebase.updateRefs true`. For more info on `—update-refs` checkout [this article](https://andrewlock.net/working-with-stacked-branches-in-git-is-easier-with-update-refs/) and [this article](https://dev.to/onepoint/git-update-refs-in-a-nutshell-574c).
+Tip: To keep your child branches in sync with their parent branches (or to keep everything in sync with main), you can use `git rebase <base-branch> --update-refs`. Run this on your newest child branch and it will update all branches underneath it. You can set this to the default behavior by running `git config --global rebase.updateRefs true`. For more info on `—update-refs` review [this article](https://andrewlock.net/working-with-stacked-branches-in-git-is-easier-with-update-refs/) and [this article](https://dev.to/onepoint/git-update-refs-in-a-nutshell-574c).
 
 ## Getting up to speed
 
