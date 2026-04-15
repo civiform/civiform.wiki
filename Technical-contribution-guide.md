@@ -345,59 +345,16 @@ You can do Tip #2 on your own PRs through the same process of selection the chec
 
 ### "Stack" PRs
 
-While we do not currently support a third party framework for stacking PRs, we have some recommended git workflows to allow you to work on additional changes on top of a PR that is already up for review:
-1. Make sure the branch associated with your PR (we’ll call this “Branch 1”) is up to date with main by running:
-```sh
-git checkout main
-git pull
-git checkout branch-1
-git merge main
-```
-2. From Branch 1, checkout a new branch (we’ll call this “Branch 2”)
-```sh
-git checkout -b branch-2
-```
-3. Run `git log` on Branch 2 to confirm you have the most recent commits from main + the commits from Branch 1
-4. Work on Branch 2 like normal
-    - Tip: If you don’t care about your commit history, it will make your life easier later to keep all your changes under one commit. After your first commit, you can use `git commit --amend` to continue updating the same commit.
-    - Tip: Avoid rebasing on or merging main to Branch 2 — it can mess with your commit history and make things more difficult later on. Also avoid rebasing on or merging any changes you make to Branch 1 if you can.
-5. After your Branch 1 PR has been merged to main, pull it down to your local main and checkout a new branch (we’ll call this “Branch 3” from there.
-```sh
-git checkout main
-git pull
-git checkout -b branch-3
-```
-6. You can run git log again to make sure all the changes you expect are on Branch 3.
-7. Now we need to cherry-pick the commits you want from Branch 2 over to Branch 3:
-```sh
-# get the relevant commit hashes from Branch 2
-git checkout branch-2
-git log
+While do not currently support a third party framework for stacking PRs, we have some recommended git workflows to allow you to work on additional changes on top of a PR that is already up for review:
 
-# copy the hashes from the oldest and newest commits that you want to move over from the list that prints out
+- Make sure the branch associated with your PR is up to date with main.
+- From the branch associated with your PR (the “parent” branch), checkout a new branch (the “child” branch).
+- Work on the child branch like normal.
+- After your parent branch has been merged to main, pull it down to your local main.
+- Checkout the child branch again and run `git rebase --onto main branch-1` to make main the new base of your child branch.
+- Hooray you’re done! Your child branch should now only have the new relevant commits on top of main.
 
-git checkout branch-3
-git cherry-pick <oldest-hash-to-include>^..<newest-hash-to-include>
-```
-    - Note: if you leave out the `^` in `git cherry-pick <oldest-hash-to-include>^..<newest-hash-to-include>` it will exclude the starting hash
-    - If you only have one commit to move over, run `git cherry-pick <single-commit-hash>`
-    - If you’re moving multiple commits, this will apply them one by one onto Branch 3.
-8. Hooray you’re done! Branch 3 should only have the relevant commits on top of main.
-
-Tip: If you regret your choices and wish you had kept all your changes to one commit, you can abort your cherry-pick and squash your commits down to one commit on Branch 2:
-
-```sh
-git cherry-pick abort
-git checkout branch-2
-git log
-
-# copy the commit hash from the most recent commit that you DO NOT want to include
-
-git rebase -i <most-recent-hash-to-exclude>
-```
-This will open a menu where you can decide what to do with each commit. Leave "pick" for the first commit, and update the action for all other commits to "f". This stands for "fixup" and will squash that commit into the first one and discard the commit message.
-
-After completing your Interactive Rebase, follow the steps above to cherry-pick the single commit over to Branch 3.
+Tip: To keep your child branches in sync with their parent branches (or to keep everything in sync with main), you can use `git rebase <base-branch> --update-refs`. Run this on your newest child branch and it will update all branches underneath it. You can set this to the default behavior by running `git config --global rebase.updateRefs true`. For more info on `—update-refs` checkout [this article](https://andrewlock.net/working-with-stacked-branches-in-git-is-easier-with-update-refs/) and [this article](https://dev.to/onepoint/git-update-refs-in-a-nutshell-574c).
 
 ## Getting up to speed
 
