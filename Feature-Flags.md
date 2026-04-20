@@ -97,7 +97,7 @@ The feature flag can be overridden at the config level for specific environments
 
 ## Releasing your feature
 
-Releasing your feature takes 3 distinct steps with a month waiting period in between each: releasing your feature for testing, releasing your feature for production, and removing your feature flag.
+Releasing your feature takes 3 distinct steps with a month waiting period in between each: releasing your feature for testing, deprecating your feature flag, and removing your feature flag.
 
 Keep the epic [tracking sheet](https://docs.google.com/spreadsheets/d/108Eu308VwDxDRmnX2_nrVbMT0xCTDgvr7JZubx4k6e0/edit?gid=1467551878#gid=1467551878) and the feature flag's lifecycle tracking GitHub issue updated with every step of releasing your feature.
 
@@ -107,24 +107,25 @@ Keep the epic [tracking sheet](https://docs.google.com/spreadsheets/d/108Eu308Vw
 - Former bug bashes and templates for creating a bug bash can be found in our [google drive](https://drive.google.com/drive/folders/10hjzyLL36fXinp72lHkcLjXaie36F3uu?usp=drive_link)
 - Fix any P0 bugs discovered during the bug bash.
 2. Enable the feature flag in [dev](https://github.com/civiform/civiform/blob/main/server/conf/application.dev.conf), our [AWS Staging instance](https://github.com/civiform/civiform-staging-deploy/blob/main/aws_staging_civiform_config.sh), our [CiviForm eng testing instance](https://github.com/civiform/civiform-staging-deploy/blob/main/civiform_eng_civiform_config.sh) so that prober tests will pass, and our [CiviForm QA instance](https://github.com/civiform/civiform-staging-deploy/blob/main/qa_civiform_config.sh) for QA testing. (Note: browser tests inherit settings from `application.dev.conf` so there is no need to also enable the feature flag in `application.dev-browser-tests.conf`. You will likely need to add explicit calls to disable the feature flag to legacy tests.)
-3. Coordinate with Shreya Chatterjee to demo the feature in Product Design Committee and announce that the feature is ready for testing in CEs' testing environments.
+4. If the flag was in the "Experimental" section of `env-var-docs.json`, move it up into the "Feature Flags" section and remove the "NOT FOR PRODUCTION USE" warning.
+5. Coordinate with Shreya Chatterjee to demo the feature in Product Design Committee and announce that the feature is ready for testing in.
 - Communicate the rollback plan for this feature - if a government enables the feature flag and uses the feature, then disables the feature flag, what will be the consequences? Call these out in PDC while demo-ing.
-4. After one month in the development environments and available for testing with CEs, you can move on to releasing the feature to production.
+6. After one month in the development environments and available for testing with governments, confirm that governments have had it enabled for testing in both testing and production environments, then move on to deprecating your feature flag.
 
-### Releasing your feature to production
-1. Confirm with Shreya Chatterjee that CEs are ready for the flag to be turned on by default.
+### Deprecating your feature flag
+
+1. Confirm with Shreya Chatterjee that governments are ready for the flag to be turned on by default.
 2. In `env-var-docs.json`, change the `mode` for the feature flag from `ADMIN_WRITEABLE` to `ADMIN_READABLE` if needed. This removes the ability to change the value on the admin settings page within CiviForm. 
-3. If the flag was in the "Experimental" section of `env-var-docs.json`, move it up into the "Feature Flags" section.
-4. Run the `bin/fmt` command to remove the `RequestHeader` parameter from `SettingsManifest#getYourFeatureFlag` method (via `bin/generate-settings-manifest`) and remove the `RequestHeader` parameter from all the usages of the `SettingsManifest#getYourFeatureFlag` method. 
-5. In browser tests, remove any calls to `enableFeatureFlag` or `disableFeatureFlag`, because the flag can no longer be overridden. Remove any browser tests that were only testing the disabled case.
-6. Change the default value of the flag to true in `feature-flags.conf`. This launches the feature for all CEs unless they have explicitly disabled it in their environment config. At this point, you can remove the code that enables the feature flag in individual development environments (step 2 of `Releasing your feature for testing`).
-7. Submit a pull request with the above changes, and include in the Release Notes that this feature is now enabled by default and the effects. Link the pull request to the feature flag's lifecycle tracking GitHub issue.
-8. Update the [tracking sheet](https://docs.google.com/spreadsheets/d/108Eu308VwDxDRmnX2_nrVbMT0xCTDgvr7JZubx4k6e0/edit?gid=1467551878#gid=1467551878).
-9. After one month with the feature enabled by default, you can move on to removing the feature flag.
+3. Run the `bin/fmt` command to remove the `RequestHeader` parameter from `SettingsManifest#getYourFeatureFlag` method (via `bin/generate-settings-manifest`) and remove the `RequestHeader` parameter from all the usages of the `SettingsManifest#getYourFeatureFlag` method. 
+4. In browser tests, remove any calls to `enableFeatureFlag` or `disableFeatureFlag`, because the flag can no longer be overridden. Remove any browser tests that were only testing the disabled case.
+5. Change the default value of the flag to true in `feature-flags.conf`. This launches the feature for all governments unless they have explicitly disabled it in their environment config. At this point, you can remove the code that enables the feature flag in individual development environments (step 2 of `Releasing your feature for testing`).
+6. Submit a pull request with the above changes, and include in the Release Notes that this feature is now enabled by default and the effects. Link the pull request to the feature flag's lifecycle tracking GitHub issue.
+7. Update the [tracking sheet](https://docs.google.com/spreadsheets/d/108Eu308VwDxDRmnX2_nrVbMT0xCTDgvr7JZubx4k6e0/edit?gid=1467551878#gid=1467551878).
+8. After one month with the feature enabled by default, you can move on to removing the feature flag.
 
 ### Removing your feature flag
 
-1. Confirm with Shreya Chatterjee that CEs are ready for the flag to be removed.
+1. Confirm with Shreya Chatterjee that governments are ready for the flag to be removed.
 2. Remove all usages of the `SettingsManifest` feature flag getter from the codebase.
 3. Remove any now-unused `SettingsManifest` objects/parameters to fix unused warnings that will cause compilation to fail.
 4. Remove the feature flag from `env-var-docs.json`.
