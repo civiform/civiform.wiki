@@ -110,7 +110,7 @@ Keep the epic [tracking sheet](https://docs.google.com/spreadsheets/d/108Eu308Vw
 4. If the flag was in the "Experimental" section of `env-var-docs.json`, move it up into the "Feature Flags" section and remove the "NOT FOR PRODUCTION USE" warning.
 5. Coordinate with Shreya Chatterjee to demo the feature in Product Design Committee and announce that the feature is ready for testing in.
 - Communicate the rollback plan for this feature - if a government enables the feature flag and uses the feature, then disables the feature flag, what will be the consequences? Call these out in PDC while demo-ing.
-6. After one month in the development environments and available for testing with governments, confirm that governments have had it enabled for testing in both testing and production environments, then move on to deprecating your feature flag.
+6. After two releases (apx one month) in the development environments and available for testing with governments, confirm that governments have it enabled in both testing and production environments, then move on to deprecating your feature flag.
 
 ### Deprecating your feature flag
 
@@ -121,7 +121,7 @@ Keep the epic [tracking sheet](https://docs.google.com/spreadsheets/d/108Eu308Vw
 5. Change the default value of the flag to true in `feature-flags.conf`. This launches the feature for all governments unless they have explicitly disabled it in their environment config. At this point, you can remove the code that enables the feature flag in individual development environments (step 2 of `Releasing your feature for testing`).
 6. Submit a pull request with the above changes, and include in the Release Notes that this feature is now enabled by default and the effects. Link the pull request to the feature flag's lifecycle tracking GitHub issue.
 7. Update the [tracking sheet](https://docs.google.com/spreadsheets/d/108Eu308VwDxDRmnX2_nrVbMT0xCTDgvr7JZubx4k6e0/edit?gid=1467551878#gid=1467551878).
-8. After one month with the feature enabled by default, you can move on to removing the feature flag.
+8. After two releases (apx one month) with the feature enabled by default, you can move on to removing the feature flag.
 
 ### Removing your feature flag
 
