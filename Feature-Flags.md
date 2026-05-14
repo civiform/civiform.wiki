@@ -99,7 +99,7 @@ The feature flag can be overridden at the config level for specific environments
 
 Releasing your feature takes 3 distinct steps with a month waiting period in between each: releasing your feature for testing, deprecating your feature flag, and removing your feature flag.
 
-Keep the epic [tracking sheet](https://docs.google.com/spreadsheets/d/108Eu308VwDxDRmnX2_nrVbMT0xCTDgvr7JZubx4k6e0/edit?gid=1467551878#gid=1467551878) and the feature flag's lifecycle tracking GitHub issue updated with every step of releasing your feature.
+Keep the feature flag [tracking sheet](https://docs.google.com/spreadsheets/d/1QYGrfpZvthu58HFutbE_-9kz-JVtp4AuCkCI3dsTbvs/edit?pli=1&gid=1720642859#gid=1720642859) and the feature flag's lifecycle tracking GitHub issue updated with every step of releasing your feature.
 
 ### Releasing your feature for testing
 
@@ -120,7 +120,7 @@ Keep the epic [tracking sheet](https://docs.google.com/spreadsheets/d/108Eu308Vw
 4. In browser tests, remove any calls to `enableFeatureFlag` or `disableFeatureFlag`, because the flag can no longer be overridden. Remove any browser tests that were only testing the disabled case.
 5. Change the default value of the flag to true in `feature-flags.conf`. This launches the feature for all governments unless they have explicitly disabled it in their environment config. At this point, you can remove the code that enables the feature flag in individual development environments (step 2 of `Releasing your feature for testing`).
 6. Submit a pull request with the above changes, and include in the Release Notes that this feature is now enabled by default and the effects. Link the pull request to the feature flag's lifecycle tracking GitHub issue.
-7. Update the [tracking sheet](https://docs.google.com/spreadsheets/d/108Eu308VwDxDRmnX2_nrVbMT0xCTDgvr7JZubx4k6e0/edit?gid=1467551878#gid=1467551878).
+7. Update the [tracking sheet](https://docs.google.com/spreadsheets/d/1QYGrfpZvthu58HFutbE_-9kz-JVtp4AuCkCI3dsTbvs/edit?pli=1&gid=1720642859#gid=1720642859).
 8. After two releases (apx one month) with the feature enabled by default, you can move on to removing the feature flag.
 
 ### Removing your feature flag
@@ -133,7 +133,7 @@ Keep the epic [tracking sheet](https://docs.google.com/spreadsheets/d/108Eu308Vw
 6. Run `bin/generate-settings-manifest` or `bin/fmt` to regenerate `SettingsManifest`, which will remove the feature flag getter.
 7. Do a code search across all CiviForm repositories for the feature flag, with and without underscores (e.g. [org:civiform -path:/server-environment-variables/ my_feature_enabled OR myfeatureenabled](https://github.com/search?q=org%3Aciviform+-path%3A%2Fserver-environment-variables%2F+my_feature_enabled+OR+myfeatureenabled&type=code), to make sure you have cleaned up all mentions.
 8. Submit a pull request with the above changes, and include release notes that explain that the feature flag is being removed. Link the pull request to the feature flag's lifecycle tracking GitHub issue, and close it out when the pull request is submitted.
-9. Update the [tracking sheet](https://docs.google.com/spreadsheets/d/108Eu308VwDxDRmnX2_nrVbMT0xCTDgvr7JZubx4k6e0/edit?gid=1467551878#gid=1467551878).
+9. Update the [tracking sheet](https://docs.google.com/spreadsheets/d/1QYGrfpZvthu58HFutbE_-9kz-JVtp4AuCkCI3dsTbvs/edit?pli=1&gid=1720642859#gid=1720642859).
 
 ## Probers
 
