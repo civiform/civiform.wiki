@@ -47,7 +47,7 @@ It is intended as a step by step guide and you are encouraged to improve the doc
 2. (AWS only) [Create](https://github.com/civiform/civiform/wiki/Deploy-System#get-aws-user-and-account) and [configure](https://github.com/civiform/civiform/wiki/Deploy-System#configure-new-aws-account) an AWS account for your deployment.
 3. Ensure you can connect to your cloud provider via the command line. [AWS instructions](https://github.com/civiform/civiform/wiki/Deploy-System#setup-aws-cli). Run `az login` for Azure.
 4. Fork [civiform-deploy](https://github.com/civiform/civiform-deploy), copy the `civiform_config.example.sh` file and rename it `civiform_config.sh`, and add [required values](#civiform-deploy) to `civiform_config.sh`.
-5. Clone or set up a codespace for [cloud-deploy-infra](https://github.com/civiform/cloud-deploy-infra) and setup your local forked copy of `civiform-deploy` to [track your changes](#cloud-deploy-infra) to `cloud-deploy-infra`.
+5. Clone [cloud-deploy-infra](https://github.com/civiform/cloud-deploy-infra) and setup your local forked copy of `civiform-deploy` to [track your changes](#cloud-deploy-infra) to `cloud-deploy-infra`.
 6. Run `bin/setup` from the root of `civiform-deploy`.
 7. (AWS only) To teardown/cleanup your instance, setup and run [AWS Nuke](#setup-aws-nuke).
 
@@ -190,32 +190,7 @@ If you get a development account, please also add your account to be tracked thr
 
 ### Setup AWS CLI
 
-Using codespaces or running locally are the easiest ways to set up an environment to run deployment commands. Cloudshell can also be used (see docs [here](https://docs.civiform.us/it-manual/sre-playbook/initial-deployment/terraform-deploy-system#aws-notes-on-using-cloudshell-for-deployment)), but requires re-installing terraform and java each time the cloudshell is opened. If you plan to deploy more frequently, codespaces or running locally is recommended.
-
-#### Using codespaces
-
-1.  Open a codespace in the [staging deploy repository](https://github.com/civiform/civiform-staging-deploy)
-2.  Run `aws configure sso`
-    * Name your session, i.e. aws-deploy
-    * Enter the start URL as https://d-9067ac8222.awsapps.com/start/
-    * Enter the region as us-east-1
-    * Press enter for the registration scopes prompt
-    <details>
-      <summary>Screenshots</summary>
-      <img width="815" alt="aws configure sso" src="https://github.com/civiform/civiform/assets/86739416/fe55fd96-d3cf-43d9-b0be-933bbecf7d97">
-    </details>
-3.  Select the account you'd like to use
-    <details>
-      <summary>Screenshots</summary>
-      <img width="619" alt="account selection" src="https://github.com/civiform/civiform/assets/86739416/be32a832-26b9-4e64-b611-0a4140b240eb">
-    </details>
-4.  Select the region and no need to select an output format (can just press enter), then name the profile
-5.  Run `export AWS_PROFILE=`, with the value being whatever you named it in step 4
-6.  You can now run any deploy commands under that AWS account
-
-Note: if you'd like to change any of the settings or add profiles, you can run the `aws configure sso` command again or you can access the config file by running `sudo nano /home/vscode/.aws/config`
-
-More aws cli commands can be found [here](https://docs.aws.amazon.com/cli/latest/userguide/cli-chap-welcome.html).
+Running locally is the easiest way to set up an environment to run deployment commands. Cloudshell can also be used (see docs [here](https://docs.civiform.us/it-manual/sre-playbook/initial-deployment/terraform-deploy-system#aws-notes-on-using-cloudshell-for-deployment)), but requires re-installing terraform and java each time the cloudshell is opened. If you plan to deploy more frequently, running locally is recommended.
 
 #### Locally
 
@@ -296,20 +271,6 @@ More aws cli commands can be found [here](https://docs.aws.amazon.com/cli/latest
 
 [AWS Nuke](https://github.com/ekristen/aws-nuke) is a package that makes it easy to remove all resources from an AWS account. You will want to run this at the end of each working session (at least at the end of each day so we don't leave resources running overnight) and anytime you need to cleanup your AWS account to test new changes. It is destructive, so it's very important to set up your config file correctly to only clear out resources from your dev account. Note that the original aws-nuke is now deprecated, and we use the fork by ekristen that is being actively maintained. Check out the [docs](https://ekristen.github.io/aws-nuke/) for more information about the inner workings of `aws-nuke`.
 
-#### Codespaces
-
-The [civiform-staging-deploy](https://github.com/civiform/civiform-staging-deploy/) codespace should have aws-nuke pre-installed, but if you're using a different codespace, you can check if aws-nuke is installed by running either install AWS nuke by running `/aws-nuke -h` or `aws-nuke -h`. If AWS nuke isn't installed, you can run the following commands to install it:
-
-- wget -O aws-nuke-v3.17.3-linux-amd64.tar.gz https://github.com/ekristen/aws-nuke/releases/download/v3.17.3/aws-nuke-v3.17.3-linux-amd64.tar.gz
-- tar -xzf aws-nuke-v3.17.3-linux-amd64.tar.gz
-- sudo mv aws-nuke /aws-nuke
-- sudo chmod u+x /aws-nuke
-- run `aws-nuke -h` or `/aws-nuke -h` to validate correct install
-
-There is a [nuke.yaml](https://github.com/civiform/civiform-staging-deploy/blob/main/nuke.yaml) file in the civiform-staging-deploy repository already, so all you need to do to nuke your dev resources is add your account number from AWS [within the file](https://github.com/civiform/civiform-staging-deploy/blob/main/nuke.yaml#L65).
-
-To test your configuration setup, you can run `/aws-nuke nuke -c nuke.yaml` or `aws-nuke nuke -c nuke.yaml` to list all nukeable resources. You need to add the flag `--no-dry-run` to actually delete resources. When you want to clean your account, run `aws-nuke nuke -c nuke.yaml --no-dry-run`. You will be asked for confirmation twice and need to enter the account alias you chose when you created the account (eg. `jdoe-dev`). You may see error messages and `failed` messages as the script runs. These are generally safe to ignore as the error messages are related to `aws-nuke` attempting to delete resources for services we don't have set up, though you may consider updating the your (and the e2e) nuke.yaml file to filter out these resources to make the output cleaner. `failed` messages mean the script was unable to delete the resource, but it automatically retries until all specified resources are successfully deleted or retries too many times.
-
 #### Locally
 
 1. Download the correct binary for your machine's architecture/OS from the [aws-nuke repo](https://github.com/ekristen/aws-nuke/releases). Or on Mac run `brew install ekristen/tap/aws-nuke@3` (go [here](https://brew.sh/) to install Homebrew if you don't already have it).
@@ -342,7 +303,7 @@ Note: most civic entities don't use aws-nuke, so if there is part of the deploym
 
 #### [cloud-deploy-infra](https://github.com/civiform/cloud-deploy-infra)
 
-1. Create a codespace for [cloud-deploy-infra](https://github.com/civiform/cloud-deploy-infra) or clone the repository onto your local machine.
+1. Clone [cloud-deploy-infra](https://github.com/civiform/cloud-deploy-infra) onto your local machine.
 2. Set your local copy of `civiform-deploy` to track your your changes in `cloud-deploy-infra`. There are two options for how to do this:
    - Track changes via a Github branch
        - Push your changes to a branch of `cloud-deploy-infra` on Github.
