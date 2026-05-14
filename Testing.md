@@ -410,12 +410,12 @@ Set the env var `RECORD_VIDEO=1` to tell playwright to record a video of the tes
 Videos are available in `browser-tests/tmp/videos` after the test run completes.
 
 ### Playwright UI Mode
-Playwright's [UI Mode](https://playwright.dev/docs/test-ui-mode) lets you run, pause, and debug tests from a UI, even if the browser under test is in headless mode in a docker container or Codespace. It also lets you test and debug locators.
+Playwright's [UI Mode](https://playwright.dev/docs/test-ui-mode) lets you run, pause, and debug tests from a UI, even if the browser under test is in headless mode in a docker container. It also lets you test and debug locators.
 
 To use UI mode:
-1. Start the test server, either in a Codespace or docker container, as normal, with `bin/run-browser-test-env`. It doesn't need to be the local version.
-2. Make sure the test server port `9999` is open to your local machine. In a Codespace, you can open that port from the Terminal window of the VS Code instance that's connected to your Codespace.
-3. From your _local_ machine, not the Codespace, run `bin/run-browser-tests-local mytest.test.ts --ui` to launch the test runner in UI mode. Note that this will use the code checked out to your local machine, not the version in your Codespace. You may need to push your changes from you Codespace and then pull them back to your local machine in order to test them.
+1. Start the test server as normal, with `bin/run-browser-test-env`. It doesn't need to be the local version.
+2. Make sure the test server port `9999` is open to your local machine.
+3. From your local machine, run `bin/run-browser-tests-local mytest.test.ts --ui` to launch the test runner in UI mode. 
 
 ### Local debug mode
 
@@ -558,7 +558,7 @@ Use the `bin/dev-show-trace-file` script to easily view a trace file. This scrip
 
 #### Local
 
-When running browser tests in a codespace/VSCode, traces are found in:
+When running browser tests in VSCode, traces are found in:
 
 ```browser-test/tmp/test-output/```
 
@@ -580,11 +580,9 @@ For traces run in CI, Download and unzip the artifact, then run:
 
 `npx playwright show-report "path/to/html-output"`
 
-For traces generated on your local computer or in a codespace run:
+For traces generated on your local computer run:
 
 `npx playwright show-report "browser-test/tmp/html-output"`
-
-If you're using a Codespace, you may need to forward the trace server port `9323` to your local machine.
 
 # Manual accessibility testing
 
