@@ -18,7 +18,7 @@ The two formats we allow the JMeter tests to be output in are csv and jtl. jtl i
 
 #### Locally
 
-If you’d like to run the JMeter tests locally from your computer or a codespace (and not use the github action), you’ll want to install either Taurus or JMeter. JMeter is a bit of a heavier install, but it provides access to the GUI. If you don’t need access to the GUI, but want to run tests locally, you should only need Taurus.
+If you’d like to run the JMeter tests locally from your computer (and not use the github action), you’ll want to install either Taurus or JMeter. JMeter is a bit of a heavier install, but it provides access to the GUI. If you don’t need access to the GUI, but want to run tests locally, you should only need Taurus.
 
 To run using [JMeter](https://jmeter.apache.org/):
 * Download and install [JMeter](https://jmeter.apache.org/download_jmeter.cgi)
