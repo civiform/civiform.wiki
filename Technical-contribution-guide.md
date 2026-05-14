@@ -211,10 +211,6 @@ Once this is complete, every signed commit you generate should have a `Verified`
 
 ![image](https://github.com/user-attachments/assets/ae9f4e25-7e0f-47a8-9166-404f87c39958)
 
-### Setting it up with Github Codespaces
-
-See the [Github docs on enabling GPG verification](https://docs.github.com/en/codespaces/managing-your-codespaces/managing-gpg-verification-for-github-codespaces#enabling-or-disabling-gpg-verification).
-
 
 ## Pull Requests
 
