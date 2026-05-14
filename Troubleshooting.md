@@ -80,23 +80,6 @@ To prevent this, do the following steps.
 
 You can also use a [Docker access token](https://docs.docker.com/security/for-developers/access-tokens/) to authenticate your requests. Authenticated requests have a higher limit (200 pulls per 6 hours).
 
-### Error response from daemon: network ... not found
-
-This may happen when trying to `bin/run-dev`. Here's an example error message:
-
-```
-Error response from daemon: network 4ef09c890b81c45bb3cc700cbc2c3f2bfcccbbd3168378b2b00a74dccf682992 not found
-```
-
-To fix:
-1. In VS Code, open the docker side panel
-1. Right click each container
-1. Click "Compose down"
-1. Wait for all the containers to be stopped
-1. Invoke `docker system prune`
-1. Enter 'y'
-1. Your codespace should be clean and the error should go away!
-
 ## auth
 
 ### Test `app.SecurityBrowserTest.basicOidcLogin` or Test `app.SecurityBrowserTest.mergeLogins` failed
@@ -220,30 +203,6 @@ FATAL:  could not write lock file "postmaster.pid": No space left on device
 
 The solution is to clear unused docker images, and/or give docker a higher disk limit.
 
-### Codespace is out of memory
-
-This is likely because you have a lot of images piled up and you need to clear them out.
-
-As a first pass, try
-```
-$ docker system prune
-```
-and 
-```
-$ docker volume prune
-```
-
-If that doesn't seem to be clearing very much space (Codespaces have 15gb of storage and most of it is likely used by docker images), then try
-```
-$ docker system df
-```
-to get a report of what is using your storage.
-
-To clear all containers and images:
-- Stop all containers with `$ docker container ls -q | xargs docker stop`
-- Clear all containers with `$ docker system prune`
-- Clear all images with `$ docker images  -aq | xargs docker rmi -f`
-
 ### Database isn't working as intended
 
 Try dropping it completely with `docker rm postgres`, and then it'll be recreated automatically when you run `bin/run-dev`
@@ -269,7 +228,7 @@ Sometimes, the browser test environment script will fail with compiler errors li
 
 Things to try:
 * Run `docker system prune`
-* Clear docker containers and images. See [Codespace is out of memory](#Codespace-is-out-of-memory) for more.
+* Clear docker containers and images.
 * Pull the latest changes from main (e.g. `git pull origin main`)
  
 ## Running browser tests locally
@@ -287,7 +246,6 @@ To fix this, you need to prune all unused Docker resources by doing the followin
  1. `bin/remove-dev`
  1. `docker system prune`
  1. `docker volume prune`
- 1. See [Codespace is out of memory](#Codespace-is-out-of-memory) for more.
 
 ### BugPattern: NullArgumentForNonNullParameter
 
