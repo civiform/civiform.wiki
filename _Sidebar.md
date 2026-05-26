@@ -33,7 +33,6 @@
 - [[File Storage Backend]]
 - [[Form Submission with Play]]
 - [[Frontend Development]]
-- [[GitHub Codespaces]]
 - [[Internationalization (i18n)]]
 - [[Local OIDC with Keycloak|Using-Keycloak-as-a-local-OIDC-Server]]
 - [[Login and logout flows]]
