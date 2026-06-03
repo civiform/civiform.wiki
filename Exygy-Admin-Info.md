@@ -9,10 +9,12 @@
 - [Setting up new demo site](#setting-up-new-demo-site)
 - [Redirect one domain to another](#redirect-one-domain-to-another)
 - [Add Auth0 to demo site](#add-auth0-to-demo-site)
-- [Add new community contributor](#add-new-community-contributor)
-- [Prevent new-contributor auto-replies from Github](#prevent-new-contributor-auto-replies-from-github)
 - [Adding CloudFlare authentication to a dev site](#adding-cloudflare-authentication-to-a-dev-site)
 - [Add WAF to AWS instance](#add-waf-to-aws-instance)
+
+Deprecated
+- [Add new community contributor](#add-new-community-contributor)
+- [Prevent new-contributor auto-replies from Github](#prevent-new-contributor-auto-replies-from-github)
 
 ## Managing Translations
 
@@ -326,20 +328,6 @@ All of our demo sites (except staging currently) are hooked up to the same Auth0
 4. Click `Save Changes`.
 5. Redeploy the application if you made these changes after deployment.
 
-## Add new community contributor
-In GitHub, go to the "civiform/civiform" project -> Settings -> Collaborators and teams -> Add people.  Give them the Triage role.  That'll send the person an invite.  Once they accept the invite, you can assign them to issues. 
-
-If you run into an issue where there are no more seats to add, ping Rocky or another Exygy engineer to see if we can clear up a seat or need to add more.
-
-## Prevent new-contributor auto-replies from Github
-We have a [script](https://github.com/civiform/civiform/blob/main/.github/workflows/contributor_response.yml) that runs when a new contributor comments on a issue that comments on the same issue and directs them to our "How to get started" guide. This will respond to anyone who has never merged a commit, has not already commented on this issue, and is not on our "Ignore List". New full-time contributors should be added to the "Ignore List" to prevent these auto-replies. To add them to the Ignore List:
-1. Go to the "Settings" tab in the `civiform` repo.
-2. In the lefthand sidebar, expand the "Secrets and variables" drop down under the "Security" section
-3. Click on "Actions"
-4. On the actions page, click on the "Variables" tab
-5. Click the "edit" icon next on the `CONTRIBUTOR_COMMENT_AUTO_REPLY_IGNORE_LIST` variable
-6. Add the new contributor's Github username to the list. Names should be separated by commas with no spaces in between.
-
 ## Adding CloudFlare authentication to a dev site
 1. For the domain (civiform.dev), go to `SSL/TLS` -> `Overview` and click `Configure`.  Ensure the mode is set to `Full (Strict)` rather than the default `Flexible`.  When it's `Flexible` and you have a CNAME proxied through CloudFlare, it will try to connect to the server via HTTP instead of HTTPS, which will cause an infinite redirect. If it's set to anything else, choose `Custom SSL/TLS` and choose `Full (Strict)`.
 2. In DNS settings, make sure the CNAME for the site has `Proxied` enabled (orange).
@@ -383,3 +371,20 @@ On some sites the WAF may intermittently block calls that we want to allow. AWS 
 ### Disabling WAF
 
 If you ever need to disable the WAF, go to the `AWS WAF` -> `Web ACLs` -> your ACL. Go to the `Associated AWS Resources` tab, choose the load balancer, and click `Disassociate`. You can then re-enable it similarly.
+
+# Deprecated
+The sections below are no longer actively in use, but we are keeping the documentation around in case we bring these processes back in the future.
+
+## Add new community contributor
+In GitHub, go to the "civiform/civiform" project -> Settings -> Collaborators and teams -> Add people.  Give them the Triage role.  That'll send the person an invite.  Once they accept the invite, you can assign them to issues. 
+
+If you run into an issue where there are no more seats to add, ping Rocky or another Exygy engineer to see if we can clear up a seat or need to add more.
+
+## Prevent new-contributor auto-replies from Github
+We have a [script](https://github.com/civiform/civiform/blob/main/.github/workflows/contributor_response.yml) that runs when a new contributor comments on a issue that comments on the same issue and directs them to our "How to get started" guide. This will respond to anyone who has never merged a commit, has not already commented on this issue, and is not on our "Ignore List". New full-time contributors should be added to the "Ignore List" to prevent these auto-replies. To add them to the Ignore List:
+1. Go to the "Settings" tab in the `civiform` repo.
+2. In the lefthand sidebar, expand the "Secrets and variables" drop down under the "Security" section
+3. Click on "Actions"
+4. On the actions page, click on the "Variables" tab
+5. Click the "edit" icon next on the `CONTRIBUTOR_COMMENT_AUTO_REPLY_IGNORE_LIST` variable
+6. Add the new contributor's Github username to the list. Names should be separated by commas with no spaces in between.
