@@ -31,20 +31,17 @@ A javascript test inspired by Playwright that interacts with UI elements in a he
 
 The k6 application has three steps in its workflow, which are employed depends on the kind of test: HTTP or Browser.
 
-Both start with a `Recording` then HTTP uses `Generators` and both end with `Scripts`.
-
 ```mermaid
 graph LR;
-  Recording-->Generator;
-  Recording-->Script;
+  Recording--HTTP-->Generator;
+  Recording--Browser-->Script;
   Generator-->Script;
 ```
 
 None of these are editable in the k6 app.  Each step stores its result to the file system, and if you change that it will detect it.  They are stored in sibling folders under `k6-studio` on your file system.  In the k6 app, you can click the ... next to any of these and then "Open in containing folder" to see them.
 
-
 > [!TIP]
-> I currently recommend doing Browser tests and not HTTP test for their ease of use.
+> I currently recommend doing Browser tests and not HTTP test for their ease of use. The HTTP tests appear to have more focus put on them in the app but are harder to work with too.
 
 
 #### Session recording
@@ -68,11 +65,14 @@ In the k6 app, for a recording the Requests tab loosely correlates with what the
 >[!TIP]
 > You can rename your Recording and that is recommended. Use the ... next to the default name. Put some thought into naming as you can quickly lose track of what each file is doing since by default the only thing you have to go on is the name. 
 
-#### Browser Test
+Copy the Recordings name (you may have to edit it to copy it), then from it, click `Create test` in the upper right then `Browser test` or `Http Test` as desired, you'll be prompted to name the test.  See the next section for the next steps.
 
-Copy the Recordings name (you may have to edit it to copy it), then from it, click `Create test` in the upper right then `Browser test`, you'll be prompted to name the test.  
+<img width="461" height="264" alt="Screenshot 2026-06-29 at 4 03 48 PM" src="https://github.com/user-attachments/assets/5e3299ba-9b31-4130-a21f-18a83b791282" />
 
-You'll now have a playwright like script in the `Scripts` section (and in your file system)
+#### Browser Test / Scripts
+
+
+You now have a playwright like script in the `Scripts` section (and in your file system)
 
 The utility of the 'k6' app now is limited, additionally so since you can't edit the script. It's mainly an easy way to test the script and view the playback in retrospect. 
 
@@ -82,8 +82,87 @@ The Script tab will show you the file's contents readonly.  If you edit the scri
 
 Clicking `Debug script` will execute the script and show you the browser as it executes.  You can even replay it and pause.
 
+<details>
+  <summary>HTTP Test / Generators</summary>
+
+When you selected `HTTP test` you'll be asked which hosts you want to include. Since this is an HTTP test, the script is prepared to recreate every HTTP request including analytics, ad trackers etc. You probably don't want those, so ignoring all the 3rd party hosts is likely the right answer.  You can adjust this later under `Allowed hosts` in the upper right.
+
+You now have a JS script in the `Scripts` tab and a HTTP log of the steps in the `Requests` tab.
+
+If you look at the script you'll see it's doing a ton of raw HTTP requests.  HTTP requests typically contain a lot of dynamic data like CSRF tokens, program IDs etc.  This is one reason a Browser test is easier to work with, however the `Generator` tries to help you with this using `rules`
+
+As a necessary example, let's make CSRF tokens work.
+
+1. Click `Add rule` and select `correlation`
+<img width="558" height="178" alt="Screenshot 2026-06-29 at 5 50 00 PM" src="https://github.com/user-attachments/assets/6e33f2bd-ff7d-418c-9f34-7f9d53a142ab" />
+
+2. Using our current HTML for storing CSRF `<input hidden value="xxxxxxxx" name="csrfToken"...` we create an extraction rule:
+   1. Begin: `<input hidden value="`
+   1. End: `" name="csrfToken"` 
+3. Under `Extracted value` you should see an example that it found in the Recording
+
+The script will now extract the values from Responses that match the rule and replace the value in Requests that use matching content thus piping it through. The script uses a `correlation_var` map to store them.   The result works, though it's a little hard to read.
+
+```
+regex = new RegExp('<input hidden value="(.*?)" name="csrfToken"');
+    match = resp.body.match(regex);
+    if (match) {
+      correlation_vars["correlation_0"] = match[1];
+    }
+
+url = http.url`http://civiform:9000/programs/12/blocks/1/false/NEXT_BLOCK`;
+    resp = http.request(
+      "POST",
+      url,
+      JSON.parse(
+        `{"csrfToken":"${correlation_vars["correlation_0"]}".............
+``` 
+
+In addition to you can set verification criteria, and parameterize things to vary data.
+
+Additionally the Generator let's you adjust the `Test options` which you otherwise have to edit manually outside of k6.
+
+From the Generator you can export the final script into the `Scripts` section using the `download` looking button in the upper right 
+
+<img width="392" height="142" alt="Screenshot 2026-06-29 at 6 10 38 PM" src="https://github.com/user-attachments/assets/c19170f0-dc8b-4d70-affd-2d345e4ba67f" />
+
+From the Scripts panel you can run/evaluate the script. You can edit the Generator and re create the script too.
+
+</details>
+
+### Load test configuration
+
+The top of your script has an options section.
+
+There is a wide range of options that have a lot of details, though their interactions are not always clear.  The tools also don't indicate if some values are ignores based on others.
+
+At a minimum you'll want options that look like this to conduct a load test, in particular adding in the vus and iterations.
+
+```
+ export const options = {
+  scenarios: {
+    default: {
+      executor: "shared-iterations",
+      options: { browser: { type: "chromium", headless: false } },
+	    vus: 10,
+	    iterations: 500
+    },
+  },
+};
+```
+
+* vus: the number of simultaneous "users"
+* iterations: the total number of the test to run.
+
 ### Command line
 
+To run a real load test you need to use the command line `k6` app
+
+```
+k6 run  --summary-mode full  k6-studio/Scripts/Guest\ Merge\ 6.24.2026.js 
+```
+
+If you want fine grained details on all requests, and others add `--out csv=test_result_details.csv`
 
 ## Setup
 
