@@ -29,15 +29,22 @@ A javascript test inspired by Playwright that interacts with UI elements in a he
 
 ### k6 Application
 
-The k6 application has three steps in its workflow but only 2 are used depending on the kind of tests: HTTP or Browser.
+The k6 application has three steps in its workflow, which are employed depends on the kind of test: HTTP or Browser.
 
-Both start with a `Recording` then HTTP uses `Generators` and Browser uses `Scripts`.
+Both start with a `Recording` then HTTP uses `Generators` and both end with `Scripts`.
 
-Generators and Scripts follow from Recordings, none of them are  editable in the k6 app.  Each step stores its result to the file system, and if you change that it will detect it.  They are stored in sibling folders under `k6-studio` on your file system.  In the k6 app, you can click the ... next to any of these and then "Open in containing folder" to see them.
+```mermaid
+graph LR;
+  Recording-->Generator;
+  Recording-->Script;
+  Generator-->Script;
+```
+
+None of these are editable in the k6 app.  Each step stores its result to the file system, and if you change that it will detect it.  They are stored in sibling folders under `k6-studio` on your file system.  In the k6 app, you can click the ... next to any of these and then "Open in containing folder" to see them.
 
 
-[!NOTE]
-I currently recommend doing Browser tests and not HTTP test for their ease of use.
+> [!TIP]
+> I currently recommend doing Browser tests and not HTTP test for their ease of use.
 
 
 #### Session recording
@@ -57,6 +64,26 @@ In the `Recordings` section, click the `+` icon or `New Recording` when focus is
 This will record everything the browser interacted with similar to what the Network tab in Chrome does.
 
 In the k6 app, for a recording the Requests tab loosely correlates with what the HTTP test will simulate, and `Browser events` for the Browser test.
+
+>[!TIP]
+> You can rename your Recording and that is recommended. Use the ... next to the default name. Put some thought into naming as you can quickly lose track of what each file is doing since by default the only thing you have to go on is the name. 
+
+#### Browser Test
+
+Copy the Recordings name (you may have to edit it to copy it), then from it, click `Create test` in the upper right then `Browser test`, you'll be prompted to name the test.  
+
+You'll now have a playwright like script in the `Scripts` section (and in your file system)
+
+The utility of the 'k6' app now is limited, additionally so since you can't edit the script. It's mainly an easy way to test the script and view the playback in retrospect. 
+
+Presumably if we used `Grafana Cloud` this would be a more convenient way to interact with that.
+
+The Script tab will show you the file's contents readonly.  If you edit the script externally and refresh (click to something else then back) it will be reflected.
+
+Clicking `Debug script` will execute the script and show you the browser as it executes.  You can even replay it and pause.
+
+### Command line
+
 
 ## Setup
 
