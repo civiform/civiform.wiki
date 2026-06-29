@@ -1,5 +1,20 @@
 # k6
 
+- [Features](#features)
+    - [Script generator](#script-generator)
+    - [Test formats](#test-formats)
+        - [HTTP tests](#http-tests)
+        - [Playwright inspired Browser tests](#playwright-inspired-browser-tests)
+- [Overview](#overview)
+    - [k6 Application](#k6-application)
+        - [Session recording](#session-recording)
+        - [Browser Test / Scripts](#browser-test-scripts)
+    - [Load test configuration](#load-test-configuration)
+    - [Command line](#command-line)
+- [Setup](#setup)
+    - [Local k6](#local-k6)
+    - [Local CiviForm](#local-civiform)
+
 [k6](https://k6.io/) is a load testing tool provided by Grafana Labs.
 
 k6 is a replacement over JMeter chosen for its support by a larger organization Grafana, its integration capabilities with Grafana Prometheus which CiviForm uses, and its nicer tooling.
