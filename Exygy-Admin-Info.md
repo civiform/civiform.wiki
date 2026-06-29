@@ -206,6 +206,8 @@ Note: You only need to do this step to force the permissions to refresh if the u
   * Choose the `civiform-resource-check-action` permission. Click `Next`.
   * Enter `civiform-resource-check-action` for the role name. Click `Create role`.
 
+Note: Before running the job, make sure to add environment secrets in Github for ACCOUNT_ID (the AWS account ID) and SLACK_USER_ID for the account you are adding.
+
 ## Setting up role for civiform-staging-deploy automatic deployment
 Same as above, but skip step 3 and in step 4, select `AdministratorAccess` for the policy and `civiform-staging-deploy-action` as the role name. The environment secret `ROLE_ARN` in `civiform-staging-deploy` will be the ARN for this particular role you create.
 
