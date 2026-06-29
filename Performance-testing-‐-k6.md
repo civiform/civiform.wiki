@@ -11,6 +11,8 @@
         - [Browser Test / Scripts](#browser-test-scripts)
     - [Load test configuration](#load-test-configuration)
     - [Command line](#command-line)
+- [Patterns](#patterns)
+    - [Dynamic data](#dynamic-data)
 - [Setup](#setup)
     - [Local k6](#local-k6)
     - [Local CiviForm](#local-civiform)
@@ -178,6 +180,18 @@ k6 run  --summary-mode full  k6-studio/Scripts/Guest\ Merge\ 6.24.2026.js
 ```
 
 If you want fine grained details on all requests, and others add `--out csv=test_result_details.csv`
+
+## Patterns
+
+### Dynamic data
+
+To create dynamic data you can combine data about the run, this together should be unique. As an example to generate a unique email for login
+
+```
+await page
+      .getByRole("textbox", { name: "Email address", exact: true })
+      .fill(`loadtest-${exec.vu.idInInstance}-${exec.scenario.iterationInInstance}-${exec.scenario.startTime}@domain.test`);
+```
 
 ## Setup
 
