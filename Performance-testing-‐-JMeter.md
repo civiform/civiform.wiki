@@ -2,6 +2,9 @@
 
 ## JMeter tests
 
+> [!NOTE]
+> [k6](Performance-testing-‐-k6) is the preferred tool now.
+
 We have [JMeter](https://jmeter.apache.org/) tests created and checked into GitHub [here](https://github.com/civiform/civiform/tree/main/load-test). Note that the submitApplicationReturnHome relies on certain program IDs and questions to be present, so you may need to update that test for your specific use case.
 
 ### Running JMeter tests
