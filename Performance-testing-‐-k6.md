@@ -11,6 +11,7 @@
         - [Browser Test / Scripts](#browser-test-scripts)
     - [Load test configuration](#load-test-configuration)
     - [Command line](#command-line)
+- [Scripts](#scripts)
 - [Patterns](#patterns)
     - [Dynamic data](#dynamic-data)
 - [Setup](#setup)
@@ -180,6 +181,10 @@ k6 run  --summary-mode full  k6-studio/Scripts/Guest\ Merge\ 6.24.2026.js
 ```
 
 If you want fine grained details on all requests, and others add `--out csv=test_result_details.csv`
+
+## Scripts
+
+We have out of the box [scripts checked in to the /load-test directory](https://github.com/civiform/civiform/tree/main/load-test/k6).
 
 ## Patterns
 
