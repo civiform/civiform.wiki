@@ -174,10 +174,11 @@ At a minimum you'll want options that look like this to conduct a load test, in 
 
 ### Command line
 
-To run a real load test you need to use the command line `k6` app
+To run a real load test you need to use the command line `k6` app.  
 
+From the civiform/ repo directory
 ```
-k6 run  --summary-mode full  k6-studio/Scripts/Guest\ Merge\ 6.24.2026.js 
+k6 run  --summary-mode full  load-test/k6/guest_apply_minimal_program.js 
 ```
 
 If you want fine grained details on all requests, and others add `--out csv=test_result_details.csv`
