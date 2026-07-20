@@ -255,14 +255,12 @@ In contrast to unit tests, browser tests should not attempt to exhaustively test
 all code paths and states possible for the system under test. Browser tests
 should:
 
--  be fewer and larger, covering major features of the application
--  only create state in the database by interacting with the UI (e.g. when
-   testing the applicant experience for answering of a certain type, first
-   login as an admin, create a question and a program with that question)
--  encapsulate UI interaction details into
-   [page object classes](https://playwright.dev/docs/pom/)
--  as much as is practical navigate using the UI and not by directly referencing
-   URL paths
+-  Be fewer and larger, covering major features of the application.
+-  Only create state in the database by interacting with the UI. (An exception to this is when generic programs/questions are needed as a setup for testing an applicant flow. In that situation, it's preferred to use https://github.com/civiform/civiform/blob/main/browser-test/src/support/seeding.ts to seed the database because it's much faster than clicking through the full admin flow.)
+-  Encapsulate UI interaction details into
+   [page object classes](https://playwright.dev/docs/pom/).
+-  As much as is practical navigate using the UI and not by directly referencing
+   URL paths.
 
 > [!TIP]
 > When selecting elements follow Playwright’s best practices which go by the philosophy that you test via user-visible behaviors. That means leveraging the built in [locator methods](https://playwright.dev/docs/best-practices#use-locators) like `page.getByRole` or other `page.getBy...` methods.  The reasoning is that if you test via user-visible behaviors you are using the site the same way users and assistive technologies would. 
