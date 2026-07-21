@@ -120,8 +120,9 @@ Keep the feature flag [tracking sheet](https://docs.google.com/spreadsheets/d/1Q
 4. In browser tests, remove any calls to `enableFeatureFlag` or `disableFeatureFlag`, because the flag can no longer be overridden. Remove any browser tests that were only testing the disabled case.
 5. Change the default value of the flag to true in `feature-flags.conf`. This launches the feature for all governments unless they have explicitly disabled it in their environment config. At this point, you can remove the code that enables the feature flag in individual development environments (step 2 of `Releasing your feature for testing`).
 6. Submit a pull request with the above changes, and include in the Release Notes that this feature is now enabled by default and the effects. Link the pull request to the feature flag's lifecycle tracking GitHub issue.
-7. Update the [tracking sheet](https://docs.google.com/spreadsheets/d/1QYGrfpZvthu58HFutbE_-9kz-JVtp4AuCkCI3dsTbvs/edit?pli=1&gid=1720642859#gid=1720642859).
-8. After two releases (apx one month) with the feature enabled by default, you can move on to removing the feature flag.
+7. Remove any references to the flag from the [civiform-staging-deploy](github.com/civiform/civiform-staging-deploy) repo. 
+8. Update the [tracking sheet](https://docs.google.com/spreadsheets/d/1QYGrfpZvthu58HFutbE_-9kz-JVtp4AuCkCI3dsTbvs/edit?pli=1&gid=1720642859#gid=1720642859).
+9. After two releases (apx one month) with the feature enabled by default, you can move on to removing the feature flag.
 
 ### Removing your feature flag
 
