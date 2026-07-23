@@ -4,7 +4,8 @@
   - [Attaching a debugger to unit tests](#attaching-a-debugger-to-unit-tests)  
   - [Using the `@VisibleForTesting` annotation](#using-the-visiblefortesting-annotation)  
   - [Controller tests](#controller-tests)  
-  - [View tests](#view-tests)  
+  - [View tests](#view-tests)
+- [Thymeleaf fragment tests](#thymeleaf-fragment-tests)
 - [TypeScript unit tests](#typescript-unit-tests)  
 - [Functional browser tests](#functional-browser-tests)
   - [Running browser tests](#running-browser-tests)
@@ -158,6 +159,115 @@ they can have complex interaction logic. These should be unit tested in isolatio
 ## Repository and Model tests
 
 Add models to the list of models in `Model.java` so that the test database will be cleared between tests.  
+
+
+
+
+
+
+
+## Thymeleaf fragment tests
+
+Thymeleaf fragments under `server/app/views/` can be tested with
+[thymeleaf-testing](https://github.com/thymeleaf/thymeleaf/tree/3.1-master/lib/testing). Each test
+case is a `.thtest` text file that renders one fragment with chosen arguments
+and compares the result against expected markup. The expected output is
+readable HTML.
+
+### Where things live
+
+- Test cases: `server/test/resources/thymeleaf/`, in a folder named after the
+  template under test. For example,
+  `test/resources/thymeleaf/admin/questions/legacySvgFragments/*.thtest` covers
+  `app/views/admin/questions/fragments/LegacySvgFragments.html`.
+- JUnit drivers: a small test class with one `@Test` per file, e.g.
+  `server/test/views/admin/questions/LegacySvgFragmentsTest.java`. These run
+  like any other unit test (`testOnly views.admin.questions.*`).
+- Harness: `server/test/support/thymeleaf/`. `ThymeleafFragmentTester` runs a
+  file and reports failures through JUnit, `AppViewsTestableResolver` resolves
+  fragment references to production templates,
+  `NonWebProcessingContextBuilder` builds the template context without a
+  servlet container.
+
+### Example
+
+`admin/SampleFragment.html`
+
+```html
+<span th:fragment="render(value)" th:class="${value}">*</span>
+```
+
+`sampleFragmentRenders.thtest`
+
+```thtest
+%NAME sample renders
+%TEMPLATE_MODE HTML
+# -----------------------------------------------------------------------
+%INPUT
+<span th:replace="~{admin/SampleFragment :: render('className')}"></span>
+# -----------------------------------------------------------------------
+%OUTPUT
+<span class="className">*</span>
+```
+
+`SampleFragmentTest`
+
+```java
+public class SampleFragmentTest {
+  private static final String DIR = "admin/";
+
+  @Test
+  public void sampleFragment_renders() {
+    ThymeleafFragmentTester.run(DIR + "sampleFragmentRenders.thtest");
+  }
+}
+```
+
+`ThymeleafFragmentTester.run` also accepts a folder, which runs every `.thtest`
+in it as one sequence.
+
+Template references like the `th:replace` above resolve automatically against
+`app/views/`, transitively, so a fragment that inserts another template also
+works. You can explicitly set `%INPUT[template/name]` declaration when you
+want to substitute fake markup for a referenced template; an explicit
+declaration wins over auto-resolution.
+
+### Directives
+
+| Directive | Required | Purpose |
+|---|---|---|
+| `# ...` | | Comment line, ignored anywhere in the file. Used as visual separators between sections. |
+| `%NAME` | Yes | Test name shown in reports (defaults to the file name). |
+| `%TEMPLATE_MODE HTML` | Yes | Template mode; always `HTML` for our fragments. |
+| `%CONTEXT` | | Context variables as `name = <OGNL expression>` lines. |
+| `%MESSAGES` | | Messages for `#{...}` lookups. |
+| `%MESSAGES[es]` | | Messages for `#{...}` lookups with a specific locale. |
+| `%INPUT` | Yes | The markup to render, normally a one-line `th:replace` fragment call. |
+| `%INPUT[name]` | | Extra template registered under `name`; only needed to stub out a referenced template. |
+| `%OUTPUT` | Yes | Expected markup. Whitespace-lenient by default. |
+| `%EXACT_MATCH true` | | Switch to character-by-character matching. |
+| `%EXCEPTION` | | Expect rendering to throw instead of producing output. |
+| `%EXCEPTION_MESSAGE_PATTERN` | | Expect rendering to throw instead of producing output. |
+
+For more details review the [Thymeleaf repository testing folder](https://github.com/thymeleaf/thymeleaf/tree/3.1-master/lib/testing).
+
+### CiviForm-specific caveats
+
+- The context is non-web: plain variables and `locale = 'es'` work, but the
+  `param.` / `session.` / `request.` variable prefixes from the upstream docs
+  do not. The library only ships a servlet-based context builder, so CiviForm
+  uses its own `NonWebProcessingContextBuilder`.
+- `#{...}` message lookups resolve only from the `%MESSAGES` block in the test
+  file, not from `conf/messages*`.
+- Only the Thymeleaf Standard Dialect is enabled. Fragments that rely on the
+  `cf:*` custom tags can't be exercised this way; those have their own tests
+  in `test/views/tags/*ProcessorTest.java`.
+- If a referenced template doesn't exist under `app/views/`, the harness fails
+  fast with the expected path and the `%INPUT[name]` escape hatch in the
+  message.
+
+
+
 
 # TypeScript unit tests
 
