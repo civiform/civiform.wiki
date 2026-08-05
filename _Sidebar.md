@@ -41,6 +41,7 @@
 - [[Server-side Caching]]
 - [[Sessions]]
 - [[Thymeleaf Frontend Development]]
+- [[Working with Admin Thymeleaf Pages]]
 - [[Updating Can I Use Lite]]
 - [[Troubleshooting]]
 
