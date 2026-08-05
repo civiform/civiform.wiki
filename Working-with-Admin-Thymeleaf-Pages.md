@@ -1,6 +1,3 @@
-> [!NOTE]
-> This is still a work in progress.
-
 # Table of Contents
 
 - [Terminology](#terminology)
@@ -9,12 +6,12 @@
   - [Class Diagram](#class-diagram)
   - [Lifecycle Sequence Diagram](#lifecycle-sequence-diagram)
   - [ViewModel](#viewmodel)
-    - [Example with additional data helper methods](#example-with-additional-data-helper-methods)
+    - [Example with a helper method](#example-with-a-helper-method)
   - [View](#view)
     - [Example with additional rendering helper methods](#example-with-additional-rendering-helper-methods)
     - [Adding variables to Thymeleaf context](#adding-variables-to-thymeleaf-context)
     - [Adding page specific stylesheets or javascript libraries](#adding-page-specific-stylesheets-or-javascript-libraries)
-  - [Template](#template)
+  - [Page Template](#page-template)
     - [Alternate with optional `scripts` fragment](#alternate-with-optional-scripts-fragment)
     - [Code Completion](#code-completion)
   - [Rendering in controller](#rendering-in-controller)
@@ -27,7 +24,7 @@
   - [Template](#template-1)
 - [Adding Layout Views](#adding-layout-views)
   - [Naming Convention](#naming-convention-2)
-  - [Update the LayoutTemplate class with the new Layout](#update-the-layouttemplate-class-with-the-new-layout)
+  - [Update the LayoutTemplate enum with the new Layout](#update-the-layouttemplate-enum-with-the-new-layout)
   - [ViewModel](#viewmodel-2)
   - [View](#view-2)
     - [Adding variables to Thymeleaf context](#adding-variables-to-thymeleaf-context-1)
@@ -37,6 +34,10 @@
   - [Naming Convention](#naming-convention-3)
   - [Fragment Model](#fragment-model)
   - [Fragment Template](#fragment-template)
+- [Mapper Classes](#mapper-classes)
+  - [When to use a mapper](#when-to-use-a-mapper)
+  - [How to use a mapper](#how-to-use-a-mapper)
+  - [Why mappers](#why-mappers)
 
 
 
@@ -77,7 +78,7 @@ classDiagram
     
     class BaseView~TModel extends BaseViewModel~ {
         <<abstract>>
-        +render() void
+        +render() String
     }
     
     class AdminLayoutBaseView~TModel extends BaseViewModel~ {
@@ -221,17 +222,12 @@ The view manages the structure and rendering lifecycle of a Template.
 ```java
 public final class EditPageView extends AdminLayoutBaseView<EditPageViewModel> {
   @Inject
-  public EditPageView(
-      TemplateEngine templateEngine,
-      ThymeleafModule.PlayThymeleafContextFactory playThymeleafContextFactory,
-      BundledAssetsFinder bundledAssetsFinder,
-      ProfileUtils profileUtils,
-      SettingsManifest settingsManifest) {
-    super(templateEngine, playThymeleafContextFactory, settingsManifest, bundledAssetsFinder, profileUtils);
+  public EditPageView(LayoutDeps layoutDeps) {
+    super(layoutDeps);
   }
 
   @Override
-  protected String pageTitle() {
+  protected String pageTitle(EditPageViewModel model, Messages messages) {
     return "Page Title Here";
   }
 
@@ -246,6 +242,14 @@ public final class EditPageView extends AdminLayoutBaseView<EditPageViewModel> {
   }
 }
 ```
+
+Dependencies are grouped into the `LayoutDeps` record (`views.shared.LayoutDeps`) which is injected as a single constructor parameter. `BaseView` subclasses that don't use a layout take `BaseViewDeps` instead.
+
+Additional overridable methods on `BaseView`:
+
+- `pageHeading(model, messages)` — populates the page's `H1`, which is rendered by the layout. Defaults to `pageTitle`. Do **not** add an `h1` element in page templates.
+- `pageIntro(model, messages)` — optional intro text shown below the heading.
+- `layoutType()` — controls whether the main content has a sidebar (`LayoutType.CONTENT_ONLY` by default).
 
 ### Example with additional rendering helper methods
 
@@ -278,7 +282,7 @@ public final class EditPageView extends AdminLayoutBaseView<EditPageViewModel> {
   @Override
   protected void customizeContext(Http.Request request, ThymeleafModule.PlayThymeleafContext context) {
     super.customizeContext(request, context);
-    context.setVariable("variableName", "value1);
+    context.setVariable("variableName", "value1");
   }
 }
 ```
@@ -309,12 +313,16 @@ public final class EditPageView extends AdminLayoutBaseView<EditPageViewModel> {
   // ...
 
   @Override
-  protected ImmutableList<String> getPageBodyScripts() {
+  protected ImmutableList<ScriptElementSettings> getPageBodyScripts() {
     return ImmutableList.of(
-      bundledAssetsFinder.path("path-to-bundler-asset/script-body.js"));
+      ScriptElementSettings.builder()
+        .src(bundledAssetsFinder.path("path-to-bundler-asset/script-body.js"))
+        .build());
   }
 }
 ```
+
+Script methods return `ImmutableList<ScriptElementSettings>` (`views.shared.ScriptElementSettings`), a Lombok `@Builder` record that supports the `src`, `type`, `async`, `defer`, `integrity`, `id`, and `crossOrigin` script attributes. Only `src` is required; `type` defaults to `module`. Stylesheet methods return plain `ImmutableList<String>` paths.
 
 #### Adding a page specific javascript library to the `head` element
 
@@ -326,9 +334,11 @@ public final class EditPageView extends AdminLayoutBaseView<EditPageViewModel> {
   // ...
 
   @Override
-  protected ImmutableList<String> getPageHeadScripts() {
+  protected ImmutableList<ScriptElementSettings> getPageHeadScripts() {
     return ImmutableList.of(
-      bundledAssetsFinder.path("path-to-bundler-asset/script-head.js"));
+      ScriptElementSettings.builder()
+        .src(bundledAssetsFinder.path("path-to-bundler-asset/script-head.js"))
+        .build());
   }
 }
 ```
@@ -339,12 +349,13 @@ The Template which is a Thymeleaf HTML template containing a `content` fragment 
 
 By default templates inheriting from `BaseView<TModel>` have access to the following variables via the ThymeleafContext:
 
-Variable Name   | Type                               | Description
-----------------|------------------------------------|------------
-layoutParams    | views.admin.shared.LayoutParams    | Settings that should only be used by layout templates
-templateGlobals | views.admin.shared.TemplateGlobals | Settings that are globally useful to any template (e.g. csp nonce or csrf token). 
-view            | [current view]                     | Current view type
-model           | [current viewmodel]                | Current viewmodel type related to the view
+Variable Name   | Type                         | Description
+----------------|------------------------------|------------
+layoutParams    | views.shared.LayoutParams    | Settings that should only be used by layout templates
+templateGlobals | views.shared.TemplateGlobals | Settings that are globally useful to any template (e.g. csp nonce, csrf token, page title/heading/intro).
+featureFlags    | views.shared.FeatureFlags    | Feature flag values derived from the SettingsManifest
+view            | [current view]               | Current view type
+model           | [current viewmodel]          | Current viewmodel type related to the view
 
 <div>EditPage.html</div>
 
@@ -353,6 +364,15 @@ model           | [current viewmodel]                | Current viewmodel type re
    <!--/* Page specific content here. This block is required. */-->
 </th:block>
 ```
+
+> [!CAUTION]
+> Do not add an `h1` element in page templates. The layout renders the single `H1` from
+> `templateGlobals.pageHeading()`, which comes from the View's `pageHeading` method.
+
+In addition to `content` and `scripts`, `AdminLayout.html` supports two more optional page fragments:
+
+- `callToAction` — rendered in the heading section below the page heading/intro.
+- `sidebar` — rendered in an `aside` next to the main content when the View's `layoutType()` is not `CONTENT_ONLY`.
 
 ### Alternate with optional `scripts` fragment
 
@@ -398,7 +418,7 @@ Format
 Example
 
 ```
-<!--/*@thymesVar id="templateGlobals" type="views.admin.shared.TemplateGlobals"*/-->
+<!--/*@thymesVar id="templateGlobals" type="views.shared.TemplateGlobals"*/-->
 ```
 
 ## Rendering in controller
@@ -417,7 +437,7 @@ public final class AdminController extends Controller {
   }
 
   public Result getPage(Http.Request request) {
-    EditPageViewModel model = new EditPageViewModel("sample name");
+    EditPageViewModel model = EditPageViewModel.builder().name("sample name").build();
     return ok(editPageView.render(request, model)).as(Http.MimeTypes.HTML);
   }
 }
@@ -442,7 +462,7 @@ classDiagram
     
     class BaseView~TModel extends BaseViewModel~ {
         <<abstract>>
-        +render() void
+        +render() String
     }
 
     class AdminController:::grey {
@@ -541,11 +561,8 @@ Use Lombok to generate the Builder pattern code by annotating the record with `@
 ```java
 public final class SearchResultsPartialView extends BaseView<SearchResultsPartialViewModel> {
   @Inject
-  public SearchResultsPartialView(
-      TemplateEngine templateEngine,
-      ThymeleafModule.PlayThymeleafContextFactory playThymeleafContextFactory,
-      SettingsManifest settingsManifest) {
-    super(templateEngine, playThymeleafContextFactory, settingsManifest);
+  public SearchResultsPartialView(BaseViewDeps baseViewDeps) {
+    super(baseViewDeps);
   }
 
   @Override
@@ -554,6 +571,8 @@ public final class SearchResultsPartialView extends BaseView<SearchResultsPartia
   }
 }
 ```
+
+Because `BaseView.layoutTemplate()` defaults to `Optional.empty()`, the template renders without a layout — nothing else needs to be overridden.
 
 ## Template
 
@@ -579,12 +598,25 @@ Recommended naming convention is:
 - [Prefix]Layout.html
 
 
-## Update the LayoutTemplate class with the new Layout
+## Update the LayoutTemplate enum with the new Layout
+
+`LayoutTemplate` is an enum of layout template HTML files with their path relative to the `app/views` folder.
 
 ```java
-public final class LayoutTemplate {
+public enum LayoutTemplate {
+  ADMIN_LAYOUT("admin/AdminLayout.html"),
   // ...
-  public static final String CUSTOM_LAYOUT = "admin/CustomLayout.html";
+  CUSTOM_LAYOUT("admin/CustomLayout.html");
+
+  private final String path;
+
+  LayoutTemplate(String path) {
+    this.path = path;
+  }
+
+  public String getPath() {
+    return path;
+  }
 }
 ```
 
@@ -601,23 +633,19 @@ Layouts do not have a separate ViewModel.
 
 ```java
 public abstract class CustomLayoutBaseView<TModel extends BaseViewModel> extends BaseView<TModel> {
-    protected final BundledAssetsFinder bundledAssetsFinder;
-    protected final ProfileUtils profileUtils;
+  protected final BundledAssetsFinder bundledAssetsFinder;
+  protected final ProfileUtils profileUtils;
 
-  public CustomLayoutBaseView(
-      TemplateEngine templateEngine,
-      ThymeleafModule.PlayThymeleafContextFactory playThymeleafContextFactory,
-      SettingsManifest settingsManifest,
-      BundledAssetsFinder bundledAssetsFinder,
-      ProfileUtils profileUtils) {
-    super(templateEngine, playThymeleafContextFactory, settingsManifest);
-    this.bundledAssetsFinder = checkNotNull(bundledAssetsFinder);
-    this.profileUtils = checkNotNull(profileUtils);
+  public CustomLayoutBaseView(LayoutDeps layoutDeps) {
+    checkNotNull(layoutDeps);
+    super(layoutDeps.baseViewDeps());
+    this.bundledAssetsFinder = layoutDeps.bundledAssetsFinder();
+    this.profileUtils = layoutDeps.profileUtils();
   }
 
   @Override
-  protected final String layoutTemplate() {
-    return LayoutTemplate.CUSTOM_LAYOUT;
+  protected final Optional<LayoutTemplate> layoutTemplate() {
+    return Optional.of(LayoutTemplate.CUSTOM_LAYOUT);
   }
 }
 ```
@@ -668,9 +696,11 @@ public abstract class CustomLayoutBaseView<TModel extends BaseViewModel> extends
   // ...
 
   @Override
-  protected ImmutableList<String> getSiteBodyScripts() {
+  protected final ImmutableList<ScriptElementSettings> getSiteBodyScripts() {
     return ImmutableList.of(
-      bundledAssetsFinder.path("path-to-bundler-asset/script-body.js"));
+      ScriptElementSettings.builder()
+        .src(bundledAssetsFinder.path("path-to-bundler-asset/script-body.js"))
+        .build());
   }
 }
 ```
@@ -685,9 +715,11 @@ public abstract class CustomLayoutBaseView<TModel extends BaseViewModel> extends
   // ...
 
   @Override
-  protected ImmutableList<String> getSiteHeadScripts() {
+  protected final ImmutableList<ScriptElementSettings> getSiteHeadScripts() {
     return ImmutableList.of(
-      bundledAssetsFinder.path("path-to-bundler-asset/script-head.js"));
+      ScriptElementSettings.builder()
+        .src(bundledAssetsFinder.path("path-to-bundler-asset/script-head.js"))
+        .build());
   }
 }
 ```
@@ -707,8 +739,8 @@ Below is what is recommended as the starting point for a new Layout.
 <div>CustomLayout.html</div>
 
 ```html
-<!--/*@thymesVar id="templateGlobals" type="views.admin.shared.TemplateGlobals"*/-->
-<!--/*@thymesVar id="layoutParams" type="views.admin.shared.LayoutParams"*/-->
+<!--/*@thymesVar id="templateGlobals" type="views.shared.TemplateGlobals"*/-->
+<!--/*@thymesVar id="layoutParams" type="views.shared.LayoutParams"*/-->
 <!doctype html>
 <html lang="en-US" xmlns:th="http://www.thymeleaf.org">
   <head>
@@ -732,8 +764,13 @@ Below is what is recommended as the starting point for a new Layout.
     <script
       th:each="script: ${layoutParams.headScripts()}"
       th:nonce="${templateGlobals.cspNonce()}"
-      th:src="${script}"
-      type="text/javascript"
+      th:src="${script.src()}"
+      th:type="${script.type()}"
+      th:async="${script.async()}"
+      th:defer="${script.defer()}"
+      th:integrity="${script.integrity()}"
+      th:id="${script.id()}"
+      th:crossorigin="${#strings.equals(script.type(), 'text/javascript') ? 'anonymous' : null}"
     ></script>
   </head>
   <body>
@@ -755,9 +792,13 @@ Below is what is recommended as the starting point for a new Layout.
     <script
       th:each="script: ${layoutParams.bodyScripts()}"
       th:nonce="${templateGlobals.cspNonce()}"
-      th:src="${script}"
-      type="text/javascript"
-      defer
+      th:src="${script.src()}"
+      th:type="${script.type()}"
+      th:async="${script.async()}"
+      th:defer="${script.defer()}"
+      th:integrity="${script.integrity()}"
+      th:id="${script.id()}"
+      th:crossorigin="${#strings.equals(script.type(), 'text/javascript') ? 'anonymous' : null}"
     ></script>
 
     <!--/* Optional page specific scripts. These should be load last. */-->
@@ -809,3 +850,76 @@ public record UrlList(String url1, String url2) {
   </ul>
 </th:block>
 ```
+
+# Mapper Classes
+
+A Mapper converts domain data (service results, repository objects, definitions) into a ViewModel.
+Mappers live under `app/mapping/`, mirroring the package of the view they build for. For example
+`mapping/admin/questions/QuestionsListPageMapper.java` builds
+`views/admin/questions/QuestionsListPageViewModel.java`.
+
+Naming convention: `[Prefix]PageMapper.java` for a `[Prefix]PageViewModel`. Smaller mappers that
+build a sub-model rather than a full page model drop the `Page` part (e.g. `YesNoConfigMapper`).
+
+## When to use a mapper
+
+Use a mapper when constructing the ViewModel involves real transformation logic, such as:
+
+- Grouping, sorting, or filtering domain objects into display order.
+- Formatting values for display (dates, sanitized HTML, badge text).
+- Building nested sub-models (rows, modals, actions) from several domain sources.
+- Generating URLs from `routes` for links and form actions.
+
+Skip the mapper when the ViewModel is a simple projection of data the controller already has —
+build it inline with the ViewModel's builder instead (see [Rendering in controller](#rendering-in-controller)).
+
+## How to use a mapper
+
+Mappers are plain `final` classes: stateless, no Guice injection, no injected fields. The
+controller instantiates one with `new` at the call site and calls its single public `map(...)`
+method, passing in the domain data and any settings the mapping needs. Private helper methods
+build the nested sub-models.
+
+<div>EditPageMapper.java</div>
+
+```java
+/** Maps data to the EditPageViewModel. */
+public final class EditPageMapper {
+
+  public EditPageViewModel map(QuestionDefinition question, DateConverter dateConverter) {
+    return EditPageViewModel.builder()
+        .name(question.getName())
+        .lastModified(buildLastModifiedText(question, dateConverter))
+        .build();
+  }
+
+  private String buildLastModifiedText(QuestionDefinition question, DateConverter dateConverter) {
+    return question
+        .getLastModifiedTime()
+        .map(dateConverter::renderDateTimeHumanReadable)
+        .orElse("unknown");
+  }
+}
+```
+
+<div>AdminController.java</div>
+
+```java
+public Result getPage(Http.Request request, long id) {
+  EditPageViewModel model = new EditPageMapper().map(service.getQuestion(id), dateConverter);
+  return ok(editPageView.render(request, model)).as(Http.MimeTypes.HTML);
+}
+```
+
+Existing examples: `mapping/admin/questions/QuestionsListPageMapper.java` (used by
+`AdminQuestionController.index`), `mapping/admin/docs/ApiDocsPageMapper.java`.
+
+## Why mappers
+
+- **Thin controllers.** The controller stays focused on request handling: fetch data, check
+  feature flags, render. The shaping of that data for display lives in one dedicated place.
+- **Dumb ViewModels.** The ViewModel remains a plain data record; it does not need to know about
+  services, repositories, or domain types.
+- **Testable in isolation.** Because mappers are plain classes with no framework dependencies,
+  their logic is covered by ordinary JUnit tests under `test/mapping/` (e.g.
+  `QuestionsListPageMapperTest`) without booting Play or Guice.
