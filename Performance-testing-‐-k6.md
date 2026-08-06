@@ -178,7 +178,7 @@ To run a real load test you need to use the command line `k6` app.
 
 From the civiform/ repo directory
 ```
-k6 run  --summary-mode full  load-test/k6/guest_apply_minimal_program.js 
+k6 run  --summary-mode full  load-test/k6/guest_apply_minimal_program.ts 
 ```
 
 If you want fine grained details on all requests, and others add `--out csv=test_result_details.csv`
@@ -186,6 +186,10 @@ If you want fine grained details on all requests, and others add `--out csv=test
 ## Scripts
 
 We have out of the box [scripts checked in to the /load-test directory](https://github.com/civiform/civiform/tree/main/load-test/k6).
+
+### Filetype
+
+k6 can run TypeScript and JavaScript.  It does the former through transpilation which loses some features.   k6 Studio generates js files.  We prefer to check in ts files as the auto formatter will pick them up.  See the [readme](https://github.com/civiform/civiform/blob/main/load-test/k6/README.md) for more info
 
 ## Patterns
 
