@@ -523,7 +523,10 @@ bin/build-prod`
 
 ### Point your deployment at your docker image
 
-- Set `CIVIFORM_VERSION` to the dev image name you just built (without `civiform:`) and run `bin/deploy`.
+Set:
+* `CIVIFORM_VERSION` to the dev image name you just built (without `civiform:`)
+* `CIVIFORM_CLOUD_DEPLOYMENT_VERSION` to a [valid value](https://hub.docker.com/r/civiform/deployment-env/tags) such as `latest`
+* run `bin/deploy`.
 
 ## Adding new deployment-specific variables
 
