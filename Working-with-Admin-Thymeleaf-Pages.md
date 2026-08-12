@@ -16,6 +16,10 @@
     - [Code Completion](#code-completion)
   - [Rendering in controller](#rendering-in-controller)
 - [Adding Partial Views](#adding-partial-views)
+  - [PartialView (no custom View class)](#partialview-no-custom-view-class)
+    - [How the template path is derived](#how-the-template-path-is-derived)
+    - [Injecting in a controller](#injecting-in-a-controller)
+    - [When to write a custom View instead](#when-to-write-a-custom-view-instead)
   - [Class Diagram](#class-diagram-1)
   - [Lifecycle Sequence Diagram](#lifecycle-sequence-diagram-1)
   - [Naming Convention](#naming-convention-1)
@@ -450,7 +454,113 @@ do not need a layout.
 
 These views are `Partial Views`.
 
-The process of adding a layoutless view is basically the same for one with a layout.
+The process of adding a layoutless view is basically the same for one with a layout. Most partials
+don't need any of that, start with `PartialView` below and only fall back to a custom View class
+when there is something to override.
+
+## PartialView (no custom View class)
+
+Most partials never override anything; under the old pattern their View classes existed only to
+return a template path. `PartialView<TModel>` (`views.PartialView`) eliminates that class. It is a
+final subclass of `BaseView` that derives the template path from the ViewModel's class name, so a
+conforming partial is two files:
+
+- [Prefix]PartialViewModel.java
+- [Prefix]Partial.html
+
+```mermaid
+classDiagram
+    class BaseViewModel {
+        <<interface>>
+    }
+
+    class BaseView~TModel extends BaseViewModel~ {
+        <<abstract>>
+        +render() String
+    }
+
+    class PartialView~TModel extends BaseViewModel~ {
+        +pageTemplate() String
+    }
+
+    class AdminController:::grey {
+        +getView() Result
+    }
+
+    class SearchResultsPartialViewModel:::grey {
+        +value1() String
+        +value2() Boolean
+        +valueN() String
+    }
+
+    BaseView <|-- PartialView : extends
+    BaseViewModel <|.. SearchResultsPartialViewModel : implements
+    PartialView ..> SearchResultsPartialViewModel : TModel
+    AdminController ..> PartialView : calls render()
+
+    classDef grey fill:#666,stroke:#333,stroke-width:2px,color:#fff
+```
+
+### How the template path is derived
+
+`PartialView` takes the fully qualified class name of `TModel`, strips the leading `views.`,
+strips the trailing `ViewModel`, and converts dots to slashes. The template resolver adds the
+`app/views/` prefix and the `.html` suffix.
+
+Model                                                       | Template
+------------------------------------------------------------|---------
+`views.admin.questions.MapQuestionSettingsPartialViewModel` | `app/views/admin/questions/MapQuestionSettingsPartial.html`
+`views.questiontypes.FileUploadQuestionPartialViewModel`    | `app/views/questiontypes/FileUploadQuestionPartial.html`
+
+This makes the [naming convention](#naming-convention-1) required rather than recommended. The
+ViewModel must:
+
+- live in the package under `views` that mirrors the template's folder,
+- have a class name ending in `ViewModel`,
+- be a top-level class.
+
+If any of these don't hold, `pageTemplate()` throws `IllegalStateException` at render time naming
+the violated rule.
+
+### Injecting in a controller
+
+Inject `PartialView<TModel>` directly. There is no Guice module binding and no View class — Guice
+resolves the type argument on its own.
+
+<div>AdminController.java</div>
+
+```java
+public final class AdminController extends Controller {
+  private final PartialView<SearchResultsPartialViewModel> searchResultsPartialView;
+
+  @Inject
+  public AdminController(PartialView<SearchResultsPartialViewModel> searchResultsPartialView) {
+    this.searchResultsPartialView = checkNotNull(searchResultsPartialView);
+  }
+
+  public Result hxSearchResults(Http.Request request) {
+    SearchResultsPartialViewModel model =
+        SearchResultsPartialViewModel.builder().name("sample name").build();
+    return ok(searchResultsPartialView.render(request, model)).as(Http.MimeTypes.HTML);
+  }
+}
+```
+
+Rendering a partial from inside another View you construct it directly with the model's `TypeLiteral`:
+
+```java
+new PartialView<>(baseViewDeps, TypeLiteral.get(SearchResultsPartialViewModel.class))
+```
+
+The ViewModel and Template are written exactly as described in [ViewModel](#viewmodel-1) and
+[Template](#template-1) below.
+
+### When to write a custom View instead
+
+`PartialView` is final; it cannot be subclassed. If a partial needs anything beyond the default
+render (`pageTitle`, `customizeContext`, page scripts or stylesheets, or a template path that
+doesn't follow the naming convention) write a View class extending `BaseView` as described in the
+rest of this section.
 
 ## Class Diagram
 
@@ -555,6 +665,10 @@ public record SearchResultsPartialViewModel(
 Use Lombok to generate the Builder pattern code by annotating the record with `@Builder`.
 
 ## View
+
+> [!NOTE]
+> Only write a custom View when the partial overrides behavior. Otherwise use
+> [PartialView](#partialview-no-custom-view-class) and skip this class entirely.
 
 <div>SearchResultsPartialView.java</div>
 
