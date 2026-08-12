@@ -167,13 +167,14 @@ Part 1: Add the User
 Part 2: Re-assign Role for it to take effect
 
 Note: You only need to do this step to force the permissions to refresh if the user needs immediate access. Otherwise, permissions will refresh the next time the instance deploys (nightly for AWS Staging, weekly for other demo sites).
-1. Navigate to IAM Identity Center -> AWS Organizations: AWS accounts
+1. Navigate to IAM Identity Center -> Multi-account permissions: AWS accounts
 2. Select the accounts they need access to and click “Assign users or groups”
-3. Select “Power Users” (also select “System Admins” if they are an Exygy employee) and click “Next”
-4. Select “PowerUserAccess” (also select “SystemAdministrator” if they are an Exygy employee) and click “Next”
+3. Select “Power Users” and click “Next”
+4. Select “PowerUserAccess” and click “Next”
    * Note: AWS doesn’t allow you to attach specific permission sets to specific groups, so we have to set both manually every time. Be careful that you are assigning the correct permission set for the correct user group so you don’t accidentally mix and match.
 5. Check that everything looks correct and click “Submit”
 6. If everything was set up correctly you should see a success message
+7. If they are an Exygy employee, go through this process again selecting “System Admins” for the group and “SystemAdministrator” for the permission set.
 
 <details>
   <summary>Screenshots</summary>
