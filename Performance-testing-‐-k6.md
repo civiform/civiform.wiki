@@ -12,6 +12,8 @@
     - [Load test configuration](#load-test-configuration)
     - [Command line](#command-line)
 - [Scripts](#scripts)
+    - [Filetype](#filetype)
+  - [Best Practices](#best-practices)
 - [Patterns](#patterns)
     - [Dynamic data](#dynamic-data)
 - [Setup](#setup)
@@ -190,6 +192,36 @@ We have out of the box [scripts checked in to the /load-test directory](https://
 ### Filetype
 
 k6 can run TypeScript and JavaScript.  It does the former through transpilation which loses some features.   k6 Studio generates js files.  We prefer to check in ts files as the auto formatter will pick them up.  See the [readme](https://github.com/civiform/civiform/blob/main/load-test/k6/README.md) for more info
+
+## Best Practices
+
+Some combination of our server and measuring it through k6 is a bit inconsistent. For example running the same suite with 100 trials can give results that are off by 5%. The following is how to reduce inconsistency and get more confident results.
+
+1. Warm up the server
+
+Load tests typically evaluate incremental traffic, however due to internal server caching, CiviForm may run slower on the first load of each server path.
+
+And easy way to reliably warm the server is to start your load test, then stop it after 1 iteration.
+
+Note: k6 supports running "warming" traffic in scripts, but it's non trivial and a WiP to add it.
+
+
+2. Run your server in AWS
+
+Local runs are very inconsistent, and it is unlikely that local runs will be repeatable across different developer computers, due to different resource availability and Docker configuration.  AWS is the most consistent resource we have, as well it mimics deployments
+
+To update the server the test runs against, just change the server that the start of the script loads.
+
+
+3. Run multiple trials for each testing arm
+
+Even the same server with 100 runs in a test can give different results of a few percent.  Having multiple runs and in effect averaging them can give more credence to your runs.
+
+4. Include a Control measurement for A/B testing.
+
+Running before and after tests or even the same test on different days will run against a different server possibly in a different container on a different machine.
+
+To control for this, add a measurement for something unrelated to your PR's changes.  Then you can track how much the value differs between arms to understand how much your main measurement is also off.
 
 ## Patterns
 
