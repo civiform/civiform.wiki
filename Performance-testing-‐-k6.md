@@ -13,7 +13,7 @@
     - [Command line](#command-line)
 - [Scripts](#scripts)
     - [Filetype](#filetype)
-  - [Best Practices](#best-practices)
+- [Best Practices](#best-practices)
 - [Patterns](#patterns)
     - [Dynamic data](#dynamic-data)
 - [Setup](#setup)
