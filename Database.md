@@ -702,6 +702,8 @@ Internal tables used by the Play Framework for applying and recording database e
 | concurrency_token            | UUID.     | not null | DEFAULT gen_random_uuid() | A unique concurrency_token that should be changed with every revision of a draft, to prevent concurrent updates.
 | display_mode                 | varchar(32) | not null |           | Denotes the display mode of the question (e.g. visible or hidden)
 | question_settings                 | jsonb |     |           | Additional configuration settings specific to the question type
+| image_file_key                 | varchar |  |           | Public S3 file location for image in question
+| localized_image_description                 | jsonb |     |           | Alt-text to support image in question 
 
 For information on versioning questions and programs see the [data versioning model page.](../system-design/data-versioning-model.md)
 
