@@ -16,6 +16,8 @@
   - [HTML routing convention](#html-routing-convention)
   - [API design](#api-design)
   - [API routing convention](#api-routing-convention)
+- [General](#general)
+  - [TODOs](#todos)
 
 ## Client-server concerns
 
@@ -285,3 +287,24 @@ For the same resource accessed via JSON API the routes should be under the "/api
 | GET       | /api/programs/:id | ProgramsApiController#show    | Get the details of a specific program |
 | PATCH/PUT | /api/programs/:id | ProgramsApiController#update  | Update an existing program            |
 | DELETE    | /api/programs/:id | ProgramsApiController#destroy | Delete an existing program            |
+
+## General
+
+### TODOs
+
+For the entire code base we build on the [Google Java TODO guidance](https://google.github.io/styleguide/javaguide.html#s4.8.6-comments).
+
+TODOs should always link to a GH Issue so that their work can be tracked and prioritized along with further context.
+
+They should follow the following format including the Issue ID: `// TODO(#XXXXX): <describe the TODO>`
+
+TODOs are at the discretion of their author and are permissible for:
+* Scaffolding out near term work
+* Identifying bugs
+* Calling out issues that may be important to a code reader.
+  * This is a trial as of Sept 2026. After 6 months we'll revisit to see if this feels too noisy.
+  * As of Sept 1 there are 164 TODOs, 100 of which specify a GH issue, among the codebase's ~300k lines.
+
+TODOs should not:
+* Be present for every GH Issue.
+* Be vague in why they exist or what it takes to complete them.
