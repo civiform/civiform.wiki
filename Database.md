@@ -556,6 +556,7 @@ Internal tables used by the Play Framework for applying and recording database e
 | application\_steps                     | jsonb     | not null |             | Overall steps an applicant should be aware of when applying to a program |
 | bridge\_definitions                    | jsonb     | not null |             | Program specific API Bridge settings  |
 | login\_only                            | boolean   | not null |             | If true, this program is avaliable only to logged in applicants. If false, it will be available to both guest and logged in applicants. |
+| uses\_scoring                          | boolean   | not null |             | If true, the program applies answer-option scores to submitted applications.  |
 
 <details><summary>Indexes</summary>
 
