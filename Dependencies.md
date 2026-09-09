@@ -14,3 +14,21 @@ A Renovate PR will look something like this:
 Before merging a Renovate PR, you can check the adoption rate, age of the new dependency version, and Renovate's confidence that it won't break your build. You can also view the changelog between the current and new versions.
 
 In general dependency updates for parts of the code base that are heavily tested (like Java code) are good to merge as long as tests pass, while updates to less thoroughly tested parts of the code (like Terraform code) should be handled with caution.
+
+
+### civiform/civiform repository
+
+The civiform/civiform repository has a custom github action that runs periodically within the allowed update window. This is due to issues we've had with the [hosted Mend app](https://developer.mend.io) failing because calls to Maven result in http 422 and get rate-limited. When this occurs the entire update just fails, even if other package managers (pip, npm) would have been fine. On their hosted version we have no control over it and are subject to all uses that have jobs running from that IP. Running the action on github also has the risk of reaching the rate limiting, but as of Sept 2026 we've its been a big enough issue that it is worth trying.
+
+Branches are still prefixed with `renovate/`, but now they are created by the `civiform-github-automation` service account instead of 
+the `app/renovate` bot account.
+
+You can [filter for PRs from renovate created under the civiform-github-automation user](https://github.com/civiform/civiform/pulls/civiform-github-automation).
+
+List of pending dependencies can be found at the new [Dependency Dashboard](https://github.com/civiform/civiform/issues/13945).
+
+### All other civiform repositories
+
+These are managed by the Mend Renovate App. The author is `app/renovate` when filtering for PRs.
+
+Each repository has its own Dependency Dashboard issue, but you can also see what is pending at https://developer.mend.io site.
