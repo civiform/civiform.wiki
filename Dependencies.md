@@ -9,7 +9,8 @@ To view all dependencies, open an sbt shell using `bin/sbt`, then run the `depen
 Dependency updates are automated using [RenovateBot](https://docs.renovatebot.com/). Some dependencies are updated individually, while other dependencies (like pac4j and fasterxml/jackson) are grouped and updated together. The `renovate.json` file at the root of the repo controls which dependencies are grouped together for updates. The `renovate.json` file is also where you can configure Renovate to ignore updates for specific dependencies.
 
 A Renovate PR will look something like this:
-<img width="1009" alt="image" src="https://user-images.githubusercontent.com/19631367/160932499-3c19b703-841b-4c39-837e-7e608f72a78b.png">
+
+<img width="821" height="789" alt="image" src="https://github.com/user-attachments/assets/360919fd-4647-4990-9656-8d1ae43707fb" />
 
 Before merging a Renovate PR, you can check the adoption rate, age of the new dependency version, and Renovate's confidence that it won't break your build. You can also view the changelog between the current and new versions.
 
