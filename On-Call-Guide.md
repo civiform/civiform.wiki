@@ -46,7 +46,8 @@ Add the CiviForm Shared Google Calendar. Contact Rocky Fine on Slack to get adde
 6. Monitor staging deployments in the [#ci](https://app.slack.com/client/T01Q6PJQAES/C03UXPUEXU4) Slack channel. Investigate failed deployments and re-run if appropriate. (Note: our browser tests can be flakey and case deployments to fail. If this is the case, re-running the deployment will often fix the issue.)
 7. Check for dependency updates a few times per shift
    Do your best to merge any passing dependency updates that come up during your shift. If there are broken updates, try to fix and merge at least one during your shift. See [Dependency updates](#dependency-updates) for more details and best practices.
-   * Renovate PRs for [civiform/civiform](https://github.com/civiform/civiform/pulls/app%2Frenovate)
+   * Renovate PRs for [civiform/civiform](https://github.com/civiform/civiform/pulls/civiform-github-automation)
+   * <strike>Renovate PRs for [civiform/civiform](https://github.com/civiform/civiform/pulls/app%2Frenovate)</strike> Note: using civiform-github-automation service account currently.
    * Renovate PRs for [civiform/civiform-staging-deploy](https://github.com/civiform/civiform-staging-deploy/pulls/app%2Frenovate)
    * Renovate PRs for [civiform/cloud-deploy-infra](https://github.com/civiform/cloud-deploy-infra/pulls/app%2Frenovate)
 8. Create an oncall issue for the next rotation using the [Oncall Issue Template](https://github.com/civiform/civiform/blob/main/.github/ISSUE_TEMPLATE/oncall-rotation.md) and close the oncall issue assigned to you.
