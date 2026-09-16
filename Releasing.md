@@ -26,7 +26,7 @@ Check the #eng-ci Slack channel for the latest successful SNAPSHOT id that was d
 
 Extract the commit SHA from it. The SHA is the middle item in the SNAPSHOT-sha-hash ID. For example for `SNAPSHOT-fa971bb-1666156765` ID the commit SHA is `fa971bb`.
 
-NOTE: If the last successful snapshot for ALL environments is not the most recent one, contact a Seattle software engineer to request that they deploy the release candidate to their staging environment. If changes are introduced after Monday night that should be included in the release, we'll want to [re-deploy QA](https://github.com/civiform/civiform-staging-deploy/actions/workflows/qa_deploy.yaml).
+NOTE: If the last successful snapshot for ALL environments is not the most recent one, contact a Seattle software engineer to request that they deploy the release candidate to their staging environment. If changes are introduced after Monday night that should be included in the release, we'll want to [re-deploy QA](https://github.com/civiform/civiform-staging-deploy/actions/workflows/qa_deploy.yaml). To deploy a specific release candidate or snapshot to QA instead of the latest, see [How to deploy a specific version to QA](Staging#how-to-deploy-a-specific-version-to-qa).
 
 ### 2. Create a New Draft Release
 

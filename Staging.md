@@ -9,6 +9,42 @@ Staging is re-deployed with the latest code on the main branch of the [`civiform
 ## Other staging instances
 We have two additional staging/test instances whose database don't get wiped out every night by our prober tests. `civiform-demo.civiform.dev` is primarily used as a test bed by the Product team and `civiform-eng.civiform.dev` is used by the engineering team to test various things. Additionally, we have a number of demo instances set up for each civic entity.
 
+## The QA instance
+
+The QA instance at https://qa.civiform.dev is used to validate release
+candidates (see [Releasing](Releasing)). It sits behind Cloudflare Access, so
+you will need to authenticate to view it. It is configured in
+[`qa_civiform_config.sh`](https://github.com/civiform/civiform-staging-deploy/blob/main/qa_civiform_config.sh)
+and deployed by the
+[AWS QA Deploy workflow](https://github.com/civiform/civiform-staging-deploy/actions/workflows/qa_deploy.yaml),
+which posts start and finish notifications to the #eng-ci channel in Slack.
+
+QA is automatically re-deployed with the latest snapshot once a week, Monday
+night at ~11pm Pacific (6am UTC Tuesday). The config sets
+`CIVIFORM_VERSION="latest"`, so a plain re-run of the workflow also deploys the
+latest snapshot.
+
+### How to deploy a specific version to QA
+
+The workflow has no version input. To deploy a specific release or snapshot,
+run it from a branch that pins the version:
+
+1. In `civiform-staging-deploy`, create a branch that edits
+   `qa_civiform_config.sh`:
+   - Set `CIVIFORM_VERSION` to the release tag (e.g. `v3.35.0`) or snapshot tag
+     (e.g. `SNAPSHOT-72c3626-1789487652`) you want.
+   - If you pinned a snapshot tag, also set
+     `CIVIFORM_CLOUD_DEPLOYMENT_VERSION="latest"` (or a release tag). The
+     default reuses `CIVIFORM_VERSION` as a git ref in `cloud-deploy-infra`,
+     which only tags releases, so a snapshot tag fails with
+     `error: pathspec 'SNAPSHOT-...' did not match any file(s) known to git`.
+2. Go to [AWS QA Deploy](https://github.com/civiform/civiform-staging-deploy/actions/workflows/qa_deploy.yaml),
+   click "Run workflow", and select your branch. No AWS trust policy change is
+   needed, unlike branch deploys to staging (see below).
+3. Delete the branch once you no longer need it. The next weekly auto-deploy
+   resets QA to the latest snapshot, so a pinned version does not survive past
+   Monday night; re-run the workflow from your branch if you need it again.
+
 ## How to trigger a staging deploy
 
 It's possible to trigger a manual run from the main branch or another working branch in `civiform-staging-deploy`. This is extremely helpful when debugging failed staging deploys, or when testing out changes to the `civiform-staging-deploy` repository.
