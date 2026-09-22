@@ -89,6 +89,18 @@ Unless an update is an urgent security patch, it has a minimum release age of 3 
 > [!NOTE]
 > **Do not merge terraform-related dependency updates without first manually exercising the code, we do not have automated tests for terraform/deployment configuration.** Feel free to close related PRs and file issues for performing the upgrade.
 
+A way to test terraform changes:
+
+1. Deploy a [personal test instance](https://github.com/civiform/civiform/wiki/Deploy-System#prerequisites-and-developer-setup) setting the current release version explicitly for
+    1. CIVIFORM_VERSION
+    1. CIVIFORM_CLOUD_DEPLOYMENT_VERSION
+1. Change `CIVIFORM_CLOUD_DEPLOYMENT_VERSION` to the hash in the dependency update commit.
+    1. Note your local repo needs to have that commit locally.
+1. Run `bin/deploy`
+    1. Evaluate the proposed update
+1. Apply any proposed update
+    1. Evaluate the effect on the aws service
+
 #### Upgrading demo sites
 
 We have all of our demo sites managed in [this repository](https://github.com/civiform/civiform-staging-deploy). In order to upgrade the demo sites' version number in the config files, we can run the [update demo versions action](https://github.com/civiform/civiform-staging-deploy/actions/workflows/update_demo_versions.yaml). This will create a pull request that you can approve and merge. By default, this new version will get picked up the next time the site is automatically deployed. In order to do a one-off deployment of the demo sites, the [deploy action](https://github.com/civiform/civiform-staging-deploy/actions/workflows/aws_deploy_all_demos.yaml) can be used. Please make sure nobody is actively using the demo site if you are planning to run the deploy action to ensure no issues.
