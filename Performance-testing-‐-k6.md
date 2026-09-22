@@ -212,6 +212,15 @@ Local runs are very inconsistent, and it is unlikely that local runs will be rep
 
 To update the server the test runs against, just change the server that the start of the script loads.
 
+Note:
+
+You should ensure only 1 task will run as otherwise it invalidates the metrics. In your config you can set these to constrain the auto scaler.
+
+```
+export ECS_SCALE_TARGET_MIN_CAPACITY=1
+export ECS_SCALE_TARGET_MAX_CAPACITY=1
+```
+
 
 3. Run multiple trials for each testing arm
 
