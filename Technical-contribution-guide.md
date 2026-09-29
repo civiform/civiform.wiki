@@ -237,9 +237,8 @@ We want to generally follow the best practices in [these code author recommendat
 
 #### Pull Request Description
 - Ensure the PR references the relevant issue it relates to in the PR comment. At the bottom of the PR template is a place to add "Fixes #X" which will link your PR to the issue and close it once the PR is merged.
-- If you split a large PR into smaller ones, state in each PR's description what that piece covers and link the original PR or issue (for example, "Split from #1234"). This keeps the history of the change easy to follow.
-- "Fixes #X" auto-closes the issue when the PR merges, so use it only on the PR that completes the work. For the other PRs in a series, use "Addresses #X", which links the issue without closing it.
-- Don't create a new issue after the fact just to fill in the "Fixes #X" line. For a split PR it's fine to leave that section blank, since the link to the original PR or issue provides the context.
+- If you split a change into several PRs, say in each description what that piece covers and link the issue it belongs to. Use "Addresses #X" on the in-progress PRs and "Fixes #X" only on the one that completes the work, since "Fixes" auto-closes the issue on merge.
+- Work big enough to split should have an issue. If there isn't one yet, file it before splitting so the PRs have something to link. "Split from #1234" is fine as extra context but doesn't replace the issue link.
 - Remove Checkbox sections from the PR template that don't apply (EG The Database section if there's no Database change). For the remaining relevant sections check all boxes that you actually do and leave those you do not. Reviewers will double check what is unchecked makes sense given the PR."
 - If appropriate, add instructions in PR comments for reviewers on how to manually test it.
 - You can also add screenshots (mac keyboard shortcut: `cmd+shift+4`) or a screen recording (mac keyboard shortcut: `cmd+shift+5`) to demo the expected behavior.
