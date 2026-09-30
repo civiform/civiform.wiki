@@ -101,6 +101,9 @@ Next, edit the release notes to include the following:
 - Infrastructure changes
 - Dependency changes (for the server only) including new, removed, and version updates
 
+> [!IMPORTANT]
+> When you're done editing, click **Save draft** at the bottom of the page, not the green **Publish release** button next to it. The release stays a draft until QA is finished and you publish it in [step 6](#6-publish-the-release-notes-and-email-all-stakeholders). If you publish by accident, see [Published a draft by mistake](#published-a-draft-by-mistake).
+
 Check every PR that is not Under Development for a Release Notes section, if it's present use that instead of the title.
 
 Additionally, add a sentence or two to the top of the release notes summarizing what is in the release. It should be friendly to non-technical readers (think CiviForm and Program Admins). Feel free to use phrases like "small usability improvements" rather than listing each improvement.
@@ -166,4 +169,14 @@ Sometimes, we find problems with a release after we've run the automation to cre
 3. Go to https://github.com/civiform/cloud-deploy-infra/tags and delete the release tag.
 4. Go to https://hub.docker.com/repository/docker/civiform/civiform/tags and delete the release tag. An Exygy engineer will need to do this with the `civiformexygy` account.
 5. Revert the docs commit created by `civiform-github-automation` for the release at https://github.com/civiform/docs/commits/main/.
+
+### Published a draft by mistake
+
+If you clicked **Publish release** instead of **Save draft**, you don't need the steps above; the tags and images are still correct. GitHub has no way to turn a published release back into a draft, so mark it as a pre-release instead:
+
+1. Go to https://github.com/civiform/civiform/releases and click the edit (pencil) icon on the release.
+2. Check **Set as a pre-release** (and uncheck **Set as the latest release** if it's checked).
+3. Click **Update release**.
+
+The release page now shows a **Pre-release** label instead of **Latest**. Nothing technically stops anyone from deploying it, which is also true of a draft, but we haven't announced it. Carry on with QA as usual, and in step 6, edit the release again: uncheck **Set as a pre-release**, check **Set as the latest release**, and send the announcement emails.
 
