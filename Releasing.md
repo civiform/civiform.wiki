@@ -175,8 +175,8 @@ Sometimes, we find problems with a release after we've run the automation to cre
 If you clicked **Publish release** instead of **Save draft**, you don't need the steps above; the tags and images are still correct. GitHub has no way to turn a published release back into a draft, so mark it as a pre-release instead:
 
 1. Go to https://github.com/civiform/civiform/releases and click the edit (pencil) icon on the release.
-2. Check **Set as a pre-release** (and uncheck **Set as the latest release** if it's checked).
+2. Under the **Release label** heading, select the **Pre-release** radio button.
 3. Click **Update release**.
 
-The release page now shows a **Pre-release** label instead of **Latest**. Nothing technically stops anyone from deploying it, which is also true of a draft, but we haven't announced it. Carry on with QA as usual, and in step 6, edit the release again: uncheck **Set as a pre-release**, check **Set as the latest release**, and send the announcement emails.
+The release page now shows a **Pre-release** label instead of **Latest**. Nothing technically stops anyone from deploying it, which is also true of a draft, but we haven't announced it. Carry on with QA as usual, and in step 6, edit the release again: select **Latest** as the release label, and send the announcement emails.
 
