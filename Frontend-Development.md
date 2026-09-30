@@ -61,6 +61,15 @@ The most commonly used HTMX attributes are:
 - A target `hx-target`. You can specify a CSS selector for this attribute to have the HTTP response update the content of a different element than the one that triggered the request. For instance, imagine clicking a tab header, which would render the tab content in a different container.
 - Swapping `hx-swap`. By default, the response will become the innerHTML of the target element, but that can be altered.
 
+#### Naming conventions
+
+Routes for responding to HTMX requests SHOULD use the form `/[prefix]/hx/[partial name]`
+where prefix is the path of the complete HTML page associated with HTMX request and partial name matches the name of a server-side partial.
+
+Controller actions (public methods) responding to HTMX requests MUST use the form `hx[method name]`.
+
+A common practice with HTMX is to implement reusable UI components that appear on many pages of a site.  Component routes MUST use the pattern `/hx/[component-name]`.
+
 ### Code organization
 
 There are no strict rules around TypeScript code organization. This codebase is relatively small so use your own judgement. If you are adding new functionality and that functionality is 100+ lines and focuses on a specific feature - consider adding it as a separate file.
