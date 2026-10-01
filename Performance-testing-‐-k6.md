@@ -254,4 +254,8 @@ await page
 
 1. Create a `civiform` host alias. For some reason k6 doesn't work well using `localhost`
    1. Add `127.0.0.1 civiform` to your `/etc/hosts` file.  This is similar to [other local setup](https://github.com/search?q=repo%3Aciviform%2Fciviform+%22127.0.0.1+%22&type=wikis) we do
+2. **Seed Realistic Test Data**:
+   To get accurate and realistic performance readings, ensure your local database is populated with realistic program volume:
+   * **Programs & Questions**: Create at least **6–7 programs**, with each program containing approximately **20-30 questions**.
+   * **Draft State**: Ensure at least **4–5 programs are in a `DRAFT` state** (e.g. by editing existing active programs to create new draft versions), as draft resolution and in-memory question hydration exercise the most latency-critical paths on the admin dashboard.
 
