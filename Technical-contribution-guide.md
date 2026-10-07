@@ -295,7 +295,7 @@ _Why do we care about tagging an Admin reviewer?_
 CiviForm regularly has people rolling on and off the project. Tagging Admin reviewers ensures people with the most context can scan for potential problems that might not be obvious to newer people. Additionally, it provides important continuity of knowledge and makes work handoff easier.
 
 ### Reviewing a pull request
-If you are tagged as a primary reviewer, aim to turnaround the PR [as soon as you've reached a natural stopping point](https://google.github.io/eng-practices/review/reviewer/speed.html#fast). If that's not possible, aim for a turnaround time of at most 24 hours. Responding to any subsequent changes to your comments should be a priority and addressed ASAP.
+If you are tagged as a primary reviewer, aim to turnaround the PR [as soon as you've reached a natural stopping point](https://google.github.io/eng-practices/review/reviewer/speed.html#fast). If that's not possible, aim for a turnaround time of at most 2 business days, or 1 business day for PRs that fix critical security issues. Responding to any subsequent changes to your comments should be a priority and addressed ASAP.
 
 1. React to the slack message in #eng-pull-request-discuss with :eyes: to acknowledge the PR
 2. Review the PR following the [review guidelines](#Review-Guidlines) and using [conventional comments](#code-comments)
