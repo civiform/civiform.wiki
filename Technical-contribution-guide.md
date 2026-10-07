@@ -229,7 +229,10 @@ When you're ready to have your code reviewed, open a pull request. After pushing
 
 We want to generally follow the best practices in [these code author recommendation pages](https://google.github.io/eng-practices/review/developer/). We don't require strict adherence to them, but use these practices as inspiration when writing PRs.
 #### Code Quality
-- When possible, create [small PRs](https://google.github.io/eng-practices/review/developer/small-cls.html) that are focused on one self-contained change. This speeds up the review process and submission process.
+- Keep each PR to [one self-contained change](https://google.github.io/eng-practices/review/developer/small-cls.html): one that could be reviewed, merged, and rolled back on its own. File count doesn't decide this. A short PR that makes several independent changes should still be split.
+  - This matters most for shared code paths that many pages rely on, like program loading. If something breaks in production, we need to know which change caused it and revert only that one.
+  - If two changes depend on each other and can't be separated, say so in the PR description.
+  - If review feedback leads to a separate change, put it in a follow-up PR rather than growing this one.
 - Create unit and browser tests to ensure code coverage
 - `bin/fmt` is a local command that keeps code formatting standardized. The pipeline will fail if the code in a PR is not formatted corrected
 - Manual testing should ideally be performed with both Chrome and Firefox if your PR includes a front-end change. Note that some accessibility functionality, such as tabbing through buttons, may not work on Firefox.
@@ -242,6 +245,10 @@ We want to generally follow the best practices in [these code author recommendat
 - Remove Checkbox sections from the PR template that don't apply (EG The Database section if there's no Database change). For the remaining relevant sections check all boxes that you actually do and leave those you do not. Reviewers will double check what is unchecked makes sense given the PR."
 - If appropriate, add instructions in PR comments for reviewers on how to manually test it.
 - You can also add screenshots (mac keyboard shortcut: `cmd+shift+4`) or a screen recording (mac keyboard shortcut: `cmd+shift+5`) to demo the expected behavior.
+- If the PR is meant to improve performance, include these in the description when you open it:
+  - Before and after measurements from the same setup. Warm up the server first and run each version at least three times. See the k6 [best practices](https://github.com/civiform/civiform/wiki/Performance-testing-%E2%80%90-k6#best-practices) for ways to get more consistent results.
+  - The test data used, including how many programs, questions, and drafts. Results change a lot depending on the data. See the k6 [setup](https://github.com/civiform/civiform/wiki/Performance-testing-%E2%80%90-k6#local-civiform) for a realistic baseline.
+  - If the goal is fewer database queries, SQL logs from before and after.
 
 #### Adding appropriate labels
 Labels determine where information about changes shows up in our release notes. It's very important to label your PRs correctly to ensure we are sharing accurate information with stakeholders. Each PR should only be tagged with one label. See below for a description of available labels and when to apply them.
@@ -307,6 +314,8 @@ We want to generally follow the best practices in [these code reviewer recommend
 
 #### Review Guidelines
 - When reviewing, always come with curiosity and aim to understand what the PR is trying to do
+- Check scope before reviewing line by line. If the PR combines changes that should be separate, ask for the split in your first review and list which changes go where. If a separate change is added later in review, you can still ask, but say what changed since your first review.
+- If you ask for a change that's outside the PR's scope, mark it as a follow-up so it doesn't get added to this PR.
 - As the reviewer, try to confirm the PR achieves what it's trying to do, has sufficient testing, and is an improvement to the code base
 - Manually testing the PR is up to your discretion as the reviewer
 - Resolve blocking comments after re-reviewing. Minor, non-blocking comments should be resolved by the implementer
