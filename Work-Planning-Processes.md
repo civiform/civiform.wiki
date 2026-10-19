@@ -39,6 +39,6 @@ Aside from epic sprint planning meetings, we also have an epic status meeting on
 
 # Finding Work
 
-If you need things to work on when you're first starting or in between epics, you can pick up standalone issues tagged with "[good-first-issue](https://github.com/civiform/civiform/issues?q=is%3Aissue%20state%3Aopen%20label%3A%22good%20first%20issue%22)" or "[up-for-grabs](https://github.com/civiform/civiform/issues?q=is%3Aissue%20state%3Aopen%20label%3Aup-for-grabs)".
+If you need things to work on when you're first starting or in between epics, you can pick up standalone issues tagged with "[for-new-employees](https://github.com/civiform/civiform/issues?q=is%3Aissue%20state%3Aopen%20label%3Afor-new-employees)".
 
 If you'd like help picking an issue or if there’s a question of what to work on, please message Rocky.
