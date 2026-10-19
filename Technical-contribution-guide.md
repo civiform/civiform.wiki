@@ -39,6 +39,8 @@ We are not currently accepting community contributors. If you've contributed in 
 
 Development tasks are managed in the [GitHub issues](https://github.com/civiform/civiform/issues) for this repository. When you begin working on an issue, please self-assign it to indicate you're beginning work to avoid duplicate effort. 
 
+Every issue needs a description before its PR goes up for review: what's wrong or what should change, what done looks like, and links to the PRD, design, or Slack thread it comes from. The only exception is a small subtask whose title already says everything a reviewer needs. If an issue doesn't have a description, the reviewer can ask for one before starting the review.
+
 Please coordinate your work with Rocky and Shreya to assist in coordination of work across teams. A ping in the [Civiform Slack](https://join.slack.com/t/civiform/shared\_invite/zt-niap7ys1-RAICICUpDJfjpizjyjBr7Q) would be appreciated.
 
 If you're just getting started, check out issues labeled with [Good First Issue](https://github.com/civiform/civiform/issues?q=is%3Aopen+is%3Aissue+label%3A%22good+first+issue%22). Also check out [Up For Grabs issues](https://github.com/civiform/civiform/issues?q=is%3Aissue%20state%3Aopen%20label%3Aup-for-grabs) so you can work on the highest-priority tasks.
