@@ -11,7 +11,6 @@
 - [Workflow tips](#workflow-tips)
 - [Getting up to speed](#getting-up-to-speed)
 - [Technical Design Reviews](#technical-design-reviews)
-- [Community Contributor Stewards](#community-contributor-stewards)
 
 
 ## Getting started
@@ -33,7 +32,7 @@ If you update this header you need to update the link in .github/workflows/contr
 -->
 ## Community contributors (not part of Exygy, Google, or a Civic Entity)
 
-We are not currently accepting community contributors. This may change down the road.
+We are not currently accepting community contributors.
 
 ## Issue tracking
 
@@ -101,7 +100,7 @@ When you are ready to have your commits reviewed, create a branch on the github 
 ```sh
 git push --set-upstream origin your_username/dev-branch-description
 ```
-This will push it to a new branch on the civiform repo, or on your fork if you're an community contributor.
+This will push it to a new branch on the civiform repo.
 
 If you need to make any changes before merging into main, first get any new commits from the github repository and merge them into your local branch:
 
@@ -126,7 +125,7 @@ git push
 
 This is a stand alone UI that is installed from https://desktop.github.com/
 
-#### Add your repository (Needs updating for community contributors)
+#### Add your repository
 
 1. In the upper left click Current Repository.
 2. Selected Add -> Add Existing Repository...
@@ -221,7 +220,7 @@ Once this is complete, every signed commit you generate should have a `Verified`
 ## Pull Requests
 
 ### Creating a pull request
-When you're ready to have your code reviewed, open a pull request. After pushing a new branch there should be a "Compare & pull request" button on the github repository. Alternatively, go to the [new pull request](https://github.com/civiform/civiform/compare) page in github. If you are an community contributor, you will need to use the `new pull request` button on your fork, with the `civiform/civiform` repository as the base.
+When you're ready to have your code reviewed, open a pull request. After pushing a new branch there should be a "Compare & pull request" button on the github repository. Alternatively, go to the [new pull request](https://github.com/civiform/civiform/compare) page in github.
 
 1. Open a draft PR
 3. Ensure your PR follows the [code quality](#code-quality) and [pull request description](#pull-request-description) guidelines
@@ -272,9 +271,6 @@ Labels determine where information about changes shows up in our release notes. 
 - After receiving a review, resolve any minor, non-blocking comments. Blocking comments should only be resolved by the reviewer.
 
 #### Adding Reviewers
-
-##### Community Contributors
-In a comment on your PR, ping [`@civiform/community-contributor-stewards`](#community-contributor-stewards) to review your PR.
 
 ##### CiviForm staff
 
@@ -386,11 +382,3 @@ Want to get up to speed on this project? Awesome! Please see the following:
 ## Technical Design Reviews
 
 See the [Governance Processes](https://docs.civiform.us/governance-and-management/governance/governance-processes#technical-design-decisions) page for an overview of how technical design decisions are made and the process for creating a technical design document.
-
-## Community Contributor Stewards
-This group will be volunteers from the group of CiviForm developers who will review and manage issues being tackled by community contributors.
-
-* All non-trivial PRs should have at least two reviewers from the CiviForm engineering team.
-* Take extra care in reviewing these PRs to ensure they do not introduce vulnerabilities, such as XSS and SQL injection.
-* When someone pings @civiform/community-contributor-stewards to have their PR reviewed, assign two people from the civiform/developers team to review it.
-* Ensure the PR mentions the issue it addresses. When the PR is merged, close the issue and move the status to "Done".
