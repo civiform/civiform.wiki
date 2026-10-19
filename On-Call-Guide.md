@@ -26,7 +26,7 @@ Add the CiviForm Shared Google Calendar. Contact Rocky Fine on Slack to get adde
 
 #### Ensure you have visibility into comms
 
-* Join the CiviForm public Slack org (https://civiform.slack.com), [join link](https://join.slack.com/t/civiform/shared\_invite/zt-niap7ys1-RAICICUpDJfjpizjyjBr7Q)
+* Join the CiviForm public Slack org (https://civiform.slack.com)
 * Ensure that you are receiving emails to civiform-technical@googlegroups.com and are not catching them in email filters.
 * Subscribe to the [Play Framework security announcement group](https://groups.google.com/g/play-framework-security)
 * Subscribe to the [OpenJDK security announcement mailing list](https://mail.openjdk.java.net/mailman/listinfo/vuln-announce)

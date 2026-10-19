@@ -243,7 +243,7 @@ Creating questions and programs in CiviForm is a bit time consuming to do manual
 
 ## Help! It's not working!
 
-We know setting up a development environment can have some snags in the road. If something isn't working, check out our [Troubleshooting](https://github.com/civiform/civiform/wiki/Troubleshooting) guide or reach out on [Slack](https://join.slack.com/t/civiform/shared\_invite/zt-niap7ys1-RAICICUpDJfjpizjyjBr7Q).
+We know setting up a development environment can have some snags in the road. If something isn't working, check out our [Troubleshooting](https://github.com/civiform/civiform/wiki/Troubleshooting) guide or reach out in the CiviForm Slack.
 
 # Running tests
 
