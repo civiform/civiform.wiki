@@ -38,7 +38,7 @@ We are not currently accepting community contributors.
 
 Development tasks are managed in the [GitHub issues](https://github.com/civiform/civiform/issues) for this repository. When you begin working on an issue, please self-assign it to indicate you're beginning work to avoid duplicate effort. 
 
-Every issue needs a description before its PR goes up for review: what's wrong or what should change, what done looks like, and links to the PRD, design, or Slack thread it comes from. The only exception is a small subtask whose title already says everything a reviewer needs. If an issue doesn't have a description, the reviewer can ask for one before starting the review.
+Every issue needs a description before its PR goes up for review. A link to the TDD, PRD, design, or Slack thread it comes from, plus a line or two on what this issue changes, is enough. If there's nothing to link, say what's wrong or what should change and what done looks like. The only exception is a small subtask whose title already says everything a reviewer needs. If an issue doesn't have a description, the reviewer can ask for one before starting the review.
 
 Put as much description and justification for the issue's priority in the ticket as you can. If any of that information is private, put it in a message in the private government support channel in Slack and link to that message from the ticket.
 
