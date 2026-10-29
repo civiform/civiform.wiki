@@ -5,6 +5,7 @@
   - [Ensure you have visibility into comms](#ensure-you-have-visibility-into-comms)
 - [On-call responsibilities](#on-call-responsibilities)
   - [Downstream production incident support](#downstream-production-incident-support)
+    - [Tracking incidents](#tracking-incidents)
   - [Security vulnerability fixes](#security-vulnerability-fixes)
   - [Dependency updates](#dependency-updates)
     - [Best practices for dependency updates](#best-practices-for-dependency-updates)
@@ -59,6 +60,23 @@ The top priority for the on-caller is addressing urgent needs from downstream de
 The EM and PM will monitor incoming bugs and issues reported by governments and may ask you to look into something. Your primary responsibility with respect to incident response is to ensure resolution as is appropriate. That does **NOT** mean you are solely responsible for implementing fixes. Pull in other engineers and delegate fixes to whoever is most able to help as necessary.
 
 When you are assigned an issue, make sure there is an issue tagged `bug` for it in GitHub issues. **Throughout your investigation into the issue, ensure public visibility in the resolution by updating the issue with your progress.**
+
+##### Tracking incidents
+
+If the issue is an outage, privacy, or security incident in a production deployment, add the `incident` label alongside `bug`. Bugs that only show up in staging or test environments don't get it.
+
+Add a comment to the issue with two times: when someone on our side first knew about it, and when a government or applicant first reported it. Use the earliest record you can find. A Slack message or an email to gov support is often earlier than the issue itself. Write "none" if one of them didn't happen.
+
+```text
+Incident timing:
+- First known internally: [time, zone] via [alert / uptime check / code review / engineer noticed / none]
+- First adopter or applicant report: [time, zone] via [issue / Slack / gov support email / none]
+- Who knew first: [us / adopter / applicant]
+```
+
+This is how we track whether we're finding problems before governments do. It's not a measure of anyone's response.
+
+Security vulnerabilities follow [SECURITY.md](https://github.com/civiform/civiform/blob/main/SECURITY.md): they're reported privately through GitHub's vulnerability reporting form, and the fix is coordinated before anything is disclosed. Don't open a public issue for one. Put the two times in the private advisory's description instead.
 
 #### Security vulnerability fixes
 
