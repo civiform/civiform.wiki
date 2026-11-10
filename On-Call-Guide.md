@@ -6,6 +6,7 @@
 - [On-call responsibilities](#on-call-responsibilities)
   - [Downstream production incident support](#downstream-production-incident-support)
     - [Tracking incidents](#tracking-incidents)
+  - [Handling a vulnerability report](#handling-a-vulnerability-report)
   - [Security vulnerability fixes](#security-vulnerability-fixes)
   - [Dependency updates](#dependency-updates)
     - [Best practices for dependency updates](#best-practices-for-dependency-updates)
@@ -52,6 +53,7 @@ Add the CiviForm Shared Google Calendar. Contact Rocky Fine on Slack to get adde
    * Renovate PRs for [civiform/civiform-staging-deploy](https://github.com/civiform/civiform-staging-deploy/pulls/app%2Frenovate)
    * Renovate PRs for [civiform/cloud-deploy-infra](https://github.com/civiform/cloud-deploy-infra/pulls/app%2Frenovate)
 8. Create an oncall issue for the next rotation using the [Oncall Issue Template](https://github.com/civiform/civiform/blob/main/.github/ISSUE_TEMPLATE/oncall-rotation.md) and close the oncall issue assigned to you.
+9. If a vulnerability report is still open, hand it to the next on-call engineer. See [Handling a vulnerability report](#handling-a-vulnerability-report).
 
 #### Downstream production incident support
 
@@ -76,7 +78,23 @@ Incident timing:
 
 This is how we track whether we're finding problems before governments do. It's not a measure of anyone's response.
 
-Security vulnerabilities follow [SECURITY.md](https://github.com/civiform/civiform/blob/main/SECURITY.md): they're reported privately through GitHub's vulnerability reporting form, and the fix is coordinated before anything is disclosed. Don't open a public issue for one. Put the two times in the private advisory's description instead.
+Security vulnerabilities follow [SECURITY.md](https://github.com/civiform/civiform/blob/main/SECURITY.md): they're reported privately through GitHub's vulnerability reporting form, and the fix is coordinated before anything is disclosed. Don't open a public issue for one. Put the two times in the private advisory's description instead. See [Handling a vulnerability report](#handling-a-vulnerability-report).
+
+#### Handling a vulnerability report
+
+Reports come in through GitHub's private vulnerability reporting form, as described in [SECURITY.md](https://github.com/civiform/civiform/blob/main/SECURITY.md). A vulnerability we find ourselves gets a draft advisory and follows the same steps. The Director of Engineering owns every report and makes the judgment calls in steps 3 and 5. Other engineers can write the fix. When she's out, the on-call engineer takes over steps 1 to 9 until she's back.
+
+1. **Reply within one business day.** Send one line: "Thanks, we received your report and we'll review it." The Director of Engineering sends it. If she's out, the on-call engineer sends it and says so in the private #civiform-coreteam channel. Once you've replied, remove the reporter as a collaborator on the advisory. They stay credited. Don't contact the reporter again after that reply, unless they are a CiviForm employee or work for a government that runs CiviForm. SECURITY.md promises governments regular updates.
+2. **Reproduce it on a local instance,** not on a deployed one. Don't open a public issue or PR that describes it. Once you've reproduced it, and before you write the fix, post a short note in the private #civiform-coreteam channel saying which area it touches and who is working on it. You can include the impact if you want advice on it. Keep the steps to reproduce in the advisory, not in Slack.
+3. **Rate it.** Score it with CVSS v3.1 and set the severity, CWE and affected versions on the advisory. Add the incident timing block from [Tracking incidents](#tracking-incidents) (the two times and who knew first) to the advisory description. It's for our tracking only. For the report time, use the advisory's created time, which is when GitHub received the report, or something earlier if you can find it. For a vulnerability we found ourselves, the draft's created time can be later than when we found it. See [Editing a repository security advisory](https://docs.github.com/en/code-security/how-tos/report-and-fix-vulnerabilities/fix-reported-vulnerabilities/edit-repository-advisories) for where each field is. To score it, use the [CVSS Calculator](https://www.first.org/cvss/calculator) with the [v3.1 user guide](https://www.first.org/cvss/v3-1/user-guide) and pick the weakness from the [CWE list](https://cwe.mitre.org/index.html).
+4. **Fix it privately.** Push a branch to `civiform/civiform-private` and open a PR there. Use that repo only for branches and PRs that go back to `civiform/civiform`, and never commit to its `main`. Its `main` falls behind public `main`, so don't base the PR on it, or the PR page will show hundreds of changed files. Push a second branch at the public commit your fix starts from and use that as the PR's base. CodeQL and Auto Request Review always fail there, so ignore them. Ask for review by requesting the reviewer on that PR, then post the link in the private #civiform-coreteam channel and say who you've asked. Keep the discussion there. Don't post private repo PRs in the shared pull request channel.
+5. **Decide how fast it ships.** This is the Director of Engineering's call, or on-call's when she's out. Follow [Out-of-schedule releases](https://github.com/civiform/civiform/wiki/Releasing#out-of-schedule-releases) in the Releasing guide. If the fix is significant and affects every government, such as a risk of data exposure, cut a release now from the tip of main. If main has changes you don't want to ship yet, talk with the team first. If only some governments need the fix, give them a snapshot image tag. Otherwise it goes out in the next scheduled release. If a setting can protect governments in the meantime, tell the affected ones which setting to change, by direct message or in a private channel limited to the people who need to know, and not in a shared channel, and keep the details until the release is out.
+6. **Merge on `civiform/civiform`.** Once the tests pass and the PR is approved, open the PR there and merge it. Don't name the advisory in the title or description until it is published.
+7. **Check that governments have upgraded.** Each site's pages carry a `civiform-build-tag` meta tag like `SNAPSHOT-<commit>-<time>`. Compare the commit with the release's tag. If you asked a government to change a setting, tell them it's safe to change back once they've upgraded, not on a date.
+8. **Write the advisory.** Use these sections: Summary, Affected, Impact (CVSS vector and CWE), Patches, Workarounds, Credit. Leave out reproduction steps and exploit scripts, and remove the incident timing block from the description. Once the severity, CWE, affected versions and patched version are final, request a CVE ID from the draft. Don't wait for the ID to publish. It can arrive afterward. GitHub's [best practices](https://docs.github.com/en/code-security/tutorials/fix-reported-vulnerabilities/write-security-advisories) explain how to write the version ranges.
+9. **Publish** once the fix is in a release and governments have upgraded. In the repo, go to Security and quality, then Advisories, click the advisory and use Publish advisory at the bottom. See [Publishing a repository security advisory](https://docs.github.com/en/code-security/how-tos/report-and-fix-vulnerabilities/fix-reported-vulnerabilities/publish-repository-advisory). Aim for about one release after the fix. An advisory that was closed has to be reopened first. Credit the reporter unless they asked to stay anonymous.
+
+**Handoffs.** If a report is still open when an on-call shift ends, the outgoing on-call engineer tells the next one, in a direct message or in the private #civiform-coreteam channel, the advisory's state, whether the reply has gone out, what's left, and where the fix branch and private PR are. Keep the steps to reproduce in the advisory, not in Slack.
 
 #### Security vulnerability fixes
 
