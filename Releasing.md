@@ -167,7 +167,7 @@ If main already has changes that should not go out, cut a [patch release](#patch
 
 A patch release ships a fix on top of an existing release without picking up anything else that has landed on main since. Patch releases keep X.Y from the release being fixed and increment Z, eg. `v3.37.1` is the first patch release of `v3.37.0`.
 
-Patch releases are built from a `release/X.Y` branch instead of main. The branch is short-lived. It exists to hold the fix while the patch release is created and is deleted once the patch release is published.
+Patch releases are built from a `release/X.Y.Z` branch instead of main. The branch is short-lived. It exists to hold the fix while the patch release is created and is deleted once the patch release is published.
 
 ### 1. Create the patch release branch
 
