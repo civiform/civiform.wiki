@@ -175,13 +175,14 @@ Only admins can create `release/*` branches. Branch from the highest existing ta
 
 ```shell
 git fetch origin --tags
-git checkout -b release/X.Y.Z vX.Y.Z
+# The vX.Y.0 is the current existing release number
+git checkout -b release/X.Y.Z vX.Y.0
 git push origin release/X.Y.Z
 ```
 
 ### 2. Land the fix on the patch release branch
 
-Fix the bug on main first if it exists there. Then open a temporary draft PR against `release/X.Y` with the cherry-pick. The draft PR is the easiest way to run all the tests at this time. If main has drifted and the cherry-pick does not apply cleanly, write an equivalent commit by hand. Only the fix goes into the patch release. No unrelated changes.
+Fix the bug on main first if it exists there. Then open a temporary draft PR against `release/X.Y.Z` with the cherry-pick. The draft PR is the easiest way to run all the tests at this time. If main has drifted and the cherry-pick does not apply cleanly, write an equivalent commit by hand. Only the fix goes into the patch release. No unrelated changes.
 
 ### 3. Build the patch release image
 
@@ -201,7 +202,7 @@ Run the [Create Release](https://github.com/civiform/civiform/actions/workflows/
 Or manually:
 
 ```shell
-bin/create-release SHA vX.Y.Z --branch release/X.Y
+bin/create-release SHA vX.Y.Z --branch release/X.Y.Z
 ```
 
 ### 5. Review and publish the patch release
@@ -218,10 +219,10 @@ Deploy the patch release to staging for QA the same way as a normal release. The
 Once the patch release is published, delete the branch. The tag keeps the commit, and the next patch release branches from the tag again:
 
 ```shell
-git push origin --delete release/X.Y
+git push origin --delete release/X.Y.Z
 ```
 
-Do not delete the branch before the patch release is published. `bin/create-release` checks that the commit is on `origin/release/X.Y` and will fail without it.
+Do not delete the branch before the patch release is published. `bin/create-release` checks that the commit is on `origin/release/X.Y.Z` and will fail without it.
 
 ## Undoing a release
 
