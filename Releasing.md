@@ -175,8 +175,8 @@ Only admins can create `release/*` branches. Branch from the highest existing ta
 
 ```shell
 git fetch origin --tags
-git checkout -b release/X.Y vX.Y.Z
-git push origin release/X.Y
+git checkout -b release/X.Y.Z vX.Y.Z
+git push origin release/X.Y.Z
 ```
 
 ### 2. Land the fix on the patch release branch
