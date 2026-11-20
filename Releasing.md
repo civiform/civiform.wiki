@@ -181,7 +181,7 @@ git push origin release/X.Y
 
 ### 2. Land the fix on the patch release branch
 
-Fix the bug on main first if it exists there. Then open a PR against `release/X.Y` with the cherry-pick. If main has drifted and the cherry-pick does not apply cleanly, write an equivalent commit by hand. Only the fix goes into the patch release. No unrelated changes.
+Fix the bug on main first if it exists there. Then open a temporary draft PR against `release/X.Y` with the cherry-pick. The draft PR is the easiest way to run all the tests at this time. If main has drifted and the cherry-pick does not apply cleanly, write an equivalent commit by hand. Only the fix goes into the patch release. No unrelated changes.
 
 ### 3. Build the patch release image
 
