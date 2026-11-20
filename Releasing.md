@@ -194,7 +194,7 @@ Do this after the last commit has landed on the patch release branch. The next s
 
 Run the [Create Release](https://github.com/civiform/civiform/actions/workflows/release.yaml) action with:
 
-- `Commit SHA`: the full SHA at the head of `release/X.Y`, the one you built in step 3
+- `Commit SHA`: the full SHA at the head of `release/X.Y.Z`, the one you built in step 3
 - `Branch`: `release/X.Y`
 - `Release number`: `vX.Y.Z` with Z greater than 0. The script rejects `.0` for a patch release.
 - `cloud-deploy-infra SHA`: the infra commit that matches this release line. Do not leave it as `main` if infra has changed since `vX.Y.0`, because the infra repo is tagged with this version at that SHA.
