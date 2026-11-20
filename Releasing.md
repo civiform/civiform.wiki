@@ -186,7 +186,7 @@ Fix the bug on main first if it exists there. Then open a temporary draft PR aga
 
 ### 3. Build the patch release image
 
-Run the [Build a server image from a branch](https://github.com/civiform/civiform/actions/workflows/build-push-image-from-branch.yml) action with `release/X.Y` as the branch name. This pushes an image tagged `RELEASE-[commit hash]-12345-release-X.Y` to Docker Hub.
+Run the [Build a server image from a branch](https://github.com/civiform/civiform/actions/workflows/build-push-image-from-branch.yml) action with `release/X.Y.Z` as the branch name. This pushes an image tagged `RELEASE-[commit hash]-12345-release-X.Y.Z` to Docker Hub.
 
 Do this after the last commit has landed on the patch release branch. The next step finds the image by commit hash, so any commit pushed after the build will have no image and the patch release will fail.
 
