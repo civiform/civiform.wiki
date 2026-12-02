@@ -18,7 +18,7 @@ For a configuration variable to be available to the server, it must be included 
 ## AWS
 aws.region=us-west-2
 aws.s3.bucket=civiform-local-s3
-aws.s3.filelimitmb=100
+aws.s3.public_file_limit_mb=1
 ```
 
 The examples above demonstrate hard-coded variables. Often, the files contain a hard-coded *default* value, followed by an optional override, if the specified environment variable is set:
