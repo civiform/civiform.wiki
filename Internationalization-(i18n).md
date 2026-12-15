@@ -23,7 +23,7 @@ Admins are responsible for translating all content that they create. They config
 
 ## Application strings
 
-Application strings include button text, page titles, and validation messages compiled into CiviForm. Note that only public-facing CiviForm surfaces are localized - admin surfaces are only presented in English.
+Application strings include button text, page titles, and validation messages compiled into CiviForm. Admin strings go through the same process: add them to `messages` with a context comment and add the context in Transifex after merging.
 
 CiviForm uses [Play framework i18n support](https://www.playframework.com/documentation/2.8.x/JavaI18N) to manage localization in code, and [Transifex](https://app.transifex.com/civiform/) to interface with translators.
 
